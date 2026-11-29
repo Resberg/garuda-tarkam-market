@@ -187,7 +187,7 @@ function renderActiveClub() {
         </div>
         <p class="club-hero-desc">${club.playstyle}</p>
         <p class="club-hero-desc" style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">
-          🏟️ ${club.stadium} &nbsp;·&nbsp; 📋 ${club.record}
+          🏟️ ${club.stadium} &nbsp;·&nbsp; 📋 ${clubRecord(club)}
         </p>
       </div>
     </div>
@@ -599,6 +599,16 @@ function computeStandings() {
   return Object.values(t)
     .map((r) => ({...r, gd: r.gf - r.ga, pts: r.w * 3 + r.d}))
     .sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.club.name.localeCompare(y.club.name));
+}
+
+// Record line for the club header, computed from the played matches.
+function clubRecord(club) {
+  const r = computeStandings().find((x) => x.club.id === club.id);
+  const last = [...MATCHES].reverse().find((m) => m.home === club.id || m.away === club.id);
+  if (!last) return 'Belum main';
+  const home = last.home === club.id, opp = CLUBS.find((c) => c.id === (home ? last.away : last.home));
+  const score = home ? `${last.hs}-${last.as}` : `${last.as}-${last.hs}`;
+  return `${r.w}M · ${r.d}S · ${r.l}K (terakhir ${score} vs ${opp.name})`;
 }
 
 function renderStandings() {

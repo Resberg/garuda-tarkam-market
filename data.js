@@ -3415,6 +3415,9 @@ CLUBS.forEach((club) => {
 // Played matches of Liga Tarkam Nusantara. The standings are computed from this list.
 const MATCHES = [
   {round: 1, home: 'garuda-eleven', away: 'banteng-cisalak', hs: 4, as: 3, venue: 'Sayap Garuda Emas', note: 'Babak 1 Garuda tertinggal 2-3, comeback di babak 2. Fizz hattrick, Rega gol menit 88.'},
+  {round: 1, home: 'kampret-united', away: 'elang-gang-sempit', hs: 1, as: 1, venue: 'Goa Kalong', note: 'Main malam cuma diterangi obor. Seno buka skor lewat umpan terobosan ke Bariq, Arifin menyamakan dari sundulan pojok. Lapangan gelap, dua tim saling tunggu.'},
+  {round: 1, home: 'persatuan-ojol', away: 'dinamo-cimol', hs: 3, as: 3, venue: 'Pangkalan Hijau', note: 'Hujan gol. Serangan balik Ojol (Yafiq 2, Muzaki) dibalas umpan pendek Cimol (San, Yoga, Cello). Cimol sempat unggul 3-2, Yafiq samakan menit akhir.'},
+  {round: 1, home: 'macan-kandang', away: 'real-madura', hs: 2, as: 2, venue: 'Benteng Macan', note: 'Real Madura unggul 2-0 lewat Cristiano Vansz dan Maldini, tapi lumpur Benteng Macan bikin mereka kehabisan napas. Alex dan Lonzzy menyamakan. Macan belum pernah kalah di kandang.'},
 ];
 
 // Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
