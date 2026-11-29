@@ -781,15 +781,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kiper senior, jago atur pagar",
         "value": 14,
-        "ovr": 74,
+        "ovr": 78,
         "trend": "+1",
         "stats": {
-          "pac": 46,
-          "sho": 37,
-          "pas": 55,
-          "dri": 52,
-          "def": 76,
-          "phy": 78
+          "pac": 50,
+          "sho": 41,
+          "pas": 59,
+          "dri": 56,
+          "def": 80,
+          "phy": 82
         },
         "look": {
           "hair": "fade",
@@ -806,15 +806,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kalah lari dari Imam",
         "value": 11,
-        "ovr": 70,
+        "ovr": 75,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 40,
-          "pas": 54,
-          "dri": 50,
-          "def": 76,
-          "phy": 70
+          "pac": 68,
+          "sho": 45,
+          "pas": 59,
+          "dri": 55,
+          "def": 81,
+          "phy": 75
         },
         "look": {
           "hair": "buzz",
@@ -831,15 +831,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek paling tinggi, gol sundulan sepak pojok",
         "value": 22,
-        "ovr": 78,
+        "ovr": 81,
         "trend": "+2",
         "stats": {
-          "pac": 78,
-          "sho": 44,
-          "pas": 67,
-          "dri": 64,
-          "def": 79,
-          "phy": 81
+          "pac": 81,
+          "sho": 47,
+          "pas": 70,
+          "dri": 67,
+          "def": 82,
+          "phy": 84
         },
         "look": {
           "hair": "undercut",
@@ -857,15 +857,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kewalahan lawan dua striker",
         "value": 14,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 66,
-          "sho": 40,
-          "pas": 59,
-          "dri": 53,
-          "def": 78,
-          "phy": 73
+          "pac": 71,
+          "sho": 45,
+          "pas": 64,
+          "dri": 58,
+          "def": 83,
+          "phy": 78
         },
         "look": {
           "hair": "fade",
@@ -882,15 +882,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek kiri",
         "value": 11,
-        "ovr": 70,
+        "ovr": 75,
         "trend": "+1",
         "stats": {
-          "pac": 66,
-          "sho": 35,
-          "pas": 54,
-          "dri": 49,
-          "def": 77,
-          "phy": 71
+          "pac": 71,
+          "sho": 40,
+          "pas": 59,
+          "dri": 54,
+          "def": 82,
+          "phy": 76
         },
         "look": {
           "hair": "spiky",
@@ -907,15 +907,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Disiplin bertahan",
         "value": 14,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 71,
-          "sho": 66,
-          "pas": 77,
-          "dri": 72,
-          "def": 56,
-          "phy": 65
+          "pac": 76,
+          "sho": 71,
+          "pas": 82,
+          "dri": 77,
+          "def": 61,
+          "phy": 70
         },
         "look": {
           "hair": "curly",
@@ -932,15 +932,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Penutup ruang",
         "value": 17,
-        "ovr": 73,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 68,
-          "sho": 65,
-          "pas": 81,
-          "dri": 73,
-          "def": 64,
-          "phy": 68
+          "pac": 73,
+          "sho": 70,
+          "pas": 86,
+          "dri": 78,
+          "def": 69,
+          "phy": 73
         },
         "look": {
           "hair": "buzz",
@@ -957,15 +957,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kapten. Bola panjang berbahaya",
         "value": 22,
-        "ovr": 77,
+        "ovr": 81,
         "trend": "+2",
         "stats": {
-          "pac": 70,
-          "sho": 68,
-          "pas": 77,
-          "dri": 79,
-          "def": 64,
-          "phy": 68
+          "pac": 74,
+          "sho": 72,
+          "pas": 81,
+          "dri": 83,
+          "def": 68,
+          "phy": 72
         },
         "look": {
           "hair": "sidepart",
@@ -982,15 +982,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Sayap kiri",
         "value": 14,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 67,
-          "sho": 60,
-          "pas": 77,
-          "dri": 72,
-          "def": 63,
-          "phy": 67
+          "pac": 72,
+          "sho": 65,
+          "pas": 82,
+          "dri": 77,
+          "def": 68,
+          "phy": 72
         },
         "look": {
           "hair": "short",
@@ -1007,15 +1007,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bintang Banteng. Spesialis tendangan bebas",
         "value": 34,
-        "ovr": 79,
+        "ovr": 83,
         "trend": "+4",
         "stats": {
-          "pac": 88,
-          "sho": 82,
-          "pas": 67,
-          "dri": 84,
-          "def": 42,
-          "phy": 71
+          "pac": 92,
+          "sho": 86,
+          "pas": 71,
+          "dri": 88,
+          "def": 46,
+          "phy": 75
         },
         "look": {
           "hair": "spiky",
@@ -1033,15 +1033,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Si Kijang\", lari ke belakang bek sayap",
         "value": 28,
-        "ovr": 78,
+        "ovr": 82,
         "trend": "+3",
         "stats": {
-          "pac": 80,
-          "sho": 82,
-          "pas": 71,
-          "dri": 82,
-          "def": 39,
-          "phy": 70
+          "pac": 84,
+          "sho": 86,
+          "pas": 75,
+          "dri": 86,
+          "def": 43,
+          "phy": 74
         },
         "look": {
           "hair": "undercut",
@@ -1059,15 +1059,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Rekrutan baru! Minta sendiri di komentar: \"mau jadi striker andalan Banteng\"",
         "value": 14,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 80,
-          "sho": 74,
-          "pas": 64,
-          "dri": 77,
-          "def": 37,
-          "phy": 70
+          "pac": 85,
+          "sho": 79,
+          "pas": 69,
+          "dri": 82,
+          "def": 42,
+          "phy": 75
         },
         "look": {
           "hair": "curly",
@@ -1105,15 +1105,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Shot-stopper",
         "value": 12,
-        "ovr": 73,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 46,
-          "sho": 32,
-          "pas": 58,
-          "dri": 50,
-          "def": 77,
-          "phy": 76
+          "pac": 50,
+          "sho": 36,
+          "pas": 62,
+          "dri": 54,
+          "def": 81,
+          "phy": 80
         },
         "look": {
           "hair": "spiky",
@@ -1130,15 +1130,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek kanan",
         "value": 9,
-        "ovr": 70,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 65,
-          "sho": 34,
-          "pas": 54,
-          "dri": 51,
-          "def": 76,
-          "phy": 71
+          "pac": 69,
+          "sho": 38,
+          "pas": 58,
+          "dri": 55,
+          "def": 80,
+          "phy": 75
         },
         "look": {
           "hair": "curly",
@@ -1155,15 +1155,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Bola boleh lewat, kaki jangan\"",
         "value": 14,
-        "ovr": 74,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 67,
-          "sho": 44,
-          "pas": 56,
-          "dri": 56,
-          "def": 74,
-          "phy": 74
+          "pac": 71,
+          "sho": 48,
+          "pas": 60,
+          "dri": 60,
+          "def": 78,
+          "phy": 78
         },
         "look": {
           "hair": "fade",
@@ -1180,15 +1180,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Pemotong umpan",
         "value": 14,
-        "ovr": 73,
+        "ovr": 77,
         "trend": "+2",
         "stats": {
-          "pac": 67,
-          "sho": 37,
-          "pas": 58,
-          "dri": 56,
-          "def": 80,
-          "phy": 78
+          "pac": 71,
+          "sho": 41,
+          "pas": 62,
+          "dri": 60,
+          "def": 84,
+          "phy": 82
         },
         "look": {
           "hair": "undercut",
@@ -1205,15 +1205,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Pembelot dari Garuda? Hafal taktik lama Garuda",
         "value": 21,
-        "ovr": 75,
+        "ovr": 80,
         "trend": "+3",
         "stats": {
-          "pac": 72,
-          "sho": 41,
-          "pas": 62,
-          "dri": 60,
-          "def": 83,
-          "phy": 76
+          "pac": 77,
+          "sho": 46,
+          "pas": 67,
+          "dri": 65,
+          "def": 88,
+          "phy": 81
         },
         "look": {
           "hair": "spiky",
@@ -1231,15 +1231,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Pengatur serangan",
         "value": 16,
-        "ovr": 74,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 72,
-          "sho": 68,
-          "pas": 79,
-          "dri": 75,
-          "def": 58,
-          "phy": 70
+          "pac": 76,
+          "sho": 72,
+          "pas": 83,
+          "dri": 79,
+          "def": 62,
+          "phy": 74
         },
         "look": {
           "hair": "sidepart",
@@ -1256,15 +1256,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Box-to-box",
         "value": 14,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+2",
         "stats": {
-          "pac": 70,
-          "sho": 60,
-          "pas": 79,
-          "dri": 71,
-          "def": 60,
-          "phy": 67
+          "pac": 75,
+          "sho": 65,
+          "pas": 84,
+          "dri": 76,
+          "def": 65,
+          "phy": 72
         },
         "look": {
           "hair": "buzz",
@@ -1281,15 +1281,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Playmaker: rapid, bullet pass, finesse",
         "value": 32,
-        "ovr": 79,
+        "ovr": 83,
         "trend": "+4",
         "stats": {
-          "pac": 76,
-          "sho": 65,
-          "pas": 87,
-          "dri": 79,
-          "def": 69,
-          "phy": 75
+          "pac": 80,
+          "sho": 69,
+          "pas": 91,
+          "dri": 83,
+          "def": 73,
+          "phy": 79
         },
         "look": {
           "hair": "spiky",
@@ -1307,15 +1307,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Jogo bonito, suka gocek & bikin assist",
         "value": 25,
-        "ovr": 77,
+        "ovr": 81,
         "trend": "+3",
         "stats": {
-          "pac": 79,
-          "sho": 77,
-          "pas": 73,
-          "dri": 83,
-          "def": 41,
-          "phy": 75
+          "pac": 83,
+          "sho": 81,
+          "pas": 77,
+          "dri": 87,
+          "def": 45,
+          "phy": 79
         },
         "look": {
           "hair": "fade",
@@ -1333,15 +1333,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Stamina tinggi, penekan pertama",
         "value": 16,
-        "ovr": 74,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 77,
-          "sho": 79,
-          "pas": 62,
-          "dri": 72,
-          "def": 38,
-          "phy": 70
+          "pac": 81,
+          "sho": 83,
+          "pas": 66,
+          "dri": 76,
+          "def": 42,
+          "phy": 74
         },
         "look": {
           "hair": "spiky",
@@ -1358,15 +1358,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gocekan & lari kencang",
         "value": 23,
-        "ovr": 76,
+        "ovr": 80,
         "trend": "+3",
         "stats": {
-          "pac": 79,
-          "sho": 77,
-          "pas": 68,
-          "dri": 80,
-          "def": 42,
-          "phy": 72
+          "pac": 83,
+          "sho": 81,
+          "pas": 72,
+          "dri": 84,
+          "def": 46,
+          "phy": 76
         },
         "look": {
           "hair": "fade",
@@ -1384,15 +1384,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 5,
-        "ovr": 66,
+        "ovr": 70,
         "trend": "+1",
         "stats": {
-          "pac": 41,
-          "sho": 25,
-          "pas": 50,
-          "dri": 47,
-          "def": 68,
-          "phy": 64
+          "pac": 45,
+          "sho": 29,
+          "pas": 54,
+          "dri": 51,
+          "def": 72,
+          "phy": 68
         },
         "look": {
           "hair": "messy",
@@ -1409,15 +1409,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Lari & tendangan pisang",
         "value": 9,
-        "ovr": 70,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 75,
-          "sho": 78,
-          "pas": 66,
-          "dri": 73,
-          "def": 30,
-          "phy": 61
+          "pac": 79,
+          "sho": 82,
+          "pas": 70,
+          "dri": 77,
+          "def": 34,
+          "phy": 65
         },
         "look": {
           "hair": "short",
@@ -1434,15 +1434,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Tendangan keras",
         "value": 9,
-        "ovr": 70,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 72,
-          "sho": 74,
-          "pas": 62,
-          "dri": 75,
-          "def": 33,
-          "phy": 65
+          "pac": 76,
+          "sho": 78,
+          "pas": 66,
+          "dri": 79,
+          "def": 37,
+          "phy": 69
         },
         "look": {
           "hair": "curly",
@@ -1459,15 +1459,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Striker",
         "value": 7,
-        "ovr": 68,
+        "ovr": 72,
         "trend": "+1",
         "stats": {
-          "pac": 72,
-          "sho": 72,
-          "pas": 56,
-          "dri": 68,
-          "def": 26,
-          "phy": 60
+          "pac": 76,
+          "sho": 76,
+          "pas": 60,
+          "dri": 72,
+          "def": 30,
+          "phy": 64
         },
         "look": {
           "hair": "buzz",
@@ -1484,15 +1484,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Striker",
         "value": 7,
-        "ovr": 68,
+        "ovr": 72,
         "trend": "+1",
         "stats": {
-          "pac": 75,
-          "sho": 70,
-          "pas": 62,
-          "dri": 71,
-          "def": 30,
-          "phy": 59
+          "pac": 79,
+          "sho": 74,
+          "pas": 66,
+          "dri": 75,
+          "def": 34,
+          "phy": 63
         },
         "look": {
           "hair": "buzz",
@@ -1509,15 +1509,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Sayap kiri",
         "value": 7,
-        "ovr": 68,
+        "ovr": 72,
         "trend": "+1",
         "stats": {
-          "pac": 77,
-          "sho": 68,
-          "pas": 62,
-          "dri": 74,
-          "def": 26,
-          "phy": 62
+          "pac": 81,
+          "sho": 72,
+          "pas": 66,
+          "dri": 78,
+          "def": 30,
+          "phy": 66
         },
         "look": {
           "hair": "undercut",
@@ -1554,15 +1554,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kiper",
         "value": 5,
-        "ovr": 72,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 50,
-          "sho": 28,
-          "pas": 59,
-          "dri": 48,
-          "def": 72,
-          "phy": 72
+          "pac": 52,
+          "sho": 30,
+          "pas": 61,
+          "dri": 50,
+          "def": 74,
+          "phy": 74
         },
         "look": {
           "hair": "undercut",
@@ -1579,15 +1579,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Jago bertahan\"",
         "value": 6,
-        "ovr": 73,
+        "ovr": 75,
         "trend": "+2",
         "stats": {
-          "pac": 69,
-          "sho": 37,
-          "pas": 58,
-          "dri": 56,
-          "def": 75,
-          "phy": 76
+          "pac": 71,
+          "sho": 39,
+          "pas": 60,
+          "dri": 58,
+          "def": 77,
+          "phy": 78
         },
         "look": {
           "hair": "messy",
@@ -1605,15 +1605,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek tengah",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 65,
-          "sho": 36,
-          "pas": 59,
-          "dri": 51,
-          "def": 79,
-          "phy": 73
+          "pac": 67,
+          "sho": 38,
+          "pas": 61,
+          "dri": 53,
+          "def": 81,
+          "phy": 75
         },
         "look": {
           "hair": "spiky",
@@ -1630,15 +1630,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 37,
-          "pas": 56,
-          "dri": 56,
-          "def": 71,
-          "phy": 76
+          "pac": 65,
+          "sho": 39,
+          "pas": 58,
+          "dri": 58,
+          "def": 73,
+          "phy": 78
         },
         "look": {
           "hair": "sidepart",
@@ -1655,15 +1655,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek sayap kanan",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 37,
-          "pas": 55,
-          "dri": 52,
-          "def": 75,
-          "phy": 73
+          "pac": 72,
+          "sho": 39,
+          "pas": 57,
+          "dri": 54,
+          "def": 77,
+          "phy": 75
         },
         "look": {
           "hair": "short",
@@ -1680,15 +1680,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek sayap kiri",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 71,
-          "sho": 41,
-          "pas": 56,
-          "dri": 52,
-          "def": 74,
-          "phy": 74
+          "pac": 73,
+          "sho": 43,
+          "pas": 58,
+          "dri": 54,
+          "def": 76,
+          "phy": 76
         },
         "look": {
           "hair": "buzz",
@@ -1705,15 +1705,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 5,
-        "ovr": 72,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 71,
-          "sho": 61,
-          "pas": 72,
-          "dri": 69,
-          "def": 57,
-          "phy": 70
+          "pac": 73,
+          "sho": 63,
+          "pas": 74,
+          "dri": 71,
+          "def": 59,
+          "phy": 72
         },
         "look": {
           "hair": "messy",
@@ -1730,15 +1730,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "CMF",
         "value": 6,
-        "ovr": 73,
+        "ovr": 75,
         "trend": "+2",
         "stats": {
-          "pac": 73,
-          "sho": 62,
-          "pas": 73,
-          "dri": 73,
-          "def": 64,
-          "phy": 71
+          "pac": 75,
+          "sho": 64,
+          "pas": 75,
+          "dri": 75,
+          "def": 66,
+          "phy": 73
         },
         "look": {
           "hair": "buzz",
@@ -1756,15 +1756,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 59,
-          "pas": 76,
-          "dri": 67,
-          "def": 62,
-          "phy": 63
+          "pac": 72,
+          "sho": 61,
+          "pas": 78,
+          "dri": 69,
+          "def": 64,
+          "phy": 65
         },
         "look": {
           "hair": "short",
@@ -1781,15 +1781,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Striker",
         "value": 7,
-        "ovr": 74,
+        "ovr": 76,
         "trend": "+2",
         "stats": {
-          "pac": 79,
-          "sho": 82,
-          "pas": 65,
-          "dri": 73,
-          "def": 32,
-          "phy": 71
+          "pac": 81,
+          "sho": 84,
+          "pas": 67,
+          "dri": 75,
+          "def": 34,
+          "phy": 73
         },
         "look": {
           "hair": "fade",
@@ -1807,15 +1807,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Sprint kenceng\"",
         "value": 9,
-        "ovr": 76,
+        "ovr": 77,
         "trend": "+3",
         "stats": {
-          "pac": 80,
-          "sho": 83,
-          "pas": 66,
-          "dri": 80,
-          "def": 37,
-          "phy": 67
+          "pac": 81,
+          "sho": 84,
+          "pas": 67,
+          "dri": 81,
+          "def": 38,
+          "phy": 68
         },
         "look": {
           "hair": "spiky",
@@ -1833,15 +1833,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 2,
-        "ovr": 66,
+        "ovr": 68,
         "trend": "+1",
         "stats": {
-          "pac": 37,
-          "sho": 30,
-          "pas": 51,
-          "dri": 40,
-          "def": 72,
-          "phy": 64
+          "pac": 39,
+          "sho": 32,
+          "pas": 53,
+          "dri": 42,
+          "def": 74,
+          "phy": 66
         },
         "look": {
           "hair": "undercut",
@@ -1858,15 +1858,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Bek",
         "value": 3,
-        "ovr": 67,
+        "ovr": 69,
         "trend": "+1",
         "stats": {
-          "pac": 62,
-          "sho": 30,
-          "pas": 53,
-          "dri": 53,
-          "def": 69,
-          "phy": 73
+          "pac": 64,
+          "sho": 32,
+          "pas": 55,
+          "dri": 55,
+          "def": 71,
+          "phy": 75
         },
         "look": {
           "hair": "fade",
@@ -1883,15 +1883,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "\"Bebas di mana aja\"",
         "value": 2,
-        "ovr": 66,
+        "ovr": 68,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 58,
-          "pas": 68,
-          "dri": 66,
-          "def": 50,
-          "phy": 56
+          "pac": 65,
+          "sho": 60,
+          "pas": 70,
+          "dri": 68,
+          "def": 52,
+          "phy": 58
         },
         "look": {
           "hair": "undercut",
@@ -1928,15 +1928,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kiper",
         "value": 12,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 44,
-          "sho": 31,
-          "pas": 51,
-          "dri": 45,
-          "def": 70,
-          "phy": 69
+          "pac": 49,
+          "sho": 36,
+          "pas": 56,
+          "dri": 50,
+          "def": 75,
+          "phy": 74
         },
         "look": {
           "hair": "short",
@@ -1953,15 +1953,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek kanan",
         "value": 12,
-        "ovr": 70,
+        "ovr": 75,
         "trend": "+1",
         "stats": {
-          "pac": 65,
-          "sho": 36,
-          "pas": 58,
-          "dri": 55,
-          "def": 75,
-          "phy": 71
+          "pac": 70,
+          "sho": 41,
+          "pas": 63,
+          "dri": 60,
+          "def": 80,
+          "phy": 76
         },
         "look": {
           "hair": "sidepart",
@@ -1978,15 +1978,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek tengah",
         "value": 14,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 42,
-          "pas": 59,
-          "dri": 57,
-          "def": 80,
-          "phy": 77
+          "pac": 75,
+          "sho": 47,
+          "pas": 64,
+          "dri": 62,
+          "def": 85,
+          "phy": 82
         },
         "look": {
           "hair": "spiky",
@@ -2003,15 +2003,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Ngaku \"OVR 89\" (katanya)",
         "value": 23,
-        "ovr": 74,
+        "ovr": 79,
         "trend": "+2",
         "stats": {
-          "pac": 69,
-          "sho": 42,
-          "pas": 61,
-          "dri": 57,
-          "def": 74,
-          "phy": 79
+          "pac": 74,
+          "sho": 47,
+          "pas": 66,
+          "dri": 62,
+          "def": 79,
+          "phy": 84
         },
         "look": {
           "hair": "curly",
@@ -2029,15 +2029,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek kiri",
         "value": 12,
-        "ovr": 70,
+        "ovr": 75,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 37,
-          "pas": 58,
-          "dri": 50,
-          "def": 74,
-          "phy": 70
+          "pac": 75,
+          "sho": 42,
+          "pas": 63,
+          "dri": 55,
+          "def": 79,
+          "phy": 75
         },
         "look": {
           "hair": "curly",
@@ -2054,15 +2054,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang serang",
         "value": 26,
-        "ovr": 76,
+        "ovr": 81,
         "trend": "+3",
         "stats": {
-          "pac": 68,
-          "sho": 67,
-          "pas": 84,
-          "dri": 75,
-          "def": 63,
-          "phy": 66
+          "pac": 73,
+          "sho": 72,
+          "pas": 89,
+          "dri": 80,
+          "def": 68,
+          "phy": 71
         },
         "look": {
           "hair": "spiky",
@@ -2080,15 +2080,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang kanan",
         "value": 14,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 64,
-          "sho": 58,
-          "pas": 71,
-          "dri": 71,
-          "def": 58,
-          "phy": 69
+          "pac": 69,
+          "sho": 63,
+          "pas": 76,
+          "dri": 76,
+          "def": 63,
+          "phy": 74
         },
         "look": {
           "hair": "sidepart",
@@ -2105,15 +2105,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 14,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 69,
-          "sho": 62,
-          "pas": 73,
-          "dri": 72,
-          "def": 56,
-          "phy": 65
+          "pac": 74,
+          "sho": 67,
+          "pas": 78,
+          "dri": 77,
+          "def": 61,
+          "phy": 70
         },
         "look": {
           "hair": "fade",
@@ -2130,15 +2130,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Sayap kiri",
         "value": 14,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 81,
-          "sho": 77,
-          "pas": 66,
-          "dri": 75,
-          "def": 37,
-          "phy": 65
+          "pac": 86,
+          "sho": 82,
+          "pas": 71,
+          "dri": 80,
+          "def": 42,
+          "phy": 70
         },
         "look": {
           "hair": "curly",
@@ -2155,15 +2155,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Striker",
         "value": 20,
-        "ovr": 74,
+        "ovr": 79,
         "trend": "+2",
         "stats": {
-          "pac": 80,
-          "sho": 82,
-          "pas": 62,
-          "dri": 78,
-          "def": 37,
-          "phy": 64
+          "pac": 85,
+          "sho": 87,
+          "pas": 67,
+          "dri": 83,
+          "def": 42,
+          "phy": 69
         },
         "look": {
           "hair": "sidepart",
@@ -2181,15 +2181,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kaki kiri, inverted winger",
         "value": 28,
-        "ovr": 77,
+        "ovr": 82,
         "trend": "+3",
         "stats": {
-          "pac": 86,
-          "sho": 84,
-          "pas": 65,
-          "dri": 82,
-          "def": 35,
-          "phy": 72
+          "pac": 91,
+          "sho": 89,
+          "pas": 70,
+          "dri": 87,
+          "def": 40,
+          "phy": 77
         },
         "look": {
           "hair": "sidepart",
@@ -2207,15 +2207,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 6,
-        "ovr": 66,
+        "ovr": 71,
         "trend": "+1",
         "stats": {
-          "pac": 44,
-          "sho": 28,
-          "pas": 48,
-          "dri": 40,
-          "def": 66,
-          "phy": 62
+          "pac": 49,
+          "sho": 33,
+          "pas": 53,
+          "dri": 45,
+          "def": 71,
+          "phy": 67
         },
         "look": {
           "hair": "short",
@@ -2232,15 +2232,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Sayap kiri",
         "value": 9,
-        "ovr": 68,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 78,
-          "sho": 69,
-          "pas": 60,
-          "dri": 71,
-          "def": 34,
-          "phy": 63
+          "pac": 83,
+          "sho": 74,
+          "pas": 65,
+          "dri": 76,
+          "def": 39,
+          "phy": 68
         },
         "look": {
           "hair": "curly",
@@ -2257,15 +2257,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 6,
-        "ovr": 65,
+        "ovr": 70,
         "trend": "+1",
         "stats": {
-          "pac": 35,
-          "sho": 28,
-          "pas": 46,
-          "dri": 38,
-          "def": 69,
-          "phy": 69
+          "pac": 40,
+          "sho": 33,
+          "pas": 51,
+          "dri": 43,
+          "def": 74,
+          "phy": 74
         },
         "look": {
           "hair": "buzz",
@@ -2302,15 +2302,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Tinggi 197 cm, \"tembok\"",
         "value": 11,
-        "ovr": 77,
+        "ovr": 79,
         "trend": "+3",
         "stats": {
-          "pac": 54,
-          "sho": 38,
-          "pas": 58,
-          "dri": 51,
-          "def": 80,
-          "phy": 77
+          "pac": 56,
+          "sho": 40,
+          "pas": 60,
+          "dri": 53,
+          "def": 82,
+          "phy": 79
         },
         "look": {
           "hair": "messy",
@@ -2328,15 +2328,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek kanan",
         "value": 4,
-        "ovr": 70,
+        "ovr": 72,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 41,
-          "pas": 55,
-          "dri": 56,
-          "def": 72,
-          "phy": 73
+          "pac": 72,
+          "sho": 43,
+          "pas": 57,
+          "dri": 58,
+          "def": 74,
+          "phy": 75
         },
         "look": {
           "hair": "messy",
@@ -2353,15 +2353,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek tengah",
         "value": 5,
-        "ovr": 72,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 36,
-          "pas": 56,
-          "dri": 50,
-          "def": 80,
-          "phy": 76
+          "pac": 72,
+          "sho": 38,
+          "pas": 58,
+          "dri": 52,
+          "def": 82,
+          "phy": 78
         },
         "look": {
           "hair": "fade",
@@ -2378,15 +2378,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek tengah",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 38,
-          "pas": 56,
-          "dri": 51,
-          "def": 78,
-          "phy": 72
+          "pac": 65,
+          "sho": 40,
+          "pas": 58,
+          "dri": 53,
+          "def": 80,
+          "phy": 74
         },
         "look": {
           "hair": "fade",
@@ -2403,15 +2403,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bisa RB/LB",
         "value": 4,
-        "ovr": 70,
+        "ovr": 72,
         "trend": "+1",
         "stats": {
-          "pac": 64,
-          "sho": 36,
-          "pas": 56,
-          "dri": 56,
-          "def": 70,
-          "phy": 72
+          "pac": 66,
+          "sho": 38,
+          "pas": 58,
+          "dri": 58,
+          "def": 72,
+          "phy": 74
         },
         "look": {
           "hair": "fade",
@@ -2428,15 +2428,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Sayap kanan",
         "value": 5,
-        "ovr": 72,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 64,
-          "sho": 58,
-          "pas": 79,
-          "dri": 71,
-          "def": 62,
-          "phy": 69
+          "pac": 66,
+          "sho": 60,
+          "pas": 81,
+          "dri": 73,
+          "def": 64,
+          "phy": 71
         },
         "look": {
           "hair": "spiky",
@@ -2453,15 +2453,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 5,
-        "ovr": 72,
+        "ovr": 74,
         "trend": "+1",
         "stats": {
-          "pac": 69,
-          "sho": 61,
-          "pas": 75,
-          "dri": 72,
-          "def": 61,
-          "phy": 70
+          "pac": 71,
+          "sho": 63,
+          "pas": 77,
+          "dri": 74,
+          "def": 63,
+          "phy": 72
         },
         "look": {
           "hair": "spiky",
@@ -2478,15 +2478,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 5,
-        "ovr": 71,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 67,
-          "sho": 57,
-          "pas": 72,
-          "dri": 68,
-          "def": 60,
-          "phy": 61
+          "pac": 69,
+          "sho": 59,
+          "pas": 74,
+          "dri": 70,
+          "def": 62,
+          "phy": 63
         },
         "look": {
           "hair": "buzz",
@@ -2503,15 +2503,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Sayap kiri",
         "value": 7,
-        "ovr": 73,
+        "ovr": 75,
         "trend": "+2",
         "stats": {
-          "pac": 69,
-          "sho": 63,
-          "pas": 73,
-          "dri": 74,
-          "def": 60,
-          "phy": 63
+          "pac": 71,
+          "sho": 65,
+          "pas": 75,
+          "dri": 76,
+          "def": 62,
+          "phy": 65
         },
         "look": {
           "hair": "messy",
@@ -2529,15 +2529,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Ngaku \"OVR 89\" (katanya)",
         "value": 8,
-        "ovr": 74,
+        "ovr": 76,
         "trend": "+2",
         "stats": {
-          "pac": 79,
-          "sho": 80,
-          "pas": 68,
-          "dri": 77,
-          "def": 40,
-          "phy": 72
+          "pac": 81,
+          "sho": 82,
+          "pas": 70,
+          "dri": 79,
+          "def": 42,
+          "phy": 74
         },
         "look": {
           "hair": "buzz",
@@ -2555,15 +2555,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Ngaku \"OVR 100, tinggi 200\" (katanya)",
         "value": 3,
-        "ovr": 68,
+        "ovr": 70,
         "trend": "+1",
         "stats": {
-          "pac": 70,
-          "sho": 69,
-          "pas": 57,
-          "dri": 67,
-          "def": 30,
-          "phy": 64
+          "pac": 72,
+          "sho": 71,
+          "pas": 59,
+          "dri": 69,
+          "def": 32,
+          "phy": 66
         },
         "look": {
           "hair": "fade",
@@ -2581,15 +2581,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 2,
-        "ovr": 66,
+        "ovr": 68,
         "trend": "+1",
         "stats": {
-          "pac": 36,
-          "sho": 28,
-          "pas": 54,
-          "dri": 41,
-          "def": 68,
-          "phy": 68
+          "pac": 38,
+          "sho": 30,
+          "pas": 56,
+          "dri": 43,
+          "def": 70,
+          "phy": 70
         },
         "look": {
           "hair": "short",
@@ -2606,15 +2606,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Tendangan jauh",
         "value": 3,
-        "ovr": 67,
+        "ovr": 69,
         "trend": "+1",
         "stats": {
-          "pac": 59,
-          "sho": 38,
-          "pas": 49,
-          "dri": 51,
-          "def": 72,
-          "phy": 70
+          "pac": 61,
+          "sho": 40,
+          "pas": 51,
+          "dri": 53,
+          "def": 74,
+          "phy": 72
         },
         "look": {
           "hair": "spiky",
@@ -2631,15 +2631,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Striker",
         "value": 3,
-        "ovr": 67,
+        "ovr": 69,
         "trend": "+1",
         "stats": {
-          "pac": 74,
-          "sho": 74,
-          "pas": 61,
-          "dri": 73,
-          "def": 26,
-          "phy": 62
+          "pac": 76,
+          "sho": 76,
+          "pas": 63,
+          "dri": 75,
+          "def": 28,
+          "phy": 64
         },
         "look": {
           "hair": "fade",
@@ -2676,15 +2676,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Paket lengkap\"",
         "value": 25,
-        "ovr": 75,
+        "ovr": 80,
         "trend": "+2",
         "stats": {
-          "pac": 48,
-          "sho": 33,
-          "pas": 58,
-          "dri": 49,
-          "def": 75,
-          "phy": 78
+          "pac": 53,
+          "sho": 38,
+          "pas": 63,
+          "dri": 54,
+          "def": 80,
+          "phy": 83
         },
         "look": {
           "hair": "sidepart",
@@ -2702,15 +2702,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek tengah",
         "value": 19,
-        "ovr": 73,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 73,
-          "sho": 40,
-          "pas": 55,
-          "dri": 54,
-          "def": 73,
-          "phy": 76
+          "pac": 78,
+          "sho": 45,
+          "pas": 60,
+          "dri": 59,
+          "def": 78,
+          "phy": 81
         },
         "look": {
           "hair": "curly",
@@ -2728,15 +2728,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek tengah",
         "value": 16,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 65,
-          "sho": 41,
-          "pas": 59,
-          "dri": 53,
-          "def": 72,
-          "phy": 71
+          "pac": 70,
+          "sho": 46,
+          "pas": 64,
+          "dri": 58,
+          "def": 77,
+          "phy": 76
         },
         "look": {
           "hair": "short",
@@ -2753,15 +2753,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek",
         "value": 16,
-        "ovr": 71,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 35,
-          "pas": 54,
-          "dri": 51,
-          "def": 71,
-          "phy": 69
+          "pac": 69,
+          "sho": 41,
+          "pas": 60,
+          "dri": 57,
+          "def": 77,
+          "phy": 75
         },
         "look": {
           "hair": "buzz",
@@ -2778,15 +2778,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek sayap kiri",
         "value": 16,
-        "ovr": 71,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 65,
-          "sho": 35,
-          "pas": 59,
-          "dri": 53,
-          "def": 76,
-          "phy": 70
+          "pac": 71,
+          "sho": 41,
+          "pas": 65,
+          "dri": 59,
+          "def": 82,
+          "phy": 76
         },
         "look": {
           "hair": "buzz",
@@ -2803,15 +2803,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Tendangan sampai kotak penalti\"",
         "value": 22,
-        "ovr": 74,
+        "ovr": 79,
         "trend": "+2",
         "stats": {
-          "pac": 69,
-          "sho": 38,
-          "pas": 60,
-          "dri": 57,
-          "def": 78,
-          "phy": 80
+          "pac": 74,
+          "sho": 43,
+          "pas": 65,
+          "dri": 62,
+          "def": 83,
+          "phy": 85
         },
         "look": {
           "hair": "spiky",
@@ -2829,15 +2829,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 16,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 68,
-          "sho": 58,
-          "pas": 77,
-          "dri": 68,
-          "def": 62,
-          "phy": 62
+          "pac": 73,
+          "sho": 63,
+          "pas": 82,
+          "dri": 73,
+          "def": 67,
+          "phy": 67
         },
         "look": {
           "hair": "short",
@@ -2854,15 +2854,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 16,
-        "ovr": 72,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 71,
-          "sho": 60,
-          "pas": 78,
-          "dri": 75,
-          "def": 58,
-          "phy": 68
+          "pac": 76,
+          "sho": 65,
+          "pas": 83,
+          "dri": 80,
+          "def": 63,
+          "phy": 73
         },
         "look": {
           "hair": "fade",
@@ -2879,15 +2879,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 16,
-        "ovr": 71,
+        "ovr": 77,
         "trend": "+1",
         "stats": {
-          "pac": 66,
-          "sho": 58,
-          "pas": 71,
-          "dri": 73,
-          "def": 58,
-          "phy": 66
+          "pac": 72,
+          "sho": 64,
+          "pas": 77,
+          "dri": 79,
+          "def": 64,
+          "phy": 72
         },
         "look": {
           "hair": "sidepart",
@@ -2904,15 +2904,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Tinggi 180, target man",
         "value": 26,
-        "ovr": 76,
+        "ovr": 81,
         "trend": "+3",
         "stats": {
-          "pac": 80,
-          "sho": 80,
-          "pas": 68,
-          "dri": 78,
-          "def": 39,
-          "phy": 69
+          "pac": 85,
+          "sho": 85,
+          "pas": 73,
+          "dri": 83,
+          "def": 44,
+          "phy": 74
         },
         "look": {
           "hair": "messy",
@@ -2930,15 +2930,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Posisi terserah\"",
         "value": 13,
-        "ovr": 69,
+        "ovr": 75,
         "trend": "+1",
         "stats": {
-          "pac": 74,
-          "sho": 76,
-          "pas": 62,
-          "dri": 69,
-          "def": 32,
-          "phy": 66
+          "pac": 80,
+          "sho": 82,
+          "pas": 68,
+          "dri": 75,
+          "def": 38,
+          "phy": 72
         },
         "look": {
           "hair": "sidepart",
@@ -2955,15 +2955,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 6,
-        "ovr": 66,
+        "ovr": 71,
         "trend": "+1",
         "stats": {
-          "pac": 36,
-          "sho": 25,
-          "pas": 48,
-          "dri": 42,
-          "def": 70,
-          "phy": 64
+          "pac": 41,
+          "sho": 30,
+          "pas": 53,
+          "dri": 47,
+          "def": 75,
+          "phy": 69
         },
         "look": {
           "hair": "fade",
@@ -2980,15 +2980,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Bek",
         "value": 9,
-        "ovr": 67,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 62,
-          "sho": 34,
-          "pas": 56,
-          "dri": 45,
-          "def": 68,
-          "phy": 66
+          "pac": 68,
+          "sho": 40,
+          "pas": 62,
+          "dri": 51,
+          "def": 74,
+          "phy": 72
         },
         "look": {
           "hair": "messy",
@@ -3005,15 +3005,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Bek",
         "value": 9,
-        "ovr": 67,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 38,
-          "pas": 55,
-          "dri": 47,
-          "def": 71,
-          "phy": 72
+          "pac": 69,
+          "sho": 44,
+          "pas": 61,
+          "dri": 53,
+          "def": 77,
+          "phy": 78
         },
         "look": {
           "hair": "spiky",
@@ -3050,15 +3050,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Kiper",
         "value": 24,
-        "ovr": 76,
+        "ovr": 81,
         "trend": "+3",
         "stats": {
-          "pac": 46,
-          "sho": 34,
-          "pas": 64,
-          "dri": 51,
-          "def": 77,
-          "phy": 80
+          "pac": 51,
+          "sho": 39,
+          "pas": 69,
+          "dri": 56,
+          "def": 82,
+          "phy": 85
         },
         "look": {
           "hair": "messy",
@@ -3076,15 +3076,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek kanan",
         "value": 13,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 63,
-          "sho": 41,
-          "pas": 57,
-          "dri": 55,
-          "def": 78,
-          "phy": 70
+          "pac": 68,
+          "sho": 46,
+          "pas": 62,
+          "dri": 60,
+          "def": 83,
+          "phy": 75
         },
         "look": {
           "hair": "short",
@@ -3101,15 +3101,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Bek",
         "value": 13,
-        "ovr": 72,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 66,
-          "sho": 38,
-          "pas": 62,
-          "dri": 53,
-          "def": 75,
-          "phy": 75
+          "pac": 70,
+          "sho": 42,
+          "pas": 66,
+          "dri": 57,
+          "def": 79,
+          "phy": 79
         },
         "look": {
           "hair": "fade",
@@ -3126,15 +3126,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Namanya saja sudah legenda",
         "value": 32,
-        "ovr": 78,
+        "ovr": 83,
         "trend": "+4",
         "stats": {
-          "pac": 75,
-          "sho": 46,
-          "pas": 67,
-          "dri": 58,
-          "def": 83,
-          "phy": 81
+          "pac": 80,
+          "sho": 51,
+          "pas": 72,
+          "dri": 63,
+          "def": 88,
+          "phy": 86
         },
         "look": {
           "hair": "short",
@@ -3152,15 +3152,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Playstyle roket\"",
         "value": 32,
-        "ovr": 78,
+        "ovr": 83,
         "trend": "+4",
         "stats": {
-          "pac": 74,
-          "sho": 48,
-          "pas": 67,
-          "dri": 64,
-          "def": 82,
-          "phy": 76
+          "pac": 79,
+          "sho": 53,
+          "pas": 72,
+          "dri": 69,
+          "def": 87,
+          "phy": 81
         },
         "look": {
           "hair": "fade",
@@ -3178,15 +3178,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Pengatur serangan",
         "value": 16,
-        "ovr": 73,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 72,
-          "sho": 59,
-          "pas": 73,
-          "dri": 71,
-          "def": 60,
-          "phy": 71
+          "pac": 77,
+          "sho": 64,
+          "pas": 78,
+          "dri": 76,
+          "def": 65,
+          "phy": 76
         },
         "look": {
           "hair": "short",
@@ -3203,15 +3203,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 13,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 71,
-          "sho": 59,
-          "pas": 73,
-          "dri": 70,
-          "def": 56,
-          "phy": 68
+          "pac": 76,
+          "sho": 64,
+          "pas": 78,
+          "dri": 75,
+          "def": 61,
+          "phy": 73
         },
         "look": {
           "hair": "undercut",
@@ -3228,15 +3228,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Gelandang",
         "value": 13,
-        "ovr": 71,
+        "ovr": 76,
         "trend": "+1",
         "stats": {
-          "pac": 66,
-          "sho": 62,
-          "pas": 77,
-          "dri": 74,
-          "def": 62,
-          "phy": 66
+          "pac": 71,
+          "sho": 67,
+          "pas": 82,
+          "dri": 79,
+          "def": 67,
+          "phy": 71
         },
         "look": {
           "hair": "spiky",
@@ -3253,15 +3253,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "\"Seimbang\"",
         "value": 16,
-        "ovr": 73,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 83,
-          "sho": 78,
-          "pas": 68,
-          "dri": 78,
-          "def": 33,
-          "phy": 65
+          "pac": 88,
+          "sho": 83,
+          "pas": 73,
+          "dri": 83,
+          "def": 38,
+          "phy": 70
         },
         "look": {
           "hair": "buzz",
@@ -3278,15 +3278,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Striker, tentu saja nomor 7",
         "value": 51,
-        "ovr": 80,
+        "ovr": 85,
         "trend": "+6",
         "stats": {
-          "pac": 90,
-          "sho": 83,
-          "pas": 72,
-          "dri": 81,
-          "def": 40,
-          "phy": 72
+          "pac": 95,
+          "sho": 88,
+          "pas": 77,
+          "dri": 86,
+          "def": 45,
+          "phy": 77
         },
         "look": {
           "hair": "messy",
@@ -3304,15 +3304,15 @@ const CLUBS = [
         "role": "starter",
         "ciri": "Sayap kanan",
         "value": 16,
-        "ovr": 73,
+        "ovr": 78,
         "trend": "+2",
         "stats": {
-          "pac": 81,
-          "sho": 78,
-          "pas": 66,
-          "dri": 71,
-          "def": 36,
-          "phy": 63
+          "pac": 86,
+          "sho": 83,
+          "pas": 71,
+          "dri": 76,
+          "def": 41,
+          "phy": 68
         },
         "look": {
           "hair": "short",
@@ -3329,15 +3329,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Kiper cadangan",
         "value": 8,
-        "ovr": 68,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 46,
-          "sho": 28,
-          "pas": 55,
-          "dri": 45,
-          "def": 67,
-          "phy": 64
+          "pac": 51,
+          "sho": 33,
+          "pas": 60,
+          "dri": 50,
+          "def": 72,
+          "phy": 69
         },
         "look": {
           "hair": "sidepart",
@@ -3354,15 +3354,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Sayap kiri",
         "value": 8,
-        "ovr": 68,
+        "ovr": 73,
         "trend": "+1",
         "stats": {
-          "pac": 74,
-          "sho": 73,
-          "pas": 60,
-          "dri": 68,
-          "def": 28,
-          "phy": 59
+          "pac": 79,
+          "sho": 78,
+          "pas": 65,
+          "dri": 73,
+          "def": 33,
+          "phy": 64
         },
         "look": {
           "hair": "spiky",
@@ -3379,15 +3379,15 @@ const CLUBS = [
         "role": "sub",
         "ciri": "Gelandang",
         "value": 5,
-        "ovr": 66,
+        "ovr": 70,
         "trend": "+1",
         "stats": {
-          "pac": 64,
-          "sho": 57,
-          "pas": 71,
-          "dri": 68,
-          "def": 52,
-          "phy": 57
+          "pac": 68,
+          "sho": 61,
+          "pas": 75,
+          "dri": 72,
+          "def": 56,
+          "phy": 61
         },
         "look": {
           "hair": "fade",
