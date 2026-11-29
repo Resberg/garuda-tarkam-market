@@ -42,6 +42,9 @@
       <button class="nav-tab" data-view="market">
         <span>💰</span> Bursa Harga Pemain
       </button>
+      <button class="nav-tab" data-view="antrian">
+        <span>🧾</span> Antrian Pemain
+      </button>
       <button class="nav-tab" data-view="ranking">
         <span>🏆</span> Nilai Skuad Klub
       </button>
@@ -137,6 +140,7 @@
           <option value="starter">Starting XI Saja</option>
           <option value="sub">Cadangan Saja</option>
           <option value="new">🆕 Rekrutan Baru</option>
+          <option value="free">🧾 Antrian (belum ada klub)</option>
         </select>
 
         <select id="marketSort" aria-label="Urutkan">
@@ -237,6 +241,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="antrian.js"></script>
   <script src="characterSvg.js"></script>
   <script src="app.js"></script>
 </body>

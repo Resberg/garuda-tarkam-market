@@ -44,6 +44,10 @@ function renderHeaderStats() {
       <div class="kpi-value">${ALL_PLAYERS.length} Pemain</div>
     </div>
     <div class="kpi-chip">
+      <div class="kpi-label">Antrian</div>
+      <div class="kpi-value">${FREE_AGENTS.length} Pendaftar</div>
+    </div>
+    <div class="kpi-chip">
       <div class="kpi-label">Valuasi Liga</div>
       <div class="kpi-value">${formatRupiah(totalLeagueVal)}</div>
     </div>
@@ -69,6 +73,10 @@ function populateFilterDropdowns() {
     opt2.textContent = `${club.emoji} ${club.name} (${club.players.length} pemain)`;
     frameClubSelect.appendChild(opt2);
   });
+  const fa = document.createElement('option');
+  fa.value = FREE_AGENT_CLUB.id;
+  fa.textContent = `${FREE_AGENT_CLUB.emoji} ${FREE_AGENT_CLUB.name} (${FREE_AGENTS.length})`;
+  marketClubSelect.appendChild(fa);
 }
 
 // ==================== NAVIGATION ====================
@@ -82,6 +90,21 @@ function bindNavigation() {
 }
 
 function switchView(viewName) {
+  if (viewName === 'antrian') {
+    // the queue is the market table filtered to players without a club
+    state.marketClub = FREE_AGENT_CLUB.id;
+    document.getElementById('marketClubFilter').value = FREE_AGENT_CLUB.id;
+    renderMarketTable();
+    document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === 'antrian'));
+    document.querySelectorAll('.view-section').forEach((sec) => sec.classList.toggle('active', sec.id === 'view-market'));
+    state.activeView = 'antrian';
+    return;
+  }
+  if (viewName === 'market' && state.marketClub === FREE_AGENT_CLUB.id) {
+    state.marketClub = 'all';
+    document.getElementById('marketClubFilter').value = 'all';
+    renderMarketTable();
+  }
   state.activeView = viewName;
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === viewName);
@@ -331,7 +354,7 @@ function bindMarketFilters() {
 }
 
 function renderMarketTable() {
-  let list = [...ALL_PLAYERS];
+  let list = [...MARKET_PLAYERS];
 
   if (state.marketClub !== 'all') {
     list = list.filter((p) => p.clubId === state.marketClub);
@@ -345,6 +368,8 @@ function renderMarketTable() {
     list = list.filter((p) => p.role === 'sub');
   } else if (state.marketRole === 'new') {
     list = list.filter((p) => p.newSigning);
+  } else if (state.marketRole === 'free') {
+    list = list.filter((p) => p.role === 'free');
   }
   if (state.marketSearch) {
     const q = state.marketSearch;
@@ -371,7 +396,7 @@ function renderMarketTable() {
       list.sort((a, b) => b.value - a.value);
   }
 
-  document.getElementById('marketResultCount').textContent = `Menampilkan ${list.length} dari ${ALL_PLAYERS.length} pemain`;
+  document.getElementById('marketResultCount').textContent = `Menampilkan ${list.length} dari ${MARKET_PLAYERS.length} pemain (${FREE_AGENTS.length} di antrian)`;
 
   const tbody = document.getElementById('marketTableBody');
   if (list.length === 0) {
@@ -389,6 +414,7 @@ function renderMarketTable() {
             <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span>${p.name}</span>
               ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}
+              ${p.role === 'free' ? '<span class="mini-tag new">Antri</span>' : ''}
               ${p.newSigning ? '<span class="mini-tag new">New</span>' : ''}
             </div>
             ${p.claimedOvr ? `<span style="font-size:0.72rem;color:#c084fc;font-weight:700;">Klaim OVR ${p.claimedOvr}</span>` : ''}
@@ -516,7 +542,7 @@ function bindModalEvents() {
 }
 
 function openPlayerModal(playerId) {
-  const p = ALL_PLAYERS.find((x) => x.id === playerId);
+  const p = MARKET_PLAYERS.find((x) => x.id === playerId);
   if (!p) return;
 
   const cimolPortions = Math.round((p.value * 1000000) / 10000).toLocaleString('id-ID');
@@ -578,7 +604,7 @@ function openPlayerModal(playerId) {
       <div class="tiktok-bubble" style="max-width:100%;width:100%;">
         <div class="tiktok-avatar" style="background:${p.clubColors.primary};">${initialLetter}</div>
         <div class="tiktok-bubble-body" style="flex:1;">
-          <div class="tiktok-bubble-author">@${p.name.toLowerCase().replace(/[^a-z0-9]/g, '')}</div>
+          <div class="tiktok-bubble-author">${p.name}</div>
           <div class="tiktok-bubble-text">${p.ciri}</div>
         </div>
         <div class="tiktok-bubble-heart">❤️ ${Math.round(p.value / 7)}</div>
