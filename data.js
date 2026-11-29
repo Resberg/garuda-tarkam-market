@@ -780,7 +780,7 @@ const CLUBS = [
         "number": "1",
         "role": "starter",
         "ciri": "Kiper senior, jago atur pagar",
-        "value": 5,
+        "value": 14,
         "ovr": 74,
         "trend": "+1",
         "stats": {
@@ -805,7 +805,7 @@ const CLUBS = [
         "number": "2",
         "role": "starter",
         "ciri": "Kalah lari dari Imam",
-        "value": 4,
+        "value": 11,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -830,7 +830,7 @@ const CLUBS = [
         "number": "5",
         "role": "starter",
         "ciri": "Bek paling tinggi, gol sundulan sepak pojok",
-        "value": 8,
+        "value": 22,
         "ovr": 78,
         "trend": "+2",
         "stats": {
@@ -856,7 +856,7 @@ const CLUBS = [
         "number": "4",
         "role": "starter",
         "ciri": "Kewalahan lawan dua striker",
-        "value": 5,
+        "value": 14,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -881,7 +881,7 @@ const CLUBS = [
         "number": "3",
         "role": "starter",
         "ciri": "Bek kiri",
-        "value": 4,
+        "value": 11,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -906,7 +906,7 @@ const CLUBS = [
         "number": "7",
         "role": "starter",
         "ciri": "Disiplin bertahan",
-        "value": 5,
+        "value": 14,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -931,7 +931,7 @@ const CLUBS = [
         "number": "6",
         "role": "starter",
         "ciri": "Penutup ruang",
-        "value": 6,
+        "value": 17,
         "ovr": 73,
         "trend": "+2",
         "stats": {
@@ -956,7 +956,7 @@ const CLUBS = [
         "number": "8",
         "role": "starter",
         "ciri": "Kapten. Bola panjang berbahaya",
-        "value": 8,
+        "value": 22,
         "ovr": 77,
         "trend": "+2",
         "stats": {
@@ -981,7 +981,7 @@ const CLUBS = [
         "number": "11",
         "role": "starter",
         "ciri": "Sayap kiri",
-        "value": 5,
+        "value": 14,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -1006,7 +1006,7 @@ const CLUBS = [
         "number": "9",
         "role": "starter",
         "ciri": "Bintang Banteng. Spesialis tendangan bebas",
-        "value": 12,
+        "value": 34,
         "ovr": 79,
         "trend": "+4",
         "stats": {
@@ -1032,7 +1032,7 @@ const CLUBS = [
         "number": "10",
         "role": "starter",
         "ciri": "\"Si Kijang\", lari ke belakang bek sayap",
-        "value": 10,
+        "value": 28,
         "ovr": 78,
         "trend": "+3",
         "stats": {
@@ -1058,7 +1058,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Rekrutan baru! Minta sendiri di komentar: \"mau jadi striker andalan Banteng\"",
-        "value": 5,
+        "value": 14,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -1104,7 +1104,7 @@ const CLUBS = [
         "number": "1",
         "role": "starter",
         "ciri": "Shot-stopper",
-        "value": 5,
+        "value": 12,
         "ovr": 73,
         "trend": "+1",
         "stats": {
@@ -1129,7 +1129,7 @@ const CLUBS = [
         "number": "18",
         "role": "starter",
         "ciri": "Bek kanan",
-        "value": 4,
+        "value": 9,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -1154,7 +1154,7 @@ const CLUBS = [
         "number": "29",
         "role": "starter",
         "ciri": "\"Bola boleh lewat, kaki jangan\"",
-        "value": 6,
+        "value": 14,
         "ovr": 74,
         "trend": "+2",
         "stats": {
@@ -1179,7 +1179,7 @@ const CLUBS = [
         "number": "45",
         "role": "starter",
         "ciri": "Pemotong umpan",
-        "value": 6,
+        "value": 14,
         "ovr": 73,
         "trend": "+2",
         "stats": {
@@ -1204,7 +1204,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Pembelot dari Garuda? Hafal taktik lama Garuda",
-        "value": 9,
+        "value": 21,
         "ovr": 75,
         "trend": "+3",
         "stats": {
@@ -1230,7 +1230,7 @@ const CLUBS = [
         "number": "12",
         "role": "starter",
         "ciri": "Pengatur serangan",
-        "value": 7,
+        "value": 16,
         "ovr": 74,
         "trend": "+2",
         "stats": {
@@ -1255,7 +1255,7 @@ const CLUBS = [
         "number": "99",
         "role": "starter",
         "ciri": "Box-to-box",
-        "value": 6,
+        "value": 14,
         "ovr": 72,
         "trend": "+2",
         "stats": {
@@ -1280,7 +1280,7 @@ const CLUBS = [
         "number": "9",
         "role": "starter",
         "ciri": "Playmaker: rapid, bullet pass, finesse",
-        "value": 14,
+        "value": 32,
         "ovr": 79,
         "trend": "+4",
         "stats": {
@@ -1306,7 +1306,7 @@ const CLUBS = [
         "number": "22",
         "role": "starter",
         "ciri": "Jogo bonito, suka gocek & bikin assist",
-        "value": 11,
+        "value": 25,
         "ovr": 77,
         "trend": "+3",
         "stats": {
@@ -1332,7 +1332,7 @@ const CLUBS = [
         "number": "15",
         "role": "starter",
         "ciri": "Stamina tinggi, penekan pertama",
-        "value": 7,
+        "value": 16,
         "ovr": 74,
         "trend": "+2",
         "stats": {
@@ -1357,7 +1357,7 @@ const CLUBS = [
         "number": "17",
         "role": "starter",
         "ciri": "Gocekan & lari kencang",
-        "value": 10,
+        "value": 23,
         "ovr": 76,
         "trend": "+3",
         "stats": {
@@ -1383,7 +1383,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 2,
+        "value": 5,
         "ovr": 66,
         "trend": "+1",
         "stats": {
@@ -1408,7 +1408,7 @@ const CLUBS = [
         "number": "7",
         "role": "sub",
         "ciri": "Lari & tendangan pisang",
-        "value": 4,
+        "value": 9,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -1433,7 +1433,7 @@ const CLUBS = [
         "number": "5",
         "role": "sub",
         "ciri": "Tendangan keras",
-        "value": 4,
+        "value": 9,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -1458,7 +1458,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Striker",
-        "value": 3,
+        "value": 7,
         "ovr": 68,
         "trend": "+1",
         "stats": {
@@ -1483,7 +1483,7 @@ const CLUBS = [
         "number": "27",
         "role": "sub",
         "ciri": "Striker",
-        "value": 3,
+        "value": 7,
         "ovr": 68,
         "trend": "+1",
         "stats": {
@@ -1508,7 +1508,7 @@ const CLUBS = [
         "number": "30",
         "role": "sub",
         "ciri": "Sayap kiri",
-        "value": 3,
+        "value": 7,
         "ovr": 68,
         "trend": "+1",
         "stats": {
@@ -1927,7 +1927,7 @@ const CLUBS = [
         "number": "3",
         "role": "starter",
         "ciri": "Kiper",
-        "value": 4,
+        "value": 12,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -1952,7 +1952,7 @@ const CLUBS = [
         "number": "6",
         "role": "starter",
         "ciri": "Bek kanan",
-        "value": 4,
+        "value": 12,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -1977,7 +1977,7 @@ const CLUBS = [
         "number": "4",
         "role": "starter",
         "ciri": "Bek tengah",
-        "value": 5,
+        "value": 14,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -2002,7 +2002,7 @@ const CLUBS = [
         "number": "11",
         "role": "starter",
         "ciri": "Ngaku \"OVR 89\" (katanya)",
-        "value": 8,
+        "value": 23,
         "ovr": 74,
         "trend": "+2",
         "stats": {
@@ -2028,7 +2028,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Bek kiri",
-        "value": 4,
+        "value": 12,
         "ovr": 70,
         "trend": "+1",
         "stats": {
@@ -2053,7 +2053,7 @@ const CLUBS = [
         "number": "10",
         "role": "starter",
         "ciri": "Gelandang serang",
-        "value": 9,
+        "value": 26,
         "ovr": 76,
         "trend": "+3",
         "stats": {
@@ -2079,7 +2079,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Gelandang kanan",
-        "value": 5,
+        "value": 14,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -2104,7 +2104,7 @@ const CLUBS = [
         "number": "67",
         "role": "starter",
         "ciri": "Gelandang",
-        "value": 5,
+        "value": 14,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -2129,7 +2129,7 @@ const CLUBS = [
         "number": "5",
         "role": "starter",
         "ciri": "Sayap kiri",
-        "value": 5,
+        "value": 14,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -2154,7 +2154,7 @@ const CLUBS = [
         "number": "9",
         "role": "starter",
         "ciri": "Striker",
-        "value": 7,
+        "value": 20,
         "ovr": 74,
         "trend": "+2",
         "stats": {
@@ -2180,7 +2180,7 @@ const CLUBS = [
         "number": "99",
         "role": "starter",
         "ciri": "Kaki kiri, inverted winger",
-        "value": 10,
+        "value": 28,
         "ovr": 77,
         "trend": "+3",
         "stats": {
@@ -2206,7 +2206,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 2,
+        "value": 6,
         "ovr": 66,
         "trend": "+1",
         "stats": {
@@ -2231,7 +2231,7 @@ const CLUBS = [
         "number": "8",
         "role": "sub",
         "ciri": "Sayap kiri",
-        "value": 3,
+        "value": 9,
         "ovr": 68,
         "trend": "+1",
         "stats": {
@@ -2256,7 +2256,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 2,
+        "value": 6,
         "ovr": 65,
         "trend": "+1",
         "stats": {
@@ -2675,7 +2675,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "\"Paket lengkap\"",
-        "value": 8,
+        "value": 25,
         "ovr": 75,
         "trend": "+2",
         "stats": {
@@ -2701,7 +2701,7 @@ const CLUBS = [
         "number": "5",
         "role": "starter",
         "ciri": "Bek tengah",
-        "value": 6,
+        "value": 19,
         "ovr": 73,
         "trend": "+2",
         "stats": {
@@ -2727,7 +2727,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Bek tengah",
-        "value": 5,
+        "value": 16,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -2752,7 +2752,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Bek",
-        "value": 5,
+        "value": 16,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -2777,7 +2777,7 @@ const CLUBS = [
         "number": "14",
         "role": "starter",
         "ciri": "Bek sayap kiri",
-        "value": 5,
+        "value": 16,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -2802,7 +2802,7 @@ const CLUBS = [
         "number": "17",
         "role": "starter",
         "ciri": "\"Tendangan sampai kotak penalti\"",
-        "value": 7,
+        "value": 22,
         "ovr": 74,
         "trend": "+2",
         "stats": {
@@ -2828,7 +2828,7 @@ const CLUBS = [
         "number": "33",
         "role": "starter",
         "ciri": "Gelandang",
-        "value": 5,
+        "value": 16,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -2853,7 +2853,7 @@ const CLUBS = [
         "number": "10",
         "role": "starter",
         "ciri": "Gelandang",
-        "value": 5,
+        "value": 16,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -2878,7 +2878,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Gelandang",
-        "value": 5,
+        "value": 16,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -2903,7 +2903,7 @@ const CLUBS = [
         "number": "7",
         "role": "starter",
         "ciri": "Tinggi 180, target man",
-        "value": 9,
+        "value": 26,
         "ovr": 76,
         "trend": "+3",
         "stats": {
@@ -2929,7 +2929,7 @@ const CLUBS = [
         "number": "13",
         "role": "starter",
         "ciri": "\"Posisi terserah\"",
-        "value": 4,
+        "value": 13,
         "ovr": 69,
         "trend": "+1",
         "stats": {
@@ -2954,7 +2954,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 2,
+        "value": 6,
         "ovr": 66,
         "trend": "+1",
         "stats": {
@@ -2979,7 +2979,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Bek",
-        "value": 3,
+        "value": 9,
         "ovr": 67,
         "trend": "+1",
         "stats": {
@@ -3004,7 +3004,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Bek",
-        "value": 3,
+        "value": 9,
         "ovr": 67,
         "trend": "+1",
         "stats": {
@@ -3049,7 +3049,7 @@ const CLUBS = [
         "number": "1",
         "role": "starter",
         "ciri": "Kiper",
-        "value": 9,
+        "value": 24,
         "ovr": 76,
         "trend": "+3",
         "stats": {
@@ -3075,7 +3075,7 @@ const CLUBS = [
         "number": "5",
         "role": "starter",
         "ciri": "Bek kanan",
-        "value": 5,
+        "value": 13,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -3100,7 +3100,7 @@ const CLUBS = [
         "number": "9",
         "role": "starter",
         "ciri": "Bek",
-        "value": 5,
+        "value": 13,
         "ovr": 72,
         "trend": "+1",
         "stats": {
@@ -3125,7 +3125,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Namanya saja sudah legenda",
-        "value": 12,
+        "value": 32,
         "ovr": 78,
         "trend": "+4",
         "stats": {
@@ -3151,7 +3151,7 @@ const CLUBS = [
         "number": "10",
         "role": "starter",
         "ciri": "\"Playstyle roket\"",
-        "value": 12,
+        "value": 32,
         "ovr": 78,
         "trend": "+4",
         "stats": {
@@ -3177,7 +3177,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Pengatur serangan",
-        "value": 6,
+        "value": 16,
         "ovr": 73,
         "trend": "+2",
         "stats": {
@@ -3202,7 +3202,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Gelandang",
-        "value": 5,
+        "value": 13,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -3227,7 +3227,7 @@ const CLUBS = [
         "number": "–",
         "role": "starter",
         "ciri": "Gelandang",
-        "value": 5,
+        "value": 13,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -3252,7 +3252,7 @@ const CLUBS = [
         "number": "29",
         "role": "starter",
         "ciri": "\"Seimbang\"",
-        "value": 6,
+        "value": 16,
         "ovr": 73,
         "trend": "+2",
         "stats": {
@@ -3277,7 +3277,7 @@ const CLUBS = [
         "number": "7",
         "role": "starter",
         "ciri": "Striker, tentu saja nomor 7",
-        "value": 18,
+        "value": 51,
         "ovr": 80,
         "trend": "+6",
         "stats": {
@@ -3303,7 +3303,7 @@ const CLUBS = [
         "number": "25",
         "role": "starter",
         "ciri": "Sayap kanan",
-        "value": 6,
+        "value": 16,
         "ovr": 73,
         "trend": "+2",
         "stats": {
@@ -3328,7 +3328,7 @@ const CLUBS = [
         "number": "99",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 3,
+        "value": 8,
         "ovr": 68,
         "trend": "+1",
         "stats": {
@@ -3353,7 +3353,7 @@ const CLUBS = [
         "number": "77",
         "role": "sub",
         "ciri": "Sayap kiri",
-        "value": 3,
+        "value": 8,
         "ovr": 68,
         "trend": "+1",
         "stats": {
@@ -3378,7 +3378,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Gelandang",
-        "value": 2,
+        "value": 5,
         "ovr": 66,
         "trend": "+1",
         "stats": {
