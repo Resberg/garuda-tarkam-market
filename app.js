@@ -26,6 +26,7 @@ function init() {
   renderMvpPodium();
   renderMarketTable();
   renderClubRanking();
+  renderStandings();
   renderRumorBoard();
   bindRumorFilters();
   renderFrameStage();
@@ -490,6 +491,51 @@ function renderClubRanking() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+}
+
+// ==================== VIEW: STANDINGS ====================
+function computeStandings() {
+  const t = Object.fromEntries(CLUBS.map((c) => [c.id, {club: c, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0}]));
+  MATCHES.forEach((m) => {
+    const h = t[m.home], a = t[m.away];
+    h.p++; a.p++; h.gf += m.hs; h.ga += m.as; a.gf += m.as; a.ga += m.hs;
+    if (m.hs > m.as) { h.w++; a.l++; } else if (m.hs < m.as) { a.w++; h.l++; } else { h.d++; a.d++; }
+  });
+  return Object.values(t)
+    .map((r) => ({...r, gd: r.gf - r.ga, pts: r.w * 3 + r.d}))
+    .sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.club.name.localeCompare(y.club.name));
+}
+
+function renderStandings() {
+  const rows = computeStandings();
+  document.getElementById('standingsBody').innerHTML = rows.map((r, i) => `
+    <tr data-jump-club="${r.club.id}" class="${i === 0 && r.pts > 0 ? 'st-top' : ''}${i === rows.length - 1 && r.p > 0 && r.pts === 0 ? 'st-bottom' : ''}">
+      <td style="font-family:'JetBrains Mono',monospace;font-weight:800;">${i + 1}</td>
+      <td><div class="player-cell">${renderClubCrestSVG(r.club, 34)}<strong>${r.club.name}</strong></div></td>
+      <td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td>
+      <td style="font-weight:800;color:${r.gd > 0 ? '#4ade80' : r.gd < 0 ? '#f87171' : '#cbd5e1'};">${r.gd > 0 ? '+' : ''}${r.gd}</td>
+      <td><span class="ovr-badge">${r.pts}</span></td>
+    </tr>
+  `).join('');
+  document.querySelectorAll('#standingsBody tr').forEach((row) => row.addEventListener('click', () => {
+    state.activeClubId = row.dataset.jumpClub;
+    renderClubSelector();
+    renderActiveClub();
+    switchView('clubs');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  const byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
+  document.getElementById('resultsList').innerHTML = MATCHES.length ? [...MATCHES].reverse().map((m) => `
+    <div class="result-card">
+      <div class="result-round">Pekan ${m.round} · ${m.venue}</div>
+      <div class="result-line">
+        <div class="result-team">${renderClubCrestSVG(byId[m.home], 40)}<strong>${byId[m.home].name}</strong></div>
+        <div class="result-score">${m.hs} - ${m.as}</div>
+        <div class="result-team away"><strong>${byId[m.away].name}</strong>${renderClubCrestSVG(byId[m.away], 40)}</div>
+      </div>
+      <div class="result-note">${m.note}</div>
+    </div>
+  `).join('') : '<div class="rumor-more">Belum ada pertandingan.</div>';
 }
 
 // ==================== VIEW: TRANSFER RUMOURS ====================

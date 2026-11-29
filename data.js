@@ -3412,6 +3412,11 @@ CLUBS.forEach((club) => {
   club.subs = club.players.filter((p) => p.role === 'sub');
 });
 
+// Played matches of Liga Tarkam Nusantara. The standings are computed from this list.
+const MATCHES = [
+  {round: 1, home: 'garuda-eleven', away: 'banteng-cisalak', hs: 4, as: 3, venue: 'Sayap Garuda Emas', note: 'Babak 1 Garuda tertinggal 2-3, comeback di babak 2. Fizz hattrick, Rega gol menit 88.'},
+];
+
 // Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
 function clubRumor(p, club) {
   let h = 0;

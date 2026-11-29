@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261129c" />
+  <link rel="stylesheet" href="styles.css?v=20261129d" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -38,6 +38,9 @@
     <nav class="main-nav container" aria-label="Navigasi Utama">
       <button class="nav-tab active" data-view="clubs">
         <span>🏟️</span> Daftar Klub &amp; Formasi
+      </button>
+      <button class="nav-tab" data-view="klasemen">
+        <span>📊</span> Klasemen
       </button>
       <button class="nav-tab" data-view="market">
         <span>💰</span> Bursa Harga Pemain
@@ -197,6 +200,30 @@
       <div class="ranking-grid" id="clubRankingGrid"></div>
     </section>
 
+    <!-- VIEW: STANDINGS -->
+    <section id="view-klasemen" class="view-section">
+      <div class="card-header-row" style="margin-bottom: 18px;">
+        <div>
+          <h2 class="section-heading">📊 Klasemen Liga Tarkam Nusantara</h2>
+          <p class="section-sub">Menang 3 poin, seri 1, kalah 0. Urutan: poin, selisih gol, gol dicetak.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="market-table standings-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Klub</th><th>Main</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <h3 class="section-heading" style="margin-top: 28px; font-size: 1.2rem;">⚽ Hasil Pertandingan</h3>
+      <div class="results-list" id="resultsList"></div>
+    </section>
+
     <!-- VIEW: TRANSFER RUMOURS -->
     <section id="view-rumor" class="view-section">
       <div class="card-header-row" style="margin-bottom: 18px;">
@@ -267,9 +294,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261129c"></script>
-  <script src="antrian.js?v=20261129c"></script>
-  <script src="characterSvg.js?v=20261129c"></script>
-  <script src="app.js?v=20261129c"></script>
+  <script src="data.js?v=20261129d"></script>
+  <script src="antrian.js?v=20261129d"></script>
+  <script src="characterSvg.js?v=20261129d"></script>
+  <script src="app.js?v=20261129d"></script>
 </body>
 </html>

@@ -1436,3 +1436,21 @@ body {
 .rumor-k { font-size: .7rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
 .rumor-v { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #cbd5e1; }
 .rumor-more { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 14px; font-weight: 700; }
+
+/* ==================== KLASEMEN ==================== */
+.standings-table td, .standings-table th { text-align: center; }
+.standings-table td:nth-child(2), .standings-table th:nth-child(2) { text-align: left; }
+.standings-table tbody tr { cursor: pointer; }
+.standings-table tr.st-top td { background: rgba(232, 182, 74, 0.12); }
+.standings-table tr.st-top td:first-child { box-shadow: inset 4px 0 0 #e8b64a; }
+.standings-table tr.st-bottom td { background: rgba(248, 113, 113, 0.10); }
+.standings-table tr.st-bottom td:first-child { box-shadow: inset 4px 0 0 #f87171; }
+.results-list { display: grid; gap: 14px; margin-top: 12px; }
+.result-card { background: #161b33; border: 2px solid #2a3158; border-radius: 18px; padding: 16px 18px; }
+.result-round { font-size: .75rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.result-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.result-team { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; font-size: 1.05rem; }
+.result-team.away { justify-content: flex-end; text-align: right; }
+.result-score { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 2rem; color: #ffe175; white-space: nowrap; }
+.result-note { margin-top: 10px; color: #cbd5e1; font-size: .88rem; }
+@media (max-width: 560px) { .result-team { font-size: .85rem; } .result-score { font-size: 1.5rem; } }
