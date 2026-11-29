@@ -3412,6 +3412,17 @@ CLUBS.forEach((club) => {
   club.subs = club.players.filter((p) => p.role === 'sub');
 });
 
+// Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
+function clubRumor(p, club) {
+  let h = 0;
+  for (const ch of p.name + club.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const others = CLUBS.filter((c) => c.id !== club.id);
+  const rival = others[h % others.length].name;
+  if (p.value >= 20) return `Diincar ${rival}`;
+  if (p.value >= 12) return `Dipantau ${rival}`;
+  if (h % 4 === 0) return `Katanya dilirik ${rival}`;
+  return `Aman di ${club.name}`;
+}
 const ALL_PLAYERS = CLUBS.flatMap((club) =>
   club.players.map((p) => ({
     ...p,
@@ -3421,5 +3432,6 @@ const ALL_PLAYERS = CLUBS.flatMap((club) =>
     clubEmoji: club.emoji,
     clubColors: club.colors,
     posGroup: posGroup(p.pos),
+    rumor: clubRumor(p, club),
   }))
 );

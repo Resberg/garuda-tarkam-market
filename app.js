@@ -427,7 +427,7 @@ function renderMarketTable() {
       <td><span class="pos-badge pos-${p.posGroup}">${p.pos}</span></td>
       <td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${p.number}</td>
       <td style="color:#cbd5e1;max-width:260px;">${p.ciri}</td>
-      <td style="max-width:200px;font-weight:700;color:${p.rumor ? (p.rumor.startsWith('Hampir') ? '#4ade80' : p.rumor.startsWith('Belum') ? '#94a3b8' : '#fbbf24') : '#64748b'};">${p.rumor || '—'}</td>
+      <td style="max-width:200px;font-weight:700;color:${p.rumor ? (/^(Hampir|Diincar)/.test(p.rumor) ? '#4ade80' : /^(Belum|Aman)/.test(p.rumor) ? '#94a3b8' : '#fbbf24') : '#64748b'};">${p.rumor || '—'}</td>
       <td><span class="ovr-badge">${p.ovr}</span></td>
       <td class="text-right">
         <div class="price-tag">${formatRupiah(p.value)}</div>
