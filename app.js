@@ -26,6 +26,8 @@ function init() {
   renderMvpPodium();
   renderMarketTable();
   renderClubRanking();
+  renderRumorBoard();
+  bindRumorFilters();
   renderFrameStage();
 }
 
@@ -400,7 +402,7 @@ function renderMarketTable() {
 
   const tbody = document.getElementById('marketTableBody');
   if (list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:#94a3b8;">Tidak ada pemain yang cocok dengan pencarian tersebut.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#94a3b8;">Tidak ada pemain yang cocok dengan pencarian tersebut.</td></tr>`;
     return;
   }
 
@@ -427,7 +429,6 @@ function renderMarketTable() {
       <td><span class="pos-badge pos-${p.posGroup}">${p.pos}</span></td>
       <td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${p.number}</td>
       <td style="color:#cbd5e1;max-width:260px;">${p.ciri}</td>
-      <td style="max-width:200px;font-weight:700;color:${p.rumor ? (/^(Hampir|Diincar)/.test(p.rumor) ? '#4ade80' : /^(Belum|Aman)/.test(p.rumor) ? '#94a3b8' : '#fbbf24') : '#64748b'};">${p.rumor || '—'}</td>
       <td><span class="ovr-badge">${p.ovr}</span></td>
       <td class="text-right">
         <div class="price-tag">${formatRupiah(p.value)}</div>
@@ -489,6 +490,74 @@ function renderClubRanking() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+}
+
+// ==================== VIEW: TRANSFER RUMOURS ====================
+// Rumour level comes from its wording; the rumoured fee is the market value times the hype of the rumour.
+const RUMOR_LEVELS = [
+  {re: /^(Hampir deal dengan|Diincar) /, heat: 3, mult: 1.8, label: 'PANAS'},
+  {re: /^Dipantau /, heat: 2, mult: 1.4, label: 'HANGAT'},
+  {re: /^Katanya dilirik /, heat: 1, mult: 1.15, label: 'GOSIP'},
+];
+function rumorInfo(p) {
+  if (!p.rumor) return null;
+  const lv = RUMOR_LEVELS.find((l) => l.re.test(p.rumor));
+  if (!lv) return null;
+  const rival = CLUBS.find((c) => c.name === p.rumor.replace(lv.re, ''));
+  if (!rival || rival.id === p.clubId) return null;
+  const fee = Math.max(p.value + 1, Math.round(p.value * lv.mult));
+  return {...lv, rival, fee, pct: Math.round((fee / p.value - 1) * 100)};
+}
+const RUMORS = MARKET_PLAYERS.map((p) => ({p, r: rumorInfo(p)})).filter((x) => x.r);
+const rumorState = {filter: 'all', q: ''};
+
+function bindRumorFilters() {
+  document.querySelectorAll('#rumorFilterRow .pos-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      rumorState.filter = btn.dataset.rumor;
+      document.querySelectorAll('#rumorFilterRow .pos-pill').forEach((b) => b.classList.toggle('active', b === btn));
+      renderRumorBoard();
+    });
+  });
+  document.getElementById('rumorSearch').addEventListener('input', (e) => {
+    rumorState.q = e.target.value.trim().toLowerCase();
+    renderRumorBoard();
+  });
+}
+
+function renderRumorBoard() {
+  let list = RUMORS;
+  if (rumorState.filter === 'club') list = list.filter((x) => x.p.role !== 'free');
+  if (rumorState.filter === 'free') list = list.filter((x) => x.p.role === 'free');
+  if (rumorState.filter === 'hot') list = list.filter((x) => x.r.heat === 3);
+  if (rumorState.q) list = list.filter((x) => (x.p.name + ' ' + x.p.clubName + ' ' + x.r.rival.name).toLowerCase().includes(rumorState.q));
+  list = [...list].sort((a, b) => b.r.fee - a.r.fee || b.r.heat - a.r.heat || b.p.ovr - a.p.ovr);
+  document.getElementById('rumorResultCount').textContent = `${list.length} rumor`;
+  const shown = list.slice(0, 120); // shortcut: first 120 cards only, search finds the rest
+  const grid = document.getElementById('rumorGrid');
+  grid.innerHTML = shown.map(({p, r}) => `
+    <div class="rumor-card heat-${r.heat}" data-player-id="${p.id}">
+      <div class="rumor-badge">${'🔥'.repeat(r.heat)} ${r.label}</div>
+      <div class="rumor-head">
+        ${renderPlayerSVG(p, p.clubColors, { size: 64 })}
+        <div style="min-width:0;">
+          <div class="rumor-name">${p.name}</div>
+          <div class="rumor-sub"><span class="pos-badge pos-${p.posGroup}">${p.pos}</span> OVR ${p.ovr}</div>
+        </div>
+      </div>
+      <div class="rumor-move">
+        <span>${p.clubEmoji} ${p.clubName}</span>
+        <span class="rumor-arrow">➜</span>
+        <span>${r.rival.emoji} ${r.rival.name}</span>
+      </div>
+      <div class="rumor-text">"${p.rumor}"</div>
+      <div class="rumor-prices">
+        <div><div class="rumor-k">Harga pasar</div><div class="rumor-v">${formatRupiah(p.value)}</div></div>
+        <div style="text-align:right;"><div class="rumor-k">Valuasi rumor</div><div class="price-tag">${formatRupiah(r.fee)}</div><div class="trend-up">▲ ${r.pct}%</div></div>
+      </div>
+    </div>
+  `).join('') + (list.length > shown.length ? `<div class="rumor-more">+${list.length - shown.length} rumor lain. Pakai kolom cari untuk menemukan nama kamu.</div>` : '');
+  grid.querySelectorAll('.rumor-card').forEach((card) => card.addEventListener('click', () => openPlayerModal(card.dataset.playerId)));
 }
 
 // ==================== VIEW 4: ALL PLAYERS IN FRAME ====================

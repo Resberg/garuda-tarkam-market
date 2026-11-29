@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261129b" />
+  <link rel="stylesheet" href="styles.css?v=20261129c" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -47,6 +47,9 @@
       </button>
       <button class="nav-tab" data-view="ranking">
         <span>🏆</span> Nilai Skuad Klub
+      </button>
+      <button class="nav-tab" data-view="rumor">
+        <span>🗞️</span> Rumor
       </button>
       <button class="nav-tab" data-view="frame">
         <span>🎬</span> Frame Semua Pemain
@@ -173,7 +176,6 @@
                 <th>Pos</th>
                 <th>No</th>
                 <th>Ciri (dari Komentar)</th>
-                <th>Rumor</th>
                 <th>OVR</th>
                 <th class="text-right">Harga Pasar</th>
               </tr>
@@ -193,6 +195,30 @@
         </div>
       </div>
       <div class="ranking-grid" id="clubRankingGrid"></div>
+    </section>
+
+    <!-- VIEW: TRANSFER RUMOURS -->
+    <section id="view-rumor" class="view-section">
+      <div class="card-header-row" style="margin-bottom: 18px;">
+        <div>
+          <h2 class="section-heading">🗞️ Rumor Transfer · Liga Tarkam Nusantara</h2>
+          <p class="section-sub">Siapa diincar siapa, plus harga valuasi rumornya. Gosip ruang ganti, belum resmi!</p>
+        </div>
+      </div>
+      <div class="market-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="rumorSearch" placeholder="Cari nama pemain atau klub..." />
+        </div>
+      </div>
+      <div class="pos-filter-row" id="rumorFilterRow">
+        <button class="pos-pill active" data-rumor="all">Semua Rumor</button>
+        <button class="pos-pill" data-rumor="club">🏟️ Pemain Klub</button>
+        <button class="pos-pill" data-rumor="free">🆓 Free Agent</button>
+        <button class="pos-pill" data-rumor="hot">🔥 Paling Panas</button>
+        <span class="market-result-count" id="rumorResultCount"></span>
+      </div>
+      <div class="rumor-grid" id="rumorGrid"></div>
     </section>
 
     <!-- VIEW 4: ALL PLAYERS IN FRAME STAGE -->
@@ -241,9 +267,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261129b"></script>
-  <script src="antrian.js?v=20261129b"></script>
-  <script src="characterSvg.js?v=20261129b"></script>
-  <script src="app.js?v=20261129b"></script>
+  <script src="data.js?v=20261129c"></script>
+  <script src="antrian.js?v=20261129c"></script>
+  <script src="characterSvg.js?v=20261129c"></script>
+  <script src="app.js?v=20261129c"></script>
 </body>
 </html>

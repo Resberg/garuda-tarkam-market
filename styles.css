@@ -1418,3 +1418,21 @@ body {
     justify-content: center;
   }
 }
+
+/* ==================== RUMOR TRANSFER ==================== */
+.rumor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
+.rumor-card { position: relative; background: #161b33; border: 2px solid #2a3158; border-radius: 18px; padding: 16px; cursor: pointer; transition: transform .15s, border-color .15s; }
+.rumor-card:hover { transform: translateY(-3px); border-color: #e8b64a; }
+.rumor-card.heat-3 { border-color: #f97316; box-shadow: 0 0 0 1px #f9731633, 0 10px 30px -12px #f97316aa; }
+.rumor-badge { position: absolute; top: 12px; right: 12px; font-size: .7rem; font-weight: 900; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; background: #0f1226; color: #fbbf24; }
+.heat-3 .rumor-badge { background: #f97316; color: #fff; }
+.rumor-head { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.rumor-name { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+.rumor-sub { font-size: .8rem; color: #94a3b8; font-weight: 700; display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+.rumor-move { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-weight: 800; font-size: .85rem; }
+.rumor-arrow { color: #e8b64a; font-size: 1.1rem; }
+.rumor-text { margin-top: 8px; color: #cbd5e1; font-style: italic; font-size: .85rem; }
+.rumor-prices { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #2a3158; }
+.rumor-k { font-size: .7rem; color: #94a3b8; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.rumor-v { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #cbd5e1; }
+.rumor-more { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 14px; font-weight: 700; }
