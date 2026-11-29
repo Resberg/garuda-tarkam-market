@@ -748,6 +748,32 @@ const CLUBS = [
           "skin": "#C98B5E",
           "accessory": "none"
         }
+      },
+      {
+        "id": "gar-26",
+        "name": "Yan Jr",
+        "pos": "LW",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Playstyle mirip Neymar: gocekan, skill trik, kreatif dari sayap kiri",
+        "value": 6,
+        "ovr": 81,
+        "trend": "+2",
+        "newSigning": true,
+        "stats": {
+          "pac": 86,
+          "sho": 77,
+          "pas": 80,
+          "dri": 90,
+          "def": 32,
+          "phy": 58
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#C9A227",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
