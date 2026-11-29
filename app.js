@@ -220,10 +220,12 @@ function renderActiveClub() {
   // Render Starting XI on Pitch
   const coords = FORMATIONS[club.formation] || FORMATIONS['4-4-2'];
   const pitchEl = document.getElementById('pitchPlayers');
-  pitchEl.innerHTML = club.starters.map((player, idx) => {
+  const lineup = getLineup(club);
+  const changed = lineupChanged(club, lineup);
+  pitchEl.innerHTML = lineup.starters.map((player, idx) => {
     const pos = coords[idx] || { x: 50, y: 50 };
     return `
-      <button class="pitch-token" style="left:${pos.x}%; top:${pos.y}%;" data-player-id="${player.id}" title="${player.name} (${player.pos}) - ${formatRupiah(player.value)}">
+      <button class="pitch-token dnd-item ${player.role === 'sub' ? 'sim-in' : ''}" style="left:${pos.x}%; top:${pos.y}%;" data-player-id="${player.id}" data-slot="xi" data-index="${idx}" title="${player.name} (${player.pos}) - ${formatRupiah(player.value)}">
         ${player.newSigning ? '<span class="token-new-tag">NEW</span>' : ''}
         ${renderPlayerSVG(player, club.colors, { size: 54 })}
         <div class="token-plate ${player.newSigning ? 'new-signing' : ''}">
@@ -234,21 +236,22 @@ function renderActiveClub() {
     `;
   }).join('');
 
-  pitchEl.querySelectorAll('.pitch-token').forEach((btn) => {
-    btn.addEventListener('click', () => openPlayerModal(btn.dataset.playerId));
-  });
 
   // Render Bench (Cadangan)
   const benchEl = document.getElementById('benchSection');
-  if (club.subs.length > 0) {
+  if (lineup.subs.length > 0) {
     benchEl.innerHTML = `
       <div class="bench-header">
-        <span class="bench-title">🪑 Bangku Cadangan (${club.subs.length} Pemain)</span>
-        <span style="font-size:0.74rem;color:#94a3b8;">Semua masuk frame skuad</span>
+        <span class="bench-title">🪑 Bangku Cadangan (${lineup.subs.length} Pemain)</span>
+        <span class="sim-avg">OVR rata-rata XI: <strong>${xiAvg(lineup)}</strong></span>
+      </div>
+      <div class="sim-bar">
+        <span>🔁 <strong>Simulasi:</strong> seret pemain dari lapangan ke cadangan (atau sebaliknya) untuk tukar posisi. Cuma tersimpan di HP/laptop kamu.</span>
+        ${changed ? '<button class="sim-reset" id="simReset">↺ Susunan asli</button>' : ''}
       </div>
       <div class="bench-grid">
-        ${club.subs.map((p) => `
-          <button class="bench-chip" data-player-id="${p.id}">
+        ${lineup.subs.map((p, idx) => `
+          <button class="bench-chip dnd-item ${p.role === 'starter' ? 'sim-out' : ''}" data-player-id="${p.id}" data-slot="bench" data-index="${idx}">
             ${renderPlayerSVG(p, club.colors, { size: 38 })}
             <div class="bench-chip-info">
               <div class="bench-chip-name">${p.name} ${p.number !== '–' ? `#${p.number}` : ''}</div>
@@ -258,9 +261,8 @@ function renderActiveClub() {
         `).join('')}
       </div>
     `;
-    benchEl.querySelectorAll('.bench-chip').forEach((btn) => {
-      btn.addEventListener('click', () => openPlayerModal(btn.dataset.playerId));
-    });
+    const rs = document.getElementById('simReset');
+    if (rs) rs.addEventListener('click', () => { resetLineup(club); renderActiveClub(); });
   } else {
     benchEl.innerHTML = `
       <div class="bench-header" style="margin-bottom:0;">
@@ -269,6 +271,8 @@ function renderActiveClub() {
       </div>
     `;
   }
+
+  bindLineupDnD(club, [pitchEl, benchEl]);
 
   // Render Club Roster List
   document.getElementById('rosterCountPill').textContent = `${club.players.length} Pemain`;
@@ -300,6 +304,97 @@ function renderActiveClub() {
   listEl.querySelectorAll('.roster-row').forEach((row) => {
     row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
   });
+}
+
+// ==================== LINEUP SIMULATION (drag & drop) ====================
+// Per-viewer only: the swapped lineup lives in this browser (localStorage), never in the league data.
+const LINEUP_KEY = 'tarkam-lineup-v1';
+let lineupStore = {};
+try { lineupStore = JSON.parse(localStorage.getItem(LINEUP_KEY) || '{}') || {}; } catch (e) { lineupStore = {}; }
+const saveLineups = () => { try { localStorage.setItem(LINEUP_KEY, JSON.stringify(lineupStore)); } catch (e) { /* private mode: keep in memory */ } };
+
+function getLineup(club) {
+  const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
+  const saved = lineupStore[club.id];
+  const base = {starters: club.starters.map((p) => p.id), subs: club.subs.map((p) => p.id)};
+  // a saved lineup is used only if it still holds exactly the club's current players
+  const ok = saved && saved.starters.length === base.starters.length &&
+    [...saved.starters, ...saved.subs].sort().join() === [...base.starters, ...base.subs].sort().join();
+  const ids = ok ? saved : base;
+  return {starters: ids.starters.map((id) => byId[id]), subs: ids.subs.map((id) => byId[id])};
+}
+function lineupChanged(club, lineup) {
+  return lineup.starters.some((p, i) => p.id !== club.starters[i].id) || lineup.subs.some((p, i) => p.id !== club.subs[i].id);
+}
+function resetLineup(club) { delete lineupStore[club.id]; saveLineups(); }
+function xiAvg(lineup) { return Math.round(lineup.starters.reduce((a, p) => a + p.ovr, 0) / lineup.starters.length); }
+
+function swapInLineup(club, from, to) {
+  const lu = getLineup(club);
+  const ids = {xi: lu.starters.map((p) => p.id), bench: lu.subs.map((p) => p.id)};
+  const a = ids[from.slot][from.index], b = ids[to.slot][to.index];
+  ids[from.slot][from.index] = b; ids[to.slot][to.index] = a;
+  lineupStore[club.id] = {starters: ids.xi, subs: ids.bench};
+  saveLineups();
+}
+
+function bindLineupDnD(club, containers) {
+  containers.forEach((box) => box.querySelectorAll('.dnd-item').forEach((el) => {
+    el.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0) return;
+      const start = {x: ev.clientX, y: ev.clientY};
+      let ghost = null, over = null, lastX = ev.clientX, lastY = ev.clientY, raf = 0;
+      const pick = () => {
+        ghost.style.display = 'none';
+        const hit = document.elementFromPoint(lastX, lastY);
+        ghost.style.display = '';
+        const target = hit && hit.closest('.dnd-item');
+        const t = target && target !== el && containers.some((c) => c.contains(target)) ? target : null;
+        if (t !== over) { if (over) over.classList.remove('dnd-over'); over = t; if (over) over.classList.add('dnd-over'); }
+      };
+      // auto-scroll near the screen edge, so on a phone the pitch can reach the bench below it
+      const edgeScroll = () => {
+        const edge = 70, v = lastY < edge ? -(edge - lastY) / 4 : lastY > innerHeight - edge ? (lastY - innerHeight + edge) / 4 : 0;
+        if (v) { window.scrollBy(0, v); pick(); }
+        raf = requestAnimationFrame(edgeScroll);
+      };
+      const move = (e) => {
+        lastX = e.clientX; lastY = e.clientY;
+        if (!ghost) {
+          if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) return;
+          ghost = el.cloneNode(true);
+          ghost.classList.add('dnd-ghost');
+          ghost.style.left = ghost.style.top = '';
+          document.body.appendChild(ghost);
+          el.classList.add('dnd-source');
+          raf = requestAnimationFrame(edgeScroll);
+          try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        }
+        e.preventDefault();
+        ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(1.08)`;
+        pick();
+      };
+      const up = (e) => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        cancelAnimationFrame(raf);
+        if (!ghost) { openPlayerModal(el.dataset.playerId); return; } // plain tap = open the player card
+        ghost.remove();
+        el.classList.remove('dnd-source');
+        if (over && e.type === 'pointercancel') { over.classList.remove('dnd-over'); over = null; }
+        if (over) {
+          over.classList.remove('dnd-over');
+          swapInLineup(club, {slot: el.dataset.slot, index: +el.dataset.index}, {slot: over.dataset.slot, index: +over.dataset.index});
+          renderActiveClub();
+        }
+      };
+      window.addEventListener('pointermove', move, {passive: false});
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+    el.addEventListener('click', (e) => e.preventDefault());
+  }));
 }
 
 // ==================== VIEW 2: MARKET TABLE ====================
