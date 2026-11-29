@@ -1,9 +1,10 @@
-// Antrian pemain: daftar lewat komentar & DM TikTok @garudafc.id, belum masuk klub mana pun di Liga Tarkam Nusantara.
+// Free agent: daftar lewat komentar & DM TikTok @garudafc.id, belum masuk klub mana pun di Liga Tarkam Nusantara.
 // Dibuat dari komentar 24 jam terakhir + message requests (29 Nov 2026). Nama saja, tanpa akun TikTok.
-const FREE_AGENT_CLUB = {id: 'antrian', name: 'Antrian (Belum Ada Klub)', shortName: 'FA', emoji: '🧾', colors: {primary: '#64748B', secondary: '#475569', accent: '#E8B64A', gk: '#1E9C55', pattern: 'hoops'}};
+const FREE_AGENT_CLUB = {id: 'free-agent', name: 'Free Agent', shortName: 'FA', emoji: '🆓', colors: {primary: '#64748B', secondary: '#475569', accent: '#E8B64A', gk: '#1E9C55', pattern: 'hoops'}};
 const FREE_AGENTS = [
  {
   "id": "fa-1",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Rasya",
   "pos": "CB",
   "number": "–",
@@ -31,6 +32,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-2",
+  "rumor": "Belum ada tawaran",
   "name": "Arel",
   "pos": "ST",
   "number": "–",
@@ -58,6 +60,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-3",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Wisnu",
   "pos": "LW",
   "number": "8",
@@ -85,6 +88,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-4",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Juna",
   "pos": "GK",
   "number": "12",
@@ -112,6 +116,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-5",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Faisal",
   "pos": "LW",
   "number": "10",
@@ -139,6 +144,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-6",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Firman",
   "pos": "ST",
   "number": "–",
@@ -166,6 +172,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-7",
+  "rumor": "Dipantau Kampret United",
   "name": "Faiz Pais",
   "pos": "GK",
   "number": "99",
@@ -193,6 +200,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-8",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Ipang",
   "pos": "RB",
   "number": "6",
@@ -220,6 +228,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-9",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Aldouss",
   "pos": "CAM",
   "number": "7",
@@ -247,6 +256,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-10",
+  "rumor": "Belum ada tawaran",
   "name": "Ardan",
   "pos": "CM",
   "number": "–",
@@ -274,6 +284,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-11",
+  "rumor": "Dipantau Real Madura",
   "name": "Brilliant",
   "pos": "CAM",
   "number": "22",
@@ -301,6 +312,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-12",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Okhan",
   "pos": "CM",
   "number": "21",
@@ -328,6 +340,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-13",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Bekham",
   "pos": "CB",
   "number": "–",
@@ -355,6 +368,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-14",
+  "rumor": "Belum ada tawaran",
   "name": "Abu",
   "pos": "RB",
   "number": "17",
@@ -382,6 +396,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-15",
+  "rumor": "Belum ada tawaran",
   "name": "Rayyan",
   "pos": "ST",
   "number": "–",
@@ -409,6 +424,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-16",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Khai",
   "pos": "CM",
   "number": "–",
@@ -436,6 +452,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-17",
+  "rumor": "Belum ada tawaran",
   "name": "Razziq",
   "pos": "RW",
   "number": "–",
@@ -463,6 +480,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-18",
+  "rumor": "Belum ada tawaran",
   "name": "Anom",
   "pos": "CM",
   "number": "–",
@@ -490,6 +508,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-19",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Zineqa Ziqan",
   "pos": "CAM",
   "number": "20",
@@ -517,6 +536,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-20",
+  "rumor": "Belum ada tawaran",
   "name": "Awfa",
   "pos": "LW",
   "number": "–",
@@ -544,6 +564,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-21",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "El Rama",
   "pos": "CM",
   "number": "67",
@@ -571,6 +592,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-22",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Ardana",
   "pos": "RW",
   "number": "–",
@@ -598,6 +620,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-23",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Danis",
   "pos": "CB",
   "number": "70",
@@ -625,6 +648,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-24",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Asdinata",
   "pos": "LW",
   "number": "17",
@@ -652,6 +676,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-25",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Air",
   "pos": "CB",
   "number": "93",
@@ -679,6 +704,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-26",
+  "rumor": "Dipantau Real Madura",
   "name": "Aryaaa",
   "pos": "GK",
   "number": "–",
@@ -706,6 +732,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-27",
+  "rumor": "Belum ada tawaran",
   "name": "Fiandra",
   "pos": "LW",
   "number": "14",
@@ -733,6 +760,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-28",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "W Khanza",
   "pos": "CM",
   "number": "14",
@@ -760,6 +788,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-29",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Bayu",
   "pos": "LW",
   "number": "37",
@@ -787,6 +816,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-30",
+  "rumor": "Belum ada tawaran",
   "name": "Ciwiwi",
   "pos": "ST",
   "number": "45",
@@ -814,6 +844,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-31",
+  "rumor": "Belum ada tawaran",
   "name": "Tsaqib",
   "pos": "CDM",
   "number": "–",
@@ -841,6 +872,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-32",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Fadliz",
   "pos": "CB",
   "number": "–",
@@ -868,6 +900,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-33",
+  "rumor": "Dipantau Real Madura",
   "name": "Adam",
   "pos": "CM",
   "number": "–",
@@ -895,6 +928,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-34",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Ryuji",
   "pos": "RB",
   "number": "27",
@@ -922,6 +956,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-35",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Zaki",
   "pos": "LB",
   "number": "49",
@@ -949,6 +984,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-36",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Satria",
   "pos": "ST",
   "number": "23",
@@ -976,6 +1012,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-37",
+  "rumor": "Belum ada tawaran",
   "name": "Alfath",
   "pos": "GK",
   "number": "23",
@@ -1003,6 +1040,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-38",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Joko",
   "pos": "GK",
   "number": "–",
@@ -1030,6 +1068,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-39",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Dava",
   "pos": "CM",
   "number": "1",
@@ -1057,6 +1096,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-40",
+  "rumor": "Belum ada tawaran",
   "name": "Malik",
   "pos": "ST",
   "number": "–",
@@ -1084,6 +1124,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-41",
+  "rumor": "Dipantau Kampret United",
   "name": "Kenzie",
   "pos": "CM",
   "number": "16",
@@ -1111,6 +1152,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-42",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Arkan",
   "pos": "CAM",
   "number": "–",
@@ -1138,6 +1180,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-43",
+  "rumor": "Belum ada tawaran",
   "name": "Rafa Jr",
   "pos": "LW",
   "number": "27",
@@ -1165,6 +1208,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-44",
+  "rumor": "Belum ada tawaran",
   "name": "Zarr",
   "pos": "CM",
   "number": "99",
@@ -1192,6 +1236,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-45",
+  "rumor": "Belum ada tawaran",
   "name": "Bayan",
   "pos": "CM",
   "number": "–",
@@ -1219,6 +1264,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-46",
+  "rumor": "Belum ada tawaran",
   "name": "Rafka Jr",
   "pos": "RB",
   "number": "99",
@@ -1246,6 +1292,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-47",
+  "rumor": "Belum ada tawaran",
   "name": "Thiago",
   "pos": "RW",
   "number": "11",
@@ -1273,6 +1320,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-48",
+  "rumor": "Belum ada tawaran",
   "name": "Mang",
   "pos": "CM",
   "number": "76",
@@ -1300,6 +1348,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-49",
+  "rumor": "Belum ada tawaran",
   "name": "Ozil",
   "pos": "GK",
   "number": "1",
@@ -1327,6 +1376,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-50",
+  "rumor": "Belum ada tawaran",
   "name": "Hasan",
   "pos": "CB",
   "number": "17",
@@ -1354,6 +1404,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-51",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "M Hannz",
   "pos": "CM",
   "number": "10",
@@ -1381,6 +1432,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-52",
+  "rumor": "Belum ada tawaran",
   "name": "Agus",
   "pos": "LW",
   "number": "–",
@@ -1408,6 +1460,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-53",
+  "rumor": "Belum ada tawaran",
   "name": "Vinno",
   "pos": "CB",
   "number": "11",
@@ -1435,6 +1488,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-54",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Alfin",
   "pos": "CM",
   "number": "27",
@@ -1462,6 +1516,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-55",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Nathan",
   "pos": "CAM",
   "number": "20",
@@ -1489,6 +1544,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-56",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Zidane",
   "pos": "GK",
   "number": "–",
@@ -1516,6 +1572,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-57",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Abib",
   "pos": "ST",
   "number": "54",
@@ -1543,6 +1600,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-58",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Elnino",
   "pos": "LW",
   "number": "99",
@@ -1570,6 +1628,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-59",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Yuna Jr",
   "pos": "CAM",
   "number": "99",
@@ -1597,6 +1656,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-60",
+  "rumor": "Belum ada tawaran",
   "name": "Ridwan",
   "pos": "ST",
   "number": "10",
@@ -1624,6 +1684,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-61",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Abayy",
   "pos": "ST",
   "number": "23",
@@ -1651,6 +1712,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-62",
+  "rumor": "Belum ada tawaran",
   "name": "Fadz",
   "pos": "CM",
   "number": "9",
@@ -1678,6 +1740,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-63",
+  "rumor": "Belum ada tawaran",
   "name": "James Owen",
   "pos": "CB",
   "number": "2",
@@ -1705,6 +1768,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-64",
+  "rumor": "Belum ada tawaran",
   "name": "Atha",
   "pos": "ST",
   "number": "20",
@@ -1732,6 +1796,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-65",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Rezky",
   "pos": "LW",
   "number": "–",
@@ -1759,6 +1824,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-66",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Arul Jr",
   "pos": "CAM",
   "number": "77",
@@ -1786,6 +1852,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-67",
+  "rumor": "Belum ada tawaran",
   "name": "Aqeef",
   "pos": "CM",
   "number": "–",
@@ -1813,6 +1880,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-68",
+  "rumor": "Belum ada tawaran",
   "name": "Rafdhan",
   "pos": "CM",
   "number": "99",
@@ -1840,6 +1908,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-69",
+  "rumor": "Dipantau Kampret United",
   "name": "Lofi",
   "pos": "ST",
   "number": "19",
@@ -1867,6 +1936,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-70",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Ceristian",
   "pos": "ST",
   "number": "10",
@@ -1894,6 +1964,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-71",
+  "rumor": "Belum ada tawaran",
   "name": "Enzo",
   "pos": "CB",
   "number": "71",
@@ -1921,6 +1992,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-72",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Daffa",
   "pos": "CAM",
   "number": "15",
@@ -1948,6 +2020,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-73",
+  "rumor": "Belum ada tawaran",
   "name": "Iffat",
   "pos": "ST",
   "number": "11",
@@ -1975,6 +2048,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-74",
+  "rumor": "Belum ada tawaran",
   "name": "Azam",
   "pos": "ST",
   "number": "35",
@@ -2002,6 +2076,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-75",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Neymar",
   "pos": "LW",
   "number": "–",
@@ -2029,6 +2104,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-76",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Khoirul",
   "pos": "LB",
   "number": "77",
@@ -2056,6 +2132,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-77",
+  "rumor": "Dipantau Kampret United",
   "name": "Hilmi",
   "pos": "RW",
   "number": "53",
@@ -2083,6 +2160,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-78",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Tulus",
   "pos": "CM",
   "number": "21",
@@ -2110,6 +2188,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-79",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Ucup",
   "pos": "CM",
   "number": "24",
@@ -2137,6 +2216,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-80",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Adnan",
   "pos": "CB",
   "number": "15",
@@ -2164,6 +2244,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-81",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Aidil",
   "pos": "GK",
   "number": "–",
@@ -2191,6 +2272,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-82",
+  "rumor": "Belum ada tawaran",
   "name": "Agung",
   "pos": "CDM",
   "number": "6",
@@ -2218,6 +2300,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-83",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Anugrah",
   "pos": "GK",
   "number": "99",
@@ -2245,6 +2328,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-84",
+  "rumor": "Belum ada tawaran",
   "name": "Zidd",
   "pos": "CB",
   "number": "39",
@@ -2272,6 +2356,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-85",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Rayhan",
   "pos": "LB",
   "number": "14",
@@ -2299,6 +2384,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-86",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Rizki",
   "pos": "LB",
   "number": "–",
@@ -2326,6 +2412,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-87",
+  "rumor": "Belum ada tawaran",
   "name": "Abyan",
   "pos": "CM",
   "number": "5",
@@ -2353,6 +2440,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-88",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Messi",
   "pos": "GK",
   "number": "–",
@@ -2380,6 +2468,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-89",
+  "rumor": "Dipantau Real Madura",
   "name": "Vayinz",
   "pos": "RB",
   "number": "8",
@@ -2407,6 +2496,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-90",
+  "rumor": "Dipantau Real Madura",
   "name": "Ziyad",
   "pos": "GK",
   "number": "–",
@@ -2434,6 +2524,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-91",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Azwar",
   "pos": "GK",
   "number": "–",
@@ -2461,6 +2552,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-92",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Falzz",
   "pos": "LW",
   "number": "42",
@@ -2488,6 +2580,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-93",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Saad",
   "pos": "LW",
   "number": "17",
@@ -2515,6 +2608,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-94",
+  "rumor": "Belum ada tawaran",
   "name": "Faiq Ardika",
   "pos": "GK",
   "number": "3",
@@ -2542,6 +2636,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-95",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Nizam",
   "pos": "CM",
   "number": "3",
@@ -2569,6 +2664,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-96",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Paes",
   "pos": "CM",
   "number": "1",
@@ -2596,6 +2692,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-97",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Zidan",
   "pos": "RW",
   "number": "17",
@@ -2623,6 +2720,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-98",
+  "rumor": "Belum ada tawaran",
   "name": "Florentino Gilang",
   "pos": "CM",
   "number": "–",
@@ -2650,6 +2748,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-99",
+  "rumor": "Dipantau Real Madura",
   "name": "Agis",
   "pos": "CM",
   "number": "–",
@@ -2677,6 +2776,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-100",
+  "rumor": "Belum ada tawaran",
   "name": "Zaky",
   "pos": "ST",
   "number": "10",
@@ -2704,6 +2804,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-101",
+  "rumor": "Belum ada tawaran",
   "name": "Ashraf",
   "pos": "ST",
   "number": "10",
@@ -2731,6 +2832,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-102",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Ucang",
   "pos": "CM",
   "number": "–",
@@ -2758,6 +2860,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-103",
+  "rumor": "Belum ada tawaran",
   "name": "Tito",
   "pos": "LB",
   "number": "23",
@@ -2785,6 +2888,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-104",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Niko",
   "pos": "GK",
   "number": "16",
@@ -2812,6 +2916,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-105",
+  "rumor": "Belum ada tawaran",
   "name": "Fan",
   "pos": "CM",
   "number": "7",
@@ -2839,6 +2944,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-106",
+  "rumor": "Belum ada tawaran",
   "name": "Bagas",
   "pos": "RW",
   "number": "17",
@@ -2866,6 +2972,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-107",
+  "rumor": "Dipantau Kampret United",
   "name": "Shazwan",
   "pos": "CM",
   "number": "19",
@@ -2893,6 +3000,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-108",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Buffon",
   "pos": "CM",
   "number": "1",
@@ -2920,6 +3028,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-109",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Ibrahim Baim",
   "pos": "CM",
   "number": "25",
@@ -2947,6 +3056,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-110",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Fanzy",
   "pos": "LW",
   "number": "82",
@@ -2974,6 +3084,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-111",
+  "rumor": "Belum ada tawaran",
   "name": "Zyrex",
   "pos": "CDM",
   "number": "26",
@@ -3001,6 +3112,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-112",
+  "rumor": "Belum ada tawaran",
   "name": "Ishaq",
   "pos": "CM",
   "number": "10",
@@ -3028,6 +3140,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-113",
+  "rumor": "Belum ada tawaran",
   "name": "Ibas",
   "pos": "CM",
   "number": "20",
@@ -3055,6 +3168,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-114",
+  "rumor": "Belum ada tawaran",
   "name": "Ripaldi",
   "pos": "LW",
   "number": "17",
@@ -3082,6 +3196,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-115",
+  "rumor": "Belum ada tawaran",
   "name": "Altan",
   "pos": "GK",
   "number": "9",
@@ -3109,6 +3224,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-116",
+  "rumor": "Belum ada tawaran",
   "name": "Raffa P",
   "pos": "ST",
   "number": "9",
@@ -3136,6 +3252,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-117",
+  "rumor": "Belum ada tawaran",
   "name": "Dyas",
   "pos": "LWB",
   "number": "18",
@@ -3163,6 +3280,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-118",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Kazz",
   "pos": "ST",
   "number": "17",
@@ -3190,6 +3308,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-119",
+  "rumor": "Belum ada tawaran",
   "name": "Santoxs",
   "pos": "ST",
   "number": "–",
@@ -3217,6 +3336,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-120",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Riski",
   "pos": "LW",
   "number": "7",
@@ -3244,6 +3364,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-121",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Khaa Jr",
   "pos": "ST",
   "number": "99",
@@ -3271,6 +3392,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-122",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Sadim",
   "pos": "GK",
   "number": "1",
@@ -3298,6 +3420,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-123",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Naufal",
   "pos": "CAM",
   "number": "7",
@@ -3325,6 +3448,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-124",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Putra",
   "pos": "LW",
   "number": "7",
@@ -3352,6 +3476,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-125",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Abqori",
   "pos": "LWB",
   "number": "48",
@@ -3379,6 +3504,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-126",
+  "rumor": "Belum ada tawaran",
   "name": "Tegar",
   "pos": "LW",
   "number": "28",
@@ -3406,6 +3532,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-127",
+  "rumor": "Belum ada tawaran",
   "name": "Jams Eliano",
   "pos": "RB",
   "number": "2",
@@ -3433,6 +3560,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-128",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Dika",
   "pos": "CM",
   "number": "1",
@@ -3460,6 +3588,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-129",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Daffa",
   "pos": "GK",
   "number": "–",
@@ -3487,6 +3616,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-130",
+  "rumor": "Belum ada tawaran",
   "name": "Eka",
   "pos": "CM",
   "number": "6",
@@ -3514,6 +3644,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-131",
+  "rumor": "Belum ada tawaran",
   "name": "Zhafran",
   "pos": "RW",
   "number": "28",
@@ -3541,6 +3672,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-132",
+  "rumor": "Belum ada tawaran",
   "name": "Farhan",
   "pos": "ST",
   "number": "25",
@@ -3568,6 +3700,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-133",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
   "name": "Marvel",
   "pos": "GK",
   "number": "11",
@@ -3595,6 +3728,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-134",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "AlRASYID",
   "pos": "CM",
   "number": "1",
@@ -3622,6 +3756,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-135",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Harvey",
   "pos": "CM",
   "number": "18",
@@ -3649,6 +3784,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-136",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Afif",
   "pos": "CB",
   "number": "23",
@@ -3676,6 +3812,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-137",
+  "rumor": "Belum ada tawaran",
   "name": "Raven",
   "pos": "CB",
   "number": "–",
@@ -3703,6 +3840,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-138",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Baihaqi",
   "pos": "GK",
   "number": "–",
@@ -3730,6 +3868,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-139",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Yaziz Al",
   "pos": "CB",
   "number": "76",
@@ -3757,6 +3896,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-140",
+  "rumor": "Belum ada tawaran",
   "name": "Amaaa",
   "pos": "CM",
   "number": "11",
@@ -3784,6 +3924,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-141",
+  "rumor": "Belum ada tawaran",
   "name": "Prima Pongantung",
   "pos": "GK",
   "number": "24",
@@ -3811,6 +3952,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-142",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Fazri",
   "pos": "RW",
   "number": "–",
@@ -3838,6 +3980,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-143",
+  "rumor": "Belum ada tawaran",
   "name": "Riswan",
   "pos": "GK",
   "number": "12",
@@ -3865,6 +4008,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-144",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Loki",
   "pos": "CM",
   "number": "23",
@@ -3892,6 +4036,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-145",
+  "rumor": "Belum ada tawaran",
   "name": "Rasendriya",
   "pos": "ST",
   "number": "99",
@@ -3919,6 +4064,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-146",
+  "rumor": "Belum ada tawaran",
   "name": "Aqif",
   "pos": "CM",
   "number": "–",
@@ -3946,6 +4092,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-147",
+  "rumor": "Belum ada tawaran",
   "name": "Aditya",
   "pos": "CM",
   "number": "–",
@@ -3973,6 +4120,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-148",
+  "rumor": "Belum ada tawaran",
   "name": "Fikri",
   "pos": "RW",
   "number": "–",
@@ -4000,6 +4148,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-149",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Abid",
   "pos": "GK",
   "number": "25",
@@ -4027,6 +4176,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-150",
+  "rumor": "Belum ada tawaran",
   "name": "Gentur Jr",
   "pos": "CM",
   "number": "10",
@@ -4054,6 +4204,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-151",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Partisi",
   "pos": "LW",
   "number": "26",
@@ -4081,6 +4232,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-152",
+  "rumor": "Dipantau Real Madura",
   "name": "Umar",
   "pos": "CAM",
   "number": "–",
@@ -4108,6 +4260,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-153",
+  "rumor": "Dipantau Real Madura",
   "name": "Aqil",
   "pos": "ST",
   "number": "–",
@@ -4135,6 +4288,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-154",
+  "rumor": "Belum ada tawaran",
   "name": "Abi",
   "pos": "GK",
   "number": "1",
@@ -4162,6 +4316,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-155",
+  "rumor": "Belum ada tawaran",
   "name": "Irwan",
   "pos": "RB",
   "number": "22",
@@ -4189,6 +4344,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-156",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Muara",
   "pos": "CB",
   "number": "4",
@@ -4216,6 +4372,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-157",
+  "rumor": "Belum ada tawaran",
   "name": "Van De Sar",
   "pos": "CM",
   "number": "–",
@@ -4243,6 +4400,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-158",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Lionel De Ramos",
   "pos": "LW",
   "number": "21",
@@ -4270,6 +4428,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-159",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Mathew",
   "pos": "CM",
   "number": "21",
@@ -4297,6 +4456,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-160",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Herdi",
   "pos": "CB",
   "number": "12",
@@ -4324,6 +4484,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-161",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Fikri",
   "pos": "CM",
   "number": "30",
@@ -4351,6 +4512,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-162",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Ahza",
   "pos": "CB",
   "number": "2",
@@ -4378,6 +4540,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-163",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Hamka",
   "pos": "GK",
   "number": "–",
@@ -4405,6 +4568,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-164",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Gavyn",
   "pos": "GK",
   "number": "1",
@@ -4432,6 +4596,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-165",
+  "rumor": "Belum ada tawaran",
   "name": "Danz",
   "pos": "LB",
   "number": "–",
@@ -4459,6 +4624,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-166",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Akil Fatur",
   "pos": "RB",
   "number": "2",
@@ -4486,6 +4652,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-167",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Junior Paris",
   "pos": "ST",
   "number": "–",
@@ -4513,6 +4680,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-168",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Ahsa",
   "pos": "GK",
   "number": "1",
@@ -4540,6 +4708,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-169",
+  "rumor": "Belum ada tawaran",
   "name": "Ardhafa",
   "pos": "CM",
   "number": "9",
@@ -4567,6 +4736,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-170",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Buzz",
   "pos": "CB",
   "number": "–",
@@ -4594,6 +4764,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-171",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "EzzI",
   "pos": "LW",
   "number": "17",
@@ -4621,6 +4792,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-172",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Raha",
   "pos": "CM",
   "number": "45",
@@ -4648,6 +4820,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-173",
+  "rumor": "Belum ada tawaran",
   "name": "Ikky",
   "pos": "GK",
   "number": "–",
@@ -4675,6 +4848,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-174",
+  "rumor": "Dipantau Kampret United",
   "name": "Athfi",
   "pos": "RW",
   "number": "7",
@@ -4702,6 +4876,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-175",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Vann",
   "pos": "GK",
   "number": "16",
@@ -4729,6 +4904,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-176",
+  "rumor": "Belum ada tawaran",
   "name": "Ata",
   "pos": "GK",
   "number": "25",
@@ -4756,6 +4932,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-177",
+  "rumor": "Belum ada tawaran",
   "name": "Ervan",
   "pos": "CDM",
   "number": "23",
@@ -4783,6 +4960,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-178",
+  "rumor": "Belum ada tawaran",
   "name": "Najib",
   "pos": "GK",
   "number": "99",
@@ -4810,6 +4988,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-179",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Lamine Zinki",
   "pos": "LW",
   "number": "11",
@@ -4837,6 +5016,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-180",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Rafardhan",
   "pos": "CAM",
   "number": "8",
@@ -4864,6 +5044,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-181",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Arief",
   "pos": "CM",
   "number": "11",
@@ -4891,6 +5072,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-182",
+  "rumor": "Belum ada tawaran",
   "name": "Kian",
   "pos": "CB",
   "number": "–",
@@ -4918,6 +5100,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-183",
+  "rumor": "Belum ada tawaran",
   "name": "Tangguh",
   "pos": "GK",
   "number": "–",
@@ -4945,6 +5128,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-184",
+  "rumor": "Dipantau Kampret United",
   "name": "Aksha",
   "pos": "ST",
   "number": "7",
@@ -4972,6 +5156,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-185",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Karell",
   "pos": "CM",
   "number": "–",
@@ -4999,6 +5184,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-186",
+  "rumor": "Belum ada tawaran",
   "name": "Kala",
   "pos": "GK",
   "number": "–",
@@ -5026,6 +5212,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-187",
+  "rumor": "Belum ada tawaran",
   "name": "Tasbi",
   "pos": "LW",
   "number": "–",
@@ -5053,6 +5240,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-188",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Firaz",
   "pos": "ST",
   "number": "–",
@@ -5080,6 +5268,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-189",
+  "rumor": "Dipantau Kampret United",
   "name": "Izzud Jr",
   "pos": "RW",
   "number": "10",
@@ -5107,6 +5296,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-190",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Agam",
   "pos": "CB",
   "number": "19",
@@ -5134,6 +5324,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-191",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Wanneymar",
   "pos": "LW",
   "number": "42",
@@ -5161,6 +5352,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-192",
+  "rumor": "Belum ada tawaran",
   "name": "Ferdinanddx",
   "pos": "CB",
   "number": "5",
@@ -5188,6 +5380,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-193",
+  "rumor": "Belum ada tawaran",
   "name": "Abyan",
   "pos": "GK",
   "number": "1",
@@ -5215,6 +5408,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-194",
+  "rumor": "Belum ada tawaran",
   "name": "Shahrul",
   "pos": "CB",
   "number": "–",
@@ -5242,6 +5436,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-195",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Kenn",
   "pos": "ST",
   "number": "11",
@@ -5269,6 +5464,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-196",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Nugi",
   "pos": "LW",
   "number": "7",
@@ -5296,6 +5492,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-197",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Dzaki",
   "pos": "RW",
   "number": "11",
@@ -5323,6 +5520,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-198",
+  "rumor": "Belum ada tawaran",
   "name": "Alzam",
   "pos": "GK",
   "number": "16",
@@ -5350,6 +5548,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-199",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
   "name": "Hafiz",
   "pos": "RW",
   "number": "37",
@@ -5377,6 +5576,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-200",
+  "rumor": "Dipantau Kampret United",
   "name": "Abqary",
   "pos": "CM",
   "number": "11",
@@ -5404,6 +5604,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-201",
+  "rumor": "Belum ada tawaran",
   "name": "Athar",
   "pos": "CB",
   "number": "–",
@@ -5431,6 +5632,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-202",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Juninho",
   "pos": "CM",
   "number": "–",
@@ -5458,6 +5660,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-203",
+  "rumor": "Belum ada tawaran",
   "name": "Topan",
   "pos": "CB",
   "number": "–",
@@ -5485,6 +5688,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-204",
+  "rumor": "Belum ada tawaran",
   "name": "Lutfan",
   "pos": "GK",
   "number": "99",
@@ -5512,6 +5716,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-205",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Raz",
   "pos": "CB",
   "number": "–",
@@ -5539,6 +5744,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-206",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Alga",
   "pos": "CM",
   "number": "–",
@@ -5566,6 +5772,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-207",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Sepz",
   "pos": "RW",
   "number": "27",
@@ -5593,6 +5800,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-208",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Baw",
   "pos": "GK",
   "number": "–",
@@ -5620,6 +5828,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-209",
+  "rumor": "Dipantau Kampret United",
   "name": "Giorgio",
   "pos": "RB",
   "number": "3",
@@ -5647,6 +5856,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-210",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Zany",
   "pos": "CM",
   "number": "28",
@@ -5674,6 +5884,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-211",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Vitra",
   "pos": "CAM",
   "number": "96",
@@ -5701,6 +5912,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-212",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
   "name": "Nino",
   "pos": "CM",
   "number": "17",
@@ -5728,6 +5940,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-213",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Virza",
   "pos": "ST",
   "number": "28",
@@ -5755,6 +5968,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-214",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "M Syauqi",
   "pos": "CAM",
   "number": "10",
@@ -5782,6 +5996,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-215",
+  "rumor": "Belum ada tawaran",
   "name": "Fadli",
   "pos": "LW",
   "number": "10",
@@ -5809,6 +6024,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-216",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
   "name": "Ridwan",
   "pos": "CM",
   "number": "23",
@@ -5836,6 +6052,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-217",
+  "rumor": "Belum ada tawaran",
   "name": "Radit",
   "pos": "CM",
   "number": "–",
@@ -5863,6 +6080,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-218",
+  "rumor": "Belum ada tawaran",
   "name": "YIdz",
   "pos": "ST",
   "number": "20",
@@ -5890,6 +6108,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-219",
+  "rumor": "Belum ada tawaran",
   "name": "Khairan",
   "pos": "LW",
   "number": "20",
@@ -5917,6 +6136,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-220",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
   "name": "Jefa",
   "pos": "LW",
   "number": "9",
@@ -5944,6 +6164,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-221",
+  "rumor": "Belum ada tawaran",
   "name": "LiPp",
   "pos": "CM",
   "number": "22",
@@ -5971,6 +6192,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-222",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Iker Ngeles",
   "pos": "LW",
   "number": "16",
@@ -5998,6 +6220,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-223",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "AlGEZET",
   "pos": "LW",
   "number": "19",
@@ -6025,6 +6248,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-224",
+  "rumor": "Belum ada tawaran",
   "name": "Zada",
   "pos": "RB",
   "number": "13",
@@ -6052,6 +6276,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-225",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Fadlan Jr",
   "pos": "GK",
   "number": "21",
@@ -6079,6 +6304,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-226",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Reno",
   "pos": "GK",
   "number": "21",
@@ -6106,6 +6332,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-227",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Abizar",
   "pos": "RW",
   "number": "23",
@@ -6133,6 +6360,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-228",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Aditya",
   "pos": "LW",
   "number": "10",
@@ -6160,6 +6388,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-229",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Rulxz",
   "pos": "CAM",
   "number": "21",
@@ -6187,6 +6416,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-230",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Rezky",
   "pos": "CDM",
   "number": "31",
@@ -6214,6 +6444,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-231",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Iker Casillas",
   "pos": "GK",
   "number": "–",
@@ -6241,6 +6472,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-232",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Apis",
   "pos": "CB",
   "number": "21",
@@ -6268,6 +6500,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-233",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Azel",
   "pos": "CB",
   "number": "5",
@@ -6295,6 +6528,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-234",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Baim",
   "pos": "RB",
   "number": "29",
@@ -6322,6 +6556,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-235",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Fajar",
   "pos": "RW",
   "number": "7",
@@ -6349,6 +6584,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-236",
+  "rumor": "Belum ada tawaran",
   "name": "Defa",
   "pos": "CM",
   "number": "20",
@@ -6376,6 +6612,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-237",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Alfatah",
   "pos": "CM",
   "number": "13",
@@ -6403,6 +6640,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-238",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Aby",
   "pos": "LW",
   "number": "17",
@@ -6430,6 +6668,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-239",
+  "rumor": "Belum ada tawaran",
   "name": "Cahyo",
   "pos": "CAM",
   "number": "97",
@@ -6457,6 +6696,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-240",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Lando",
   "pos": "LW",
   "number": "17",
@@ -6484,6 +6724,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-241",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Lev Kafka",
   "pos": "GK",
   "number": "1",
@@ -6511,6 +6752,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-242",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
   "name": "Daffa",
   "pos": "CM",
   "number": "15",
@@ -6538,6 +6780,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-243",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Desta",
   "pos": "CM",
   "number": "47",
@@ -6565,6 +6808,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-244",
+  "rumor": "Belum ada tawaran",
   "name": "Kykyy",
   "pos": "LW",
   "number": "13",
@@ -6592,6 +6836,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-245",
+  "rumor": "Belum ada tawaran",
   "name": "Malik",
   "pos": "LW",
   "number": "77",
@@ -6619,6 +6864,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-246",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Arsyil",
   "pos": "CM",
   "number": "12",
@@ -6646,6 +6892,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-247",
+  "rumor": "Belum ada tawaran",
   "name": "Reynan",
   "pos": "ST",
   "number": "7",
@@ -6673,6 +6920,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-248",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Fachru",
   "pos": "LW",
   "number": "26",
@@ -6700,6 +6948,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-249",
+  "rumor": "Dipantau Kampret United",
   "name": "Iker Wenses",
   "pos": "GK",
   "number": "–",
@@ -6727,6 +6976,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-250",
+  "rumor": "Belum ada tawaran",
   "name": "Nugiewww",
   "pos": "GK",
   "number": "1",
@@ -6754,6 +7004,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-251",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "adiL",
   "pos": "LW",
   "number": "10",
@@ -6781,6 +7032,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-252",
+  "rumor": "Dipantau Real Madura",
   "name": "Kai",
   "pos": "ST",
   "number": "7",
@@ -6808,6 +7060,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-253",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Arno",
   "pos": "LB",
   "number": "18",
@@ -6835,6 +7088,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-254",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Alfa",
   "pos": "CB",
   "number": "3",
@@ -6862,6 +7116,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-255",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
   "name": "Za Jr",
   "pos": "GK",
   "number": "1",
@@ -6889,6 +7144,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-256",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Aimar",
   "pos": "ST",
   "number": "9",
@@ -6916,6 +7172,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-257",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Baits",
   "pos": "CB",
   "number": "–",
@@ -6943,6 +7200,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-258",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Reymar",
   "pos": "CM",
   "number": "29",
@@ -6970,6 +7228,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-259",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Emperor",
   "pos": "CDM",
   "number": "14",
@@ -6997,6 +7256,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-260",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
   "name": "Faisal",
   "pos": "GK",
   "number": "1",
@@ -7024,6 +7284,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-261",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
   "name": "Irfan Jr",
   "pos": "CB",
   "number": "9",
@@ -7051,6 +7312,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-262",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Aripp",
   "pos": "RW",
   "number": "10",
@@ -7078,6 +7340,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-263",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Fidelis",
   "pos": "CB",
   "number": "5",
@@ -7105,6 +7368,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-264",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Azril",
   "pos": "LW",
   "number": "7",
@@ -7132,6 +7396,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-265",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "ysTiyan",
   "pos": "GK",
   "number": "28",
@@ -7159,6 +7424,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-266",
+  "rumor": "Belum ada tawaran",
   "name": "Ilham",
   "pos": "ST",
   "number": "6",
@@ -7186,6 +7452,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-267",
+  "rumor": "Belum ada tawaran",
   "name": "Fikri",
   "pos": "LW",
   "number": "–",
@@ -7213,6 +7480,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-268",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Dika",
   "pos": "CAM",
   "number": "12",
@@ -7240,6 +7508,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-269",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Khai",
   "pos": "ST",
   "number": "19",
@@ -7267,6 +7536,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-270",
+  "rumor": "Belum ada tawaran",
   "name": "Ali",
   "pos": "GK",
   "number": "25",
@@ -7294,6 +7564,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-271",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Branzz",
   "pos": "CM",
   "number": "4",
@@ -7321,6 +7592,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-272",
+  "rumor": "Belum ada tawaran",
   "name": "Ziyan",
   "pos": "CM",
   "number": "97",
@@ -7348,6 +7620,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-273",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Idho",
   "pos": "CM",
   "number": "17",
@@ -7375,6 +7648,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-274",
+  "rumor": "Belum ada tawaran",
   "name": "Ahmada",
   "pos": "CDM",
   "number": "17",
@@ -7402,6 +7676,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-275",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Amir",
   "pos": "CB",
   "number": "3",
@@ -7429,6 +7704,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-276",
+  "rumor": "Belum ada tawaran",
   "name": "Ghifar",
   "pos": "LW",
   "number": "77",
@@ -7456,6 +7732,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-277",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Skye",
   "pos": "CAM",
   "number": "23",
@@ -7483,6 +7760,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-278",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Danz",
   "pos": "CM",
   "number": "27",
@@ -7510,6 +7788,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-279",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Nazril",
   "pos": "ST",
   "number": "3",
@@ -7537,6 +7816,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-280",
+  "rumor": "Belum ada tawaran",
   "name": "Emir",
   "pos": "CAM",
   "number": "7",
@@ -7564,6 +7844,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-281",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Putra",
   "pos": "ST",
   "number": "10",
@@ -7591,6 +7872,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-282",
+  "rumor": "Dipantau Kampret United",
   "name": "Fariz",
   "pos": "GK",
   "number": "2",
@@ -7618,6 +7900,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-283",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Tommoy",
   "pos": "CM",
   "number": "–",
@@ -7645,6 +7928,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-284",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Ibrah",
   "pos": "GK",
   "number": "22",
@@ -7672,6 +7956,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-285",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Umay",
   "pos": "GK",
   "number": "1",
@@ -7699,6 +7984,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-286",
+  "rumor": "Belum ada tawaran",
   "name": "Michael Zorc",
   "pos": "CAM",
   "number": "–",
@@ -7726,6 +8012,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-287",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Raleon",
   "pos": "CB",
   "number": "–",
@@ -7753,6 +8040,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-288",
+  "rumor": "Belum ada tawaran",
   "name": "Hahu",
   "pos": "LB",
   "number": "22",
@@ -7780,6 +8068,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-289",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Zein",
   "pos": "LW",
   "number": "22",
@@ -7807,6 +8096,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-290",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Raffa",
   "pos": "LB",
   "number": "5",
@@ -7834,6 +8124,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-291",
+  "rumor": "Belum ada tawaran",
   "name": "Reza",
   "pos": "CM",
   "number": "6",
@@ -7861,6 +8152,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-292",
+  "rumor": "Belum ada tawaran",
   "name": "Richardo",
   "pos": "CM",
   "number": "22",
@@ -7888,6 +8180,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-293",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Alam",
   "pos": "CAM",
   "number": "28",
@@ -7915,6 +8208,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-294",
+  "rumor": "Dipantau Kampret United",
   "name": "Gav",
   "pos": "GK",
   "number": "–",
@@ -7942,6 +8236,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-295",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Zaki",
   "pos": "ST",
   "number": "15",
@@ -7969,6 +8264,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-296",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
   "name": "Kydsi",
   "pos": "CM",
   "number": "88",
@@ -7996,6 +8292,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-297",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Athaya",
   "pos": "CM",
   "number": "–",
@@ -8023,6 +8320,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-298",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Bilal",
   "pos": "CM",
   "number": "99",
@@ -8050,6 +8348,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-299",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Fikar Jr",
   "pos": "CB",
   "number": "4",
@@ -8077,6 +8376,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-300",
+  "rumor": "Belum ada tawaran",
   "name": "Hafis",
   "pos": "CM",
   "number": "11",
@@ -8104,6 +8404,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-301",
+  "rumor": "Belum ada tawaran",
   "name": "Enzo",
   "pos": "ST",
   "number": "–",
@@ -8131,6 +8432,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-302",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Zafran",
   "pos": "ST",
   "number": "–",
@@ -8158,6 +8460,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-303",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Byizzz",
   "pos": "ST",
   "number": "26",
@@ -8185,6 +8488,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-304",
+  "rumor": "Belum ada tawaran",
   "name": "Sultan",
   "pos": "GK",
   "number": "–",
@@ -8212,6 +8516,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-305",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Rafael",
   "pos": "CAM",
   "number": "10",
@@ -8239,6 +8544,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-306",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Hisyam",
   "pos": "LW",
   "number": "99",
@@ -8266,6 +8572,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-307",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Gazt",
   "pos": "CB",
   "number": "–",
@@ -8293,6 +8600,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-308",
+  "rumor": "Dipantau Real Madura",
   "name": "Arif Jr",
   "pos": "CM",
   "number": "6",
@@ -8320,6 +8628,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-309",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Kevin",
   "pos": "CM",
   "number": "–",
@@ -8347,6 +8656,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-310",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Brillian",
   "pos": "CDM",
   "number": "85",
@@ -8374,6 +8684,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-311",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Akbar",
   "pos": "GK",
   "number": "28",
@@ -8401,6 +8712,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-312",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Kenz",
   "pos": "LB",
   "number": "3",
@@ -8428,6 +8740,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-313",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Tsafiq",
   "pos": "CM",
   "number": "6",
@@ -8455,6 +8768,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-314",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Reyzz",
   "pos": "CM",
   "number": "17",
@@ -8482,6 +8796,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-315",
+  "rumor": "Belum ada tawaran",
   "name": "Rheevan Jr",
   "pos": "CB",
   "number": "3",
@@ -8509,6 +8824,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-316",
+  "rumor": "Belum ada tawaran",
   "name": "Falz",
   "pos": "GK",
   "number": "37",
@@ -8536,6 +8852,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-317",
+  "rumor": "Belum ada tawaran",
   "name": "Fathur Jr",
   "pos": "ST",
   "number": "–",
@@ -8563,6 +8880,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-318",
+  "rumor": "Belum ada tawaran",
   "name": "Allan",
   "pos": "LW",
   "number": "17",
@@ -8590,6 +8908,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-319",
+  "rumor": "Dipantau Real Madura",
   "name": "Tahfidz",
   "pos": "CM",
   "number": "17",
@@ -8617,6 +8936,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-320",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Friza",
   "pos": "RW",
   "number": "7",
@@ -8644,6 +8964,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-321",
+  "rumor": "Belum ada tawaran",
   "name": "Danzz",
   "pos": "RW",
   "number": "27",
@@ -8671,6 +8992,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-322",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Rajab",
   "pos": "RB",
   "number": "5",
@@ -8698,6 +9020,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-323",
+  "rumor": "Belum ada tawaran",
   "name": "Ashraf",
   "pos": "GK",
   "number": "99",
@@ -8725,6 +9048,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-324",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
   "name": "Abid",
   "pos": "ST",
   "number": "12",
@@ -8752,6 +9076,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-325",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Daffa Aditya",
   "pos": "ST",
   "number": "77",
@@ -8779,6 +9104,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-326",
+  "rumor": "Dipantau Kampret United",
   "name": "Panji",
   "pos": "CB",
   "number": "25",
@@ -8806,6 +9132,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-327",
+  "rumor": "Belum ada tawaran",
   "name": "Yasir",
   "pos": "ST",
   "number": "17",
@@ -8833,6 +9160,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-328",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Madali",
   "pos": "CM",
   "number": "12",
@@ -8860,6 +9188,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-329",
+  "rumor": "Belum ada tawaran",
   "name": "Adul",
   "pos": "ST",
   "number": "4",
@@ -8887,6 +9216,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-330",
+  "rumor": "Belum ada tawaran",
   "name": "Hajjam",
   "pos": "CB",
   "number": "–",
@@ -8914,6 +9244,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-331",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Hafizh",
   "pos": "CB",
   "number": "4",
@@ -8941,6 +9272,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-332",
+  "rumor": "Belum ada tawaran",
   "name": "Rafan",
   "pos": "LW",
   "number": "27",
@@ -8968,6 +9300,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-333",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Air",
   "pos": "ST",
   "number": "7",
@@ -8995,6 +9328,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-334",
+  "rumor": "Belum ada tawaran",
   "name": "Sabil Jr",
   "pos": "CAM",
   "number": "28",
@@ -9022,6 +9356,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-335",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Fardhan",
   "pos": "CM",
   "number": "–",
@@ -9049,6 +9384,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-336",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Farzan",
   "pos": "CM",
   "number": "–",
@@ -9076,6 +9412,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-337",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Makalele",
   "pos": "RW",
   "number": "11",
@@ -9103,6 +9440,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-338",
+  "rumor": "Belum ada tawaran",
   "name": "Alden",
   "pos": "GK",
   "number": "99",
@@ -9130,6 +9468,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-339",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Arsyad",
   "pos": "ST",
   "number": "20",
@@ -9157,6 +9496,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-340",
+  "rumor": "Belum ada tawaran",
   "name": "Regil",
   "pos": "LB",
   "number": "4",
@@ -9184,6 +9524,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-341",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Kenzi",
   "pos": "RW",
   "number": "9",
@@ -9211,6 +9552,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-342",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Rifky",
   "pos": "LW",
   "number": "9",
@@ -9238,6 +9580,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-343",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Jagad",
   "pos": "ST",
   "number": "72",
@@ -9265,6 +9608,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-344",
+  "rumor": "Belum ada tawaran",
   "name": "Rifai",
   "pos": "CM",
   "number": "7",
@@ -9292,6 +9636,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-345",
+  "rumor": "Belum ada tawaran",
   "name": "Azkk Jr",
   "pos": "RW",
   "number": "7",
@@ -9319,6 +9664,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-346",
+  "rumor": "Hampir deal dengan Kampret United",
   "name": "Alvian",
   "pos": "LW",
   "number": "11",
@@ -9346,6 +9692,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-347",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Zidan",
   "pos": "CB",
   "number": "19",
@@ -9373,6 +9720,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-348",
+  "rumor": "Dipantau Real Madura",
   "name": "Ghaly Jr",
   "pos": "CM",
   "number": "34",
@@ -9400,6 +9748,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-349",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Rohman",
   "pos": "LW",
   "number": "6",
@@ -9427,6 +9776,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-350",
+  "rumor": "Belum ada tawaran",
   "name": "Alfarizi",
   "pos": "ST",
   "number": "23",
@@ -9454,6 +9804,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-351",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Adrian",
   "pos": "LW",
   "number": "9",
@@ -9481,6 +9832,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-352",
+  "rumor": "Belum ada tawaran",
   "name": "Reza",
   "pos": "CB",
   "number": "13",
@@ -9508,6 +9860,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-353",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Ziaulhaq",
   "pos": "CM",
   "number": "9",
@@ -9535,6 +9888,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-354",
+  "rumor": "Belum ada tawaran",
   "name": "Putra",
   "pos": "CAM",
   "number": "8",
@@ -9562,6 +9916,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-355",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Sarfaraz",
   "pos": "CM",
   "number": "9",
@@ -9589,6 +9944,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-356",
+  "rumor": "Dipantau Kampret United",
   "name": "Avdin",
   "pos": "ST",
   "number": "8",
@@ -9616,6 +9972,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-357",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Sean",
   "pos": "CM",
   "number": "–",
@@ -9643,6 +10000,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-358",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Vandi",
   "pos": "RWB",
   "number": "–",
@@ -9670,6 +10028,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-359",
+  "rumor": "Belum ada tawaran",
   "name": "Jibril",
   "pos": "LW",
   "number": "–",
@@ -9697,6 +10056,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-360",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Ridhwan",
   "pos": "LW",
   "number": "–",
@@ -9724,6 +10084,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-361",
+  "rumor": "Belum ada tawaran",
   "name": "Neymar",
   "pos": "RW",
   "number": "–",
@@ -9751,6 +10112,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-362",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Zhafran",
   "pos": "CB",
   "number": "–",
@@ -9778,6 +10140,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-363",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Rifki",
   "pos": "CM",
   "number": "–",
@@ -9805,6 +10168,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-364",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Arasya",
   "pos": "ST",
   "number": "7",
@@ -9832,6 +10196,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-365",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Amar",
   "pos": "LW",
   "number": "99",
@@ -9859,6 +10224,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-366",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Farisy",
   "pos": "GK",
   "number": "9",
@@ -9886,6 +10252,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-367",
+  "rumor": "Dipantau Real Madura",
   "name": "Eyza",
   "pos": "GK",
   "number": "1",
@@ -9913,6 +10280,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-368",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Farhan Jr",
   "pos": "LB",
   "number": "–",
@@ -9940,6 +10308,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-369",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Fredi",
   "pos": "RB",
   "number": "22",
@@ -9967,6 +10336,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-370",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Daniel",
   "pos": "CM",
   "number": "–",
@@ -9994,6 +10364,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-371",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Redo",
   "pos": "LW",
   "number": "12",
@@ -10021,6 +10392,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-372",
+  "rumor": "Dipantau Kampret United",
   "name": "Ata",
   "pos": "LWB",
   "number": "23",
@@ -10048,6 +10420,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-373",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Syahmib",
   "pos": "ST",
   "number": "–",
@@ -10075,6 +10448,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-374",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Daffa",
   "pos": "RWB",
   "number": "9",
@@ -10102,6 +10476,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-375",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Radit",
   "pos": "GK",
   "number": "–",
@@ -10129,6 +10504,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-376",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Nelson",
   "pos": "ST",
   "number": "–",
@@ -10156,6 +10532,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-377",
+  "rumor": "Belum ada tawaran",
   "name": "Fathian",
   "pos": "LW",
   "number": "–",
@@ -10183,6 +10560,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-378",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
   "name": "Alfarabi",
   "pos": "RW",
   "number": "13",
@@ -10210,6 +10588,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-379",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Reyhan",
   "pos": "CAM",
   "number": "44",
@@ -10237,6 +10616,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-380",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Ramdan",
   "pos": "CM",
   "number": "–",
@@ -10264,6 +10644,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-381",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Samsul",
   "pos": "ST",
   "number": "21",
@@ -10291,6 +10672,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-382",
+  "rumor": "Belum ada tawaran",
   "name": "Fahad",
   "pos": "CM",
   "number": "–",
@@ -10318,6 +10700,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-383",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Sergio Lenzzy",
   "pos": "LW",
   "number": "17",
@@ -10345,6 +10728,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-384",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Rasya",
   "pos": "RW",
   "number": "17",
@@ -10372,6 +10756,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-385",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Ravi",
   "pos": "RW",
   "number": "15",
@@ -10399,6 +10784,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-386",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Matox",
   "pos": "ST",
   "number": "10",
@@ -10426,6 +10812,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-387",
+  "rumor": "Belum ada tawaran",
   "name": "Zicko",
   "pos": "GK",
   "number": "13",
@@ -10453,6 +10840,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-388",
+  "rumor": "Belum ada tawaran",
   "name": "Julid",
   "pos": "GK",
   "number": "–",
@@ -10480,6 +10868,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-389",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Yanzz",
   "pos": "CM",
   "number": "97",
@@ -10507,6 +10896,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-390",
+  "rumor": "Belum ada tawaran",
   "name": "Khaizan",
   "pos": "ST",
   "number": "9",
@@ -10534,6 +10924,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-391",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Ilyas",
   "pos": "RW",
   "number": "11",
@@ -10561,6 +10952,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-392",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Luckyy",
   "pos": "CM",
   "number": "89",
@@ -10588,6 +10980,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-393",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Tanzz Jr",
   "pos": "RWB",
   "number": "31",
@@ -10615,6 +11008,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-394",
+  "rumor": "Dipantau Real Madura",
   "name": "Adli",
   "pos": "RWB",
   "number": "7",
@@ -10642,6 +11036,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-395",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Sava",
   "pos": "RWB",
   "number": "6",
@@ -10669,6 +11064,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-396",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Ramzz",
   "pos": "LW",
   "number": "11",
@@ -10696,6 +11092,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-397",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
   "name": "Danis",
   "pos": "RW",
   "number": "17",
@@ -10723,6 +11120,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-398",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Saka",
   "pos": "CB",
   "number": "3",
@@ -10750,6 +11148,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-399",
+  "rumor": "Belum ada tawaran",
   "name": "Abizar",
   "pos": "CB",
   "number": "13",
@@ -10777,6 +11176,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-400",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Husnul",
   "pos": "GK",
   "number": "17",
@@ -10804,6 +11204,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-401",
+  "rumor": "Hampir deal dengan Kampret United",
   "name": "Bufon",
   "pos": "GK",
   "number": "1",
@@ -10831,6 +11232,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-402",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Deniss",
   "pos": "RWB",
   "number": "4",
@@ -10858,6 +11260,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-403",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Arkan",
   "pos": "RW",
   "number": "17",
@@ -10885,6 +11288,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-404",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Narendra",
   "pos": "LWB",
   "number": "12",
@@ -10912,6 +11316,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-405",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Alfin",
   "pos": "RW",
   "number": "–",
@@ -10939,6 +11344,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-406",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Rehan",
   "pos": "CB",
   "number": "–",
@@ -10966,6 +11372,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-407",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Dhoni",
   "pos": "CM",
   "number": "–",
@@ -10993,6 +11400,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-408",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Karvin",
   "pos": "CM",
   "number": "29",
@@ -11020,6 +11428,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-409",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Reno",
   "pos": "LWB",
   "number": "77",
@@ -11047,6 +11456,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-410",
+  "rumor": "Belum ada tawaran",
   "name": "Denny",
   "pos": "CM",
   "number": "11",
@@ -11074,6 +11484,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-411",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Rey",
   "pos": "CM",
   "number": "7",
@@ -11101,6 +11512,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-412",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Raska",
   "pos": "LWB",
   "number": "16",
@@ -11128,6 +11540,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-413",
+  "rumor": "Belum ada tawaran",
   "name": "Alfaris",
   "pos": "CM",
   "number": "–",
@@ -11155,6 +11568,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-414",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Nawwaf",
   "pos": "CM",
   "number": "14",
@@ -11182,6 +11596,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-415",
+  "rumor": "Hampir deal dengan Real Madura",
   "name": "Satya",
   "pos": "CM",
   "number": "8",
@@ -11209,6 +11624,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-416",
+  "rumor": "Dipantau Real Madura",
   "name": "Alfarez",
   "pos": "RW",
   "number": "16",
@@ -11236,6 +11652,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-417",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Rais",
   "pos": "GK",
   "number": "–",
@@ -11263,6 +11680,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-418",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Hafidz",
   "pos": "CB",
   "number": "7",
@@ -11290,6 +11708,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-419",
+  "rumor": "Dipantau Real Madura",
   "name": "Siradj",
   "pos": "CM",
   "number": "–",
@@ -11317,6 +11736,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-420",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Najib",
   "pos": "RW",
   "number": "7",
@@ -11344,6 +11764,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-421",
+  "rumor": "Belum ada tawaran",
   "name": "Arya",
   "pos": "RWB",
   "number": "–",
@@ -11371,6 +11792,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-422",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Atep",
   "pos": "CB",
   "number": "4",
@@ -11398,6 +11820,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-423",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Rizieq",
   "pos": "GK",
   "number": "27",
@@ -11425,6 +11848,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-424",
+  "rumor": "Belum ada tawaran",
   "name": "Arden",
   "pos": "CM",
   "number": "–",
@@ -11452,6 +11876,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-425",
+  "rumor": "Dipantau Kampret United",
   "name": "Julian",
   "pos": "ST",
   "number": "35",
@@ -11479,6 +11904,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-426",
+  "rumor": "Dipantau Real Madura",
   "name": "Rizqy",
   "pos": "CM",
   "number": "99",
@@ -11506,6 +11932,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-427",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Drajat",
   "pos": "LWB",
   "number": "12",
@@ -11533,6 +11960,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-428",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Khayya",
   "pos": "RB",
   "number": "3",
@@ -11560,6 +11988,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-429",
+  "rumor": "Belum ada tawaran",
   "name": "Fahri",
   "pos": "RW",
   "number": "11",
@@ -11587,6 +12016,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-430",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Elvano Jr",
   "pos": "GK",
   "number": "1",
@@ -11614,6 +12044,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-431",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Rafael",
   "pos": "GK",
   "number": "5",
@@ -11641,6 +12072,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-432",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Eza",
   "pos": "CM",
   "number": "15",
@@ -11668,6 +12100,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-433",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Tazz",
   "pos": "RW",
   "number": "48",
@@ -11695,6 +12128,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-434",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Kenzie",
   "pos": "CB",
   "number": "–",
@@ -11722,6 +12156,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-435",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Andra",
   "pos": "CB",
   "number": "–",
@@ -11749,6 +12184,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-436",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Alden",
   "pos": "CM",
   "number": "–",
@@ -11776,6 +12212,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-437",
+  "rumor": "Belum ada tawaran",
   "name": "Ilmi",
   "pos": "CM",
   "number": "44",
@@ -11803,6 +12240,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-438",
+  "rumor": "Belum ada tawaran",
   "name": "Zami",
   "pos": "LW",
   "number": "11",
@@ -11830,6 +12268,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-439",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Bima",
   "pos": "GK",
   "number": "1",
@@ -11857,6 +12296,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-440",
+  "rumor": "Belum ada tawaran",
   "name": "Yudha",
   "pos": "CM",
   "number": "–",
@@ -11884,6 +12324,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-441",
+  "rumor": "Dipantau Kampret United",
   "name": "Alby",
   "pos": "LW",
   "number": "7",
@@ -11911,6 +12352,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-442",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Yogusta",
   "pos": "CM",
   "number": "98",
@@ -11938,6 +12380,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-443",
+  "rumor": "Belum ada tawaran",
   "name": "Ibram",
   "pos": "ST",
   "number": "–",
@@ -11965,6 +12408,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-444",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Adrian",
   "pos": "CM",
   "number": "–",
@@ -11992,6 +12436,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-445",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
   "name": "Hamizan",
   "pos": "CM",
   "number": "18",
@@ -12019,6 +12464,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-446",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Adli",
   "pos": "CB",
   "number": "12",
@@ -12046,6 +12492,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-447",
+  "rumor": "Belum ada tawaran",
   "name": "Rafif",
   "pos": "CM",
   "number": "–",
@@ -12073,6 +12520,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-448",
+  "rumor": "Belum ada tawaran",
   "name": "Arz",
   "pos": "ST",
   "number": "18",
@@ -12100,6 +12548,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-449",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Alvaro",
   "pos": "CM",
   "number": "10",
@@ -12127,6 +12576,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-450",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Zuok",
   "pos": "CAM",
   "number": "–",
@@ -12154,6 +12604,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-451",
+  "rumor": "Belum ada tawaran",
   "name": "Idann Jr",
   "pos": "ST",
   "number": "77",
@@ -12181,6 +12632,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-452",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Arjuna",
   "pos": "ST",
   "number": "17",
@@ -12208,6 +12660,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-453",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Nizar",
   "pos": "GK",
   "number": "20",
@@ -12235,6 +12688,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-454",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Arfan",
   "pos": "CM",
   "number": "11",
@@ -12262,6 +12716,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-455",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Fatih",
   "pos": "CM",
   "number": "11",
@@ -12289,6 +12744,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-456",
+  "rumor": "Belum ada tawaran",
   "name": "Arvan",
   "pos": "ST",
   "number": "–",
@@ -12316,6 +12772,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-457",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Arkha",
   "pos": "GK",
   "number": "1",
@@ -12343,6 +12800,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-458",
+  "rumor": "Belum ada tawaran",
   "name": "M Rafa Mp",
   "pos": "LW",
   "number": "10",
@@ -12370,6 +12828,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-459",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Desnan",
   "pos": "CB",
   "number": "–",
@@ -12397,6 +12856,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-460",
+  "rumor": "Belum ada tawaran",
   "name": "Vaize",
   "pos": "CM",
   "number": "–",
@@ -12424,6 +12884,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-461",
+  "rumor": "Belum ada tawaran",
   "name": "Sultan",
   "pos": "CB",
   "number": "90",
@@ -12451,6 +12912,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-462",
+  "rumor": "Belum ada tawaran",
   "name": "Ramos",
   "pos": "CB",
   "number": "4",
@@ -12478,6 +12940,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-463",
+  "rumor": "Belum ada tawaran",
   "name": "Zeal",
   "pos": "CM",
   "number": "–",
@@ -12505,6 +12968,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-464",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
   "name": "Lusky",
   "pos": "CDM",
   "number": "99",
@@ -12532,6 +12996,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-465",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Enong",
   "pos": "CB",
   "number": "11",
@@ -12559,6 +13024,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-466",
+  "rumor": "Belum ada tawaran",
   "name": "Ridho",
   "pos": "CM",
   "number": "11",
@@ -12586,6 +13052,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-467",
+  "rumor": "Belum ada tawaran",
   "name": "Syafi",
   "pos": "LW",
   "number": "10",
@@ -12613,6 +13080,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-468",
+  "rumor": "Dipantau Real Madura",
   "name": "Raffa",
   "pos": "CM",
   "number": "–",
@@ -12640,6 +13108,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-469",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Adzki",
   "pos": "LWB",
   "number": "99",
@@ -12667,6 +13136,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-470",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Fikri",
   "pos": "CB",
   "number": "–",
@@ -12694,6 +13164,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-471",
+  "rumor": "Belum ada tawaran",
   "name": "Priya",
   "pos": "CB",
   "number": "30",
@@ -12721,6 +13192,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-472",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Zuna",
   "pos": "RB",
   "number": "3",
@@ -12748,6 +13220,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-473",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Yafi",
   "pos": "CB",
   "number": "–",
@@ -12775,6 +13248,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-474",
+  "rumor": "Belum ada tawaran",
   "name": "Abis",
   "pos": "RB",
   "number": "89",
@@ -12802,6 +13276,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-475",
+  "rumor": "Belum ada tawaran",
   "name": "Alvin",
   "pos": "RB",
   "number": "17",
@@ -12829,6 +13304,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-476",
+  "rumor": "Belum ada tawaran",
   "name": "Arziki",
   "pos": "RWB",
   "number": "22",
@@ -12856,6 +13332,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-477",
+  "rumor": "Belum ada tawaran",
   "name": "Kelvan",
   "pos": "CB",
   "number": "74",
@@ -12883,6 +13360,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-478",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Alvaro",
   "pos": "ST",
   "number": "–",
@@ -12910,6 +13388,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-479",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Dafa",
   "pos": "CB",
   "number": "17",
@@ -12937,6 +13416,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-480",
+  "rumor": "Belum ada tawaran",
   "name": "Romerz",
   "pos": "LWB",
   "number": "22",
@@ -12964,6 +13444,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-481",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Sigit",
   "pos": "ST",
   "number": "7",
@@ -12991,6 +13472,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-482",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Samuel",
   "pos": "RWB",
   "number": "17",
@@ -13018,6 +13500,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-483",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Abizar",
   "pos": "LW",
   "number": "15",
@@ -13045,6 +13528,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-484",
+  "rumor": "Belum ada tawaran",
   "name": "Faqih",
   "pos": "GK",
   "number": "5",
@@ -13072,6 +13556,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-485",
+  "rumor": "Dipantau Kampret United",
   "name": "FadHiL",
   "pos": "LW",
   "number": "17",
@@ -13099,6 +13584,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-486",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Bani",
   "pos": "LWB",
   "number": "–",
@@ -13126,6 +13612,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-487",
+  "rumor": "Dipantau Kampret United",
   "name": "Safaraz",
   "pos": "RWB",
   "number": "33",
@@ -13153,6 +13640,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-488",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Gunzz",
   "pos": "CAM",
   "number": "33",
@@ -13180,6 +13668,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-489",
+  "rumor": "Hampir deal dengan Kampret United",
   "name": "Jeri",
   "pos": "RW",
   "number": "9",
@@ -13207,6 +13696,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-490",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Rafiqi",
   "pos": "CAM",
   "number": "8",
@@ -13234,6 +13724,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-491",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Vikry M",
   "pos": "RB",
   "number": "57",
@@ -13261,6 +13752,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-492",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Kenzi",
   "pos": "CB",
   "number": "16",
@@ -13288,6 +13780,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-493",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Resky",
   "pos": "GK",
   "number": "14",
@@ -13315,6 +13808,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-494",
+  "rumor": "Dipantau Kampret United",
   "name": "Zain",
   "pos": "ST",
   "number": "–",
@@ -13342,6 +13836,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-495",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Jemal",
   "pos": "ST",
   "number": "11",
@@ -13369,6 +13864,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-496",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Zuan Jr",
   "pos": "CM",
   "number": "12",
@@ -13396,6 +13892,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-497",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Sultan",
   "pos": "RW",
   "number": "17",
@@ -13423,6 +13920,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-498",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Angga",
   "pos": "CB",
   "number": "5",
@@ -13450,6 +13948,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-499",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Muji",
   "pos": "GK",
   "number": "2",
@@ -13477,6 +13976,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-500",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Kelvin",
   "pos": "CB",
   "number": "4",
@@ -13504,6 +14004,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-501",
+  "rumor": "Belum ada tawaran",
   "name": "Fahril",
   "pos": "ST",
   "number": "77",
@@ -13531,6 +14032,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-502",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Enan",
   "pos": "CM",
   "number": "–",
@@ -13558,6 +14060,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-503",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Fahmi",
   "pos": "RWB",
   "number": "17",
@@ -13585,6 +14088,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-504",
+  "rumor": "Dipantau Real Madura",
   "name": "Ibam",
   "pos": "CB",
   "number": "32",
@@ -13612,6 +14116,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-505",
+  "rumor": "Belum ada tawaran",
   "name": "kanZz",
   "pos": "CB",
   "number": "15",
@@ -13639,6 +14144,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-506",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Zaheer",
   "pos": "CM",
   "number": "–",
@@ -13666,6 +14172,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-507",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Ahsan",
   "pos": "LWB",
   "number": "98",
@@ -13693,6 +14200,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-508",
+  "rumor": "Belum ada tawaran",
   "name": "Alevan Albiyansah",
   "pos": "CM",
   "number": "–",
@@ -13720,6 +14228,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-509",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Coki Jr",
   "pos": "RW",
   "number": "–",
@@ -13747,6 +14256,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-510",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Widay",
   "pos": "GK",
   "number": "1",
@@ -13774,6 +14284,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-511",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Faiz",
   "pos": "CM",
   "number": "–",
@@ -13801,6 +14312,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-512",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Mdevino",
   "pos": "LW",
   "number": "77",
@@ -13828,6 +14340,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-513",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Gaza",
   "pos": "CM",
   "number": "–",
@@ -13855,6 +14368,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-514",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Qiflan",
   "pos": "RWB",
   "number": "19",
@@ -13882,6 +14396,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-515",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
   "name": "Hafiz",
   "pos": "GK",
   "number": "1",
@@ -13909,6 +14424,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-516",
+  "rumor": "Dipantau Kampret United",
   "name": "Variq",
   "pos": "RW",
   "number": "2",
@@ -13936,6 +14452,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-517",
+  "rumor": "Belum ada tawaran",
   "name": "Adnan",
   "pos": "ST",
   "number": "–",
@@ -13963,6 +14480,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-518",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Galang",
   "pos": "RWB",
   "number": "18",
@@ -13990,6 +14508,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-519",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Rafa",
   "pos": "LWB",
   "number": "–",
@@ -14017,6 +14536,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-520",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Hanzz",
   "pos": "LWB",
   "number": "27",
@@ -14044,6 +14564,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-521",
+  "rumor": "Belum ada tawaran",
   "name": "Zulmi",
   "pos": "GK",
   "number": "1",
@@ -14071,6 +14592,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-522",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Adam",
   "pos": "RWB",
   "number": "11",
@@ -14098,6 +14620,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-523",
+  "rumor": "Dipantau Kampret United",
   "name": "Beang",
   "pos": "GK",
   "number": "–",
@@ -14125,6 +14648,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-524",
+  "rumor": "Belum ada tawaran",
   "name": "Ramli Jr",
   "pos": "CM",
   "number": "17",
@@ -14152,6 +14676,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-525",
+  "rumor": "Belum ada tawaran",
   "name": "Yonam",
   "pos": "RWB",
   "number": "–",
@@ -14179,6 +14704,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-526",
+  "rumor": "Belum ada tawaran",
   "name": "Dico",
   "pos": "RW",
   "number": "17",
@@ -14206,6 +14732,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-527",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Dafa Am",
   "pos": "GK",
   "number": "2",
@@ -14233,6 +14760,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-528",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Hanz",
   "pos": "CM",
   "number": "–",
@@ -14260,6 +14788,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-529",
+  "rumor": "Belum ada tawaran",
   "name": "Mulyadi",
   "pos": "CM",
   "number": "–",
@@ -14287,6 +14816,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-530",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Zamz",
   "pos": "GK",
   "number": "7",
@@ -14314,6 +14844,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-531",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Caya",
   "pos": "GK",
   "number": "–",
@@ -14341,6 +14872,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-532",
+  "rumor": "Belum ada tawaran",
   "name": "Arsya",
   "pos": "CM",
   "number": "–",
@@ -14368,6 +14900,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-533",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Ario",
   "pos": "ST",
   "number": "17",
@@ -14395,6 +14928,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-534",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Aidil",
   "pos": "RWB",
   "number": "10",
@@ -14422,6 +14956,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-535",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Zee",
   "pos": "GK",
   "number": "1",
@@ -14449,6 +14984,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-536",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Zain",
   "pos": "LW",
   "number": "77",
@@ -14476,6 +15012,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-537",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Alfat",
   "pos": "ST",
   "number": "–",
@@ -14503,6 +15040,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-538",
+  "rumor": "Belum ada tawaran",
   "name": "Razza Jr",
   "pos": "CM",
   "number": "12",
@@ -14530,6 +15068,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-539",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Veroz",
   "pos": "CM",
   "number": "–",
@@ -14557,6 +15096,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-540",
+  "rumor": "Dipantau Kampret United",
   "name": "Rahmat",
   "pos": "CM",
   "number": "–",
@@ -14584,6 +15124,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-541",
+  "rumor": "Katanya dilirik Banteng Cisalak",
   "name": "Faiz",
   "pos": "ST",
   "number": "–",
@@ -14611,6 +15152,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-542",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Sarip",
   "pos": "GK",
   "number": "–",
@@ -14638,6 +15180,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-543",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Alpaz",
   "pos": "CM",
   "number": "7",
@@ -14665,6 +15208,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-544",
+  "rumor": "Belum ada tawaran",
   "name": "RAJKa",
   "pos": "RWB",
   "number": "6",
@@ -14692,6 +15236,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-545",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Baim",
   "pos": "CM",
   "number": "–",
@@ -14719,6 +15264,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-546",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Galih",
   "pos": "CB",
   "number": "16",
@@ -14746,6 +15292,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-547",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Syafiq",
   "pos": "RW",
   "number": "13",
@@ -14773,6 +15320,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-548",
+  "rumor": "Belum ada tawaran",
   "name": "Kenzi",
   "pos": "RWB",
   "number": "10",
@@ -14800,6 +15348,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-549",
+  "rumor": "Belum ada tawaran",
   "name": "Gilby",
   "pos": "ST",
   "number": "30",
@@ -14827,6 +15376,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-550",
+  "rumor": "Belum ada tawaran",
   "name": "Izzul",
   "pos": "LWB",
   "number": "5",
@@ -14854,6 +15404,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-551",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Syahdan",
   "pos": "CB",
   "number": "–",
@@ -14881,6 +15432,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-552",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Bara",
   "pos": "ST",
   "number": "–",
@@ -14908,6 +15460,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-553",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Iynn",
   "pos": "CB",
   "number": "–",
@@ -14935,6 +15488,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-554",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Janz Hafert",
   "pos": "RWB",
   "number": "15",
@@ -14962,6 +15516,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-555",
+  "rumor": "Belum ada tawaran",
   "name": "Galang",
   "pos": "ST",
   "number": "55",
@@ -14989,6 +15544,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-556",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Vando",
   "pos": "ST",
   "number": "7",
@@ -15016,6 +15572,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-557",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Davin",
   "pos": "LW",
   "number": "78",
@@ -15043,6 +15600,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-558",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
   "name": "Apis",
   "pos": "LW",
   "number": "10",
@@ -15070,6 +15628,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-559",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Radit",
   "pos": "ST",
   "number": "–",
@@ -15097,6 +15656,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-560",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Ilham",
   "pos": "GK",
   "number": "12",
@@ -15124,6 +15684,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-561",
+  "rumor": "Belum ada tawaran",
   "name": "Raziq",
   "pos": "RWB",
   "number": "11",
@@ -15151,6 +15712,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-562",
+  "rumor": "Belum ada tawaran",
   "name": "Helzz",
   "pos": "ST",
   "number": "9",
@@ -15178,6 +15740,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-563",
+  "rumor": "Dipantau Elang Gang Sempit",
   "name": "Fatar",
   "pos": "RWB",
   "number": "24",
@@ -15205,6 +15768,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-564",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
   "name": "Alvin",
   "pos": "LWB",
   "number": "99",
@@ -15232,6 +15796,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-565",
+  "rumor": "Dipantau Garuda Eleven FC",
   "name": "Eja",
   "pos": "CB",
   "number": "–",
@@ -15259,6 +15824,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-566",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
   "name": "Zalfa",
   "pos": "CM",
   "number": "16",
@@ -15286,6 +15852,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-567",
+  "rumor": "Belum ada tawaran",
   "name": "Padli",
   "pos": "GK",
   "number": "1",
@@ -15313,6 +15880,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-568",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Vito",
   "pos": "CB",
   "number": "99",
@@ -15340,6 +15908,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-569",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Aliando Pacho",
   "pos": "CDM",
   "number": "–",
@@ -15367,6 +15936,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-570",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Baiz",
   "pos": "RW",
   "number": "29",
@@ -15394,6 +15964,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-571",
+  "rumor": "Belum ada tawaran",
   "name": "Zeyhan",
   "pos": "CM",
   "number": "11",
@@ -15421,6 +15992,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-572",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Keenann Kinan",
   "pos": "LW",
   "number": "–",
@@ -15448,6 +16020,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-573",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
   "name": "Tengguh",
   "pos": "GK",
   "number": "–",
@@ -15475,6 +16048,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-574",
+  "rumor": "Belum ada tawaran",
   "name": "Qoirul",
   "pos": "GK",
   "number": "12",
@@ -15502,6 +16076,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-575",
+  "rumor": "Hampir deal dengan Macan Kandang",
   "name": "Dimas",
   "pos": "GK",
   "number": "–",
@@ -15529,6 +16104,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-576",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Fadhil",
   "pos": "ST",
   "number": "40",
@@ -15556,6 +16132,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-577",
+  "rumor": "Belum ada tawaran",
   "name": "Bie",
   "pos": "RW",
   "number": "–",
@@ -15583,6 +16160,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-578",
+  "rumor": "Dipantau Kampret United",
   "name": "Doue",
   "pos": "RW",
   "number": "10",
@@ -15610,6 +16188,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-579",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Richy",
   "pos": "ST",
   "number": "–",
@@ -15637,6 +16216,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-580",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Raffli",
   "pos": "CB",
   "number": "24",
@@ -15664,6 +16244,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-581",
+  "rumor": "Katanya dilirik Dinamo Cimol",
   "name": "Alfayat",
   "pos": "LW",
   "number": "–",
@@ -15691,6 +16272,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-582",
+  "rumor": "Belum ada tawaran",
   "name": "Jagad Nordiansyah",
   "pos": "ST",
   "number": "72",
@@ -15718,6 +16300,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-583",
+  "rumor": "Belum ada tawaran",
   "name": "Sandi",
   "pos": "ST",
   "number": "5",
@@ -15745,6 +16328,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-584",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
   "name": "Said",
   "pos": "CM",
   "number": "–",
@@ -15772,6 +16356,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-585",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Alif Fahmi",
   "pos": "CM",
   "number": "–",
@@ -15799,6 +16384,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-586",
+  "rumor": "Belum ada tawaran",
   "name": "Affan",
   "pos": "ST",
   "number": "7",
@@ -15826,6 +16412,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-587",
+  "rumor": "Katanya dilirik Macan Kandang",
   "name": "Wizzam",
   "pos": "RW",
   "number": "13",
@@ -15853,6 +16440,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-588",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Jr Ari",
   "pos": "CB",
   "number": "19",
@@ -15880,6 +16468,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-589",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
   "name": "Alfin",
   "pos": "CB",
   "number": "–",
@@ -15907,6 +16496,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-590",
+  "rumor": "Belum ada tawaran",
   "name": "Chispear",
   "pos": "LW",
   "number": "22",
@@ -15934,6 +16524,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-591",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Dhevan",
   "pos": "CB",
   "number": "13",
@@ -15961,6 +16552,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-592",
+  "rumor": "Dipantau Real Madura",
   "name": "Affin",
   "pos": "GK",
   "number": "1",
@@ -15988,6 +16580,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-593",
+  "rumor": "Dipantau Macan Kandang",
   "name": "Ano",
   "pos": "LB",
   "number": "17",
@@ -16015,6 +16608,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-594",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Azkanio",
   "pos": "RW",
   "number": "14",
@@ -16042,6 +16636,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-595",
+  "rumor": "Dipantau Persatuan Ojol",
   "name": "Febri",
   "pos": "RW",
   "number": "–",
@@ -16069,6 +16664,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-596",
+  "rumor": "Katanya dilirik Real Madura",
   "name": "Narendra",
   "pos": "RWB",
   "number": "5",
@@ -16096,6 +16692,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-597",
+  "rumor": "Dipantau Dinamo Cimol",
   "name": "Zergio Jr",
   "pos": "CB",
   "number": "25",
@@ -16123,6 +16720,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-598",
+  "rumor": "Katanya dilirik Persatuan Ojol",
   "name": "Saidi Junior",
   "pos": "LWB",
   "number": "4",
@@ -16150,6 +16748,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-599",
+  "rumor": "Dipantau Banteng Cisalak",
   "name": "Arbani",
   "pos": "RW",
   "number": "–",
@@ -16177,6 +16776,7 @@ const FREE_AGENTS = [
  },
  {
   "id": "fa-600",
+  "rumor": "Katanya dilirik Kampret United",
   "name": "Zaky Erlangga",
   "pos": "RB",
   "number": "20",

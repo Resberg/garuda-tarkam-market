@@ -44,8 +44,8 @@ function renderHeaderStats() {
       <div class="kpi-value">${ALL_PLAYERS.length} Pemain</div>
     </div>
     <div class="kpi-chip">
-      <div class="kpi-label">Antrian</div>
-      <div class="kpi-value">${FREE_AGENTS.length} Pendaftar</div>
+      <div class="kpi-label">Free Agent</div>
+      <div class="kpi-value">${FREE_AGENTS.length} Pemain</div>
     </div>
     <div class="kpi-chip">
       <div class="kpi-label">Valuasi Liga</div>
@@ -90,14 +90,14 @@ function bindNavigation() {
 }
 
 function switchView(viewName) {
-  if (viewName === 'antrian') {
+  if (viewName === 'free-agent') {
     // the queue is the market table filtered to players without a club
     state.marketClub = FREE_AGENT_CLUB.id;
     document.getElementById('marketClubFilter').value = FREE_AGENT_CLUB.id;
     renderMarketTable();
-    document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === 'antrian'));
+    document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === 'free-agent'));
     document.querySelectorAll('.view-section').forEach((sec) => sec.classList.toggle('active', sec.id === 'view-market'));
-    state.activeView = 'antrian';
+    state.activeView = 'free-agent';
     return;
   }
   if (viewName === 'market' && state.marketClub === FREE_AGENT_CLUB.id) {
@@ -396,11 +396,11 @@ function renderMarketTable() {
       list.sort((a, b) => b.value - a.value);
   }
 
-  document.getElementById('marketResultCount').textContent = `Menampilkan ${list.length} dari ${MARKET_PLAYERS.length} pemain (${FREE_AGENTS.length} di antrian)`;
+  document.getElementById('marketResultCount').textContent = `Menampilkan ${list.length} dari ${MARKET_PLAYERS.length} pemain (${FREE_AGENTS.length} free agent)`;
 
   const tbody = document.getElementById('marketTableBody');
   if (list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#94a3b8;">Tidak ada pemain yang cocok dengan pencarian tersebut.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:#94a3b8;">Tidak ada pemain yang cocok dengan pencarian tersebut.</td></tr>`;
     return;
   }
 
@@ -414,7 +414,7 @@ function renderMarketTable() {
             <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span>${p.name}</span>
               ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}
-              ${p.role === 'free' ? '<span class="mini-tag new">Antri</span>' : ''}
+              ${p.role === 'free' ? '<span class="mini-tag new">FA</span>' : ''}
               ${p.newSigning ? '<span class="mini-tag new">New</span>' : ''}
             </div>
             ${p.claimedOvr ? `<span style="font-size:0.72rem;color:#c084fc;font-weight:700;">Klaim OVR ${p.claimedOvr}</span>` : ''}
@@ -427,6 +427,7 @@ function renderMarketTable() {
       <td><span class="pos-badge pos-${p.posGroup}">${p.pos}</span></td>
       <td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${p.number}</td>
       <td style="color:#cbd5e1;max-width:260px;">${p.ciri}</td>
+      <td style="max-width:200px;font-weight:700;color:${p.rumor ? (p.rumor.startsWith('Hampir') ? '#4ade80' : p.rumor.startsWith('Belum') ? '#94a3b8' : '#fbbf24') : '#64748b'};">${p.rumor || '—'}</td>
       <td><span class="ovr-badge">${p.ovr}</span></td>
       <td class="text-right">
         <div class="price-tag">${formatRupiah(p.value)}</div>
