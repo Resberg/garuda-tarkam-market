@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TARKAMMARKT · Liga Tarkam Nusantara (@garudafc.id)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
+  <header class="stadium-header">
+    <div class="spotlight spotlight-left"></div>
+    <div class="spotlight spotlight-right"></div>
+    <div class="moon-glow"></div>
+
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge">
+          <span class="badge-dot"></span>
+          <span>LIGA TARKAM NUSANTARA · @GARUDAFC.ID</span>
+        </div>
+        <h1 class="brand-title">
+          TARKAM<span class="gold-text">MARKT</span>
+        </h1>
+        <p class="brand-subtitle">
+          Bursa Harga Pemain, Daftar Klub &amp; Karakter Skuad Resmi dari Komentar TikTok — 8 Klub, 1 Piala, Nol Ampun ⚽🔥
+        </p>
+      </div>
+
+      <!-- Summary KPI Chips -->
+      <div class="header-stats" id="headerStats"></div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav container" aria-label="Navigasi Utama">
+      <button class="nav-tab active" data-view="clubs">
+        <span>🏟️</span> Daftar Klub &amp; Formasi
+      </button>
+      <button class="nav-tab" data-view="market">
+        <span>💰</span> Bursa Harga Pemain
+      </button>
+      <button class="nav-tab" data-view="ranking">
+        <span>🏆</span> Nilai Skuad Klub
+      </button>
+      <button class="nav-tab" data-view="frame">
+        <span>🎬</span> Frame Semua Pemain
+      </button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- VIEW 1: CLUBS & INTERACTIVE PITCH -->
+    <section id="view-clubs" class="view-section active">
+      <!-- Club Selector Strip -->
+      <div class="club-selector" id="clubSelector" role="tablist" aria-label="Pilih Klub"></div>
+
+      <!-- Active Club Hero Card -->
+      <div class="club-hero" id="clubHero"></div>
+
+      <!-- Pitch + Bench & Tactical Info Grid -->
+      <div class="club-stage-grid">
+        <!-- Left: 2D Tarkam Pitch -->
+        <div class="pitch-card">
+          <div class="pitch-topbar">
+            <div class="stadium-sign" id="pitchStadiumSign">STADION SAYAP GARUDA EMAS</div>
+            <div class="formation-pill" id="pitchFormationPill">4-3-1-2</div>
+          </div>
+          <div class="tarkam-pitch" id="tarkamPitch">
+            <!-- Grass Stripes & Pitch Markings SVG -->
+            <svg class="pitch-lines-svg" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="4" y="4" width="92" height="122" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <line x1="4" y1="65" x2="96" y2="65" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <circle cx="50" cy="65" r="12" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <circle cx="50" cy="65" r="0.9" fill="rgba(255,255,255,0.8)" />
+              <!-- Top Penalty Area -->
+              <rect x="24" y="4" width="52" height="19" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <rect x="36" y="4" width="28" height="7" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <!-- Bottom Penalty Area -->
+              <rect x="24" y="107" width="52" height="19" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <rect x="36" y="119" width="28" height="7" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.65" />
+              <!-- Tarkam Mud Patches (Signature detail from @garudafc.id video!) -->
+              <ellipse cx="18" cy="86" rx="6" ry="3.5" fill="#5A4636" opacity="0.52" />
+              <ellipse cx="80" cy="39" rx="5.5" ry="3" fill="#5A4636" opacity="0.45" />
+              <ellipse cx="50" cy="116" rx="9" ry="3.2" fill="#5A4636" opacity="0.58" />
+            </svg>
+            <!-- Players rendered dynamically here -->
+            <div class="pitch-players" id="pitchPlayers"></div>
+          </div>
+
+          <!-- Bench Strip -->
+          <div class="bench-section" id="benchSection"></div>
+        </div>
+
+        <!-- Right: Club Roster & Price Table -->
+        <div class="roster-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-heading">Daftar Skuad &amp; Harga</h2>
+              <p class="section-sub">Klik pemain untuk lihat kartu statistik &amp; komentar aslinya</p>
+            </div>
+            <span class="count-pill" id="rosterCountPill">14 Pemain</span>
+          </div>
+          <div class="roster-list" id="clubRosterList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TRANSFERMARKT PLAYER MARKET -->
+    <section id="view-market" class="view-section">
+      <!-- Top 3 Most Valuable Players Podium -->
+      <div class="podium-section">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-heading">🔥 Top 3 Pemain Termahal Liga Tarkam</h2>
+            <p class="section-sub">Valuasi berdasarkan hype komentar, OVR, dan performa malam hari</p>
+          </div>
+        </div>
+        <div class="podium-grid" id="mvpPodium"></div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="market-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="marketSearch" placeholder="Cari nama pemain, klub, atau ciri (mis. OVR 100, roket, Acil)..." />
+        </div>
+
+        <select id="marketClubFilter" aria-label="Filter Klub">
+          <option value="all">Semua Klub (8)</option>
+        </select>
+
+        <select id="marketRoleFilter" aria-label="Filter Status">
+          <option value="all">Starter &amp; Cadangan</option>
+          <option value="starter">Starting XI Saja</option>
+          <option value="sub">Cadangan Saja</option>
+          <option value="new">🆕 Rekrutan Baru</option>
+        </select>
+
+        <select id="marketSort" aria-label="Urutkan">
+          <option value="value-desc">Harga: Termahal</option>
+          <option value="value-asc">Harga: Termurah</option>
+          <option value="ovr-desc">OVR: Tertinggi</option>
+          <option value="name-asc">Nama: A - Z</option>
+        </select>
+      </div>
+
+      <!-- Position Pills -->
+      <div class="pos-filter-row" id="posFilterRow">
+        <button class="pos-pill active" data-pos="ALL">Semua Posisi</button>
+        <button class="pos-pill" data-pos="GK">🧤 GK</button>
+        <button class="pos-pill" data-pos="DEF">🛡️ Bek (DEF)</button>
+        <button class="pos-pill" data-pos="MID">⚡ Gelandang (MID)</button>
+        <button class="pos-pill" data-pos="FWD">🔥 Penyerang (FWD)</button>
+        <span class="market-result-count" id="marketResultCount"></span>
+      </div>
+
+      <!-- Market Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pemain</th>
+                <th>Klub</th>
+                <th>Pos</th>
+                <th>No</th>
+                <th>Ciri (dari Komentar)</th>
+                <th>OVR</th>
+                <th class="text-right">Harga Pasar</th>
+              </tr>
+            </thead>
+            <tbody id="marketTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CLUB VALUE RANKING -->
+    <section id="view-ranking" class="view-section">
+      <div class="card-header-row" style="margin-bottom: 18px;">
+        <div>
+          <h2 class="section-heading">🏆 Klasemen Valuasi Klub · Liga Tarkam Nusantara</h2>
+          <p class="section-sub">Perbandingan total harga skuad, formasi, dan bintang utama setiap klub</p>
+        </div>
+      </div>
+      <div class="ranking-grid" id="clubRankingGrid"></div>
+    </section>
+
+    <!-- VIEW 4: ALL PLAYERS IN FRAME STAGE -->
+    <section id="view-frame" class="view-section">
+      <div class="frame-toolbar">
+        <div>
+          <h2 class="section-heading">🎬 Frame Semua Pemain (Video Scene Mode)</h2>
+          <p class="section-sub">Semua pemain (Starting XI + Cadangan) masuk ke dalam frame lapangan — cocok buat preview visual karakter video</p>
+        </div>
+        <div class="frame-controls">
+          <select id="frameClubSelect" aria-label="Pilih Klub di Frame">
+            <option value="all">Semua 8 Klub Sekaligus</option>
+          </select>
+          <label class="toggle-chip">
+            <input type="checkbox" id="frameHideNames" checked />
+            <span>Mode Tanpa Nama (Hanya Karakter di Frame)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="video-frame-stage" id="videoFrameStage">
+        <div class="frame-sky">
+          <div class="frame-beam frame-beam-1"></div>
+          <div class="frame-beam frame-beam-2"></div>
+          <div class="frame-moon"></div>
+          <div class="frame-sign" id="frameStageSign">LIGA TARKAM NUSANTARA · FULL SQUAD</div>
+        </div>
+        <div class="frame-bleachers"></div>
+        <div class="frame-turf" id="frameCrowdGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>⚽ TARKAMMARKT · Terinspirasi dari <strong>@garudafc.id</strong> (Garuda Eleven FC · Liga Tarkam Nusantara)</span>
+      <span>Klik karakter mana pun untuk detail harga &amp; komentar aslinya</span>
+    </div>
+  </footer>
+
+  <!-- PLAYER DETAIL MODAL -->
+  <div class="modal-backdrop" id="playerModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalPlayerName">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Tutup">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="characterSvg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

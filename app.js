@@ -1,0 +1,632 @@
+// TARKAMMARKT · Interactive App Logic
+
+const state = {
+  activeView: 'clubs',
+  activeClubId: 'garuda-eleven',
+  marketSearch: '',
+  marketClub: 'all',
+  marketRole: 'all',
+  marketPos: 'ALL',
+  marketSort: 'value-desc',
+  frameClub: 'all',
+  frameHideNames: true,
+};
+
+// ==================== INITIALIZATION ====================
+function init() {
+  renderHeaderStats();
+  populateFilterDropdowns();
+  bindNavigation();
+  bindMarketFilters();
+  bindFrameControls();
+  bindModalEvents();
+
+  renderClubSelector();
+  renderActiveClub();
+  renderMvpPodium();
+  renderMarketTable();
+  renderClubRanking();
+  renderFrameStage();
+}
+
+// ==================== HEADER KPIS ====================
+function renderHeaderStats() {
+  const totalLeagueVal = CLUBS.reduce((sum, c) => sum + c.totalValue, 0);
+  const topPlayer = [...ALL_PLAYERS].sort((a, b) => b.value - a.value)[0];
+
+  document.getElementById('headerStats').innerHTML = `
+    <div class="kpi-chip">
+      <div class="kpi-label">Total Klub</div>
+      <div class="kpi-value">${CLUBS.length} Klub</div>
+    </div>
+    <div class="kpi-chip">
+      <div class="kpi-label">Total Pemain</div>
+      <div class="kpi-value">${ALL_PLAYERS.length} Pemain</div>
+    </div>
+    <div class="kpi-chip">
+      <div class="kpi-label">Valuasi Liga</div>
+      <div class="kpi-value">${formatRupiah(totalLeagueVal)}</div>
+    </div>
+    <div class="kpi-chip">
+      <div class="kpi-label">Termahal</div>
+      <div class="kpi-value">${topPlayer.name.split(' ')[0]} · ${formatRupiah(topPlayer.value)}</div>
+    </div>
+  `;
+}
+
+function populateFilterDropdowns() {
+  const marketClubSelect = document.getElementById('marketClubFilter');
+  const frameClubSelect = document.getElementById('frameClubSelect');
+
+  CLUBS.forEach((club) => {
+    const opt1 = document.createElement('option');
+    opt1.value = club.id;
+    opt1.textContent = `${club.emoji} ${club.name} (${club.players.length})`;
+    marketClubSelect.appendChild(opt1);
+
+    const opt2 = document.createElement('option');
+    opt2.value = club.id;
+    opt2.textContent = `${club.emoji} ${club.name} (${club.players.length} pemain)`;
+    frameClubSelect.appendChild(opt2);
+  });
+}
+
+// ==================== NAVIGATION ====================
+function bindNavigation() {
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.view;
+      switchView(target);
+    });
+  });
+}
+
+function switchView(viewName) {
+  state.activeView = viewName;
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.view === viewName);
+  });
+  document.querySelectorAll('.view-section').forEach((sec) => {
+    sec.classList.toggle('active', sec.id === `view-${viewName}`);
+  });
+}
+
+// ==================== VIEW 1: CLUBS & PITCH ====================
+function renderClubSelector() {
+  const container = document.getElementById('clubSelector');
+  container.innerHTML = CLUBS.map((club) => `
+    <button class="club-pill-btn ${club.id === state.activeClubId ? 'active' : ''}"
+            data-club-id="${club.id}" role="tab" aria-selected="${club.id === state.activeClubId}">
+      ${renderClubCrestSVG(club, 36)}
+      <div class="club-pill-meta">
+        <div class="club-pill-name">${club.name}</div>
+        <div class="club-pill-val">${club.formation} · ${formatRupiah(club.totalValue)}</div>
+      </div>
+    </button>
+  `).join('');
+
+  container.querySelectorAll('.club-pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeClubId = btn.dataset.clubId;
+      renderClubSelector();
+      renderActiveClub();
+    });
+  });
+}
+
+function renderActiveClub() {
+  const club = CLUBS.find((c) => c.id === state.activeClubId) || CLUBS[0];
+
+  // Club Hero
+  const hero = document.getElementById('clubHero');
+  hero.style.setProperty('--club-primary', club.colors.primary);
+
+  let extraWidget = '';
+  if (club.coach) {
+    extraWidget = `
+      <div style="display:flex;align-items:center;gap:10px;">
+        ${renderCoachSVG(58)}
+        <div class="tiktok-bubble">
+          <div class="tiktok-avatar">${club.coach.name.replace("Coach ", "").charAt(0)}</div>
+          <div class="tiktok-bubble-body">
+            <div class="tiktok-bubble-author">${club.coach.name}</div>
+            <div class="tiktok-bubble-text">${club.coach.note}</div>
+          </div>
+          ${club.coach.likes ? `<div class="tiktok-bubble-heart">❤️ ${club.coach.likes}</div>` : `<div class="tiktok-bubble-heart">🧢</div>`}
+        </div>
+      </div>
+    `;
+  } else if (club.id === 'banteng-cisalak') {
+    const acil = club.players.find((p) => p.newSigning);
+    extraWidget = `
+      <div class="tiktok-bubble" style="cursor:pointer" data-open-player="${acil.id}">
+        <div class="tiktok-avatar" style="background:#dc2626">A</div>
+        <div class="tiktok-bubble-body">
+          <div class="tiktok-bubble-author">🆕 Rekrutan Baru: Acil (ST)</div>
+          <div class="tiktok-bubble-text">"mau jadi striker andalan Banteng"</div>
+        </div>
+        <div class="tiktok-bubble-heart">🔥</div>
+      </div>
+    `;
+  }
+
+  hero.innerHTML = `
+    <div class="club-hero-left">
+      ${renderClubCrestSVG(club, 66)}
+      <div>
+        <div class="club-hero-title-row">
+          <h2 class="club-hero-title">${club.name}</h2>
+          <span class="tagline-badge">${club.emoji} "${club.tagline}"</span>
+          <span class="formation-pill">${club.formation}</span>
+        </div>
+        <p class="club-hero-desc">${club.playstyle}</p>
+        <p class="club-hero-desc" style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">
+          🏟️ ${club.stadium} &nbsp;·&nbsp; 📋 ${club.record}
+        </p>
+      </div>
+    </div>
+    <div class="club-hero-metrics">
+      ${extraWidget}
+      <div class="hero-stat-box gold">
+        <small>Total Nilai Skuad</small>
+        <strong>${formatRupiah(club.totalValue)}</strong>
+      </div>
+      <div class="hero-stat-box">
+        <small>Rata-rata OVR</small>
+        <strong>${club.avgOvr}</strong>
+      </div>
+      <div class="hero-stat-box">
+        <small>Total Skuad</small>
+        <strong>${club.players.length} Pemain</strong>
+      </div>
+    </div>
+  `;
+
+  // Bind optional Acil bubble click
+  hero.querySelectorAll('[data-open-player]').forEach((el) => {
+    el.addEventListener('click', () => openPlayerModal(el.dataset.openPlayer));
+  });
+
+  // Pitch Topbar
+  document.getElementById('pitchStadiumSign').textContent = club.stadium;
+  document.getElementById('pitchFormationPill').textContent = `Formasi ${club.formation}`;
+
+  // Render Starting XI on Pitch
+  const coords = FORMATIONS[club.formation] || FORMATIONS['4-4-2'];
+  const pitchEl = document.getElementById('pitchPlayers');
+  pitchEl.innerHTML = club.starters.map((player, idx) => {
+    const pos = coords[idx] || { x: 50, y: 50 };
+    return `
+      <button class="pitch-token" style="left:${pos.x}%; top:${pos.y}%;" data-player-id="${player.id}" title="${player.name} (${player.pos}) - ${formatRupiah(player.value)}">
+        ${player.newSigning ? '<span class="token-new-tag">NEW</span>' : ''}
+        ${renderPlayerSVG(player, club.colors, { size: 54 })}
+        <div class="token-plate ${player.newSigning ? 'new-signing' : ''}">
+          <div class="token-name">${player.name}</div>
+          <div class="token-price">${player.pos} · ${formatRupiah(player.value)}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  pitchEl.querySelectorAll('.pitch-token').forEach((btn) => {
+    btn.addEventListener('click', () => openPlayerModal(btn.dataset.playerId));
+  });
+
+  // Render Bench (Cadangan)
+  const benchEl = document.getElementById('benchSection');
+  if (club.subs.length > 0) {
+    benchEl.innerHTML = `
+      <div class="bench-header">
+        <span class="bench-title">🪑 Bangku Cadangan (${club.subs.length} Pemain)</span>
+        <span style="font-size:0.74rem;color:#94a3b8;">Semua masuk frame skuad</span>
+      </div>
+      <div class="bench-grid">
+        ${club.subs.map((p) => `
+          <button class="bench-chip" data-player-id="${p.id}">
+            ${renderPlayerSVG(p, club.colors, { size: 38 })}
+            <div class="bench-chip-info">
+              <div class="bench-chip-name">${p.name} ${p.number !== '–' ? `#${p.number}` : ''}</div>
+              <div class="bench-chip-sub">${p.pos} · ${formatRupiah(p.value)}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    benchEl.querySelectorAll('.bench-chip').forEach((btn) => {
+      btn.addEventListener('click', () => openPlayerModal(btn.dataset.playerId));
+    });
+  } else {
+    benchEl.innerHTML = `
+      <div class="bench-header" style="margin-bottom:0;">
+        <span class="bench-title">📢 Open Trial Komentar Masih Dibuka!</span>
+        <span style="font-size:0.78rem;color:#cbd5e1;">Komen posisi lu di @garudafc.id untuk masuk skuad</span>
+      </div>
+    `;
+  }
+
+  // Render Club Roster List
+  document.getElementById('rosterCountPill').textContent = `${club.players.length} Pemain`;
+  const listEl = document.getElementById('clubRosterList');
+  listEl.innerHTML = club.players.map((p) => {
+    const grp = posGroup(p.pos);
+    return `
+      <div class="roster-row" data-player-id="${p.id}">
+        <span class="pos-badge pos-${grp}">${p.pos}</span>
+        ${renderPlayerSVG(p, club.colors, { size: 38 })}
+        <div style="min-width:0;">
+          <div class="roster-player-name">
+            <span>${p.name}</span>
+            ${p.number !== '–' ? `<span style="color:#94a3b8;font-size:0.78rem;">#${p.number}</span>` : ''}
+            ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}
+            ${p.newSigning ? '<span class="mini-tag new">New Signing</span>' : ''}
+            ${p.claimedOvr ? `<span class="mini-tag claim">Klaim OVR ${p.claimedOvr}</span>` : ''}
+          </div>
+          <div class="roster-ciri" title="${p.ciri}">${p.ciri}</div>
+        </div>
+        <div class="roster-price-col">
+          <div class="price-tag">${formatRupiah(p.value)}</div>
+          <div class="ovr-small">OVR ${p.ovr}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('.roster-row').forEach((row) => {
+    row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
+  });
+}
+
+// ==================== VIEW 2: MARKET TABLE ====================
+function renderMvpPodium() {
+  const top3 = [...ALL_PLAYERS].sort((a, b) => b.value - a.value).slice(0, 3);
+  const medals = ['🥇 #1', '🥈 #2', '🥉 #3'];
+  const el = document.getElementById('mvpPodium');
+  el.innerHTML = top3.map((p, idx) => `
+    <div class="mvp-card" data-player-id="${p.id}">
+      <span class="mvp-rank">${medals[idx]}</span>
+      ${renderPlayerSVG(p, p.clubColors, { size: 74 })}
+      <div class="mvp-info">
+        <div class="mvp-club">${p.clubEmoji} ${p.clubName} · ${p.pos}</div>
+        <div class="mvp-name">${p.name}</div>
+        <div class="mvp-ciri">${p.ciri}</div>
+        <div class="mvp-price">
+          <span>${formatRupiah(p.value)}</span>
+          <span style="font-size:0.74rem;color:#22c55e;">▲ ${p.trend} Jt</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  el.querySelectorAll('.mvp-card').forEach((card) => {
+    card.addEventListener('click', () => openPlayerModal(card.dataset.playerId));
+  });
+}
+
+function bindMarketFilters() {
+  document.getElementById('marketSearch').addEventListener('input', (e) => {
+    state.marketSearch = e.target.value.trim().toLowerCase();
+    renderMarketTable();
+  });
+  document.getElementById('marketClubFilter').addEventListener('change', (e) => {
+    state.marketClub = e.target.value;
+    renderMarketTable();
+  });
+  document.getElementById('marketRoleFilter').addEventListener('change', (e) => {
+    state.marketRole = e.target.value;
+    renderMarketTable();
+  });
+  document.getElementById('marketSort').addEventListener('change', (e) => {
+    state.marketSort = e.target.value;
+    renderMarketTable();
+  });
+  document.querySelectorAll('#posFilterRow .pos-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.marketPos = pill.dataset.pos;
+      document.querySelectorAll('#posFilterRow .pos-pill').forEach((b) =>
+        b.classList.toggle('active', b === pill)
+      );
+      renderMarketTable();
+    });
+  });
+}
+
+function renderMarketTable() {
+  let list = [...ALL_PLAYERS];
+
+  if (state.marketClub !== 'all') {
+    list = list.filter((p) => p.clubId === state.marketClub);
+  }
+  if (state.marketPos !== 'ALL') {
+    list = list.filter((p) => p.posGroup === state.marketPos);
+  }
+  if (state.marketRole === 'starter') {
+    list = list.filter((p) => p.role === 'starter');
+  } else if (state.marketRole === 'sub') {
+    list = list.filter((p) => p.role === 'sub');
+  } else if (state.marketRole === 'new') {
+    list = list.filter((p) => p.newSigning);
+  }
+  if (state.marketSearch) {
+    const q = state.marketSearch;
+    list = list.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.clubName.toLowerCase().includes(q) ||
+        p.ciri.toLowerCase().includes(q) ||
+        p.pos.toLowerCase().includes(q)
+    );
+  }
+
+  switch (state.marketSort) {
+    case 'value-asc':
+      list.sort((a, b) => a.value - b.value);
+      break;
+    case 'ovr-desc':
+      list.sort((a, b) => b.ovr - a.ovr || b.value - a.value);
+      break;
+    case 'name-asc':
+      list.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    default:
+      list.sort((a, b) => b.value - a.value);
+  }
+
+  document.getElementById('marketResultCount').textContent = `Menampilkan ${list.length} dari ${ALL_PLAYERS.length} pemain`;
+
+  const tbody = document.getElementById('marketTableBody');
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#94a3b8;">Tidak ada pemain yang cocok dengan pencarian tersebut.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((p, idx) => `
+    <tr data-player-id="${p.id}">
+      <td style="font-family:'JetBrains Mono',monospace;color:#94a3b8;font-weight:700;">${idx + 1}</td>
+      <td>
+        <div class="player-cell">
+          ${renderPlayerSVG(p, p.clubColors, { size: 40 })}
+          <div>
+            <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>${p.name}</span>
+              ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}
+              ${p.newSigning ? '<span class="mini-tag new">New</span>' : ''}
+            </div>
+            ${p.claimedOvr ? `<span style="font-size:0.72rem;color:#c084fc;font-weight:700;">Klaim OVR ${p.claimedOvr}</span>` : ''}
+          </div>
+        </div>
+      </td>
+      <td>
+        <span style="font-weight:700;">${p.clubEmoji} ${p.clubName}</span>
+      </td>
+      <td><span class="pos-badge pos-${p.posGroup}">${p.pos}</span></td>
+      <td style="font-family:'JetBrains Mono',monospace;font-weight:700;">${p.number}</td>
+      <td style="color:#cbd5e1;max-width:260px;">${p.ciri}</td>
+      <td><span class="ovr-badge">${p.ovr}</span></td>
+      <td class="text-right">
+        <div class="price-tag">${formatRupiah(p.value)}</div>
+        <span class="trend-up">▲ ${p.trend} Jt</span>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('tr[data-player-id]').forEach((row) => {
+    row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
+  });
+}
+
+// ==================== VIEW 3: CLUB RANKING ====================
+function renderClubRanking() {
+  const sorted = [...CLUBS].sort((a, b) => b.totalValue - a.totalValue);
+  const maxVal = sorted[0].totalValue;
+  const grid = document.getElementById('clubRankingGrid');
+
+  grid.innerHTML = sorted.map((club, idx) => {
+    const pct = Math.round((club.totalValue / maxVal) * 100);
+    const topPlayers = [...club.players].sort((a, b) => b.value - a.value).slice(0, 4);
+    return `
+      <div class="rank-club-card" data-jump-club="${club.id}">
+        <div class="rank-top">
+          <div class="rank-num">#${idx + 1}</div>
+          ${renderClubCrestSVG(club, 50)}
+          <div style="min-width:0;flex:1;">
+            <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:1.15rem;">${club.name}</div>
+            <div style="font-size:0.78rem;color:#94a3b8;">${club.formation} · "${club.tagline}"</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="price-tag" style="font-size:1rem;">${formatRupiah(club.totalValue)}</div>
+            <div style="font-size:0.72rem;color:#94a3b8;">Avg OVR ${club.avgOvr}</div>
+          </div>
+        </div>
+        <div class="rank-bar-track">
+          <div class="rank-bar-fill" style="width:${pct}%;background:linear-gradient(90deg, ${club.colors.primary}, ${club.colors.accent});"></div>
+        </div>
+        <div class="rank-stars">
+          <div class="rank-mini-avatars">
+            ${topPlayers.map((p) => renderPlayerSVG(p, club.colors, { size: 38 })).join('')}
+          </div>
+          <div style="text-align:right;font-size:0.76rem;">
+            <div style="color:#94a3b8;">Termahal:</div>
+            <strong style="color:#ffe175;">${topPlayers[0].name} (${formatRupiah(topPlayers[0].value)})</strong>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.rank-club-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      state.activeClubId = card.dataset.jumpClub;
+      renderClubSelector();
+      renderActiveClub();
+      switchView('clubs');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+// ==================== VIEW 4: ALL PLAYERS IN FRAME ====================
+function bindFrameControls() {
+  document.getElementById('frameClubSelect').addEventListener('change', (e) => {
+    state.frameClub = e.target.value;
+    renderFrameStage();
+  });
+  document.getElementById('frameHideNames').addEventListener('change', (e) => {
+    state.frameHideNames = e.target.checked;
+    document.getElementById('frameCrowdGrid').classList.toggle('hide-names', state.frameHideNames);
+  });
+}
+
+function renderFrameStage() {
+  const players =
+    state.frameClub === 'all'
+      ? ALL_PLAYERS
+      : ALL_PLAYERS.filter((p) => p.clubId === state.frameClub);
+
+  const clubObj = CLUBS.find((c) => c.id === state.frameClub);
+  document.getElementById('frameStageSign').textContent = clubObj
+    ? `${clubObj.emoji} ${clubObj.name} · ${players.length} PEMAIN DI FRAME`
+    : `LIGA TARKAM NUSANTARA · SEMUA ${players.length} PEMAIN DI FRAME`;
+
+  const grid = document.getElementById('frameCrowdGrid');
+  grid.classList.toggle('hide-names', state.frameHideNames);
+
+  const charSize = state.frameClub === 'all' ? 56 : 74;
+  grid.innerHTML = players.map((p) => `
+    <div class="frame-char-slot" data-player-id="${p.id}" title="${p.name} (${p.clubName} · ${p.pos} · ${formatRupiah(p.value)})">
+      ${renderPlayerSVG(p, p.clubColors, { size: charSize })}
+      <span class="frame-char-label">${p.name}</span>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.frame-char-slot').forEach((slot) => {
+    slot.addEventListener('click', () => openPlayerModal(slot.dataset.playerId));
+  });
+}
+
+// ==================== PLAYER DETAIL MODAL ====================
+function bindModalEvents() {
+  const backdrop = document.getElementById('playerModal');
+  document.getElementById('modalCloseBtn').addEventListener('click', closePlayerModal);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closePlayerModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePlayerModal();
+  });
+}
+
+function openPlayerModal(playerId) {
+  const p = ALL_PLAYERS.find((x) => x.id === playerId);
+  if (!p) return;
+
+  const cimolPortions = Math.round((p.value * 1000000) / 10000).toLocaleString('id-ID');
+  const trendNum = parseInt(p.trend.replace(/\D/g, ''), 10) || 25;
+  const history = [
+    Math.max(120, Math.round(p.value - trendNum * 2.2)),
+    Math.max(150, Math.round(p.value - trendNum * 1.4)),
+    Math.max(180, Math.round(p.value - trendNum * 0.7)),
+    p.value,
+  ];
+  const maxH = Math.max(...history) * 1.08;
+  const minH = Math.min(...history) * 0.85;
+  const points = history
+    .map((val, i) => {
+      const x = 14 + i * 94;
+      const y = 52 - ((val - minH) / (maxH - minH || 1)) * 40;
+      return `${x},${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  const statDefs = [
+    { key: 'pac', label: 'PAC (Kecepatan)', color: '#38bdf8' },
+    { key: 'sho', label: 'SHO (Tembakan)', color: '#f97316' },
+    { key: 'pas', label: 'PAS (Umpan)', color: '#22c55e' },
+    { key: 'dri', label: 'DRI (Dribble)', color: '#a855f7' },
+    { key: 'def', label: 'DEF (Bertahan)', color: '#3b82f6' },
+    { key: 'phy', label: 'PHY (Fisik)', color: '#eab308' },
+  ];
+
+  const initialLetter = p.name.trim()[0].toUpperCase();
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-hero">
+      <div class="modal-avatar-box">
+        ${renderPlayerSVG(p, p.clubColors, { size: 108 })}
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pos-badge pos-${p.posGroup}">${p.pos}</span>
+          <span style="font-size:0.84rem;font-weight:700;color:#cbd5e1;">${p.clubEmoji} ${p.clubName}</span>
+          ${p.number !== '–' ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:#94a3b8;">#${p.number}</span>` : ''}
+          ${p.newSigning ? '<span class="mini-tag new">🆕 Rekrutan Baru</span>' : ''}
+        </div>
+        <h2 class="modal-name" id="modalPlayerName">${p.name}</h2>
+        <div class="modal-price-banner">
+          <span class="modal-price-main">${formatRupiah(p.value)}</span>
+          <span class="ovr-badge" style="height:34px;padding:0 10px;">OVR ${p.ovr}</span>
+          ${p.claimedOvr ? `<span class="mini-tag claim" style="padding:4px 8px;font-size:0.74rem;">Klaim Pribadi: OVR ${p.claimedOvr}</span>` : ''}
+        </div>
+        <div style="font-size:0.76rem;color:#94a3b8;margin-top:6px;">
+          📈 Tren bursa: <strong style="color:#22c55e;">${p.trend} Jt</strong> · Setara <strong>${cimolPortions}</strong> porsi cimol bojot 🍡
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-comment-box">
+      <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:800;margin-bottom:8px;">
+        💬 Ciri &amp; Catatan dari Komentar TikTok
+      </div>
+      <div class="tiktok-bubble" style="max-width:100%;width:100%;">
+        <div class="tiktok-avatar" style="background:${p.clubColors.primary};">${initialLetter}</div>
+        <div class="tiktok-bubble-body" style="flex:1;">
+          <div class="tiktok-bubble-author">@${p.name.toLowerCase().replace(/[^a-z0-9]/g, '')}</div>
+          <div class="tiktok-bubble-text">${p.ciri}</div>
+        </div>
+        <div class="tiktok-bubble-heart">❤️ ${Math.round(p.value / 7)}</div>
+      </div>
+    </div>
+
+    <div class="modal-stats-grid">
+      ${statDefs.map((s) => {
+        const val = p.stats[s.key];
+        return `
+          <div class="stat-bar-row">
+            <div class="stat-bar-head">
+              <span style="color:#cbd5e1;">${s.label}</span>
+              <span style="font-family:'JetBrains Mono',monospace;color:${s.color};">${val}</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" style="width:${val}%;background:${s.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="modal-chart-box">
+      <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:#94a3b8;font-weight:700;margin-bottom:6px;">
+        <span>📊 Riwayat Harga Pasar (Putaran 1 → Putaran 2)</span>
+        <span style="color:#ffe175;">Puncak: ${formatRupiah(p.value)}</span>
+      </div>
+      <svg viewBox="0 0 320 64" width="100%" height="64" aria-label="Grafik harga pemain">
+        <polyline fill="none" stroke="#f5c443" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${points}" />
+        ${history.map((val, i) => {
+          const x = 14 + i * 94;
+          const y = 52 - ((val - minH) / (maxH - minH || 1)) * 40;
+          return `<circle cx="${x}" cy="${y.toFixed(1)}" r="4.5" fill="#0c1022" stroke="#ffe175" stroke-width="2.5" />`;
+        }).join('')}
+      </svg>
+    </div>
+  `;
+
+  const backdrop = document.getElementById('playerModal');
+  backdrop.classList.add('open');
+  backdrop.setAttribute('aria-hidden', 'false');
+}
+
+function closePlayerModal() {
+  const backdrop = document.getElementById('playerModal');
+  backdrop.classList.remove('open');
+  backdrop.setAttribute('aria-hidden', 'true');
+}
+
+document.addEventListener('DOMContentLoaded', init);

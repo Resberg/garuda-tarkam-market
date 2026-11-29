@@ -1,0 +1,3425 @@
+// Liga Tarkam Nusantara — Complete Club & Player Market Data
+// Styled after @garudafc.id (Garuda Eleven FC)
+
+const FORMATIONS = {
+  '3-5-2': [
+    { x: 50, y: 88 }, // GK
+    { x: 24, y: 71 }, // CB
+    { x: 50, y: 73 }, // CB
+    { x: 76, y: 71 }, // CB
+    { x: 86, y: 49 }, // RWB
+    { x: 14, y: 49 }, // LWB
+    { x: 33, y: 50 }, // CM
+    { x: 50, y: 45 }, // CM
+    { x: 67, y: 50 }, // CM
+    { x: 37, y: 22 }, // ST
+    { x: 63, y: 22 }, // ST
+  ],
+  '4-3-3': [
+    { x: 50, y: 88 }, // GK
+    { x: 83, y: 70 }, // RB
+    { x: 61, y: 73 }, // CB
+    { x: 39, y: 73 }, // CB
+    { x: 17, y: 70 }, // LB
+    { x: 50, y: 46 }, // CM / CAM
+    { x: 72, y: 51 }, // CM
+    { x: 28, y: 51 }, // CM
+    { x: 18, y: 24 }, // LW
+    { x: 50, y: 19 }, // ST
+    { x: 82, y: 24 }, // RW
+  ],
+  '4-4-2': [
+    { x: 50, y: 88 }, // GK
+    { x: 83, y: 70 }, // RB
+    { x: 61, y: 73 }, // CB
+    { x: 39, y: 73 }, // CB
+    { x: 17, y: 70 }, // LB
+    { x: 84, y: 46 }, // RM
+    { x: 61, y: 49 }, // CM
+    { x: 39, y: 49 }, // CM
+    { x: 16, y: 46 }, // LM
+    { x: 38, y: 21 }, // ST
+    { x: 62, y: 21 }, // ST
+  ],
+  '5-3-2': [
+    { x: 50, y: 88 }, // GK
+    { x: 31, y: 74 }, // CB
+    { x: 50, y: 75 }, // CB
+    { x: 69, y: 74 }, // CB
+    { x: 13, y: 63 }, // LWB
+    { x: 87, y: 63 }, // RWB
+    { x: 50, y: 47 }, // CM
+    { x: 29, y: 49 }, // CM
+    { x: 71, y: 49 }, // CM
+    { x: 38, y: 21 }, // ST
+    { x: 62, y: 21 }, // ST
+  ],
+  '4-2-3-1': [
+    { x: 50, y: 88 }, // GK
+    { x: 83, y: 70 }, // RB
+    { x: 61, y: 73 }, // CB
+    { x: 39, y: 73 }, // CB
+    { x: 17, y: 70 }, // LB
+    { x: 39, y: 55 }, // CDM
+    { x: 61, y: 55 }, // CDM
+    { x: 82, y: 34 }, // RW
+    { x: 50, y: 36 }, // CAM
+    { x: 18, y: 34 }, // LW
+    { x: 50, y: 17 }, // ST
+  ],
+  '4-3-1-2': [
+    { x: 50, y: 88 }, // GK
+    { x: 83, y: 70 }, // RB
+    { x: 61, y: 73 }, // CB
+    { x: 39, y: 73 }, // CB
+    { x: 17, y: 70 }, // LB
+    { x: 27, y: 51 }, // CM
+    { x: 50, y: 53 }, // CM
+    { x: 73, y: 51 }, // CM
+    { x: 50, y: 36 }, // CAM
+    { x: 38, y: 19 }, // ST
+    { x: 62, y: 19 }, // ST
+  ],
+};
+
+// Format IDR currency cleanly
+function formatRupiah(millions) {
+  if (millions >= 1000) {
+    const m = (millions / 1000).toFixed(2).replace('.', ',').replace(/,00$/, '');
+    return `Rp ${m} M`;
+  }
+  return `Rp ${millions} Jt`;
+}
+
+function posGroup(pos) {
+  const p = pos.toUpperCase();
+  if (p === 'GK') return 'GK';
+  if (['CB', 'RB', 'LB', 'RWB', 'LWB', 'BEK'].includes(p)) return 'DEF';
+  if (['CM', 'CAM', 'CDM', 'CMF', 'RM', 'LM'].includes(p)) return 'MID';
+  return 'FWD';
+}
+
+const CLUBS = [
+  {
+    "id": "garuda-eleven",
+    "name": "Garuda Eleven FC",
+    "shortName": "GAR",
+    "emoji": "🦅",
+    "formation": "4-2-3-1",
+    "tagline": "Sayap Garuda Emas",
+    "playstyle": "Coach Dzaky: tiki-taka di tengah, kalau ditekan bola langsung ke Fizz. Comeback 4-3 lawan juara bertahan.",
+    "stadium": "Sayap Garuda Emas (lampu motor)",
+    "colors": {
+      "primary": "#1C2552",
+      "secondary": "#121839",
+      "accent": "#E8B64A",
+      "gk": "#1E9C55",
+      "pattern": "sash"
+    },
+    "record": "1M · 0S · 0K (4-3 vs Banteng Cisalak)",
+    "players": [
+      {
+        "id": "gar-1",
+        "name": "Reski",
+        "pos": "GK",
+        "number": "88",
+        "role": "starter",
+        "ciri": "Shot-stopper, refleks 86. Tangkap bersih sepak pojok Banteng",
+        "value": 9,
+        "ovr": 83,
+        "trend": "+3",
+        "stats": {
+          "pac": 54,
+          "sho": 42,
+          "pas": 67,
+          "dri": 64,
+          "def": 81,
+          "phy": 86
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#C98B5E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "gar-2",
+        "name": "Keenan Jr",
+        "pos": "RB",
+        "number": "14",
+        "role": "starter",
+        "ciri": "Lolos seleksi bek sayap. 2 assist umpan silang vs Banteng",
+        "value": 11,
+        "ovr": 77,
+        "trend": "+3",
+        "stats": {
+          "pac": 74,
+          "sho": 40,
+          "pas": 61,
+          "dri": 63,
+          "def": 85,
+          "phy": 83
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#3B2A1E",
+          "skin": "#6E4424",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "gar-3",
+        "name": "Syihab",
+        "pos": "CB",
+        "number": "11",
+        "role": "starter",
+        "ciri": "Stopper, pemimpin lini belakang",
+        "value": 8,
+        "ovr": 81,
+        "trend": "+2",
+        "stats": {
+          "pac": 78,
+          "sho": 45,
+          "pas": 68,
+          "dri": 67,
+          "def": 85,
+          "phy": 83
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#120F22",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-4",
+        "name": "Fariza",
+        "pos": "CB",
+        "number": "67",
+        "role": "starter",
+        "ciri": "Ball-playing CB",
+        "value": 8,
+        "ovr": 80,
+        "trend": "+2",
+        "stats": {
+          "pac": 79,
+          "sho": 51,
+          "pas": 65,
+          "dri": 62,
+          "def": 84,
+          "phy": 79
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#6E4424",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-5",
+        "name": "Jonah",
+        "pos": "LB",
+        "number": "21",
+        "role": "starter",
+        "ciri": "Lolos seleksi bek sayap, 3/3 umpan silang tepat",
+        "value": 11,
+        "ovr": 78,
+        "trend": "+3",
+        "stats": {
+          "pac": 75,
+          "sho": 49,
+          "pas": 62,
+          "dri": 56,
+          "def": 85,
+          "phy": 84
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#2A1C12",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "gar-6",
+        "name": "Rasyad",
+        "pos": "CDM",
+        "number": "4",
+        "role": "starter",
+        "ciri": "Box-to-box, rebut bola di awal gol 2-2",
+        "value": 9,
+        "ovr": 79,
+        "trend": "+3",
+        "stats": {
+          "pac": 71,
+          "sho": 68,
+          "pas": 79,
+          "dri": 82,
+          "def": 66,
+          "phy": 70
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-7",
+        "name": "Rezz",
+        "pos": "CDM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Pelapis lini tengah, naik saat menyerang, turun saat diserang",
+        "value": 8,
+        "ovr": 77,
+        "trend": "+2",
+        "stats": {
+          "pac": 76,
+          "sho": 67,
+          "pas": 81,
+          "dri": 80,
+          "def": 61,
+          "phy": 71
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-8",
+        "name": "Imam",
+        "pos": "RW",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Speedster. Assist gol penentu 4-3 lawan Banteng",
+        "value": 14,
+        "ovr": 75,
+        "trend": "+4",
+        "stats": {
+          "pac": 78,
+          "sho": 80,
+          "pas": 66,
+          "dri": 81,
+          "def": 41,
+          "phy": 72
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "speed"
+        },
+        "featured": true
+      },
+      {
+        "id": "gar-9",
+        "name": "Yoel",
+        "pos": "CAM",
+        "number": "17",
+        "role": "starter",
+        "ciri": "Deep playmaker, passing 84, otak tiki-taka",
+        "value": 9,
+        "ovr": 80,
+        "trend": "+3",
+        "stats": {
+          "pac": 73,
+          "sho": 67,
+          "pas": 86,
+          "dri": 81,
+          "def": 66,
+          "phy": 77
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#2A1C12",
+          "skin": "#6E4424",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-10",
+        "name": "Shakes",
+        "pos": "LW",
+        "number": "10",
+        "role": "starter",
+        "ciri": "Inverted winger, potong ke dalam lalu tembak",
+        "value": 10,
+        "ovr": 84,
+        "trend": "+3",
+        "stats": {
+          "pac": 90,
+          "sho": 91,
+          "pas": 76,
+          "dri": 88,
+          "def": 48,
+          "phy": 77
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-11",
+        "name": "Fizz",
+        "pos": "ST",
+        "number": "23",
+        "role": "starter",
+        "ciri": "Target man. Hattrick vs Banteng, MOTM 9.1, pemain termahal liga",
+        "value": 25,
+        "ovr": 85,
+        "trend": "+8",
+        "stats": {
+          "pac": 95,
+          "sho": 87,
+          "pas": 78,
+          "dri": 91,
+          "def": 51,
+          "phy": 76
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#F7C99C",
+          "accessory": "headband"
+        },
+        "featured": true
+      },
+      {
+        "id": "gar-12",
+        "name": "Daeng",
+        "pos": "ST",
+        "number": "22",
+        "role": "sub",
+        "ciri": "Serba bisa CB/ST, menang duel udara lawan Jajang",
+        "value": 10,
+        "ovr": 74,
+        "trend": "+3",
+        "stats": {
+          "pac": 84,
+          "sho": 74,
+          "pas": 63,
+          "dri": 72,
+          "def": 39,
+          "phy": 69
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#1B1A1F",
+          "skin": "#B97E50",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "gar-13",
+        "name": "Rega",
+        "pos": "ST",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Poacher. Gol penentu menit 88 lawan Banteng",
+        "value": 12,
+        "ovr": 74,
+        "trend": "+4",
+        "stats": {
+          "pac": 81,
+          "sho": 74,
+          "pas": 70,
+          "dri": 76,
+          "def": 39,
+          "phy": 67
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#B97E50",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "gar-14",
+        "name": "Zoya",
+        "pos": "LW",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Spesialis serangan balik & umpan panjang",
+        "value": 7,
+        "ovr": 75,
+        "trend": "+2",
+        "stats": {
+          "pac": 83,
+          "sho": 75,
+          "pas": 64,
+          "dri": 80,
+          "def": 33,
+          "phy": 70
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#1B1A1F",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-15",
+        "name": "Alghazali",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Cover CB, \"tukang sapu\" di belakang tiga bek",
+        "value": 6,
+        "ovr": 75,
+        "trend": "+2",
+        "stats": {
+          "pac": 71,
+          "sho": 40,
+          "pas": 63,
+          "dri": 60,
+          "def": 82,
+          "phy": 81
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-16",
+        "name": "Gibran",
+        "pos": "CM",
+        "number": "25",
+        "role": "sub",
+        "ciri": "Ball-winner, pelapis Yoel & Rasyad",
+        "value": 6,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 73,
+          "sho": 65,
+          "pas": 78,
+          "dri": 72,
+          "def": 61,
+          "phy": 71
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#C9A227",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-17",
+        "name": "Ziandra",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Cover CB",
+        "value": 6,
+        "ovr": 79,
+        "trend": "+2",
+        "stats": {
+          "pac": 75,
+          "sho": 49,
+          "pas": 63,
+          "dri": 60,
+          "def": 79,
+          "phy": 80
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#4A3020",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-18",
+        "name": "Razan",
+        "pos": "RW",
+        "number": "19",
+        "role": "sub",
+        "ciri": "Speedster sayap kanan",
+        "value": 8,
+        "ovr": 82,
+        "trend": "+2",
+        "stats": {
+          "pac": 89,
+          "sho": 88,
+          "pas": 76,
+          "dri": 82,
+          "def": 46,
+          "phy": 76
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#1B1A1F",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-19",
+        "name": "Kvaratskelia",
+        "pos": "LW",
+        "number": "10",
+        "role": "sub",
+        "ciri": "Rebutan nomor 10 sama Shakes",
+        "value": 6,
+        "ovr": 72,
+        "trend": "+2",
+        "stats": {
+          "pac": 75,
+          "sho": 75,
+          "pas": 64,
+          "dri": 71,
+          "def": 32,
+          "phy": 67
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#4A3020",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-20",
+        "name": "Fathan Jr",
+        "pos": "ST",
+        "number": "7",
+        "role": "sub",
+        "ciri": "Pelapis striker",
+        "value": 5,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 80,
+          "sho": 72,
+          "pas": 63,
+          "dri": 73,
+          "def": 36,
+          "phy": 61
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#3B2A1E",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-21",
+        "name": "Arka",
+        "pos": "RW",
+        "number": "12",
+        "role": "sub",
+        "ciri": "Pelapis sayap",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 77,
+          "sho": 75,
+          "pas": 58,
+          "dri": 76,
+          "def": 34,
+          "phy": 61
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#3B2A1E",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-22",
+        "name": "AL",
+        "pos": "CM",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Pelapis lini tengah",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 60,
+          "sho": 59,
+          "pas": 75,
+          "dri": 71,
+          "def": 57,
+          "phy": 58
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#3B2A1E",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "gar-23",
+        "name": "John",
+        "pos": "GK",
+        "number": "1",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 4,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 48,
+          "sho": 33,
+          "pas": 58,
+          "dri": 53,
+          "def": 75,
+          "phy": 76
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#1B1A1F",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "gar-24",
+        "name": "Tafzz",
+        "pos": "GK",
+        "number": "32",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 3,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 42,
+          "sho": 28,
+          "pas": 51,
+          "dri": 43,
+          "def": 76,
+          "phy": 66
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#1B1A1F",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "gar-25",
+        "name": "Mang Cilok",
+        "pos": "CM",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Wasit stopwatch, ruang ganti di gerobaknya. Dibayar pakai cilok",
+        "value": 1,
+        "ovr": 50,
+        "trend": "+1",
+        "stats": {
+          "pac": 48,
+          "sho": 43,
+          "pas": 53,
+          "dri": 46,
+          "def": 41,
+          "phy": 42
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      }
+    ],
+    "coach": {
+      "name": "Coach Dzaky",
+      "note": "4-2-3-1 · \"di bawah saya Garuda bakal juara\""
+    }
+  },
+  {
+    "id": "banteng-cisalak",
+    "name": "Banteng Cisalak",
+    "shortName": "BTC",
+    "emoji": "🐂",
+    "formation": "4-4-2",
+    "tagline": "Juara Bertahan",
+    "playstyle": "Blok rendah 4-4-2, mematikan lewat bola mati. Kalah 3-4 dari Garuda setelah unggul 3-2 di babak 1.",
+    "stadium": "Kandang Sapi Cisalak (rumput tinggi)",
+    "colors": {
+      "primary": "#8E2B2B",
+      "secondary": "#5E1A1A",
+      "accent": "#E8B64A",
+      "gk": "#FF8A2A",
+      "pattern": "solid"
+    },
+    "record": "0M · 0S · 1K (3-4 vs Garuda)",
+    "players": [
+      {
+        "id": "btc-1",
+        "name": "Dadang",
+        "pos": "GK",
+        "number": "1",
+        "role": "starter",
+        "ciri": "Kiper senior, jago atur pagar",
+        "value": 5,
+        "ovr": 74,
+        "trend": "+1",
+        "stats": {
+          "pac": 46,
+          "sho": 37,
+          "pas": 55,
+          "dri": 52,
+          "def": 76,
+          "phy": 78
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#6E4424",
+          "skin": "#D9A272",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "btc-2",
+        "name": "Asep",
+        "pos": "RB",
+        "number": "2",
+        "role": "starter",
+        "ciri": "Kalah lari dari Imam",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 40,
+          "pas": 54,
+          "dri": 50,
+          "def": 76,
+          "phy": 70
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#120F22",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-3",
+        "name": "Jajang",
+        "pos": "CB",
+        "number": "5",
+        "role": "starter",
+        "ciri": "Bek paling tinggi, gol sundulan sepak pojok",
+        "value": 8,
+        "ovr": 78,
+        "trend": "+2",
+        "stats": {
+          "pac": 78,
+          "sho": 44,
+          "pas": 67,
+          "dri": 64,
+          "def": 79,
+          "phy": 81
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "btc-4",
+        "name": "Dede",
+        "pos": "CB",
+        "number": "4",
+        "role": "starter",
+        "ciri": "Kewalahan lawan dua striker",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 66,
+          "sho": 40,
+          "pas": 59,
+          "dri": 53,
+          "def": 78,
+          "phy": 73
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#6E4424",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-5",
+        "name": "Opik",
+        "pos": "LB",
+        "number": "3",
+        "role": "starter",
+        "ciri": "Bek kiri",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 66,
+          "sho": 35,
+          "pas": 54,
+          "dri": 49,
+          "def": 77,
+          "phy": 71
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#1B1A1F",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-6",
+        "name": "Iwan",
+        "pos": "RM",
+        "number": "7",
+        "role": "starter",
+        "ciri": "Disiplin bertahan",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 71,
+          "sho": 66,
+          "pas": 77,
+          "dri": 72,
+          "def": 56,
+          "phy": 65
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#1B1A1F",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-7",
+        "name": "Yayan",
+        "pos": "CM",
+        "number": "6",
+        "role": "starter",
+        "ciri": "Penutup ruang",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 68,
+          "sho": 65,
+          "pas": 81,
+          "dri": 73,
+          "def": 64,
+          "phy": 68
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#120F22",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-8",
+        "name": "Engkus",
+        "pos": "CM",
+        "number": "8",
+        "role": "starter",
+        "ciri": "Kapten. Bola panjang berbahaya",
+        "value": 8,
+        "ovr": 77,
+        "trend": "+2",
+        "stats": {
+          "pac": 70,
+          "sho": 68,
+          "pas": 77,
+          "dri": 79,
+          "def": 64,
+          "phy": 68
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-9",
+        "name": "Nana",
+        "pos": "LM",
+        "number": "11",
+        "role": "starter",
+        "ciri": "Sayap kiri",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 67,
+          "sho": 60,
+          "pas": 77,
+          "dri": 72,
+          "def": 63,
+          "phy": 67
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "btc-10",
+        "name": "Cecep",
+        "pos": "ST",
+        "number": "9",
+        "role": "starter",
+        "ciri": "Bintang Banteng. Spesialis tendangan bebas",
+        "value": 12,
+        "ovr": 79,
+        "trend": "+4",
+        "stats": {
+          "pac": 88,
+          "sho": 82,
+          "pas": 67,
+          "dri": 84,
+          "def": 42,
+          "phy": 71
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#6E4424",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "btc-11",
+        "name": "Ade",
+        "pos": "ST",
+        "number": "10",
+        "role": "starter",
+        "ciri": "\"Si Kijang\", lari ke belakang bek sayap",
+        "value": 10,
+        "ovr": 78,
+        "trend": "+3",
+        "stats": {
+          "pac": 80,
+          "sho": 82,
+          "pas": 71,
+          "dri": 82,
+          "def": 39,
+          "phy": 70
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#2A1C12",
+          "skin": "#6E4424",
+          "accessory": "speed"
+        },
+        "featured": true
+      },
+      {
+        "id": "btc-12",
+        "name": "Acil",
+        "pos": "ST",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Rekrutan baru! Minta sendiri di komentar: \"mau jadi striker andalan Banteng\"",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 80,
+          "sho": 74,
+          "pas": 64,
+          "dri": 77,
+          "def": 37,
+          "phy": 70
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#C9A227",
+          "skin": "#B97E50",
+          "accessory": "horns"
+        },
+        "newSigning": true
+      }
+    ]
+  },
+  {
+    "id": "elang-gang-sempit",
+    "name": "Elang Gang Sempit",
+    "shortName": "EGS",
+    "emoji": "🦅",
+    "formation": "4-3-3",
+    "tagline": "Pressing di Gang Sempit",
+    "playstyle": "Tekanan tinggi dan umpan satu-dua cepat. Ada Raka yang hafal taktik Garuda.",
+    "stadium": "Arena Gang Buntu (jemuran di atas lapangan)",
+    "colors": {
+      "primary": "#2F6BFF",
+      "secondary": "#1E48C4",
+      "accent": "#FFFFFF",
+      "gk": "#1E9C55",
+      "pattern": "solid"
+    },
+    "record": "Lawan Garuda berikutnya?",
+    "players": [
+      {
+        "id": "egs-1",
+        "name": "Darul",
+        "pos": "GK",
+        "number": "1",
+        "role": "starter",
+        "ciri": "Shot-stopper",
+        "value": 5,
+        "ovr": 73,
+        "trend": "+1",
+        "stats": {
+          "pac": 46,
+          "sho": 32,
+          "pas": 58,
+          "dri": 50,
+          "def": 77,
+          "phy": 76
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#C9A227",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "egs-2",
+        "name": "Syauma",
+        "pos": "RB",
+        "number": "18",
+        "role": "starter",
+        "ciri": "Bek kanan",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 65,
+          "sho": 34,
+          "pas": 54,
+          "dri": 51,
+          "def": 76,
+          "phy": 71
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#6E4424",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-3",
+        "name": "Jiyad",
+        "pos": "CB",
+        "number": "29",
+        "role": "starter",
+        "ciri": "\"Bola boleh lewat, kaki jangan\"",
+        "value": 6,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 67,
+          "sho": 44,
+          "pas": 56,
+          "dri": 56,
+          "def": 74,
+          "phy": 74
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#1B1A1F",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-4",
+        "name": "Azka",
+        "pos": "CB",
+        "number": "45",
+        "role": "starter",
+        "ciri": "Pemotong umpan",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 67,
+          "sho": 37,
+          "pas": 58,
+          "dri": 56,
+          "def": 80,
+          "phy": 78
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#4A3020",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-5",
+        "name": "Raka",
+        "pos": "LB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Pembelot dari Garuda? Hafal taktik lama Garuda",
+        "value": 9,
+        "ovr": 75,
+        "trend": "+3",
+        "stats": {
+          "pac": 72,
+          "sho": 41,
+          "pas": 62,
+          "dri": 60,
+          "def": 83,
+          "phy": 76
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#3B2A1E",
+          "skin": "#D9A272",
+          "accessory": "shades"
+        },
+        "featured": true
+      },
+      {
+        "id": "egs-6",
+        "name": "Ryan",
+        "pos": "CAM",
+        "number": "12",
+        "role": "starter",
+        "ciri": "Pengatur serangan",
+        "value": 7,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 72,
+          "sho": 68,
+          "pas": 79,
+          "dri": 75,
+          "def": 58,
+          "phy": 70
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#3B2A1E",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-7",
+        "name": "Roy Jr",
+        "pos": "CM",
+        "number": "99",
+        "role": "starter",
+        "ciri": "Box-to-box",
+        "value": 6,
+        "ovr": 72,
+        "trend": "+2",
+        "stats": {
+          "pac": 70,
+          "sho": 60,
+          "pas": 79,
+          "dri": 71,
+          "def": 60,
+          "phy": 67
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#6E4424",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-8",
+        "name": "Seno",
+        "pos": "CM",
+        "number": "9",
+        "role": "starter",
+        "ciri": "Playmaker: rapid, bullet pass, finesse",
+        "value": 14,
+        "ovr": 79,
+        "trend": "+4",
+        "stats": {
+          "pac": 76,
+          "sho": 65,
+          "pas": 87,
+          "dri": 79,
+          "def": 69,
+          "phy": 75
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "egs-9",
+        "name": "Abkar",
+        "pos": "LW",
+        "number": "22",
+        "role": "starter",
+        "ciri": "Jogo bonito, suka gocek & bikin assist",
+        "value": 11,
+        "ovr": 77,
+        "trend": "+3",
+        "stats": {
+          "pac": 79,
+          "sho": 77,
+          "pas": 73,
+          "dri": 83,
+          "def": 41,
+          "phy": 75
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#C9A227",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "egs-10",
+        "name": "Bariq",
+        "pos": "ST",
+        "number": "15",
+        "role": "starter",
+        "ciri": "Stamina tinggi, penekan pertama",
+        "value": 7,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 77,
+          "sho": 79,
+          "pas": 62,
+          "dri": 72,
+          "def": 38,
+          "phy": 70
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#120F22",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-11",
+        "name": "Syamil",
+        "pos": "RW",
+        "number": "17",
+        "role": "starter",
+        "ciri": "Gocekan & lari kencang",
+        "value": 10,
+        "ovr": 76,
+        "trend": "+3",
+        "stats": {
+          "pac": 79,
+          "sho": 77,
+          "pas": 68,
+          "dri": 80,
+          "def": 42,
+          "phy": 72
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#120F22",
+          "skin": "#6E4424",
+          "accessory": "speed"
+        },
+        "featured": true
+      },
+      {
+        "id": "egs-12",
+        "name": "Fazal",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 41,
+          "sho": 25,
+          "pas": 50,
+          "dri": 47,
+          "def": 68,
+          "phy": 64
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#6E4424",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "egs-13",
+        "name": "Ronaldo",
+        "pos": "ST",
+        "number": "7",
+        "role": "sub",
+        "ciri": "Lari & tendangan pisang",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 75,
+          "sho": 78,
+          "pas": 66,
+          "dri": 73,
+          "def": 30,
+          "phy": 61
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-14",
+        "name": "Lutfi",
+        "pos": "RW",
+        "number": "5",
+        "role": "sub",
+        "ciri": "Tendangan keras",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 72,
+          "sho": 74,
+          "pas": 62,
+          "dri": 75,
+          "def": 33,
+          "phy": 65
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-15",
+        "name": "Raihan",
+        "pos": "ST",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Striker",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 72,
+          "sho": 72,
+          "pas": 56,
+          "dri": 68,
+          "def": 26,
+          "phy": 60
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#3B2A1E",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-16",
+        "name": "Habibie",
+        "pos": "ST",
+        "number": "27",
+        "role": "sub",
+        "ciri": "Striker",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 75,
+          "sho": 70,
+          "pas": 62,
+          "dri": 71,
+          "def": 30,
+          "phy": 59
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#4A3020",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "egs-17",
+        "name": "Haikal",
+        "pos": "LW",
+        "number": "30",
+        "role": "sub",
+        "ciri": "Sayap kiri",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 77,
+          "sho": 68,
+          "pas": 62,
+          "dri": 74,
+          "def": 26,
+          "phy": 62
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#4A3020",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kampret-united",
+    "name": "Kampret United",
+    "shortName": "KMP",
+    "emoji": "🦇",
+    "formation": "3-5-2",
+    "tagline": "Pasukan Malam",
+    "playstyle": "Cuma main malam hari, makin gelap makin ganas. Lima gelandang kuasai tengah.",
+    "stadium": "Goa Kalong (diterangi obor)",
+    "colors": {
+      "primary": "#6B3FA0",
+      "secondary": "#4A2A72",
+      "accent": "#E8B64A",
+      "gk": "#1E9C55",
+      "pattern": "vstripe"
+    },
+    "record": "Belum bertemu Garuda",
+    "players": [
+      {
+        "id": "kmp-1",
+        "name": "Gilang",
+        "pos": "GK",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Kiper",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 50,
+          "sho": 28,
+          "pas": 59,
+          "dri": 48,
+          "def": 72,
+          "phy": 72
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#3B2A1E",
+          "skin": "#D9A272",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "kmp-2",
+        "name": "Dhika",
+        "pos": "CB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "\"Jago bertahan\"",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 69,
+          "sho": 37,
+          "pas": 58,
+          "dri": 56,
+          "def": 75,
+          "phy": 76
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#2A1C12",
+          "skin": "#B97E50",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "kmp-3",
+        "name": "Alvaro Riziq",
+        "pos": "CB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Bek tengah",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 65,
+          "sho": 36,
+          "pas": 59,
+          "dri": 51,
+          "def": 79,
+          "phy": 73
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#6E4424",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-4",
+        "name": "Arif Rahman",
+        "pos": "CB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Bek",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 37,
+          "pas": 56,
+          "dri": 56,
+          "def": 71,
+          "phy": 76
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#1B1A1F",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-5",
+        "name": "Koko",
+        "pos": "RWB",
+        "number": "47",
+        "role": "starter",
+        "ciri": "Bek sayap kanan",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 37,
+          "pas": 55,
+          "dri": 52,
+          "def": 75,
+          "phy": 73
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#120F22",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-6",
+        "name": "Nico",
+        "pos": "LWB",
+        "number": "15",
+        "role": "starter",
+        "ciri": "Bek sayap kiri",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 71,
+          "sho": 41,
+          "pas": 56,
+          "dri": 52,
+          "def": 74,
+          "phy": 74
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#6E4424",
+          "skin": "#6E4424",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-7",
+        "name": "Risqi",
+        "pos": "CM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 71,
+          "sho": 61,
+          "pas": 72,
+          "dri": 69,
+          "def": 57,
+          "phy": 70
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#3B2A1E",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-8",
+        "name": "Basit Jr",
+        "pos": "CM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "CMF",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 73,
+          "sho": 62,
+          "pas": 73,
+          "dri": 73,
+          "def": 64,
+          "phy": 71
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "kmp-9",
+        "name": "Vigo",
+        "pos": "CM",
+        "number": "9",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 59,
+          "pas": 76,
+          "dri": 67,
+          "def": 62,
+          "phy": 63
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-10",
+        "name": "Adit",
+        "pos": "ST",
+        "number": "8",
+        "role": "starter",
+        "ciri": "Striker",
+        "value": 7,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 79,
+          "sho": 82,
+          "pas": 65,
+          "dri": 73,
+          "def": 32,
+          "phy": 71
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#4A3020",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "kmp-11",
+        "name": "Arifin",
+        "pos": "ST",
+        "number": "23",
+        "role": "starter",
+        "ciri": "\"Sprint kenceng\"",
+        "value": 9,
+        "ovr": 76,
+        "trend": "+3",
+        "stats": {
+          "pac": 80,
+          "sho": 83,
+          "pas": 66,
+          "dri": 80,
+          "def": 37,
+          "phy": 67
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#120F22",
+          "skin": "#C98B5E",
+          "accessory": "speed"
+        },
+        "featured": true
+      },
+      {
+        "id": "kmp-12",
+        "name": "Habibi",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 37,
+          "sho": 30,
+          "pas": 51,
+          "dri": 40,
+          "def": 72,
+          "phy": 64
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#1B1A1F",
+          "skin": "#6E4424",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "kmp-13",
+        "name": "Bryan",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Bek",
+        "value": 3,
+        "ovr": 67,
+        "trend": "+1",
+        "stats": {
+          "pac": 62,
+          "sho": 30,
+          "pas": 53,
+          "dri": 53,
+          "def": 69,
+          "phy": 73
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#4A3020",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "kmp-14",
+        "name": "Larond",
+        "pos": "CM",
+        "number": "–",
+        "role": "sub",
+        "ciri": "\"Bebas di mana aja\"",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 58,
+          "pas": 68,
+          "dri": 66,
+          "def": 50,
+          "phy": 56
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#120F22",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dinamo-cimol",
+    "name": "Dinamo Cimol",
+    "shortName": "DCM",
+    "emoji": "🍡",
+    "formation": "4-3-3",
+    "tagline": "Umpan Pendek Kenyal",
+    "playstyle": "Tiki-taka mini, main pendek-pendek kenyal kayak cimol.",
+    "stadium": "Alun-Alun Gerobak (dikelilingi gerobak jajanan)",
+    "colors": {
+      "primary": "#FF8A2A",
+      "secondary": "#D9661A",
+      "accent": "#FFFFFF",
+      "gk": "#1E9C55",
+      "pattern": "hoops"
+    },
+    "record": "Belum bertemu Garuda",
+    "players": [
+      {
+        "id": "dcm-1",
+        "name": "Daffa T.",
+        "pos": "GK",
+        "number": "3",
+        "role": "starter",
+        "ciri": "Kiper",
+        "value": 4,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 44,
+          "sho": 31,
+          "pas": 51,
+          "dri": 45,
+          "def": 70,
+          "phy": 69
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#4A3020",
+          "skin": "#8A5A34",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "dcm-2",
+        "name": "Azzam",
+        "pos": "RB",
+        "number": "6",
+        "role": "starter",
+        "ciri": "Bek kanan",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 65,
+          "sho": 36,
+          "pas": 58,
+          "dri": 55,
+          "def": 75,
+          "phy": 71
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#2A1C12",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-3",
+        "name": "Dylan",
+        "pos": "CB",
+        "number": "4",
+        "role": "starter",
+        "ciri": "Bek tengah",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 42,
+          "pas": 59,
+          "dri": 57,
+          "def": 80,
+          "phy": 77
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#2A1C12",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-4",
+        "name": "Athallah",
+        "pos": "CB",
+        "number": "11",
+        "role": "starter",
+        "ciri": "Ngaku \"OVR 89\" (katanya)",
+        "value": 8,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 69,
+          "sho": 42,
+          "pas": 61,
+          "dri": 57,
+          "def": 74,
+          "phy": 79
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#1B1A1F",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "dcm-5",
+        "name": "Roberto Gian",
+        "pos": "LB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Bek kiri",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 37,
+          "pas": 58,
+          "dri": 50,
+          "def": 74,
+          "phy": 70
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#6E4424",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-6",
+        "name": "Cello",
+        "pos": "CAM",
+        "number": "10",
+        "role": "starter",
+        "ciri": "Gelandang serang",
+        "value": 9,
+        "ovr": 76,
+        "trend": "+3",
+        "stats": {
+          "pac": 68,
+          "sho": 67,
+          "pas": 84,
+          "dri": 75,
+          "def": 63,
+          "phy": 66
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#1B1A1F",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "dcm-7",
+        "name": "Gerarrd",
+        "pos": "CM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Gelandang kanan",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 64,
+          "sho": 58,
+          "pas": 71,
+          "dri": 71,
+          "def": 58,
+          "phy": 69
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#C9A227",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-8",
+        "name": "Abdi",
+        "pos": "CM",
+        "number": "67",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 69,
+          "sho": 62,
+          "pas": 73,
+          "dri": 72,
+          "def": 56,
+          "phy": 65
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#C9A227",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-9",
+        "name": "Dzakir",
+        "pos": "LW",
+        "number": "5",
+        "role": "starter",
+        "ciri": "Sayap kiri",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 81,
+          "sho": 77,
+          "pas": 66,
+          "dri": 75,
+          "def": 37,
+          "phy": 65
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#C9A227",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-10",
+        "name": "Yoga",
+        "pos": "ST",
+        "number": "9",
+        "role": "starter",
+        "ciri": "Striker",
+        "value": 7,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 80,
+          "sho": 82,
+          "pas": 62,
+          "dri": 78,
+          "def": 37,
+          "phy": 64
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#C9A227",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "dcm-11",
+        "name": "San Maoelana",
+        "pos": "RW",
+        "number": "99",
+        "role": "starter",
+        "ciri": "Kaki kiri, inverted winger",
+        "value": 10,
+        "ovr": 77,
+        "trend": "+3",
+        "stats": {
+          "pac": 86,
+          "sho": 84,
+          "pas": 65,
+          "dri": 82,
+          "def": 35,
+          "phy": 72
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#4A3020",
+          "skin": "#6E4424",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "dcm-12",
+        "name": "Tian",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 44,
+          "sho": 28,
+          "pas": 48,
+          "dri": 40,
+          "def": 66,
+          "phy": 62
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#C9A227",
+          "skin": "#D9A272",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "dcm-13",
+        "name": "Gian",
+        "pos": "LW",
+        "number": "8",
+        "role": "sub",
+        "ciri": "Sayap kiri",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 78,
+          "sho": 69,
+          "pas": 60,
+          "dri": 71,
+          "def": 34,
+          "phy": 63
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#4A3020",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "dcm-14",
+        "name": "Lucky",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 2,
+        "ovr": 65,
+        "trend": "+1",
+        "stats": {
+          "pac": 35,
+          "sho": 28,
+          "pas": 46,
+          "dri": 38,
+          "def": 69,
+          "phy": 69
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#120F22",
+          "skin": "#F7C99C",
+          "accessory": "gloves"
+        }
+      }
+    ]
+  },
+  {
+    "id": "persatuan-ojol",
+    "name": "Persatuan Ojol",
+    "shortName": "OJL",
+    "emoji": "🛵",
+    "formation": "4-4-2",
+    "tagline": "Antar Jemput Kilat",
+    "playstyle": "Serangan balik secepat order masuk.",
+    "stadium": "Pangkalan Hijau (bekas pangkalan ojek)",
+    "colors": {
+      "primary": "#2ECC71",
+      "secondary": "#1E9C55",
+      "accent": "#1E1A33",
+      "gk": "#FF8A2A",
+      "pattern": "jacket"
+    },
+    "record": "Belum bertemu Garuda",
+    "players": [
+      {
+        "id": "ojl-1",
+        "name": "Fariel",
+        "pos": "GK",
+        "number": "1",
+        "role": "starter",
+        "ciri": "Tinggi 197 cm, \"tembok\"",
+        "value": 11,
+        "ovr": 77,
+        "trend": "+3",
+        "stats": {
+          "pac": 54,
+          "sho": 38,
+          "pas": 58,
+          "dri": 51,
+          "def": 80,
+          "phy": 77
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#4A3020",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        },
+        "featured": true
+      },
+      {
+        "id": "ojl-2",
+        "name": "Arda",
+        "pos": "RB",
+        "number": "15",
+        "role": "starter",
+        "ciri": "Bek kanan",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 41,
+          "pas": 55,
+          "dri": 56,
+          "def": 72,
+          "phy": 73
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#3B2A1E",
+          "skin": "#6E4424",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-3",
+        "name": "Fauzan",
+        "pos": "CB",
+        "number": "4",
+        "role": "starter",
+        "ciri": "Bek tengah",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 36,
+          "pas": 56,
+          "dri": 50,
+          "def": 80,
+          "phy": 76
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#4A3020",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-4",
+        "name": "Aditzz",
+        "pos": "CB",
+        "number": "5",
+        "role": "starter",
+        "ciri": "Bek tengah",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 38,
+          "pas": 56,
+          "dri": 51,
+          "def": 78,
+          "phy": 72
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#C9A227",
+          "skin": "#6E4424",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-5",
+        "name": "Ismail",
+        "pos": "LB",
+        "number": "22",
+        "role": "starter",
+        "ciri": "Bisa RB/LB",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 64,
+          "sho": 36,
+          "pas": 56,
+          "dri": 56,
+          "def": 70,
+          "phy": 72
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#2A1C12",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-6",
+        "name": "Fatir",
+        "pos": "RM",
+        "number": "7",
+        "role": "starter",
+        "ciri": "Sayap kanan",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 64,
+          "sho": 58,
+          "pas": 79,
+          "dri": 71,
+          "def": 62,
+          "phy": 69
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#C9A227",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-7",
+        "name": "Alvarozz",
+        "pos": "CM",
+        "number": "77",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 69,
+          "sho": 61,
+          "pas": 75,
+          "dri": 72,
+          "def": 61,
+          "phy": 70
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#120F22",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-8",
+        "name": "Ramdani",
+        "pos": "CM",
+        "number": "11",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 67,
+          "sho": 57,
+          "pas": 72,
+          "dri": 68,
+          "def": 60,
+          "phy": 61
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#3B2A1E",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-9",
+        "name": "Alwi",
+        "pos": "LM",
+        "number": "17",
+        "role": "starter",
+        "ciri": "Sayap kiri",
+        "value": 7,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 69,
+          "sho": 63,
+          "pas": 73,
+          "dri": 74,
+          "def": 60,
+          "phy": 63
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#6E4424",
+          "skin": "#B97E50",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "ojl-10",
+        "name": "Yafiq",
+        "pos": "ST",
+        "number": "8",
+        "role": "starter",
+        "ciri": "Ngaku \"OVR 89\" (katanya)",
+        "value": 8,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 79,
+          "sho": 80,
+          "pas": 68,
+          "dri": 77,
+          "def": 40,
+          "phy": 72
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#C9A227",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "ojl-11",
+        "name": "Muzaki",
+        "pos": "ST",
+        "number": "10",
+        "role": "starter",
+        "ciri": "Ngaku \"OVR 100, tinggi 200\" (katanya)",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 70,
+          "sho": 69,
+          "pas": 57,
+          "dri": 67,
+          "def": 30,
+          "phy": 64
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#3B2A1E",
+          "skin": "#F7C99C",
+          "accessory": "rocket"
+        },
+        "featured": true
+      },
+      {
+        "id": "ojl-12",
+        "name": "Wahyu",
+        "pos": "GK",
+        "number": "99",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 36,
+          "sho": 28,
+          "pas": 54,
+          "dri": 41,
+          "def": 68,
+          "phy": 68
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#2A1C12",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "ojl-13",
+        "name": "Aufar",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Tendangan jauh",
+        "value": 3,
+        "ovr": 67,
+        "trend": "+1",
+        "stats": {
+          "pac": 59,
+          "sho": 38,
+          "pas": 49,
+          "dri": 51,
+          "def": 72,
+          "phy": 70
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#120F22",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "ojl-14",
+        "name": "Albi",
+        "pos": "ST",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Striker",
+        "value": 3,
+        "ovr": 67,
+        "trend": "+1",
+        "stats": {
+          "pac": 74,
+          "sho": 74,
+          "pas": 61,
+          "dri": 73,
+          "def": 26,
+          "phy": 62
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#1B1A1F",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "macan-kandang",
+    "name": "Macan Kandang",
+    "shortName": "MCK",
+    "emoji": "🐯",
+    "formation": "5-3-2",
+    "tagline": "Raja Kandang",
+    "playstyle": "Bertahan rapat lima bek, fisik keras. Hampir nggak pernah kalah di kandang.",
+    "stadium": "Benteng Macan (lumpur & tembok bata)",
+    "colors": {
+      "primary": "#3A3550",
+      "secondary": "#24203A",
+      "accent": "#FF8A2A",
+      "gk": "#1E9C55",
+      "pattern": "tiger"
+    },
+    "record": "Belum bertemu Garuda",
+    "players": [
+      {
+        "id": "mck-1",
+        "name": "Nazhuan",
+        "pos": "GK",
+        "number": "–",
+        "role": "starter",
+        "ciri": "\"Paket lengkap\"",
+        "value": 8,
+        "ovr": 75,
+        "trend": "+2",
+        "stats": {
+          "pac": 48,
+          "sho": 33,
+          "pas": 58,
+          "dri": 49,
+          "def": 75,
+          "phy": 78
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "gloves"
+        },
+        "featured": true
+      },
+      {
+        "id": "mck-2",
+        "name": "Kanzul",
+        "pos": "CB",
+        "number": "5",
+        "role": "starter",
+        "ciri": "Bek tengah",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 73,
+          "sho": 40,
+          "pas": 55,
+          "dri": 54,
+          "def": 73,
+          "phy": 76
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#120F22",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "mck-3",
+        "name": "Weil",
+        "pos": "CB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Bek tengah",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 65,
+          "sho": 41,
+          "pas": 59,
+          "dri": 53,
+          "def": 72,
+          "phy": 71
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#6E4424",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-4",
+        "name": "Delfin",
+        "pos": "CB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Bek",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 35,
+          "pas": 54,
+          "dri": 51,
+          "def": 71,
+          "phy": 69
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#2A1C12",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-5",
+        "name": "Faldiz",
+        "pos": "LWB",
+        "number": "14",
+        "role": "starter",
+        "ciri": "Bek sayap kiri",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 65,
+          "sho": 35,
+          "pas": 59,
+          "dri": 53,
+          "def": 76,
+          "phy": 70
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#4A3020",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-6",
+        "name": "Hasby",
+        "pos": "RWB",
+        "number": "17",
+        "role": "starter",
+        "ciri": "\"Tendangan sampai kotak penalti\"",
+        "value": 7,
+        "ovr": 74,
+        "trend": "+2",
+        "stats": {
+          "pac": 69,
+          "sho": 38,
+          "pas": 60,
+          "dri": 57,
+          "def": 78,
+          "phy": 80
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#120F22",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "mck-7",
+        "name": "Hakim",
+        "pos": "CM",
+        "number": "33",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 68,
+          "sho": 58,
+          "pas": 77,
+          "dri": 68,
+          "def": 62,
+          "phy": 62
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#120F22",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-8",
+        "name": "Ggediit",
+        "pos": "CM",
+        "number": "10",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 71,
+          "sho": 60,
+          "pas": 78,
+          "dri": 75,
+          "def": 58,
+          "phy": 68
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#2A1C12",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-9",
+        "name": "M. Najid",
+        "pos": "CM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 66,
+          "sho": 58,
+          "pas": 71,
+          "dri": 73,
+          "def": 58,
+          "phy": 66
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#4A3020",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-10",
+        "name": "Alex",
+        "pos": "ST",
+        "number": "7",
+        "role": "starter",
+        "ciri": "Tinggi 180, target man",
+        "value": 9,
+        "ovr": 76,
+        "trend": "+3",
+        "stats": {
+          "pac": 80,
+          "sho": 80,
+          "pas": 68,
+          "dri": 78,
+          "def": 39,
+          "phy": 69
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#1B1A1F",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "featured": true
+      },
+      {
+        "id": "mck-11",
+        "name": "Lonzzy",
+        "pos": "ST",
+        "number": "13",
+        "role": "starter",
+        "ciri": "\"Posisi terserah\"",
+        "value": 4,
+        "ovr": 69,
+        "trend": "+1",
+        "stats": {
+          "pac": 74,
+          "sho": 76,
+          "pas": 62,
+          "dri": 69,
+          "def": 32,
+          "phy": 66
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#120F22",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-12",
+        "name": "Akhtar",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 36,
+          "sho": 25,
+          "pas": 48,
+          "dri": 42,
+          "def": 70,
+          "phy": 64
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#120F22",
+          "skin": "#C98B5E",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "mck-13",
+        "name": "Wangwang",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Bek",
+        "value": 3,
+        "ovr": 67,
+        "trend": "+1",
+        "stats": {
+          "pac": 62,
+          "sho": 34,
+          "pas": 56,
+          "dri": 45,
+          "def": 68,
+          "phy": 66
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#C9A227",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "mck-14",
+        "name": "Zikri",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Bek",
+        "value": 3,
+        "ovr": 67,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 38,
+          "pas": 55,
+          "dri": 47,
+          "def": 71,
+          "phy": 72
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#4A3020",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "real-madura",
+    "name": "Real Madura",
+    "shortName": "RMD",
+    "emoji": "👑",
+    "formation": "4-3-3",
+    "tagline": "Galacticos Tarkam",
+    "playstyle": "Penuh nama legenda: Maldini, Beckenbauer, Cristiano. Iya, beneran itu nama mereka.",
+    "stadium": "Santiago Bernamadura (karpet merah)",
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#C9C4DB",
+      "accent": "#E8B64A",
+      "gk": "#1E9C55",
+      "pattern": "royal"
+    },
+    "record": "Belum bertemu Garuda",
+    "players": [
+      {
+        "id": "rmd-1",
+        "name": "Lionel",
+        "pos": "GK",
+        "number": "1",
+        "role": "starter",
+        "ciri": "Kiper",
+        "value": 9,
+        "ovr": 76,
+        "trend": "+3",
+        "stats": {
+          "pac": 46,
+          "sho": 34,
+          "pas": 64,
+          "dri": 51,
+          "def": 77,
+          "phy": 80
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#C9A227",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        },
+        "featured": true
+      },
+      {
+        "id": "rmd-2",
+        "name": "Aqmar",
+        "pos": "RB",
+        "number": "5",
+        "role": "starter",
+        "ciri": "Bek kanan",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 63,
+          "sho": 41,
+          "pas": 57,
+          "dri": 55,
+          "def": 78,
+          "phy": 70
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#C9A227",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-3",
+        "name": "Alvon",
+        "pos": "CB",
+        "number": "9",
+        "role": "starter",
+        "ciri": "Bek",
+        "value": 5,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 66,
+          "sho": 38,
+          "pas": 62,
+          "dri": 53,
+          "def": 75,
+          "phy": 75
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#120F22",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-4",
+        "name": "Beckenbauer",
+        "pos": "CB",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Namanya saja sudah legenda",
+        "value": 12,
+        "ovr": 78,
+        "trend": "+4",
+        "stats": {
+          "pac": 75,
+          "sho": 46,
+          "pas": 67,
+          "dri": 58,
+          "def": 83,
+          "phy": 81
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#2A1C12",
+          "skin": "#B97E50",
+          "accessory": "crown"
+        },
+        "featured": true
+      },
+      {
+        "id": "rmd-5",
+        "name": "Maldini",
+        "pos": "LB",
+        "number": "10",
+        "role": "starter",
+        "ciri": "\"Playstyle roket\"",
+        "value": 12,
+        "ovr": 78,
+        "trend": "+4",
+        "stats": {
+          "pac": 74,
+          "sho": 48,
+          "pas": 67,
+          "dri": 64,
+          "def": 82,
+          "phy": 76
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#2A1C12",
+          "skin": "#8A5A34",
+          "accessory": "rocket"
+        },
+        "featured": true
+      },
+      {
+        "id": "rmd-6",
+        "name": "Rizal",
+        "pos": "CAM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Pengatur serangan",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 72,
+          "sho": 59,
+          "pas": 73,
+          "dri": 71,
+          "def": 60,
+          "phy": 71
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#1B1A1F",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-7",
+        "name": "Opay",
+        "pos": "CM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 71,
+          "sho": 59,
+          "pas": 73,
+          "dri": 70,
+          "def": 56,
+          "phy": 68
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#6E4424",
+          "skin": "#6E4424",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-8",
+        "name": "Roy",
+        "pos": "CM",
+        "number": "–",
+        "role": "starter",
+        "ciri": "Gelandang",
+        "value": 5,
+        "ovr": 71,
+        "trend": "+1",
+        "stats": {
+          "pac": 66,
+          "sho": 62,
+          "pas": 77,
+          "dri": 74,
+          "def": 62,
+          "phy": 66
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#C9A227",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-9",
+        "name": "Ahmad",
+        "pos": "LW",
+        "number": "29",
+        "role": "starter",
+        "ciri": "\"Seimbang\"",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 83,
+          "sho": 78,
+          "pas": 68,
+          "dri": 78,
+          "def": 33,
+          "phy": 65
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#C9A227",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-10",
+        "name": "Cristiano Vansz",
+        "pos": "ST",
+        "number": "7",
+        "role": "starter",
+        "ciri": "Striker, tentu saja nomor 7",
+        "value": 18,
+        "ovr": 80,
+        "trend": "+6",
+        "stats": {
+          "pac": 90,
+          "sho": 83,
+          "pas": 72,
+          "dri": 81,
+          "def": 40,
+          "phy": 72
+        },
+        "look": {
+          "hair": "messy",
+          "hairColor": "#120F22",
+          "skin": "#6E4424",
+          "accessory": "crown"
+        },
+        "featured": true
+      },
+      {
+        "id": "rmd-11",
+        "name": "Hazim",
+        "pos": "RW",
+        "number": "25",
+        "role": "starter",
+        "ciri": "Sayap kanan",
+        "value": 6,
+        "ovr": 73,
+        "trend": "+2",
+        "stats": {
+          "pac": 81,
+          "sho": 78,
+          "pas": 66,
+          "dri": 71,
+          "def": 36,
+          "phy": 63
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#1B1A1F",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-12",
+        "name": "Iker Iqbal",
+        "pos": "GK",
+        "number": "99",
+        "role": "sub",
+        "ciri": "Kiper cadangan",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 46,
+          "sho": 28,
+          "pas": 55,
+          "dri": 45,
+          "def": 67,
+          "phy": 64
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#2A1C12",
+          "skin": "#D9A272",
+          "accessory": "gloves"
+        }
+      },
+      {
+        "id": "rmd-13",
+        "name": "Abdalah",
+        "pos": "LW",
+        "number": "77",
+        "role": "sub",
+        "ciri": "Sayap kiri",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 74,
+          "sho": 73,
+          "pas": 60,
+          "dri": 68,
+          "def": 28,
+          "phy": 59
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#C9A227",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        }
+      },
+      {
+        "id": "rmd-14",
+        "name": "Alif Jr",
+        "pos": "CM",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Gelandang",
+        "value": 2,
+        "ovr": 66,
+        "trend": "+1",
+        "stats": {
+          "pac": 64,
+          "sho": 57,
+          "pas": 71,
+          "dri": 68,
+          "def": 52,
+          "phy": 57
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#1B1A1F",
+          "skin": "#B97E50",
+          "accessory": "none"
+        }
+      }
+    ]
+  }
+];
+
+// Normalize club players & compute club totals
+CLUBS.forEach((club) => {
+  club.totalValue = club.players.reduce((sum, p) => sum + p.value, 0);
+  club.avgOvr = Math.round(
+    club.players.reduce((sum, p) => sum + p.ovr, 0) / club.players.length
+  );
+  club.starters = club.starterOrder
+    ? club.starterOrder.map((id) => club.players.find((p) => p.id === id))
+    : club.players.filter((p) => p.role === 'starter');
+  club.subs = club.players.filter((p) => p.role === 'sub');
+});
+
+const ALL_PLAYERS = CLUBS.flatMap((club) =>
+  club.players.map((p) => ({
+    ...p,
+    clubId: club.id,
+    clubName: club.name,
+    clubShort: club.shortName,
+    clubEmoji: club.emoji,
+    clubColors: club.colors,
+    posGroup: posGroup(p.pos),
+  }))
+);
