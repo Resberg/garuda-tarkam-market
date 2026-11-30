@@ -1,5 +1,5 @@
 // Free agent: daftar lewat komentar & DM TikTok @garudafc.id, belum masuk klub mana pun di Liga Tarkam Nusantara.
-// Dibuat dari komentar 24 jam terakhir + message requests (29 Nov 2026). Nama saja, tanpa akun TikTok.
+// Dibuat dari komentar 24 jam terakhir + message requests (29 Nov 2026). Akun TikTok dicantumkan untuk entri dengan profil yang terverifikasi dari komentar.
 const FREE_AGENT_CLUB = {id: 'free-agent', name: 'Free Agent', shortName: 'FA', emoji: '🆓', colors: {primary: '#64748B', secondary: '#475569', accent: '#E8B64A', gk: '#1E9C55', pattern: 'hoops'}};
 const FREE_AGENTS = [
  {
@@ -1701,7 +1701,8 @@ const FREE_AGENTS = [
    "hairColor": "#3B2A1E",
    "skin": "#8A5A34",
    "accessory": "none"
-  }
+  },
+  "tiktok": "muhammadyunan323"
  },
  {
   "id": "fa-60",
@@ -2075,7 +2076,8 @@ const FREE_AGENTS = [
    "hairColor": "#1E1B1A",
    "skin": "#C98B5E",
    "accessory": "none"
-  }
+  },
+  "tiktok": "daffa.arya275"
  },
  {
   "id": "fa-73",
@@ -3080,7 +3082,8 @@ const FREE_AGENTS = [
    "hairColor": "#4A3426",
    "skin": "#C98B5E",
    "accessory": "none"
-  }
+  },
+  "tiktok": "kim_yulia6"
  },
  {
   "id": "fa-108",
@@ -7002,7 +7005,8 @@ const FREE_AGENTS = [
    "hairColor": "#1E1B1A",
    "skin": "#C98B5E",
    "accessory": "none"
-  }
+  },
+  "tiktok": "athalladesta"
  },
  {
   "id": "fa-244",
@@ -10968,7 +10972,8 @@ const FREE_AGENTS = [
    "hairColor": "#1E1A33",
    "skin": "#A86E45",
    "accessory": "none"
-  }
+  },
+  "tiktok": "difusi.inovasi.te"
  },
  {
   "id": "fa-382",
@@ -11254,7 +11259,8 @@ const FREE_AGENTS = [
    "hairColor": "#1E1A33",
    "skin": "#F2C9A0",
    "accessory": "none"
-  }
+  },
+  "tiktok": "yazz.jr4"
  },
  {
   "id": "fa-392",
@@ -15717,7 +15723,8 @@ const FREE_AGENTS = [
    "hairColor": "#14110F",
    "skin": "#F2C9A0",
    "accessory": "none"
-  }
+  },
+  "tiktok": "stnrscprcrn"
  },
  {
   "id": "fa-547",
@@ -15745,7 +15752,8 @@ const FREE_AGENTS = [
    "hairColor": "#3B2A1E",
    "skin": "#C98B5E",
    "accessory": "none"
-  }
+  },
+  "tiktok": "lusiapapruyyyyyyyyyyyyyy"
  },
  {
   "id": "fa-548",
@@ -15974,7 +15982,8 @@ const FREE_AGENTS = [
    "hairColor": "#2A1C12",
    "skin": "#A86E45",
    "accessory": "none"
-  }
+  },
+  "tiktok": "gmlngh.nugraha.r.a"
  },
  {
   "id": "fa-556",
@@ -17247,6 +17256,3718 @@ const FREE_AGENTS = [
    "skin": "#A86E45",
    "accessory": "none"
   }
+ },
+ {
+  "id": "fa-601",
+  "rumor": "Belum ada tawaran",
+  "name": "Thibaut Bronding",
+  "pos": "GK",
+  "number": "15",
+  "role": "free",
+  "ciri": "Refleks cepat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "bronding_2t3cu"
+ },
+ {
+  "id": "fa-602",
+  "rumor": "Belum ada tawaran",
+  "name": "Ikoo",
+  "pos": "CAM",
+  "number": "12",
+  "role": "free",
+  "ciri": "Mengatur tempo dan menciptakan peluang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 70,
+   "pas": 80,
+   "dri": 80,
+   "def": 52,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "ikoooo212"
+ },
+ {
+  "id": "fa-603",
+  "rumor": "Belum ada tawaran",
+  "name": "Zayann",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Dribel, tembakan keras, dan trivela · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "usernameee__018"
+ },
+ {
+  "id": "fa-604",
+  "rumor": "Belum ada tawaran",
+  "name": "Vanz Jr",
+  "pos": "ST",
+  "number": "8",
+  "role": "free",
+  "ciri": "Dribel · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "el700691"
+ },
+ {
+  "id": "fa-605",
+  "rumor": "Belum ada tawaran",
+  "name": "Rakzzz",
+  "pos": "CM",
+  "number": "10",
+  "role": "free",
+  "ciri": "Gelandang tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1A33",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "rakapermana606"
+ },
+ {
+  "id": "fa-606",
+  "rumor": "Belum ada tawaran",
+  "name": "Izz",
+  "pos": "LW",
+  "number": "17",
+  "role": "free",
+  "ciri": "Umpan akurat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#2A1C12",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "izzbola777official"
+ },
+ {
+  "id": "fa-607",
+  "rumor": "Belum ada tawaran",
+  "name": "Raffa",
+  "pos": "RB",
+  "number": "17",
+  "role": "free",
+  "ciri": "Bek kanan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 52,
+   "pas": 68,
+   "dri": 64,
+   "def": 72,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "rffsyaa17"
+ },
+ {
+  "id": "fa-608",
+  "rumor": "Belum ada tawaran",
+  "name": "Arkana",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "arkana.uyauyapoh"
+ },
+ {
+  "id": "fa-609",
+  "rumor": "Belum ada tawaran",
+  "name": "Luthfi",
+  "pos": "ST",
+  "number": "10",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "luthfi.gg.ma2"
+ },
+ {
+  "id": "fa-610",
+  "rumor": "Belum ada tawaran",
+  "name": "Ryù",
+  "pos": "LW",
+  "number": "11",
+  "role": "free",
+  "ciri": "Tembakan dan dribel · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "ryu28828"
+ },
+ {
+  "id": "fa-611",
+  "rumor": "Belum ada tawaran",
+  "name": "Dann",
+  "pos": "GK",
+  "number": "7",
+  "role": "free",
+  "ciri": "Refleks dan lompatan tinggi · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "usernem24sep"
+ },
+ {
+  "id": "fa-612",
+  "rumor": "Belum ada tawaran",
+  "name": "M Riski",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "hadisaputraramadani"
+ },
+ {
+  "id": "fa-613",
+  "rumor": "Belum ada tawaran",
+  "name": "Noxz",
+  "pos": "ST",
+  "number": "12",
+  "role": "free",
+  "ciri": "Tembakan dan kecepatan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "vensyy5"
+ },
+ {
+  "id": "fa-614",
+  "rumor": "Belum ada tawaran",
+  "name": "Salman",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Lari cepat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "salmaneser7"
+ },
+ {
+  "id": "fa-615",
+  "rumor": "Belum ada tawaran",
+  "name": "Sigma",
+  "pos": "CAM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 70,
+   "pas": 80,
+   "dri": 80,
+   "def": 52,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "kingwell0"
+ },
+ {
+  "id": "fa-616",
+  "rumor": "Belum ada tawaran",
+  "name": "Abizar",
+  "pos": "CM",
+  "number": "19",
+  "role": "free",
+  "ciri": "Tembakan keras dan lari cepat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1A33",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "_al.ghifari"
+ },
+ {
+  "id": "fa-617",
+  "rumor": "Belum ada tawaran",
+  "name": "Revand",
+  "pos": "LW",
+  "number": "24",
+  "role": "free",
+  "ciri": "Lari cepat, umpan silang, dan tembakan presisi · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "revand.uey"
+ },
+ {
+  "id": "fa-618",
+  "rumor": "Belum ada tawaran",
+  "name": "Pirlo",
+  "pos": "CAM",
+  "number": "15",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 70,
+   "pas": 80,
+   "dri": 80,
+   "def": 52,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "towrockkk"
+ },
+ {
+  "id": "fa-619",
+  "rumor": "Belum ada tawaran",
+  "name": "Cristiano Fikri",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Complete forward dan sayap kreatif · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "fikrishafaraulian"
+ },
+ {
+  "id": "fa-620",
+  "rumor": "Belum ada tawaran",
+  "name": "Raka",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Membangun serangan dengan umpan akurat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "thejack292"
+ },
+ {
+  "id": "fa-621",
+  "rumor": "Belum ada tawaran",
+  "name": "Farz",
+  "pos": "LB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Dribel dan bertahan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 54,
+   "pas": 69,
+   "dri": 67,
+   "def": 73,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "miebalap73"
+ },
+ {
+  "id": "fa-622",
+  "rumor": "Belum ada tawaran",
+  "name": "Mbee",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Tendangan melengkung dan lemparan jauh · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "kartun.lizz"
+ },
+ {
+  "id": "fa-623",
+  "rumor": "Belum ada tawaran",
+  "name": "Fernando",
+  "pos": "ST",
+  "number": "9",
+  "role": "free",
+  "ciri": "Tembakan keras dan lari cepat · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#14110F",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "nando_lemes_longor"
+ },
+ {
+  "id": "fa-624",
+  "rumor": "Belum ada tawaran",
+  "name": "Ronald",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "sab64974"
+ },
+ {
+  "id": "fa-625",
+  "rumor": "Belum ada tawaran",
+  "name": "Maddz",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Tembakan, kecepatan, dan umpan akurat · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "zarryeuhh"
+ },
+ {
+  "id": "fa-626",
+  "rumor": "Belum ada tawaran",
+  "name": "Azmal",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Deflektor · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "mall.asli03"
+ },
+ {
+  "id": "fa-627",
+  "rumor": "Belum ada tawaran",
+  "name": "Andik",
+  "pos": "LB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kecepatan dan umpan silang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 54,
+   "pas": 69,
+   "dri": 67,
+   "def": 73,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#3B2A1E",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "taktauuu_01244"
+ },
+ {
+  "id": "fa-628",
+  "rumor": "Belum ada tawaran",
+  "name": "Rellz",
+  "pos": "CM",
+  "number": "15",
+  "role": "free",
+  "ciri": "Bertahan dan menyerang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "bobotoh.persib.asia"
+ },
+ {
+  "id": "fa-629",
+  "rumor": "Belum ada tawaran",
+  "name": "Iki",
+  "pos": "LW",
+  "number": "12",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "rizz89723"
+ },
+ {
+  "id": "fa-630",
+  "rumor": "Belum ada tawaran",
+  "name": "Syahril",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1B1A",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "andi.syahril_"
+ },
+ {
+  "id": "fa-631",
+  "rumor": "Belum ada tawaran",
+  "name": "Rifki",
+  "pos": "RW",
+  "number": "23",
+  "role": "free",
+  "ciri": "Dribel, tembakan, dan trivela · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "user820581617"
+ },
+ {
+  "id": "fa-632",
+  "rumor": "Belum ada tawaran",
+  "name": "Fariz",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Tembakan melengkung dan akurat · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1A33",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "farizboy77"
+ },
+ {
+  "id": "fa-633",
+  "rumor": "Belum ada tawaran",
+  "name": "Arfano",
+  "pos": "CB",
+  "number": "5",
+  "role": "free",
+  "ciri": "Lari cepat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "arfanorafif5"
+ },
+ {
+  "id": "fa-634",
+  "rumor": "Belum ada tawaran",
+  "name": "Revando",
+  "pos": "RW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Dribel dan trivela · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "rowrrr62890"
+ },
+ {
+  "id": "fa-635",
+  "rumor": "Belum ada tawaran",
+  "name": "Dossantos",
+  "pos": "ST",
+  "number": "27",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "prastiyo715"
+ },
+ {
+  "id": "fa-636",
+  "rumor": "Belum ada tawaran",
+  "name": "M Alfat",
+  "pos": "CM",
+  "number": "8",
+  "role": "free",
+  "ciri": "Gelandang tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "fatzzzz7788"
+ },
+ {
+  "id": "fa-637",
+  "rumor": "Belum ada tawaran",
+  "name": "Dhanen",
+  "pos": "CDM",
+  "number": "69",
+  "role": "free",
+  "ciri": "Tekel dan stamina · daftar lewat komentar",
+  "value": 1,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 56,
+   "pas": 69,
+   "dri": 65,
+   "def": 73,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1A33",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "danndr67"
+ },
+ {
+  "id": "fa-638",
+  "rumor": "Belum ada tawaran",
+  "name": "Sikte",
+  "pos": "CM",
+  "number": "20",
+  "role": "free",
+  "ciri": "Gelandang tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "lumbalumbaterbang_7.6"
+ },
+ {
+  "id": "fa-639",
+  "rumor": "Belum ada tawaran",
+  "name": "Matul",
+  "pos": "CM",
+  "number": "8",
+  "role": "free",
+  "ciri": "Playmaker · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "matul402"
+ },
+ {
+  "id": "fa-640",
+  "rumor": "Belum ada tawaran",
+  "name": "Aqil Beckham",
+  "pos": "RW",
+  "number": "11",
+  "role": "free",
+  "ciri": "Lari cepat, dribel, dan tendangan keras · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#1E1B1A",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "aqil.kiromkelas4"
+ },
+ {
+  "id": "fa-641",
+  "rumor": "Belum ada tawaran",
+  "name": "Andan",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "chikal.nakal"
+ },
+ {
+  "id": "fa-642",
+  "rumor": "Belum ada tawaran",
+  "name": "Dayat",
+  "pos": "ST",
+  "number": "18",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "yatzzz_story2"
+ },
+ {
+  "id": "fa-643",
+  "rumor": "Belum ada tawaran",
+  "name": "Jefri Jr",
+  "pos": "ST",
+  "number": "28",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "jefzz_niee"
+ },
+ {
+  "id": "fa-644",
+  "rumor": "Belum ada tawaran",
+  "name": "Rifal H.",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kecepatan, sundulan, dan dribel · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "m..arifal.hikim"
+ },
+ {
+  "id": "fa-645",
+  "rumor": "Belum ada tawaran",
+  "name": "Nando",
+  "pos": "RB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Merebut bola · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 52,
+   "pas": 68,
+   "dri": 64,
+   "def": 72,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "nandoganteng795"
+ },
+ {
+  "id": "fa-646",
+  "rumor": "Belum ada tawaran",
+  "name": "Alekk",
+  "pos": "CB",
+  "number": "52",
+  "role": "free",
+  "ciri": "Tekel bersih dan membangun serangan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "jer_nah25"
+ },
+ {
+  "id": "fa-647",
+  "rumor": "Belum ada tawaran",
+  "name": "Mas W Jr",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Dribel · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "..gktau....0"
+ },
+ {
+  "id": "fa-648",
+  "rumor": "Belum ada tawaran",
+  "name": "Putra",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "putraptwijaya6"
+ },
+ {
+  "id": "fa-649",
+  "rumor": "Belum ada tawaran",
+  "name": "Yusuf",
+  "pos": "GK",
+  "number": "27",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#4A3426",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "mrfufufafa3"
+ },
+ {
+  "id": "fa-650",
+  "rumor": "Belum ada tawaran",
+  "name": "Abizar",
+  "pos": "CB",
+  "number": "34",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#3B2A1E",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "syahr.uddin"
+ },
+ {
+  "id": "fa-651",
+  "rumor": "Belum ada tawaran",
+  "name": "Randi",
+  "pos": "CAM",
+  "number": "77",
+  "role": "free",
+  "ciri": "Box-to-box dan playmaker · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 70,
+   "pas": 80,
+   "dri": 80,
+   "def": 52,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "__189089"
+ },
+ {
+  "id": "fa-652",
+  "rumor": "Belum ada tawaran",
+  "name": "Akbar",
+  "pos": "ST",
+  "number": "24",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "itamiftakhul2901"
+ },
+ {
+  "id": "fa-653",
+  "rumor": "Belum ada tawaran",
+  "name": "Dzaky",
+  "pos": "ST",
+  "number": "30",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "aerapuspita1717"
+ },
+ {
+  "id": "fa-654",
+  "rumor": "Belum ada tawaran",
+  "name": "Haikal",
+  "pos": "GK",
+  "number": "12",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#14110F",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "kall17600"
+ },
+ {
+  "id": "fa-655",
+  "rumor": "Belum ada tawaran",
+  "name": "Rafaul",
+  "pos": "LWB",
+  "number": "18",
+  "role": "free",
+  "ciri": "Bek sayap kiri · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 53,
+   "pas": 65,
+   "dri": 68,
+   "def": 68,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "bismillah_012340"
+ },
+ {
+  "id": "fa-656",
+  "rumor": "Belum ada tawaran",
+  "name": "Heri",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sprint · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "herihasanasyari1"
+ },
+ {
+  "id": "fa-657",
+  "rumor": "Belum ada tawaran",
+  "name": "I. Azhari",
+  "pos": "LB",
+  "number": "15",
+  "role": "free",
+  "ciri": "Dribel, umpan silang, dan tekel · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 54,
+   "pas": 69,
+   "dri": 67,
+   "def": 73,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "indra.azhari"
+ },
+ {
+  "id": "fa-658",
+  "rumor": "Belum ada tawaran",
+  "name": "Elzi Jr",
+  "pos": "ST",
+  "number": "18",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "zaaa36188"
+ },
+ {
+  "id": "fa-659",
+  "rumor": "Belum ada tawaran",
+  "name": "Arafah Jr",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "dedekluv"
+ },
+ {
+  "id": "fa-660",
+  "rumor": "Belum ada tawaran",
+  "name": "Yusuf",
+  "pos": "RWB",
+  "number": "23",
+  "role": "free",
+  "ciri": "Bek sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 69,
+   "dri": 67,
+   "def": 70,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "user2888175458186"
+ },
+ {
+  "id": "fa-661",
+  "rumor": "Belum ada tawaran",
+  "name": "Aldi Nst",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "rianpratama670"
+ },
+ {
+  "id": "fa-662",
+  "rumor": "Belum ada tawaran",
+  "name": "Niam",
+  "pos": "GK",
+  "number": "23",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "rlx917"
+ },
+ {
+  "id": "fa-663",
+  "rumor": "Belum ada tawaran",
+  "name": "Rifky Jr",
+  "pos": "LW",
+  "number": "77",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "strongkyy4"
+ },
+ {
+  "id": "fa-664",
+  "rumor": "Belum ada tawaran",
+  "name": "Tristan Jr",
+  "pos": "CM",
+  "number": "9",
+  "role": "free",
+  "ciri": "Gelandang tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "tristan.al.syadda"
+ },
+ {
+  "id": "fa-665",
+  "rumor": "Belum ada tawaran",
+  "name": "Akbar",
+  "pos": "RW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "akbarakbary5"
+ },
+ {
+  "id": "fa-666",
+  "rumor": "Belum ada tawaran",
+  "name": "S. Ramos",
+  "pos": "CB",
+  "number": "23",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "anak_geng.belirion26"
+ },
+ {
+  "id": "fa-667",
+  "rumor": "Belum ada tawaran",
+  "name": "Arya",
+  "pos": "RW",
+  "number": "28",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "user803050962"
+ },
+ {
+  "id": "fa-668",
+  "rumor": "Belum ada tawaran",
+  "name": "Rafino",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "rafinozzz"
+ },
+ {
+  "id": "fa-669",
+  "rumor": "Belum ada tawaran",
+  "name": "Juna",
+  "pos": "ST",
+  "number": "24",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#2A1C12",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "p_yuh3"
+ },
+ {
+  "id": "fa-670",
+  "rumor": "Belum ada tawaran",
+  "name": "Fatir",
+  "pos": "CB",
+  "number": "13",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "alfatirssb_pallngga"
+ },
+ {
+  "id": "fa-671",
+  "rumor": "Belum ada tawaran",
+  "name": "Devan Jr",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Dribel dan umpan silang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "sonaldo696"
+ },
+ {
+  "id": "fa-672",
+  "rumor": "Belum ada tawaran",
+  "name": "Habib",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "habib_adja"
+ },
+ {
+  "id": "fa-673",
+  "rumor": "Belum ada tawaran",
+  "name": "Beckham Putra",
+  "pos": "RW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "cool3stman"
+ },
+ {
+  "id": "fa-674",
+  "rumor": "Belum ada tawaran",
+  "name": "Ghifari",
+  "pos": "CAM",
+  "number": "27",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 70,
+   "pas": 80,
+   "dri": 80,
+   "def": 52,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "ghifarisenengbal"
+ },
+ {
+  "id": "fa-675",
+  "rumor": "Belum ada tawaran",
+  "name": "Vino",
+  "pos": "ST",
+  "number": "11",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#3B2A1E",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "vinodarma23"
+ },
+ {
+  "id": "fa-676",
+  "rumor": "Belum ada tawaran",
+  "name": "Rafa",
+  "pos": "CB",
+  "number": "4",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "rafadzaki43"
+ },
+ {
+  "id": "fa-677",
+  "rumor": "Belum ada tawaran",
+  "name": "Riki",
+  "pos": "LW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "rikiyani601"
+ },
+ {
+  "id": "fa-678",
+  "rumor": "Belum ada tawaran",
+  "name": "Alif",
+  "pos": "RWB",
+  "number": "16",
+  "role": "free",
+  "ciri": "Bek sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 69,
+   "dri": 67,
+   "def": 70,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "alifjustfriend"
+ },
+ {
+  "id": "fa-679",
+  "rumor": "Belum ada tawaran",
+  "name": "Andre",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "miclaik"
+ },
+ {
+  "id": "fa-680",
+  "rumor": "Belum ada tawaran",
+  "name": "Febil",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "muhammadfebi497"
+ },
+ {
+  "id": "fa-681",
+  "rumor": "Belum ada tawaran",
+  "name": "Alif",
+  "pos": "GK",
+  "number": "10",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "stok.isak.30"
+ },
+ {
+  "id": "fa-682",
+  "rumor": "Belum ada tawaran",
+  "name": "Abizar",
+  "pos": "CM",
+  "number": "8",
+  "role": "free",
+  "ciri": "Kecepatan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 64,
+   "pas": 77,
+   "dri": 73,
+   "def": 63,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "abizar.fans.madridista.z"
+ },
+ {
+  "id": "fa-683",
+  "rumor": "Belum ada tawaran",
+  "name": "Naufal",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "naufalgezzet1"
+ },
+ {
+  "id": "fa-684",
+  "rumor": "Belum ada tawaran",
+  "name": "Hanz Jr",
+  "pos": "ST",
+  "number": "8",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "not41868"
+ },
+ {
+  "id": "fa-685",
+  "rumor": "Belum ada tawaran",
+  "name": "Agra",
+  "pos": "ST",
+  "number": "99",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#2A1C12",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "anissupatmi"
+ },
+ {
+  "id": "fa-686",
+  "rumor": "Belum ada tawaran",
+  "name": "Habibi",
+  "pos": "LWB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Duel fisik, tekel, dan sundulan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 53,
+   "pas": 65,
+   "dri": 68,
+   "def": 68,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "14_mei_2024"
+ },
+ {
+  "id": "fa-687",
+  "rumor": "Belum ada tawaran",
+  "name": "Naufal",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#1E1A33",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "novalmorelefendi"
+ },
+ {
+  "id": "fa-688",
+  "rumor": "Belum ada tawaran",
+  "name": "Rakha",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Penyelesaian akhir · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "mochamad.rakha"
+ },
+ {
+  "id": "fa-689",
+  "rumor": "Belum ada tawaran",
+  "name": "David",
+  "pos": "RWB",
+  "number": "4",
+  "role": "free",
+  "ciri": "Bek sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 69,
+   "dri": 67,
+   "def": 70,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "davidfarly388"
+ },
+ {
+  "id": "fa-690",
+  "rumor": "Belum ada tawaran",
+  "name": "Jeano",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "jeano_2214"
+ },
+ {
+  "id": "fa-691",
+  "rumor": "Belum ada tawaran",
+  "name": "Topan",
+  "pos": "CB",
+  "number": "23",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "topan.atau.desebut.rehan"
+ },
+ {
+  "id": "fa-692",
+  "rumor": "Belum ada tawaran",
+  "name": "Vinji",
+  "pos": "LW",
+  "number": "17",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1B1A",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "eepannn3"
+ },
+ {
+  "id": "fa-693",
+  "rumor": "Belum ada tawaran",
+  "name": "Taufik",
+  "pos": "GK",
+  "number": "15",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "gloves"
+  },
+  "tiktok": "lintasbekasitimur0203wnb"
+ },
+ {
+  "id": "fa-694",
+  "rumor": "Belum ada tawaran",
+  "name": "Kenzo",
+  "pos": "RWB",
+  "number": "19",
+  "role": "free",
+  "ciri": "Bek sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 69,
+   "dri": 67,
+   "def": 70,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "user626435082"
+ },
+ {
+  "id": "fa-695",
+  "rumor": "Belum ada tawaran",
+  "name": "Jugo",
+  "pos": "LW",
+  "number": "99",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "zarerara"
+ },
+ {
+  "id": "fa-696",
+  "rumor": "Belum ada tawaran",
+  "name": "Arsya",
+  "pos": "CB",
+  "number": "7",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "arsyaganteng269"
+ },
+ {
+  "id": "fa-697",
+  "rumor": "Belum ada tawaran",
+  "name": "Nabil",
+  "pos": "RWB",
+  "number": "12",
+  "role": "free",
+  "ciri": "Bek sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 69,
+   "dri": 67,
+   "def": 70,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "bilz07_23"
+ },
+ {
+  "id": "fa-698",
+  "rumor": "Belum ada tawaran",
+  "name": "Jaskap",
+  "pos": "CDM",
+  "number": "78",
+  "role": "free",
+  "ciri": "Gelandang bertahan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 56,
+   "pas": 69,
+   "dri": 65,
+   "def": 73,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#14110F",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "ae.ftbl433"
+ },
+ {
+  "id": "fa-699",
+  "rumor": "Belum ada tawaran",
+  "name": "Riski",
+  "pos": "CB",
+  "number": "99",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "rizky731094"
+ },
+ {
+  "id": "fa-700",
+  "rumor": "Belum ada tawaran",
+  "name": "Farid",
+  "pos": "CB",
+  "number": "3",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "farid.ganteng.703"
+ },
+ {
+  "id": "fa-701",
+  "rumor": "Belum ada tawaran",
+  "name": "Azkaa",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "azkaganteng123407"
+ },
+ {
+  "id": "fa-702",
+  "rumor": "Belum ada tawaran",
+  "name": "Arshad",
+  "pos": "GK",
+  "number": "10",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#1E1B1A",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "arasaduliii"
+ },
+ {
+  "id": "fa-703",
+  "rumor": "Belum ada tawaran",
+  "name": "James",
+  "pos": "GK",
+  "number": "20",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "kaltara011"
+ },
+ {
+  "id": "fa-704",
+  "rumor": "Belum ada tawaran",
+  "name": "Mulki",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "mulki1756"
+ },
+ {
+  "id": "fa-705",
+  "rumor": "Belum ada tawaran",
+  "name": "Revan",
+  "pos": "LB",
+  "number": "67",
+  "role": "free",
+  "ciri": "Bek kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 54,
+   "pas": 69,
+   "dri": 67,
+   "def": 73,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "dayakkantuk"
+ },
+ {
+  "id": "fa-706",
+  "rumor": "Belum ada tawaran",
+  "name": "Arse",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#1E1A33",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "budihendrawahyudi"
+ },
+ {
+  "id": "fa-707",
+  "rumor": "Belum ada tawaran",
+  "name": "Ridho",
+  "pos": "GK",
+  "number": "12",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#4A3426",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "rhidho_2012"
+ },
+ {
+  "id": "fa-708",
+  "rumor": "Belum ada tawaran",
+  "name": "Akhsan",
+  "pos": "CB",
+  "number": "3",
+  "role": "free",
+  "ciri": "Memblokir bola · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "akhsan021"
+ },
+ {
+  "id": "fa-709",
+  "rumor": "Belum ada tawaran",
+  "name": "Bahrul",
+  "pos": "CDM",
+  "number": "99",
+  "role": "free",
+  "ciri": "Gelandang bertahan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 56,
+   "pas": 69,
+   "dri": 65,
+   "def": 73,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "mh.b4hrul"
+ },
+ {
+  "id": "fa-710",
+  "rumor": "Belum ada tawaran",
+  "name": "Ivan",
+  "pos": "RB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Merebut bola · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 52,
+   "pas": 68,
+   "dri": 64,
+   "def": 72,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "ivansi587"
+ },
+ {
+  "id": "fa-711",
+  "rumor": "Belum ada tawaran",
+  "name": "Galih",
+  "pos": "RWB",
+  "number": "12",
+  "role": "free",
+  "ciri": "Bek sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 69,
+   "dri": 67,
+   "def": 70,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "galih.khiarmaulan"
+ },
+ {
+  "id": "fa-712",
+  "rumor": "Belum ada tawaran",
+  "name": "Yusuf",
+  "pos": "CB",
+  "number": "3",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "ginagina8706"
+ },
+ {
+  "id": "fa-713",
+  "rumor": "Belum ada tawaran",
+  "name": "Bintang",
+  "pos": "CAM",
+  "number": "7",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 70,
+   "pas": 80,
+   "dri": 80,
+   "def": 52,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "bintanggalih729"
+ },
+ {
+  "id": "fa-714",
+  "rumor": "Belum ada tawaran",
+  "name": "Omega",
+  "pos": "GK",
+  "number": "13",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1B1A",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "omegalngky"
+ },
+ {
+  "id": "fa-715",
+  "rumor": "Belum ada tawaran",
+  "name": "Bagas",
+  "pos": "RW",
+  "number": "99",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "bagasriskyzzx"
+ },
+ {
+  "id": "fa-716",
+  "rumor": "Belum ada tawaran",
+  "name": "Azmi Jr",
+  "pos": "ST",
+  "number": "19",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "azmi_boy8"
+ },
+ {
+  "id": "fa-717",
+  "rumor": "Belum ada tawaran",
+  "name": "Oddy",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "ody93365"
+ },
+ {
+  "id": "fa-718",
+  "rumor": "Belum ada tawaran",
+  "name": "Zaki",
+  "pos": "RW",
+  "number": "19",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "yasnoyasbi"
+ },
+ {
+  "id": "fa-719",
+  "rumor": "Belum ada tawaran",
+  "name": "Agung Jr",
+  "pos": "LWB",
+  "number": "67",
+  "role": "free",
+  "ciri": "Bek sayap kiri · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 53,
+   "pas": 65,
+   "dri": 68,
+   "def": 68,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "soktebaksaha"
+ },
+ {
+  "id": "fa-720",
+  "rumor": "Belum ada tawaran",
+  "name": "Nicho",
+  "pos": "LW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#2A1C12",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "azirilveronicho"
+ },
+ {
+  "id": "fa-721",
+  "rumor": "Belum ada tawaran",
+  "name": "Devano",
+  "pos": "GK",
+  "number": "22",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 47,
+   "pas": 62,
+   "dri": 58,
+   "def": 78,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "andrendru4"
+ },
+ {
+  "id": "fa-722",
+  "rumor": "Belum ada tawaran",
+  "name": "Uppy",
+  "pos": "RW",
+  "number": "17",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "uppyyzxx"
+ },
+ {
+  "id": "fa-723",
+  "rumor": "Belum ada tawaran",
+  "name": "Inux",
+  "pos": "LW",
+  "number": "55",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#2A1C12",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "semen.778"
+ },
+ {
+  "id": "fa-724",
+  "rumor": "Belum ada tawaran",
+  "name": "Reyz",
+  "pos": "RW",
+  "number": "10",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 69,
+   "pas": 71,
+   "dri": 80,
+   "def": 41,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "monkey.simony"
+ },
+ {
+  "id": "fa-725",
+  "rumor": "Belum ada tawaran",
+  "name": "Alfa",
+  "pos": "CB",
+  "number": "18",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 48,
+   "pas": 63,
+   "dri": 57,
+   "def": 79,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "ninja180411"
+ },
+ {
+  "id": "fa-726",
+  "rumor": "Belum ada tawaran",
+  "name": "Ilyas",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 71,
+   "pas": 71,
+   "dri": 81,
+   "def": 43,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#3B2A1E",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "ilyas.selu"
+ },
+ {
+  "id": "fa-727",
+  "rumor": "Belum ada tawaran",
+  "name": "Azka",
+  "pos": "RB",
+  "number": "5",
+  "role": "free",
+  "ciri": "Bek kanan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 52,
+   "pas": 68,
+   "dri": 64,
+   "def": 72,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#3B2A1E",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "azka_sawit67"
+ },
+ {
+  "id": "fa-728",
+  "rumor": "Belum ada tawaran",
+  "name": "Gilang Jr",
+  "pos": "ST",
+  "number": "9",
+  "role": "free",
+  "ciri": "Dribel dan tembakan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 78,
+   "pas": 64,
+   "dri": 72,
+   "def": 40,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "gilang_abcd"
  }
 ].map((p) => ({
   ...p,
