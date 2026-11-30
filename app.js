@@ -436,6 +436,15 @@ function bindMarketFilters() {
     state.marketRole = e.target.value;
     renderMarketTable();
   });
+  // OVR column header toggles highest-first / lowest-first
+  const ovrHead = document.getElementById('ovrSortHead');
+  const toggleOvr = () => {
+    state.marketSort = state.marketSort === 'ovr-desc' ? 'ovr-asc' : 'ovr-desc';
+    document.getElementById('marketSort').value = state.marketSort;
+    renderMarketTable();
+  };
+  ovrHead.addEventListener('click', toggleOvr);
+  ovrHead.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleOvr(); } });
   document.getElementById('marketSort').addEventListener('change', (e) => {
     state.marketSort = e.target.value;
     renderMarketTable();
@@ -480,12 +489,17 @@ function renderMarketTable() {
     );
   }
 
+  const arrow = document.getElementById('ovrSortArrow');
+  if (arrow) arrow.textContent = state.marketSort === 'ovr-desc' ? '▼' : state.marketSort === 'ovr-asc' ? '▲' : '⇅';
   switch (state.marketSort) {
     case 'value-asc':
       list.sort((a, b) => a.value - b.value);
       break;
     case 'ovr-desc':
       list.sort((a, b) => b.ovr - a.ovr || b.value - a.value);
+      break;
+    case 'ovr-asc':
+      list.sort((a, b) => a.ovr - b.ovr || a.value - b.value);
       break;
     case 'name-asc':
       list.sort((a, b) => a.name.localeCompare(b.name));

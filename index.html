@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130a" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -153,6 +153,7 @@
           <option value="value-desc">Harga: Termahal</option>
           <option value="value-asc">Harga: Termurah</option>
           <option value="ovr-desc">OVR: Tertinggi</option>
+          <option value="ovr-asc">OVR: Terendah</option>
           <option value="name-asc">Nama: A - Z</option>
         </select>
       </div>
@@ -179,7 +180,7 @@
                 <th>Pos</th>
                 <th>No</th>
                 <th>Ciri (dari Komentar)</th>
-                <th>OVR</th>
+                <th class="sortable" id="ovrSortHead" role="button" tabindex="0" title="Klik untuk urutkan OVR">OVR <span class="sort-arrow" id="ovrSortArrow">⇅</span></th>
                 <th class="text-right">Harga Pasar</th>
               </tr>
             </thead>
@@ -294,9 +295,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261130a"></script>
-  <script src="antrian.js?v=20261130a"></script>
-  <script src="characterSvg.js?v=20261130a"></script>
-  <script src="app.js?v=20261130a"></script>
+  <script src="data.js?v=20261130b"></script>
+  <script src="antrian.js?v=20261130b"></script>
+  <script src="characterSvg.js?v=20261130b"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>
