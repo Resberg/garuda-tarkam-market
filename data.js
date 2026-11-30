@@ -778,6 +778,32 @@ const CLUBS = [
           "accessory": "none"
         },
         "tiktok": "rayyanndipanggilyan"
+      },
+      {
+        "id": "gar-27",
+        "name": "Adrian",
+        "pos": "ST",
+        "number": "19",
+        "role": "sub",
+        "ciri": "Jago gocek dan shooting keras",
+        "value": 4,
+        "ovr": 76,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 74,
+          "sho": 80,
+          "pas": 62,
+          "dri": 78,
+          "def": 30,
+          "phy": 66
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#1E1B1A",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
@@ -2260,7 +2286,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 6,
+        "value": 8,
         "ovr": 71,
         "trend": "+1",
         "stats": {
@@ -2285,7 +2311,7 @@ const CLUBS = [
         "number": "8",
         "role": "sub",
         "ciri": "Sayap kiri",
-        "value": 9,
+        "value": 11,
         "ovr": 73,
         "trend": "+1",
         "stats": {
@@ -2311,7 +2337,7 @@ const CLUBS = [
         "number": "–",
         "role": "sub",
         "ciri": "Kiper cadangan",
-        "value": 6,
+        "value": 7,
         "ovr": 70,
         "trend": "+1",
         "stats": {
