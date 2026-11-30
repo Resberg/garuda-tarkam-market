@@ -653,17 +653,58 @@ function renderStandings() {
   }));
   renderCrosstable(rows);
   const byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
-  document.getElementById('resultsList').innerHTML = MATCHES.length ? [...MATCHES].reverse().map((m) => `
-    <div class="result-card">
-      <div class="result-round">Pekan ${m.round} · ${m.venue}</div>
-      <div class="result-line">
-        <div class="result-team">${renderClubCrestSVG(byId[m.home], 40)}<strong>${byId[m.home].name}</strong></div>
-        <div class="result-score">${m.hs} - ${m.as}</div>
-        <div class="result-team away"><strong>${byId[m.away].name}</strong>${renderClubCrestSVG(byId[m.away], 40)}</div>
+  const formatGoalList = (list, clubId, alignRight = false) => {
+    if (!list || !list.length) return '';
+    const grouped = [];
+    const map = new Map();
+    list.forEach((g) => {
+      if (!map.has(g.player)) {
+        const entry = { player: g.player, mins: [] };
+        map.set(g.player, entry);
+        grouped.push(entry);
+      }
+      map.get(g.player).mins.push(g.min);
+    });
+    const club = byId[clubId];
+    return grouped.map((item) => {
+      const found = club && club.players.find((p) => p.name.toLowerCase() === item.player.toLowerCase());
+      const nameHtml = found
+        ? `<button type="button" class="goal-player-btn" data-open-player="${found.id}">${item.player}</button>`
+        : `<span class="goal-player-name">${item.player}</span>`;
+      const minsHtml = `<span class="goal-mins">${item.mins.join(', ')}</span>`;
+      return alignRight
+        ? `<div class="goal-item away">${nameHtml} ${minsHtml} <span class="goal-ball" aria-hidden="true">⚽</span></div>`
+        : `<div class="goal-item"><span class="goal-ball" aria-hidden="true">⚽</span> ${nameHtml} ${minsHtml}</div>`;
+    }).join('');
+  };
+
+  const resultsEl = document.getElementById('resultsList');
+  resultsEl.innerHTML = MATCHES.length ? [...MATCHES].reverse().map((m) => {
+    const hasGoals = m.goals && ((m.goals.home && m.goals.home.length) || (m.goals.away && m.goals.away.length));
+    const goalsHtml = hasGoals ? `
+      <div class="result-goals">
+        <div class="goal-col home">${formatGoalList(m.goals.home, m.home, false)}</div>
+        <div class="goal-divider" aria-hidden="true">·</div>
+        <div class="goal-col away">${formatGoalList(m.goals.away, m.away, true)}</div>
       </div>
-      <div class="result-note">${m.note}</div>
-    </div>
-  `).join('') : '<div class="rumor-more">Belum ada pertandingan.</div>';
+    ` : '';
+    return `
+      <div class="result-card">
+        <div class="result-round">Pekan ${m.round} · ${m.venue}</div>
+        <div class="result-line">
+          <div class="result-team">${renderClubCrestSVG(byId[m.home], 40)}<strong>${byId[m.home].name}</strong></div>
+          <div class="result-score">${m.hs} - ${m.as}</div>
+          <div class="result-team away"><strong>${byId[m.away].name}</strong>${renderClubCrestSVG(byId[m.away], 40)}</div>
+        </div>
+        ${goalsHtml}
+        <div class="result-note">${m.note}</div>
+      </div>
+    `;
+  }).join('') : '<div class="rumor-more">Belum ada pertandingan.</div>';
+
+  resultsEl.querySelectorAll('[data-open-player]').forEach((btn) => {
+    btn.addEventListener('click', () => openPlayerModal(btn.dataset.openPlayer));
+  });
 }
 
 function renderCrosstable(standingRows) {

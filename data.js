@@ -3440,10 +3440,81 @@ CLUBS.forEach((club) => {
 
 // Played matches of Liga Tarkam Nusantara. The standings are computed from this list.
 const MATCHES = [
-  {round: 1, home: 'garuda-eleven', away: 'banteng-cisalak', hs: 4, as: 3, venue: 'Sayap Garuda Emas', note: 'Babak 1 Garuda tertinggal 2-3, comeback di babak 2. Fizz hattrick, Rega gol menit 88.'},
-  {round: 1, home: 'kampret-united', away: 'elang-gang-sempit', hs: 0, as: 2, venue: 'Goa Kalong', note: 'Elang menang di kandang lawan. Seno atur tempo di gelapnya Goa Kalong, Bariq cetak gol pertama, Syamil kunci kemenangan lewat serangan balik.'},
-  {round: 1, home: 'persatuan-ojol', away: 'dinamo-cimol', hs: 3, as: 2, venue: 'Pangkalan Hijau', note: 'Serangan balik secepat order masuk: Yafiq 2 gol, Muzaki 1. Cimol sempat balas lewat San dan Cello, tapi kiper Fariel (197 cm) tutup peluang terakhir.'},
-  {round: 1, home: 'macan-kandang', away: 'real-madura', hs: 1, as: 1, venue: 'Benteng Macan', note: 'Cristiano Vansz buka skor, tapi lumpur Benteng Macan bikin Real Madura kehabisan napas. Alex menyamakan. Macan belum pernah kalah di kandang.'},
+  {
+    round: 1,
+    home: 'garuda-eleven',
+    away: 'banteng-cisalak',
+    hs: 4,
+    as: 3,
+    venue: 'Sayap Garuda Emas',
+    goals: {
+      home: [
+        { player: 'Fizz', min: "19'" },
+        { player: 'Fizz', min: "38'" },
+        { player: 'Fizz', min: "67'" },
+        { player: 'Rega', min: "88'" },
+      ],
+      away: [
+        { player: 'Cecep', min: "12'" },
+        { player: 'Ade', min: "29'" },
+        { player: 'Cecep', min: "42'" },
+      ],
+    },
+    note: 'Babak 1 Garuda tertinggal 2-3, comeback di babak 2. Fizz hattrick, Rega gol menit 88.',
+  },
+  {
+    round: 1,
+    home: 'kampret-united',
+    away: 'elang-gang-sempit',
+    hs: 0,
+    as: 2,
+    venue: 'Goa Kalong',
+    goals: {
+      home: [],
+      away: [
+        { player: 'Bariq', min: "34'" },
+        { player: 'Syamil', min: "79'" },
+      ],
+    },
+    note: 'Elang menang di kandang lawan. Seno atur tempo di gelapnya Goa Kalong, Bariq cetak gol pertama, Syamil kunci kemenangan lewat serangan balik.',
+  },
+  {
+    round: 1,
+    home: 'persatuan-ojol',
+    away: 'dinamo-cimol',
+    hs: 3,
+    as: 2,
+    venue: 'Pangkalan Hijau',
+    goals: {
+      home: [
+        { player: 'Yafiq', min: "14'" },
+        { player: 'Yafiq', min: "52'" },
+        { player: 'Muzaki', min: "68'" },
+      ],
+      away: [
+        { player: 'San Maoelana', min: "37'" },
+        { player: 'Cello', min: "76'" },
+      ],
+    },
+    note: 'Serangan balik secepat order masuk: Yafiq 2 gol, Muzaki 1. Cimol sempat balas lewat San dan Cello, tapi kiper Fariel (197 cm) tutup peluang terakhir.',
+  },
+  {
+    round: 1,
+    home: 'macan-kandang',
+    away: 'real-madura',
+    hs: 1,
+    as: 1,
+    venue: 'Benteng Macan',
+    goals: {
+      home: [
+        { player: 'Alex', min: "71'" },
+      ],
+      away: [
+        { player: 'Cristiano Vansz', min: "23'" },
+      ],
+    },
+    note: 'Cristiano Vansz buka skor, tapi lumpur Benteng Macan bikin Real Madura kehabisan napas. Alex menyamakan. Macan belum pernah kalah di kandang.',
+  },
 ];
 
 // Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
