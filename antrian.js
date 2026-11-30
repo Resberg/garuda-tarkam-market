@@ -24827,6 +24827,34 @@ const FREE_AGENTS = [
    "accessory": "none"
   },
   "tiktok": "rezkymmnto10"
+ },
+ {
+  "id": "fa-868",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Asep_teja",
+  "pos": "CM",
+  "number": "14",
+  "role": "free",
+  "ciri": "Gelandang serba bisa · asal Bandung · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 73,
+   "sho": 68,
+   "pas": 75,
+   "dri": 74,
+   "def": 67,
+   "phy": 71
+  },
+  "asal": "Bandung",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#D9A272",
+   "accessory": "none"
+  }
  }
 ].map((p) => ({
   ...p,

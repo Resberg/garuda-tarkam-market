@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130t" />
+  <link rel="stylesheet" href="styles.css?v=20261130u" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -178,7 +178,7 @@
       </div>
 
       <!-- Market Table -->
-      <div class="table-card">
+      <div class="table-card market-table-card">
         <div class="table-scroll">
           <table class="market-table">
             <thead>
@@ -195,6 +195,41 @@
             </thead>
             <tbody id="marketTableBody"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Transfer Log (Bursa Transfer) -->
+      <div class="transfer-log-section" id="transferLogSection">
+        <div class="transfer-log-head">
+          <div>
+            <h3 class="section-heading">🔄 Bursa Transfer · Log Perpindahan Pemain</h3>
+            <p class="section-sub">Rekam jejak resmi pemain yang pindah antar klub maupun direkrut dari Free Agent</p>
+          </div>
+          <div class="transfer-summary-pills" id="transferSummaryPills"></div>
+        </div>
+
+        <div class="pos-filter-row" id="transferFilterRow">
+          <button class="pos-pill active" data-tfilter="all">Semua Transfer</button>
+          <button class="pos-pill" data-tfilter="club">🔁 Antar Klub</button>
+          <button class="pos-pill" data-tfilter="free">🆓 Dari Free Agent / DM</button>
+          <span class="market-result-count" id="transferResultCount"></span>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="market-table transfer-table">
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Pemain</th>
+                  <th>Perpindahan Klub</th>
+                  <th>Biaya</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="transferLogBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -334,7 +369,7 @@
       </p>
 
       <div class="support-qr-wrap">
-        <img src="support-qr.jpg?v=20261130t" alt="QRIS Support Kreator Team Garuda" class="support-qr-img" />
+        <img src="support-qr.jpg?v=20261130u" alt="QRIS Support Kreator Team Garuda" class="support-qr-img" />
       </div>
 
       <div class="support-actions">
@@ -364,9 +399,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261130t"></script>
-  <script src="antrian.js?v=20261130t"></script>
-  <script src="characterSvg.js?v=20261130t"></script>
-  <script src="app.js?v=20261130t"></script>
+  <script src="data.js?v=20261130u"></script>
+  <script src="antrian.js?v=20261130u"></script>
+  <script src="characterSvg.js?v=20261130u"></script>
+  <script src="app.js?v=20261130u"></script>
 </body>
 </html>

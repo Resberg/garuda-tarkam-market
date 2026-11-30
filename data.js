@@ -3991,6 +3991,30 @@ const MATCHES = [
   },
 ];
 
+// Log Bursa Transfer resmi Liga Tarkam Nusantara (terbaru di atas)
+const TRANSFERS = [
+  { playerId: 'rmd-15', from: 'free-agent', to: 'real-madura', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan serba bisa #67 · langsung cetak gol debut vs Kampret (10-0)' },
+  { playerId: 'gar-19', from: 'garuda-eleven', to: 'real-madura', fee: 6, period: 'Pekan 2', type: 'club', note: 'Paket jual 7 cadangan Garuda (kas lampu sorot) · gol debut vs Kampret' },
+  { playerId: 'gar-17', from: 'garuda-eleven', to: 'elang-gang-sempit', fee: 6, period: 'Pekan 2', type: 'club', note: 'Cover CB · paket jual 7 cadangan Garuda' },
+  { playerId: 'gar-20', from: 'garuda-eleven', to: 'persatuan-ojol', fee: 5, period: 'Pekan 2', type: 'club', note: 'Pelapis striker · langsung cetak gol debut vs Banteng' },
+  { playerId: 'gar-21', from: 'garuda-eleven', to: 'dinamo-cimol', fee: 4, period: 'Pekan 2', type: 'club', note: 'Pelapis sayap · langsung cetak gol debut vs Macan Kandang' },
+  { playerId: 'gar-23', from: 'garuda-eleven', to: 'kampret-united', fee: 4, period: 'Pekan 2', type: 'club', note: 'Kiper cadangan · paket jual 7 cadangan Garuda' },
+  { playerId: 'gar-24', from: 'garuda-eleven', to: 'banteng-cisalak', fee: 3, period: 'Pekan 2', type: 'club', note: 'Kiper cadangan · paket jual 7 cadangan Garuda' },
+  { playerId: 'gar-22', from: 'garuda-eleven', to: 'macan-kandang', fee: 3, period: 'Pekan 2', type: 'club', note: 'Pelapis lini tengah · paket jual 7 cadangan Garuda' },
+  { playerId: 'dm-3', from: 'free-agent', to: 'real-madura', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · sayap kanan lincah' },
+  { playerId: 'dm-7', from: 'free-agent', to: 'dinamo-cimol', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · playmaker spesialis bola mati' },
+  { playerId: 'dm-1', from: 'free-agent', to: 'dinamo-cimol', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · striker pelapis' },
+  { playerId: 'dm-5', from: 'free-agent', to: 'banteng-cisalak', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · bek kanan tambahan' },
+  { playerId: 'dm-2', from: 'free-agent', to: 'macan-kandang', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · kiper jangkung 190 cm' },
+  { playerId: 'dm-8', from: 'free-agent', to: 'persatuan-ojol', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · gelandang serba bisa CM/CB' },
+  { playerId: 'dm-6', from: 'free-agent', to: 'persatuan-ojol', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · kiper refleks cepat' },
+  { playerId: 'dm-4', from: 'free-agent', to: 'kampret-united', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan via DM · RWB dari Jakarta Utara' },
+  { playerId: 'gar-26', from: 'free-agent', to: 'garuda-eleven', fee: 0, period: 'Pekan 1', type: 'free', note: 'Rekrutan komentar · langsung MOTM babak 1 vs Elang' },
+  { playerId: 'gar-27', from: 'free-agent', to: 'garuda-eleven', fee: 0, period: 'Pekan 1', type: 'free', note: 'Rekrutan komentar · gol keras ke tiang jauh vs Elang' },
+  { playerId: 'btc-12', from: 'free-agent', to: 'banteng-cisalak', fee: 0, period: 'Pekan 1', type: 'free', note: 'Minta sendiri di komentar · gol perdana vs Ojol (3-1)' },
+  { playerId: 'egs-5', from: 'garuda-eleven', to: 'elang-gang-sempit', fee: 0, period: 'Pra-Musim', type: 'club', note: 'Pembelot dari Garuda · hafal taktik lama & gol 3-3 menit 87' },
+];
+
 // Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
 function clubRumor(p, club) {
   if (p.rumorText) return p.rumorText;

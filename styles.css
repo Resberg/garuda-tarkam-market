@@ -1871,3 +1871,139 @@ body {
 .join-letter { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-family: 'Outfit', sans-serif; font-weight: 900; color: #fff; border: 3px solid #151926; }
 .join-letter.a { background: #22c55e; }
 .join-letter.b { background: #3b82f6; }
+
+/* ==================== BURSA TRANSFER LOG ==================== */
+.market-table-card .table-scroll {
+  max-height: 560px;
+  overflow-y: auto;
+}
+.market-table-card .market-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.transfer-log-section {
+  margin-top: 28px;
+}
+
+.transfer-log-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.transfer-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.transfer-summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #141a33;
+  border: 2px solid #2a3158;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.transfer-summary-chip strong {
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.transfer-summary-chip.gold {
+  border-color: rgba(232, 182, 74, 0.55);
+  background: rgba(232, 182, 74, 0.1);
+}
+
+.transfer-summary-chip.gold strong {
+  color: #ffe175;
+}
+
+.transfer-table {
+  min-width: 820px;
+}
+
+.transfer-period-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #1a2244;
+  border: 1.5px solid #2e3866;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.transfer-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.transfer-club-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 10px;
+  background: #131830;
+  border: 1.5px solid #2a3158;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+}
+
+.transfer-club-chip.free {
+  padding-left: 10px;
+  background: rgba(100, 116, 139, 0.16);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+}
+
+.transfer-arrow {
+  color: #e8b64a;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.transfer-fee-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.transfer-fee-badge.paid {
+  background: rgba(74, 222, 128, 0.14);
+  border: 1.5px solid rgba(74, 222, 128, 0.45);
+  color: #4ade80;
+}
+
+.transfer-fee-badge.free {
+  background: rgba(148, 163, 184, 0.14);
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+}
+
+.transfer-note-cell {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  max-width: 260px;
+  line-height: 1.35;
+}

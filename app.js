@@ -8,6 +8,7 @@ const state = {
   marketRole: 'all',
   marketPos: 'ALL',
   marketSort: 'value-desc',
+  transferFilter: 'all',
   frameClub: 'all',
   frameHideNames: true,
 };
@@ -26,6 +27,8 @@ function init() {
   renderActiveClub();
   renderMvpPodium();
   renderMarketTable();
+  renderTransferLog();
+  bindTransferFilters();
   renderClubRanking();
   renderStandings();
   renderRumorBoard();
@@ -549,6 +552,105 @@ function renderMarketTable() {
       </td>
     </tr>
   `).join('');
+
+  tbody.querySelectorAll('tr[data-player-id]').forEach((row) => {
+    row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
+  });
+}
+
+// ==================== TRANSFER LOG (BURSA TRANSFER) ====================
+function bindTransferFilters() {
+  const row = document.getElementById('transferFilterRow');
+  if (!row) return;
+  row.querySelectorAll('.pos-pill[data-tfilter]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.transferFilter = pill.dataset.tfilter;
+      row.querySelectorAll('.pos-pill[data-tfilter]').forEach((b) =>
+        b.classList.toggle('active', b === pill)
+      );
+      renderTransferLog();
+    });
+  });
+}
+
+function renderTransferClubChip(clubId) {
+  if (clubId === 'free-agent') {
+    return `
+      <span class="transfer-club-chip free">
+        <span>🆓</span>
+        <span>Free Agent</span>
+      </span>
+    `;
+  }
+  const club = CLUBS.find((c) => c.id === clubId);
+  if (!club) return `<span class="transfer-club-chip">${clubId}</span>`;
+  return `
+    <span class="transfer-club-chip" style="border-color:${club.colors.primary}88;">
+      ${renderClubCrestSVG(club, 22)}
+      <span>${club.name}</span>
+    </span>
+  `;
+}
+
+function renderTransferLog() {
+  const tbody = document.getElementById('transferLogBody');
+  const pillsEl = document.getElementById('transferSummaryPills');
+  const countEl = document.getElementById('transferResultCount');
+  if (!tbody || typeof TRANSFERS === 'undefined') return;
+
+  const totalFees = TRANSFERS.reduce((s, t) => s + (t.fee || 0), 0);
+  const clubMoves = TRANSFERS.filter((t) => t.type === 'club').length;
+  if (pillsEl) {
+    pillsEl.innerHTML = `
+      <span class="transfer-summary-chip">🔁 <strong>${clubMoves}</strong> Antar Klub</span>
+      <span class="transfer-summary-chip gold">💸 Total Nilai <strong>${formatRupiah(totalFees)}</strong></span>
+    `;
+  }
+
+  let list = [...TRANSFERS];
+  if (state.transferFilter !== 'all') {
+    list = list.filter((t) => t.type === state.transferFilter);
+  }
+
+  if (countEl) {
+    countEl.textContent = `Menampilkan ${list.length} dari ${TRANSFERS.length} transfer`;
+  }
+
+  tbody.innerHTML = list.map((tr) => {
+    const player = ALL_PLAYERS.find((p) => p.id === tr.playerId);
+    const toClub = CLUBS.find((c) => c.id === tr.to);
+    const grp = player ? posGroup(player.pos) : 'MID';
+    const feeHtml = tr.fee > 0
+      ? `<span class="transfer-fee-badge paid">${formatRupiah(tr.fee)}</span>`
+      : `<span class="transfer-fee-badge free">Bebas Transfer</span>`;
+
+    return `
+      <tr class="transfer-row" ${player ? `data-player-id="${player.id}" style="cursor:pointer"` : ''}>
+        <td><span class="transfer-period-pill">${tr.period}</span></td>
+        <td>
+          <div class="player-cell">
+            ${player && toClub ? renderPlayerSVG(player, toClub.colors, { size: 36 }) : ''}
+            <div>
+              <div class="player-cell-name">
+                ${player ? player.name : tr.playerId}
+                ${player ? `<span class="pos-badge pos-${grp}" style="margin-left:5px;font-size:0.65rem;padding:2px 6px;">${player.pos}</span>` : ''}
+              </div>
+              <div class="player-cell-sub">${player ? `OVR ${player.ovr} · Nilai kini ${formatRupiah(player.value)}` : ''}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="transfer-route">
+            ${renderTransferClubChip(tr.from)}
+            <span class="transfer-arrow">➜</span>
+            ${renderTransferClubChip(tr.to)}
+          </div>
+        </td>
+        <td>${feeHtml}</td>
+        <td class="transfer-note-cell">${tr.note}</td>
+      </tr>
+    `;
+  }).join('');
 
   tbody.querySelectorAll('tr[data-player-id]').forEach((row) => {
     row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
