@@ -249,22 +249,35 @@ function renderPlayerSVG(player, clubColors, options = {}) {
   `;
 }
 
-// Coach Al Ferguson Character SVG (from TikTok thumbnail #1!)
-function renderCoachSVG(size = 86) {
+// Coach Character SVG (tinted with club colors & subtle skin variety)
+function renderCoachSVG(size = 86, club = null) {
+  const isGaruda = !club || club.id === 'garuda-eleven';
+  const suit = isGaruda ? '#1E293B' : (club.colors.secondary || '#1E293B');
+  const cap = isGaruda ? '#1E293B' : (club.colors.primary || '#1E293B');
+  const tie = isGaruda ? '#C81E2E' : (club.colors.accent || '#C81E2E');
+  const badge = isGaruda ? '#FACC15' : (club.colors.accent || '#FACC15');
+  const skins = ['#E8BC94', '#D9A272', '#C98B5E', '#F0C7A0', '#B97E50'];
+  let skin = '#E8BC94';
+  if (!isGaruda && club.id) {
+    let h = 0;
+    for (let i = 0; i < club.id.length; i++) h = (h * 31 + club.id.charCodeAt(i)) >>> 0;
+    skin = skins[h % skins.length];
+  }
+  const label = club && club.coach ? club.coach.name : 'Coach';
   return `
-    <svg viewBox="0 0 100 120" width="${size}" height="${Math.round(size * 1.2)}" xmlns="http://www.w3.org/2000/svg" class="char-svg" aria-label="Coach Al Ferguson">
+    <svg viewBox="0 0 100 120" width="${size}" height="${Math.round(size * 1.2)}" xmlns="http://www.w3.org/2000/svg" class="char-svg" aria-label="${label}">
       <ellipse cx="50" cy="113" rx="22" ry="5" fill="#000" opacity="0.3"/>
       <rect x="33" y="90" width="34" height="18" rx="3" fill="#1E293B" stroke="#151926" stroke-width="2.6"/>
-      <rect x="19" y="64" width="12" height="22" rx="4" fill="#1E293B" stroke="#151926" stroke-width="2.6"/>
-      <rect x="69" y="54" width="12" height="22" rx="4" transform="rotate(-22 75 65)" fill="#1E293B" stroke="#151926" stroke-width="2.6"/>
-      <rect x="30" y="61" width="40" height="33" rx="5" fill="#1E293B" stroke="#151926" stroke-width="2.8"/>
+      <rect x="19" y="64" width="12" height="22" rx="4" fill="${suit}" stroke="#151926" stroke-width="2.6"/>
+      <rect x="69" y="54" width="12" height="22" rx="4" transform="rotate(-22 75 65)" fill="${suit}" stroke="#151926" stroke-width="2.6"/>
+      <rect x="30" y="61" width="40" height="33" rx="5" fill="${suit}" stroke="#151926" stroke-width="2.8"/>
       <polygon points="44,61 50,74 56,61" fill="#FFFFFF"/>
-      <polygon points="48,64 50,78 52,64" fill="#C81E2E"/>
-      <rect x="27" y="20" width="46" height="40" rx="7" fill="#E8BC94" stroke="#151926" stroke-width="2.8"/>
+      <polygon points="48,64 50,78 52,64" fill="${tie}"/>
+      <rect x="27" y="20" width="46" height="40" rx="7" fill="${skin}" stroke="#151926" stroke-width="2.8"/>
       <!-- Coach Cap -->
-      <path d="M25 26 Q25 11 50 11 Q75 11 75 26 Z" fill="#1E293B" stroke="#151926" stroke-width="2.6"/>
+      <path d="M25 26 Q25 11 50 11 Q75 11 75 26 Z" fill="${cap}" stroke="#151926" stroke-width="2.6"/>
       <rect x="24" y="24" width="54" height="5" rx="2" fill="#0F172A" stroke="#151926" stroke-width="2"/>
-      <circle cx="50" cy="19" r="3" fill="#FACC15"/>
+      <circle cx="50" cy="19" r="3" fill="${badge}"/>
       <!-- Eyes -->
       <rect x="35" y="34" width="11" height="11" rx="2" fill="#FFFFFF" stroke="#151926" stroke-width="2.2"/>
       <rect x="54" y="34" width="11" height="11" rx="2" fill="#FFFFFF" stroke="#151926" stroke-width="2.2"/>

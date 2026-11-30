@@ -998,7 +998,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Hamizan",
+      "tiktok": "hamizan23_kiper",
+      "note": "4-4-2 · \"atur taktik disiplin ala Arteta + tajam di bursa transfer\""
+    }
   },
   {
     "id": "elang-gang-sempit",
@@ -1485,7 +1490,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Fadil",
+      "tiktok": "aabadhil",
+      "note": "4-3-3 · \"overload saat tertinggal, kuasai bola & direct pass\""
+    }
   },
   {
     "id": "kampret-united",
@@ -1894,7 +1904,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Aska",
+      "tiktok": "andi.aska336",
+      "note": "3-5-2 · \"rancangan utama: kuasai & tingkatkan lini tengah\""
+    }
   },
   {
     "id": "dinamo-cimol",
@@ -2298,7 +2313,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Kenzo Sekulic",
+      "tiktok": "barudakbandung6660",
+      "note": "4-3-3 · \"tiki-taka rapat + serangan balik cepat\""
+    }
   },
   {
     "id": "persatuan-ojol",
@@ -2704,7 +2724,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Putra",
+      "tiktok": "goodwork224",
+      "note": "4-4-2 · \"serangan balik cepat, manfaatkan error & jebakan offside · Pemalang\""
+    }
   },
   {
     "id": "macan-kandang",
@@ -3115,7 +3140,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Farid",
+      "tiktok": "azkiafarid0",
+      "note": "5-3-2 · \"ilmu coach tarkam kampung, haram kalah di Benteng Macan\""
+    }
   },
   {
     "id": "real-madura",
@@ -3524,7 +3554,12 @@ const CLUBS = [
         },
         "newSigning": true
       }
-    ]
+    ],
+    "coach": {
+      "name": "Coach Al Ferguson",
+      "tiktok": "power_alzz",
+      "note": "4-3-3 · \"operan dari belakang + long pass, pensiunan Persib · Bekasi\""
+    }
   }
 ];
 

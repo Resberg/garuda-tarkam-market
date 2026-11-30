@@ -153,27 +153,15 @@ function renderActiveClub() {
   if (club.coach) {
     extraWidget = `
       <div style="display:flex;align-items:center;gap:10px;">
-        ${renderCoachSVG(58)}
+        ${renderCoachSVG(58, club)}
         <div class="tiktok-bubble">
-          <div class="tiktok-avatar">${club.coach.name.replace("Coach ", "").charAt(0)}</div>
+          <div class="tiktok-avatar" style="background:${club.colors.primary}">${club.coach.name.replace("Coach ", "").charAt(0)}</div>
           <div class="tiktok-bubble-body">
-            <div class="tiktok-bubble-author">${club.coach.name}</div>
+            <div class="tiktok-bubble-author">${club.coach.name}${club.coach.tiktok ? ` <span style="font-weight:600;font-size:0.72rem;color:#64748b;">♪ @${club.coach.tiktok}</span>` : ''}</div>
             <div class="tiktok-bubble-text">${club.coach.note}</div>
           </div>
           ${club.coach.likes ? `<div class="tiktok-bubble-heart">❤️ ${club.coach.likes}</div>` : `<div class="tiktok-bubble-heart">🧢</div>`}
         </div>
-      </div>
-    `;
-  } else if (club.id === 'banteng-cisalak') {
-    const acil = club.players.find((p) => p.newSigning);
-    extraWidget = `
-      <div class="tiktok-bubble" style="cursor:pointer" data-open-player="${acil.id}">
-        <div class="tiktok-avatar" style="background:#dc2626">A</div>
-        <div class="tiktok-bubble-body">
-          <div class="tiktok-bubble-author">🆕 Rekrutan Baru: Acil (ST)</div>
-          <div class="tiktok-bubble-text">"mau jadi striker andalan Banteng"</div>
-        </div>
-        <div class="tiktok-bubble-heart">🔥</div>
       </div>
     `;
   }
@@ -583,6 +571,7 @@ function renderClubRanking() {
           <div style="min-width:0;flex:1;">
             <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:1.15rem;">${club.name}</div>
             <div style="font-size:0.78rem;color:#94a3b8;">${club.formation} · "${club.tagline}"</div>
+            ${club.coach ? `<div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">🧢 ${club.coach.name}${club.coach.tiktok ? ` <span style="color:#64748b;">(@${club.coach.tiktok})</span>` : ''}</div>` : ''}
           </div>
           <div style="text-align:right;">
             <div class="price-tag" style="font-size:1rem;">${formatRupiah(club.totalValue)}</div>
