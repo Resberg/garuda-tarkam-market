@@ -528,31 +528,6 @@ const CLUBS = [
         }
       },
       {
-        "id": "gar-17",
-        "name": "Ziandra",
-        "pos": "CB",
-        "number": "–",
-        "role": "sub",
-        "ciri": "Cover CB",
-        "value": 6,
-        "ovr": 79,
-        "trend": "+2",
-        "stats": {
-          "pac": 75,
-          "sho": 49,
-          "pas": 63,
-          "dri": 60,
-          "def": 79,
-          "phy": 80
-        },
-        "look": {
-          "hair": "spiky",
-          "hairColor": "#4A3020",
-          "skin": "#F7C99C",
-          "accessory": "none"
-        }
-      },
-      {
         "id": "gar-18",
         "name": "Razan",
         "pos": "RW",
@@ -575,156 +550,6 @@ const CLUBS = [
           "hairColor": "#1B1A1F",
           "skin": "#B97E50",
           "accessory": "none"
-        }
-      },
-      {
-        "id": "gar-19",
-        "name": "Kvaratskelia",
-        "pos": "LW",
-        "number": "10",
-        "role": "sub",
-        "ciri": "Rebutan nomor 10 sama Shakes",
-        "value": 6,
-        "ovr": 72,
-        "trend": "+2",
-        "stats": {
-          "pac": 75,
-          "sho": 75,
-          "pas": 64,
-          "dri": 71,
-          "def": 32,
-          "phy": 67
-        },
-        "look": {
-          "hair": "fade",
-          "hairColor": "#4A3020",
-          "skin": "#E7B68E",
-          "accessory": "none"
-        }
-      },
-      {
-        "id": "gar-20",
-        "name": "Fathan Jr",
-        "pos": "ST",
-        "number": "7",
-        "role": "sub",
-        "ciri": "Pelapis striker",
-        "value": 5,
-        "ovr": 70,
-        "trend": "+1",
-        "stats": {
-          "pac": 80,
-          "sho": 72,
-          "pas": 63,
-          "dri": 73,
-          "def": 36,
-          "phy": 61
-        },
-        "look": {
-          "hair": "buzz",
-          "hairColor": "#3B2A1E",
-          "skin": "#8A5A34",
-          "accessory": "none"
-        }
-      },
-      {
-        "id": "gar-21",
-        "name": "Arka",
-        "pos": "RW",
-        "number": "12",
-        "role": "sub",
-        "ciri": "Pelapis sayap",
-        "value": 4,
-        "ovr": 70,
-        "trend": "+1",
-        "stats": {
-          "pac": 77,
-          "sho": 75,
-          "pas": 58,
-          "dri": 76,
-          "def": 34,
-          "phy": 61
-        },
-        "look": {
-          "hair": "fade",
-          "hairColor": "#3B2A1E",
-          "skin": "#E7B68E",
-          "accessory": "none"
-        }
-      },
-      {
-        "id": "gar-22",
-        "name": "AL",
-        "pos": "CM",
-        "number": "–",
-        "role": "sub",
-        "ciri": "Pelapis lini tengah",
-        "value": 3,
-        "ovr": 68,
-        "trend": "+1",
-        "stats": {
-          "pac": 60,
-          "sho": 59,
-          "pas": 75,
-          "dri": 71,
-          "def": 57,
-          "phy": 58
-        },
-        "look": {
-          "hair": "curly",
-          "hairColor": "#3B2A1E",
-          "skin": "#B97E50",
-          "accessory": "none"
-        }
-      },
-      {
-        "id": "gar-23",
-        "name": "John",
-        "pos": "GK",
-        "number": "1",
-        "role": "sub",
-        "ciri": "Kiper cadangan",
-        "value": 4,
-        "ovr": 72,
-        "trend": "+1",
-        "stats": {
-          "pac": 48,
-          "sho": 33,
-          "pas": 58,
-          "dri": 53,
-          "def": 75,
-          "phy": 76
-        },
-        "look": {
-          "hair": "short",
-          "hairColor": "#1B1A1F",
-          "skin": "#E7B68E",
-          "accessory": "gloves"
-        }
-      },
-      {
-        "id": "gar-24",
-        "name": "Tafzz",
-        "pos": "GK",
-        "number": "32",
-        "role": "sub",
-        "ciri": "Kiper cadangan",
-        "value": 3,
-        "ovr": 70,
-        "trend": "+1",
-        "stats": {
-          "pac": 42,
-          "sho": 28,
-          "pas": 51,
-          "dri": 43,
-          "def": 76,
-          "phy": 66
-        },
-        "look": {
-          "hair": "sidepart",
-          "hairColor": "#1B1A1F",
-          "skin": "#E7B68E",
-          "accessory": "gloves"
         }
       },
       {
@@ -1130,6 +955,32 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#B97E50",
           "accessory": "horns"
+        },
+        "newSigning": true
+      },
+      {
+        "id": "gar-24",
+        "name": "Tafzz",
+        "pos": "GK",
+        "number": "32",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 3 Jt) · Kiper cadangan",
+        "value": 3,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 42,
+          "sho": 28,
+          "pas": 51,
+          "dri": 43,
+          "def": 76,
+          "phy": 66
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#1B1A1F",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
         },
         "newSigning": true
       }
@@ -1593,6 +1444,32 @@ const CLUBS = [
           "skin": "#F7C99C",
           "accessory": "none"
         }
+      },
+      {
+        "id": "gar-17",
+        "name": "Ziandra",
+        "pos": "CB",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 6 Jt) · Cover CB",
+        "value": 6,
+        "ovr": 79,
+        "trend": "+2",
+        "stats": {
+          "pac": 75,
+          "sho": 49,
+          "pas": 63,
+          "dri": 60,
+          "def": 79,
+          "phy": 80
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#4A3020",
+          "skin": "#F7C99C",
+          "accessory": "none"
+        },
+        "newSigning": true
       }
     ]
   },
@@ -1976,6 +1853,32 @@ const CLUBS = [
           "accessory": "none"
         },
         "tiktok": "fomotrendtiktok"
+      },
+      {
+        "id": "gar-23",
+        "name": "John",
+        "pos": "GK",
+        "number": "1",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 4 Jt) · Kiper cadangan",
+        "value": 4,
+        "ovr": 72,
+        "trend": "+1",
+        "stats": {
+          "pac": 48,
+          "sho": 33,
+          "pas": 58,
+          "dri": 53,
+          "def": 75,
+          "phy": 76
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#1B1A1F",
+          "skin": "#E7B68E",
+          "accessory": "gloves"
+        },
+        "newSigning": true
       }
     ]
   },
@@ -2354,6 +2257,32 @@ const CLUBS = [
           "skin": "#F7C99C",
           "accessory": "gloves"
         }
+      },
+      {
+        "id": "gar-21",
+        "name": "Arka",
+        "pos": "RW",
+        "number": "12",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 4 Jt) · Pelapis sayap",
+        "value": 4,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 77,
+          "sho": 75,
+          "pas": 58,
+          "dri": 76,
+          "def": 34,
+          "phy": 61
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#3B2A1E",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        },
+        "newSigning": true
       }
     ]
   },
@@ -2734,6 +2663,32 @@ const CLUBS = [
           "skin": "#C98B5E",
           "accessory": "none"
         }
+      },
+      {
+        "id": "gar-20",
+        "name": "Fathan Jr",
+        "pos": "ST",
+        "number": "7",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 5 Jt) · Pelapis striker",
+        "value": 5,
+        "ovr": 70,
+        "trend": "+1",
+        "stats": {
+          "pac": 80,
+          "sho": 72,
+          "pas": 63,
+          "dri": 73,
+          "def": 36,
+          "phy": 61
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#3B2A1E",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        },
+        "newSigning": true
       }
     ]
   },
@@ -3119,6 +3074,32 @@ const CLUBS = [
           "accessory": "none"
         },
         "tiktok": "alfian.zikri34"
+      },
+      {
+        "id": "gar-22",
+        "name": "AL",
+        "pos": "CM",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 3 Jt) · Pelapis lini tengah",
+        "value": 3,
+        "ovr": 68,
+        "trend": "+1",
+        "stats": {
+          "pac": 60,
+          "sho": 59,
+          "pas": 75,
+          "dri": 71,
+          "def": 57,
+          "phy": 58
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#3B2A1E",
+          "skin": "#B97E50",
+          "accessory": "none"
+        },
+        "newSigning": true
       }
     ]
   },
@@ -3502,6 +3483,32 @@ const CLUBS = [
           "skin": "#B97E50",
           "accessory": "none"
         }
+      },
+      {
+        "id": "gar-19",
+        "name": "Kvaratskelia",
+        "pos": "LW",
+        "number": "10",
+        "role": "sub",
+        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 6 Jt) · Rebutan nomor 10 sama Shakes",
+        "value": 6,
+        "ovr": 72,
+        "trend": "+2",
+        "stats": {
+          "pac": 75,
+          "sho": 75,
+          "pas": 64,
+          "dri": 71,
+          "def": 32,
+          "phy": 67
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#4A3020",
+          "skin": "#E7B68E",
+          "accessory": "none"
+        },
+        "newSigning": true
       }
     ]
   }
@@ -3509,14 +3516,14 @@ const CLUBS = [
 
 // Uang kas tiap klub (dalam juta Rupiah)
 const CLUB_CASH = {
-  'garuda-eleven': 10,
-  'real-madura': 65,
-  'banteng-cisalak': 38,
-  'macan-kandang': 32,
-  'dinamo-cimol': 28,
-  'elang-gang-sempit': 22,
-  'persatuan-ojol': 18,
-  'kampret-united': 12,
+  'garuda-eleven': 41,
+  'real-madura': 59,
+  'banteng-cisalak': 35,
+  'macan-kandang': 29,
+  'dinamo-cimol': 24,
+  'elang-gang-sempit': 16,
+  'persatuan-ojol': 13,
+  'kampret-united': 8,
 };
 
 // Normalize club players & compute club totals
