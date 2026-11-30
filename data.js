@@ -3794,6 +3794,33 @@ const CLUBS = [
           "skin": "#D9A272",
           "accessory": "none"
         }
+      },
+      {
+        "id": "rmd-16",
+        "name": "Sanzz",
+        "pos": "LW",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Sayap kiri eksplosif · rekrutan baru dari Free Agent (OVR 83)",
+        "value": 31,
+        "ovr": 83,
+        "trend": "+5",
+        "newSigning": true,
+        "stats": {
+          "pac": 90,
+          "sho": 81,
+          "pas": 79,
+          "dri": 88,
+          "def": 42,
+          "phy": 72
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#1E1B1A",
+          "skin": "#E5B68D",
+          "accessory": "none"
+        },
+        "tiktok": ".sanzz08"
       }
     ],
     "coach": {
@@ -3993,6 +4020,7 @@ const MATCHES = [
 
 // Log Bursa Transfer resmi Liga Tarkam Nusantara (terbaru di atas)
 const TRANSFERS = [
+  { playerId: 'rmd-16', from: 'free-agent', to: 'real-madura', fee: 0, period: 'Pekan 2', type: 'free', note: 'Promosi dari Free Agent (@.sanzz08) · sayap kiri OVR 83 merapat ke Santiago Bernamadura' },
   { playerId: 'rmd-15', from: 'free-agent', to: 'real-madura', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan serba bisa #67 · langsung cetak gol debut vs Kampret (10-0)' },
   { playerId: 'gar-19', from: 'garuda-eleven', to: 'real-madura', fee: 6, period: 'Pekan 2', type: 'club', note: 'Paket jual 7 cadangan Garuda (kas lampu sorot) · gol debut vs Kampret' },
   { playerId: 'gar-17', from: 'garuda-eleven', to: 'elang-gang-sempit', fee: 6, period: 'Pekan 2', type: 'club', note: 'Cover CB · paket jual 7 cadangan Garuda' },

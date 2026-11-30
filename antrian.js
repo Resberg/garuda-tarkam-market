@@ -21639,35 +21639,6 @@ const FREE_AGENTS = [
   "tiktok": "attasaputra82"
  },
  {
-  "id": "fa-757",
-  "rumor": "Dipantau Kampret United",
-  "name": "Sansz",
-  "pos": "LW",
-  "number": "–",
-  "role": "free",
-  "ciri": "Sayap kiri · daftar lewat komentar",
-  "value": 2,
-  "ovr": 68,
-  "trend": "+1",
-  "stats": {
-   "pac": 81,
-   "sho": 72,
-   "pas": 69,
-   "dri": 79,
-   "def": 46,
-   "phy": 66
-  },
-  "asal": "",
-  "src": "komentar",
-  "look": {
-   "hair": "undercut",
-   "hairColor": "#1E1B1A",
-   "skin": "#E5B68D",
-   "accessory": "none"
-  },
-  "tiktok": ".sanzz08"
- },
- {
   "id": "fa-758",
   "rumor": "Dipantau Dinamo Cimol",
   "name": "Ej Jr",
