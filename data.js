@@ -3768,6 +3768,32 @@ const CLUBS = [
           "skin": "#E5B68D",
           "accessory": "none"
         }
+      },
+      {
+        "id": "rmd-15",
+        "name": "Hisyam",
+        "pos": "CM",
+        "number": "67",
+        "role": "sub",
+        "ciri": "Serba bisa (apa aja bisa) · lari kencang dan gocekan manjur",
+        "value": 9,
+        "ovr": 74,
+        "trend": "+2",
+        "newSigning": true,
+        "stats": {
+          "pac": 85,
+          "sho": 71,
+          "pas": 74,
+          "dri": 86,
+          "def": 64,
+          "phy": 70
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#D9A272",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
