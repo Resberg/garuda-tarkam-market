@@ -3927,6 +3927,68 @@ const MATCHES = [
     },
     note: 'Garuda unggul 2-0 (Yan Jr MOTM babak 1). Fizz cedera dilanggar Jiyad, Elang balik 2-2. Daeng sundul 3-2, Raka (mantan Garuda) samakan 3-3. Seri pertama Garuda.',
   },
+  {
+    round: 2,
+    home: 'real-madura',
+    away: 'kampret-united',
+    hs: 10,
+    as: 0,
+    venue: 'Santiago Bernamadura',
+    goals: {
+      home: [
+        { player: 'Cristiano Vansz', min: "6'" },
+        { player: 'Cristiano Vansz', min: "18'" },
+        { player: 'Ahmad', min: "24'" },
+        { player: 'Cristiano Vansz', min: "31'" },
+        { player: 'Hazim', min: "41'" },
+        { player: 'Cristiano Vansz', min: "54'" },
+        { player: 'Ahmad', min: "63'" },
+        { player: 'Kvaratskelia', min: "72'" },
+        { player: 'Cristiano Vansz', min: "77'" },
+        { player: 'Hisyam', min: "85'" },
+      ],
+      away: [],
+    },
+    note: 'Real Madura mengamuk 10-0 di Santiago Bernamadura! Cristiano Vansz (Man of the Match) borong 5 gol, Ahmad 2, Hazim 1, plus gol debut Kvaratskelia dan Hisyam (#67).',
+  },
+  {
+    round: 2,
+    home: 'banteng-cisalak',
+    away: 'persatuan-ojol',
+    hs: 3,
+    as: 1,
+    venue: 'Kandang Sapi Cisalak',
+    goals: {
+      home: [
+        { player: 'Cecep', min: "16'" },
+        { player: 'Cecep', min: "64'" },
+        { player: 'Acil', min: "81'" },
+      ],
+      away: [
+        { player: 'Fathan Jr', min: "44'" },
+      ],
+    },
+    note: 'Juara bertahan bangkit di rumput tinggi Kandang Sapi Cisalak! Cecep cetak 2 gol dan Acil kunci kemenangan 3-1. Ojol sempat membalas lewat gol debut Fathan Jr.',
+  },
+  {
+    round: 2,
+    home: 'dinamo-cimol',
+    away: 'macan-kandang',
+    hs: 2,
+    as: 2,
+    venue: 'Alun-Alun Gerobak',
+    goals: {
+      home: [
+        { player: 'San Maoelana', min: "21'" },
+        { player: 'Arka', min: "74'" },
+      ],
+      away: [
+        { player: 'Alex', min: "39'" },
+        { player: 'Lonzzy', min: "86'" },
+      ],
+    },
+    note: 'Tiki-taka mini Cimol unggul dua kali lewat San Maoelana dan gol debut Arka, tapi Macan Kandang bangkit lewat Alex dan sundulan telat Lonzzy di menit 86.',
+  },
 ];
 
 // Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
