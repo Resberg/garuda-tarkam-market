@@ -1,5 +1,5 @@
 // Free agent: daftar lewat komentar & DM TikTok @garudafc.id, belum masuk klub mana pun di Liga Tarkam Nusantara.
-// Dibuat dari komentar 24 jam terakhir + message requests (29 Nov 2026). Akun TikTok dicantumkan untuk entri dengan profil yang terverifikasi dari komentar.
+// Diperbarui dari komentar & DM terbaru (30 Nov 2026). Total 867 pemain free agent.
 const FREE_AGENT_CLUB = {id: 'free-agent', name: 'Free Agent', shortName: 'FA', emoji: '🆓', colors: {primary: '#64748B', secondary: '#475569', accent: '#E8B64A', gk: '#1E9C55', pattern: 'hoops'}};
 const FREE_AGENTS = [
  {
@@ -20968,6 +20968,4037 @@ const FREE_AGENTS = [
    "accessory": "none"
   },
   "tiktok": "gilang_abcd"
+ },
+ {
+  "id": "fa-729",
+  "rumor": "Belum ada tawaran",
+  "name": "Rendra",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kiper · asal Sidoarjo · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 50,
+   "sho": 46,
+   "pas": 60,
+   "dri": 51,
+   "def": 69,
+   "phy": 77
+  },
+  "asal": "Sidoarjo",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "gppkok011"
+ },
+ {
+  "id": "fa-730",
+  "rumor": "Dipantau Macan Kandang",
+  "name": "C.Radit",
+  "pos": "RW",
+  "number": "12",
+  "role": "free",
+  "ciri": "Sprint ala Mbappe, knuckle shot keras, crossing ala Kroos · asal Tulungagung · daftar lewat komentar",
+  "value": 3,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 85,
+   "sho": 75,
+   "pas": 68,
+   "dri": 81,
+   "def": 54,
+   "phy": 66
+  },
+  "asal": "Tulungagung",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "raditsukaturu12"
+ },
+ {
+  "id": "fa-731",
+  "rumor": "Hampir deal dengan Real Madura",
+  "name": "Iban",
+  "pos": "LW",
+  "number": "24",
+  "role": "free",
+  "ciri": "Jago gocek, lari kencang, tendangan plessing · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 82,
+   "sho": 71,
+   "pas": 62,
+   "dri": 69,
+   "def": 44,
+   "phy": 57
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "alahiban_"
+ },
+ {
+  "id": "fa-732",
+  "rumor": "Dipantau Banteng Cisalak",
+  "name": "Zidan",
+  "pos": "RW",
+  "number": "10",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 72,
+   "pas": 72,
+   "dri": 82,
+   "def": 53,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "muhammadzidane5346"
+ },
+ {
+  "id": "fa-733",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Juan",
+  "pos": "RB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek sayap, badan kuat & lari cepat · asal Pasuruan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 64,
+  "trend": "+1",
+  "stats": {
+   "pac": 66,
+   "sho": 50,
+   "pas": 71,
+   "dri": 70,
+   "def": 65,
+   "phy": 70
+  },
+  "asal": "Pasuruan",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "juwan837"
+ },
+ {
+  "id": "fa-734",
+  "rumor": "Belum ada tawaran",
+  "name": "Fiaenz",
+  "pos": "CAM",
+  "number": "98",
+  "role": "free",
+  "ciri": "Fantastic dribble · asal Surabaya · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 70,
+   "sho": 75,
+   "pas": 78,
+   "dri": 73,
+   "def": 52,
+   "phy": 56
+  },
+  "asal": "Surabaya",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "f.lvchk"
+ },
+ {
+  "id": "fa-735",
+  "rumor": "Belum ada tawaran",
+  "name": "Izz",
+  "pos": "CAM",
+  "number": "21",
+  "role": "free",
+  "ciri": "Gelandang serang · tinggi 178 cm · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 84,
+   "sho": 85,
+   "pas": 83,
+   "dri": 79,
+   "def": 61,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "nayer67"
+ },
+ {
+  "id": "fa-736",
+  "rumor": "Belum ada tawaran",
+  "name": "Afdal SV",
+  "pos": "ST",
+  "number": "22",
+  "role": "free",
+  "ciri": "Penyerang · asal Jawa · daftar lewat komentar",
+  "value": 4,
+  "ovr": 77,
+  "trend": "+2",
+  "stats": {
+   "pac": 85,
+   "sho": 82,
+   "pas": 67,
+   "dri": 89,
+   "def": 56,
+   "phy": 80
+  },
+  "asal": "Jawa",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "akangmen77"
+ },
+ {
+  "id": "fa-737",
+  "rumor": "Hampir deal dengan Macan Kandang",
+  "name": "Faizar",
+  "pos": "ST",
+  "number": "17",
+  "role": "free",
+  "ciri": "Dribble & tendangan Ronaldo, skill Neymar, passing Kroos · asal Semarang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 80,
+   "sho": 91,
+   "pas": 72,
+   "dri": 86,
+   "def": 45,
+   "phy": 75
+  },
+  "asal": "Semarang",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "zar32155"
+ },
+ {
+  "id": "fa-738",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
+  "name": "Yusif",
+  "pos": "LW",
+  "number": "11",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 86,
+   "sho": 71,
+   "pas": 75,
+   "dri": 87,
+   "def": 45,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "yusip_hahaha"
+ },
+ {
+  "id": "fa-739",
+  "rumor": "Belum ada tawaran",
+  "name": "Abib Jr",
+  "pos": "RW",
+  "number": "11",
+  "role": "free",
+  "ciri": "Tendangan melengkung & kencang · asal Kolaka · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 86,
+   "sho": 77,
+   "pas": 80,
+   "dri": 85,
+   "def": 46,
+   "phy": 63
+  },
+  "asal": "Kolaka",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "notification.tiktok.127"
+ },
+ {
+  "id": "fa-740",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
+  "name": "Jhon Arne Jam",
+  "pos": "LB",
+  "number": "9",
+  "role": "free",
+  "ciri": "Baca permainan, ahli tendangan bebas roket, operan akurat, stamina tinggi · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 50,
+   "pas": 70,
+   "dri": 75,
+   "def": 77,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "ijamembut2"
+ },
+ {
+  "id": "fa-741",
+  "rumor": "Dipantau Elang Gang Sempit",
+  "name": "Dida Jr",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Tinggi 205 cm, sergap & refleks cepat · asal Bukittinggi · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 56,
+   "sho": 45,
+   "pas": 67,
+   "dri": 61,
+   "def": 74,
+   "phy": 78
+  },
+  "asal": "Bukittinggi",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "valsz2014"
+ },
+ {
+  "id": "fa-742",
+  "rumor": "Katanya dilirik Real Madura",
+  "name": "Taka",
+  "pos": "ST",
+  "number": "11",
+  "role": "free",
+  "ciri": "Sundulan Ronaldo, finishing Haaland, dribble Lamine Yamal · asal Pacitan · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 84,
+   "sho": 91,
+   "pas": 70,
+   "dri": 88,
+   "def": 48,
+   "phy": 84
+  },
+  "asal": "Pacitan",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "kintil.balap70"
+ },
+ {
+  "id": "fa-743",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Radyan",
+  "pos": "CAM",
+  "number": "23",
+  "role": "free",
+  "ciri": "Playmaker, umur 17 · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 78,
+   "sho": 80,
+   "pas": 80,
+   "dri": 85,
+   "def": 61,
+   "phy": 64
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "ugra.sena3"
+ },
+ {
+  "id": "fa-744",
+  "rumor": "Katanya dilirik Persatuan Ojol",
+  "name": "Akbar",
+  "pos": "CAM",
+  "number": "10",
+  "role": "free",
+  "ciri": "Playmaker, dribbling & passing · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 72,
+   "sho": 74,
+   "pas": 80,
+   "dri": 76,
+   "def": 56,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "akbarxpk"
+ },
+ {
+  "id": "fa-745",
+  "rumor": "Katanya dilirik Dinamo Cimol",
+  "name": "Adrian DP",
+  "pos": "ST",
+  "number": "19",
+  "role": "free",
+  "ciri": "Jago gocek + shooting keras · daftar lewat komentar",
+  "value": 5,
+  "ovr": 78,
+  "trend": "+2",
+  "stats": {
+   "pac": 89,
+   "sho": 92,
+   "pas": 76,
+   "dri": 89,
+   "def": 48,
+   "phy": 79
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "panggil.aje.riyan"
+ },
+ {
+  "id": "fa-746",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Filio",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Gaya main ala Casillas, tinggi 190 cm · daftar lewat komentar",
+  "value": 3,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 41,
+   "pas": 64,
+   "dri": 64,
+   "def": 70,
+   "phy": 84
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "muhamad.filio.gib"
+ },
+ {
+  "id": "fa-747",
+  "rumor": "Hampir deal dengan Kampret United",
+  "name": "Rafael",
+  "pos": "CB",
+  "number": "23",
+  "role": "free",
+  "ciri": "Pressing & tackle · asal Lampung · daftar lewat komentar",
+  "value": 4,
+  "ovr": 77,
+  "trend": "+2",
+  "stats": {
+   "pac": 75,
+   "sho": 60,
+   "pas": 76,
+   "dri": 67,
+   "def": 89,
+   "phy": 78
+  },
+  "asal": "Lampung",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "gakena21"
+ },
+ {
+  "id": "fa-748",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
+  "name": "Azim",
+  "pos": "RW",
+  "number": "10",
+  "role": "free",
+  "ciri": "Sayap kaki kiri · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 86,
+   "sho": 71,
+   "pas": 80,
+   "dri": 89,
+   "def": 45,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "zans.srt"
+ },
+ {
+  "id": "fa-749",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
+  "name": "Leon Jr",
+  "pos": "CM",
+  "number": "17",
+  "role": "free",
+  "ciri": "Passing akurat + box to box · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 65,
+   "sho": 69,
+   "pas": 68,
+   "dri": 72,
+   "def": 72,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "leonjr24685"
+ },
+ {
+  "id": "fa-750",
+  "rumor": "Dipantau Macan Kandang",
+  "name": "Fatir Hernandez",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Tinggi 190 cm · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 60,
+   "sho": 45,
+   "pas": 66,
+   "dri": 55,
+   "def": 72,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "network260611"
+ },
+ {
+  "id": "fa-751",
+  "rumor": "Belum ada tawaran",
+  "name": "Lamine Iyan",
+  "pos": "RW",
+  "number": "19",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 68,
+   "pas": 63,
+   "dri": 78,
+   "def": 37,
+   "phy": 53
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "iyan_19.7"
+ },
+ {
+  "id": "fa-752",
+  "rumor": "Belum ada tawaran",
+  "name": "Abdull",
+  "pos": "CB",
+  "number": "99",
+  "role": "free",
+  "ciri": "Bek, tinggi 198 cm · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 61,
+   "sho": 39,
+   "pas": 56,
+   "dri": 51,
+   "def": 69,
+   "phy": 80
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "abdullah.yusuf238"
+ },
+ {
+  "id": "fa-753",
+  "rumor": "Katanya dilirik Dinamo Cimol",
+  "name": "Zia Jr",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 74,
+   "pas": 65,
+   "dri": 79,
+   "def": 37,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "zia.jr77"
+ },
+ {
+  "id": "fa-754",
+  "rumor": "Katanya dilirik Banteng Cisalak",
+  "name": "Gilang",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 72,
+   "pas": 70,
+   "dri": 67,
+   "def": 42,
+   "phy": 78
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "gilang.gibran152"
+ },
+ {
+  "id": "fa-755",
+  "rumor": "Katanya dilirik Banteng Cisalak",
+  "name": "Florian",
+  "pos": "CM",
+  "number": "15",
+  "role": "free",
+  "ciri": "Stamina tinggi & tendangan roket kaki kiri · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 66,
+   "sho": 66,
+   "pas": 75,
+   "dri": 71,
+   "def": 60,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "mpruyyyyy231"
+ },
+ {
+  "id": "fa-756",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Ganya",
+  "pos": "ST",
+  "number": "60",
+  "role": "free",
+  "ciri": "Tendangan bumerang · asal Cianjur · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 82,
+   "pas": 66,
+   "dri": 76,
+   "def": 48,
+   "phy": 72
+  },
+  "asal": "Cianjur",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "attasaputra82"
+ },
+ {
+  "id": "fa-757",
+  "rumor": "Dipantau Kampret United",
+  "name": "Sansz",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 81,
+   "sho": 72,
+   "pas": 69,
+   "dri": 79,
+   "def": 46,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": ".sanzz08"
+ },
+ {
+  "id": "fa-758",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Ej Jr",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 56,
+   "sho": 34,
+   "pas": 65,
+   "dri": 55,
+   "def": 68,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "zxx_bontot"
+ },
+ {
+  "id": "fa-759",
+  "rumor": "Dipantau Elang Gang Sempit",
+  "name": "Revin",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Tendangan bagus & pertahanan solid · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 70,
+   "sho": 38,
+   "pas": 56,
+   "dri": 59,
+   "def": 73,
+   "phy": 79
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "revinnurmaulana"
+ },
+ {
+  "id": "fa-760",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Sultan",
+  "pos": "CB",
+  "number": "5",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 3,
+  "ovr": 71,
+  "trend": "+1",
+  "stats": {
+   "pac": 66,
+   "sho": 52,
+   "pas": 61,
+   "dri": 64,
+   "def": 87,
+   "phy": 83
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "ireng5106"
+ },
+ {
+  "id": "fa-761",
+  "rumor": "Dipantau Banteng Cisalak",
+  "name": "Yama",
+  "pos": "CAM",
+  "number": "15",
+  "role": "free",
+  "ciri": "Attacking midfielder · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 77,
+   "sho": 74,
+   "pas": 79,
+   "dri": 88,
+   "def": 55,
+   "phy": 62
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "gadoxxx21"
+ },
+ {
+  "id": "fa-762",
+  "rumor": "Katanya dilirik Banteng Cisalak",
+  "name": "Iell",
+  "pos": "CAM",
+  "number": "30",
+  "role": "free",
+  "ciri": "Playmaker kreatif · asal Jakarta · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 79,
+   "sho": 80,
+   "pas": 87,
+   "dri": 86,
+   "def": 69,
+   "phy": 73
+  },
+  "asal": "Jakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "eyyiimupss"
+ },
+ {
+  "id": "fa-763",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Azka Naufal",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 39,
+   "pas": 67,
+   "dri": 52,
+   "def": 74,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "azka.naufal016"
+ },
+ {
+  "id": "fa-764",
+  "rumor": "Katanya dilirik Real Madura",
+  "name": "Faisal",
+  "pos": "ST",
+  "number": "77",
+  "role": "free",
+  "ciri": "Striker pelapis · asal Berau · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 81,
+   "sho": 83,
+   "pas": 73,
+   "dri": 75,
+   "def": 53,
+   "phy": 71
+  },
+  "asal": "Berau",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1A33",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "tinah1149"
+ },
+ {
+  "id": "fa-765",
+  "rumor": "Katanya dilirik Persatuan Ojol",
+  "name": "Marcell",
+  "pos": "RW",
+  "number": "12",
+  "role": "free",
+  "ciri": "Jago dribble, finishing bagus & lincah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 84,
+   "sho": 68,
+   "pas": 73,
+   "dri": 76,
+   "def": 53,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "ckkkk664"
+ },
+ {
+  "id": "fa-766",
+  "rumor": "Dipantau Kampret United",
+  "name": "Kimzz",
+  "pos": "CDM",
+  "number": "8",
+  "role": "free",
+  "ciri": "Gelandang bertahan · daftar lewat komentar",
+  "value": 3,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 57,
+   "pas": 72,
+   "dri": 78,
+   "def": 80,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "kimzxx8"
+ },
+ {
+  "id": "fa-767",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
+  "name": "Arsya",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 61,
+  "trend": "+1",
+  "stats": {
+   "pac": 65,
+   "sho": 61,
+   "pas": 59,
+   "dri": 72,
+   "def": 46,
+   "phy": 60
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "arsya_gppppppppp_12"
+ },
+ {
+  "id": "fa-768",
+  "rumor": "Belum ada tawaran",
+  "name": "Abizar",
+  "pos": "LW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Tendangan roket & lengkung, dribble ala Hazard · asal Jakarta · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 87,
+   "sho": 75,
+   "pas": 75,
+   "dri": 83,
+   "def": 60,
+   "phy": 71
+  },
+  "asal": "Jakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "zarsedits25"
+ },
+ {
+  "id": "fa-769",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Junz",
+  "pos": "GK",
+  "number": "45",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 59,
+   "sho": 42,
+   "pas": 64,
+   "dri": 57,
+   "def": 78,
+   "phy": 84
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "arjuna.fl.adlan"
+ },
+ {
+  "id": "fa-770",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Faeyza",
+  "pos": "LW",
+  "number": "7",
+  "role": "free",
+  "ciri": "Dribble & shoot keras · asal Jakarta · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 66,
+   "pas": 72,
+   "dri": 82,
+   "def": 38,
+   "phy": 56
+  },
+  "asal": "Jakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "fza.a_123"
+ },
+ {
+  "id": "fa-771",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
+  "name": "Leon",
+  "pos": "CM",
+  "number": "17",
+  "role": "free",
+  "ciri": "Jago dribble & shooting keras · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 57,
+   "pas": 70,
+   "dri": 76,
+   "def": 63,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "onzzz25"
+ },
+ {
+  "id": "fa-772",
+  "rumor": "Katanya dilirik Real Madura",
+  "name": "Gianluigi Faid",
+  "pos": "GK",
+  "number": "78",
+  "role": "free",
+  "ciri": "Kiper bertahan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 54,
+   "sho": 39,
+   "pas": 65,
+   "dri": 54,
+   "def": 79,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "lynnn4819"
+ },
+ {
+  "id": "fa-773",
+  "rumor": "Dipantau Real Madura",
+  "name": "Azka",
+  "pos": "RB",
+  "number": "25",
+  "role": "free",
+  "ciri": "Tackle bersih + speed ala Mbappe · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 82,
+   "sho": 63,
+   "pas": 78,
+   "dri": 78,
+   "def": 73,
+   "phy": 80
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "azka_bataan"
+ },
+ {
+  "id": "fa-774",
+  "rumor": "Belum ada tawaran",
+  "name": "Fatir",
+  "pos": "GK",
+  "number": "67",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 45,
+   "sho": 40,
+   "pas": 55,
+   "dri": 60,
+   "def": 63,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "muhammadfatho"
+ },
+ {
+  "id": "fa-775",
+  "rumor": "Dipantau Real Madura",
+  "name": "Darwisy",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek tengah · asal Padang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 64,
+   "sho": 42,
+   "pas": 59,
+   "dri": 52,
+   "def": 76,
+   "phy": 76
+  },
+  "asal": "Padang",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "pnroziwan"
+ },
+ {
+  "id": "fa-776",
+  "rumor": "Dipantau Real Madura",
+  "name": "Apan Stepback",
+  "pos": "ST",
+  "number": "9",
+  "role": "free",
+  "ciri": "ST/RW/LW, dribble & shooting keras · daftar lewat komentar",
+  "value": 4,
+  "ovr": 77,
+  "trend": "+2",
+  "stats": {
+   "pac": 88,
+   "sho": 90,
+   "pas": 74,
+   "dri": 86,
+   "def": 49,
+   "phy": 77
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "arfnklailove"
+ },
+ {
+  "id": "fa-777",
+  "rumor": "Katanya dilirik Kampret United",
+  "name": "Firman",
+  "pos": "CDM",
+  "number": "26",
+  "role": "free",
+  "ciri": "CDM/CB, tackling, marking, speed & stamina · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 74,
+   "sho": 65,
+   "pas": 84,
+   "dri": 76,
+   "def": 79,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": ".firman_9"
+ },
+ {
+  "id": "fa-778",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
+  "name": "Khalifi",
+  "pos": "CB",
+  "number": "14",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 1,
+  "ovr": 64,
+  "trend": "+1",
+  "stats": {
+   "pac": 58,
+   "sho": 36,
+   "pas": 53,
+   "dri": 48,
+   "def": 67,
+   "phy": 72
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "khalifi.7"
+ },
+ {
+  "id": "fa-779",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Afkar",
+  "pos": "ST",
+  "number": "9",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 88,
+   "sho": 82,
+   "pas": 66,
+   "dri": 76,
+   "def": 47,
+   "phy": 76
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "mafkaralfatih"
+ },
+ {
+  "id": "fa-780",
+  "rumor": "Belum ada tawaran",
+  "name": "Rayhan",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 57,
+   "sho": 38,
+   "pas": 53,
+   "dri": 61,
+   "def": 65,
+   "phy": 76
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "rayhaan1774"
+ },
+ {
+  "id": "fa-781",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Reza",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Dribble lengket, kontrol indah, jantung permainan ala Pedri · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 80,
+   "sho": 64,
+   "pas": 83,
+   "dri": 77,
+   "def": 82,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "_09jaaa"
+ },
+ {
+  "id": "fa-782",
+  "rumor": "Belum ada tawaran",
+  "name": "Andra",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri · asal Enrekang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 82,
+   "sho": 73,
+   "pas": 62,
+   "dri": 78,
+   "def": 41,
+   "phy": 66
+  },
+  "asal": "Enrekang",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "muh.hajar6"
+ },
+ {
+  "id": "fa-783",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Roo",
+  "pos": "CAM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Gelandang serang · asal Semarang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 82,
+   "sho": 74,
+   "pas": 85,
+   "dri": 81,
+   "def": 67,
+   "phy": 74
+  },
+  "asal": "Semarang",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "periti_veriti"
+ },
+ {
+  "id": "fa-784",
+  "rumor": "Katanya dilirik Kampret United",
+  "name": "Rehan",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri, tendangan bagus · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 78,
+   "pas": 76,
+   "dri": 84,
+   "def": 48,
+   "phy": 71
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "haz.setecu3"
+ },
+ {
+  "id": "fa-785",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Fajar",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Jago save tendangan keras · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 59,
+   "sho": 56,
+   "pas": 70,
+   "dri": 67,
+   "def": 85,
+   "phy": 79
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "orangsigma_live"
+ },
+ {
+  "id": "fa-786",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
+  "name": "Louis Theodore",
+  "pos": "CM",
+  "number": "8",
+  "role": "free",
+  "ciri": "Box-to-box & jangkar, baca permainan & ball carrying · daftar lewat komentar",
+  "value": 2,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 64,
+   "sho": 62,
+   "pas": 67,
+   "dri": 75,
+   "def": 66,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "ic.keenanyohooo"
+ },
+ {
+  "id": "fa-787",
+  "rumor": "Dipantau Macan Kandang",
+  "name": "Tian",
+  "pos": "CB",
+  "number": "3",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 79,
+   "sho": 49,
+   "pas": 74,
+   "dri": 70,
+   "def": 85,
+   "phy": 76
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "daniel.tian20"
+ },
+ {
+  "id": "fa-788",
+  "rumor": "Belum ada tawaran",
+  "name": "Daniel",
+  "pos": "CB",
+  "number": "27",
+  "role": "free",
+  "ciri": "Tandukan keras + pembaca serangan balik · asal Kudus · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 69,
+   "sho": 46,
+   "pas": 65,
+   "dri": 66,
+   "def": 91,
+   "phy": 88
+  },
+  "asal": "Kudus",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "daniel.dwiadi"
+ },
+ {
+  "id": "fa-789",
+  "rumor": "Hampir deal dengan Kampret United",
+  "name": "Joaò Felix",
+  "pos": "ST",
+  "number": "9",
+  "role": "free",
+  "ciri": "Footwork & finishing · asal Cianjur · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 79,
+   "sho": 86,
+   "pas": 71,
+   "dri": 77,
+   "def": 48,
+   "phy": 83
+  },
+  "asal": "Cianjur",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "muhmmmad25"
+ },
+ {
+  "id": "fa-790",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Farid",
+  "pos": "LW",
+  "number": "17",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 94,
+   "sho": 84,
+   "pas": 74,
+   "dri": 79,
+   "def": 55,
+   "phy": 71
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "rusherego78"
+ },
+ {
+  "id": "fa-791",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Parijal",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 84,
+   "sho": 83,
+   "pas": 75,
+   "dri": 85,
+   "def": 43,
+   "phy": 81
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "pajiral"
+ },
+ {
+  "id": "fa-792",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
+  "name": "Hann",
+  "pos": "CM",
+  "number": "18",
+  "role": "free",
+  "ciri": "Umpan silang & umpan panjang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 61,
+   "sho": 58,
+   "pas": 70,
+   "dri": 64,
+   "def": 72,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "smno.0ne"
+ },
+ {
+  "id": "fa-793",
+  "rumor": "Katanya dilirik Persatuan Ojol",
+  "name": "Alif",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Save hebat & tangguh · asal Lampung Way Kanan · daftar lewat komentar",
+  "value": 5,
+  "ovr": 78,
+  "trend": "+2",
+  "stats": {
+   "pac": 62,
+   "sho": 54,
+   "pas": 73,
+   "dri": 74,
+   "def": 77,
+   "phy": 89
+  },
+  "asal": "Lampung Way Kanan",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "aliefalghozali107"
+ },
+ {
+  "id": "fa-794",
+  "rumor": "Dipantau Macan Kandang",
+  "name": "Lutfi",
+  "pos": "ST",
+  "number": "99",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 76,
+   "sho": 88,
+   "pas": 62,
+   "dri": 73,
+   "def": 40,
+   "phy": 82
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "lutfifirmansyahlu49"
+ },
+ {
+  "id": "fa-795",
+  "rumor": "Belum ada tawaran",
+  "name": "Dan Al",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Winger ala Messi, tendangan ala Ronaldo · daftar lewat komentar",
+  "value": 2,
+  "ovr": 68,
+  "trend": "+1",
+  "stats": {
+   "pac": 85,
+   "sho": 75,
+   "pas": 70,
+   "dri": 78,
+   "def": 44,
+   "phy": 65
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "wildanzz_222"
+ },
+ {
+  "id": "fa-796",
+  "rumor": "Belum ada tawaran",
+  "name": "Rei",
+  "pos": "CB",
+  "number": "8",
+  "role": "free",
+  "ciri": "CB/CDM, umpan jauh & antisipasi · asal Subang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 59,
+   "sho": 49,
+   "pas": 68,
+   "dri": 58,
+   "def": 76,
+   "phy": 69
+  },
+  "asal": "Subang",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "ziejir"
+ },
+ {
+  "id": "fa-797",
+  "rumor": "Katanya dilirik Dinamo Cimol",
+  "name": "Naufal",
+  "pos": "ST",
+  "number": "9",
+  "role": "free",
+  "ciri": "Tendangan kuat, dribble ala Neymar, passing De Bruyne · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 72,
+   "pas": 71,
+   "dri": 81,
+   "def": 38,
+   "phy": 77
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "naufalggff710"
+ },
+ {
+  "id": "fa-798",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Wijayanto",
+  "pos": "CM",
+  "number": "9",
+  "role": "free",
+  "ciri": "All-role, spesialis umpan & tendangan akurat · asal Brebes · daftar lewat komentar",
+  "value": 5,
+  "ovr": 79,
+  "trend": "+2",
+  "stats": {
+   "pac": 74,
+   "sho": 77,
+   "pas": 91,
+   "dri": 88,
+   "def": 77,
+   "phy": 84
+  },
+  "asal": "Brebes",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "shw.jaya"
+ },
+ {
+  "id": "fa-799",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Rizzky",
+  "pos": "CM",
+  "number": "8",
+  "role": "free",
+  "ciri": "Gelandang tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 70,
+   "sho": 57,
+   "pas": 70,
+   "dri": 77,
+   "def": 73,
+   "phy": 66
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "masadriansyah00"
+ },
+ {
+  "id": "fa-800",
+  "rumor": "Dipantau Elang Gang Sempit",
+  "name": "Azzim",
+  "pos": "CAM",
+  "number": "28",
+  "role": "free",
+  "ciri": "Playmaker & passing ala Messi · asal Medan · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 78,
+   "sho": 82,
+   "pas": 80,
+   "dri": 83,
+   "def": 62,
+   "phy": 62
+  },
+  "asal": "Medan",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "not.my.style102"
+ },
+ {
+  "id": "fa-801",
+  "rumor": "Hampir deal dengan Real Madura",
+  "name": "Raffa",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Serba bisa, cetak gol, heading, umpan terobosan & tekel bersih · asal Jogja · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 68,
+   "sho": 64,
+   "pas": 71,
+   "dri": 74,
+   "def": 77,
+   "phy": 67
+  },
+  "asal": "Jogja",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "raffandialvarosap"
+ },
+ {
+  "id": "fa-802",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Naja",
+  "pos": "LW",
+  "number": "18",
+  "role": "free",
+  "ciri": "Tendangan keras/pisang, sundulan, stamina full game · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 70,
+   "sho": 69,
+   "pas": 72,
+   "dri": 75,
+   "def": 38,
+   "phy": 60
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "naja24201610"
+ },
+ {
+  "id": "fa-803",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Hariz",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Jago menepis · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 55,
+   "sho": 48,
+   "pas": 74,
+   "dri": 66,
+   "def": 85,
+   "phy": 86
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "gloves"
+  },
+  "tiktok": "ayishmmar"
+ },
+ {
+  "id": "fa-804",
+  "rumor": "Belum ada tawaran",
+  "name": "Kimi",
+  "pos": "CB",
+  "number": "3",
+  "role": "free",
+  "ciri": "Tackle keras · asal Malaysia · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 61,
+   "sho": 39,
+   "pas": 56,
+   "dri": 48,
+   "def": 70,
+   "phy": 68
+  },
+  "asal": "Malaysia",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "bolabujur67"
+ },
+ {
+  "id": "fa-805",
+  "rumor": "Belum ada tawaran",
+  "name": "Hafizh",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Gelandang · asal Jakarta · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 65,
+   "sho": 72,
+   "pas": 82,
+   "dri": 80,
+   "def": 75,
+   "phy": 74
+  },
+  "asal": "Jakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "hafizh.alfi.prapd"
+ },
+ {
+  "id": "fa-806",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
+  "name": "Reel",
+  "pos": "ST",
+  "number": "7",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 3,
+  "ovr": 71,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 87,
+   "pas": 71,
+   "dri": 81,
+   "def": 52,
+   "phy": 77
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "r..e..e..l"
+ },
+ {
+  "id": "fa-807",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
+  "name": "Aqim",
+  "pos": "CM",
+  "number": "12",
+  "role": "free",
+  "ciri": "Gelandang · asal Dharmasraya · daftar lewat komentar",
+  "value": 4,
+  "ovr": 77,
+  "trend": "+2",
+  "stats": {
+   "pac": 72,
+   "sho": 75,
+   "pas": 90,
+   "dri": 86,
+   "def": 75,
+   "phy": 82
+  },
+  "asal": "Dharmasraya",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "apoancakee12"
+ },
+ {
+  "id": "fa-808",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Buffon",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Refleks ala Buffon · asal Tangerang · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 55,
+   "sho": 51,
+   "pas": 65,
+   "dri": 66,
+   "def": 84,
+   "phy": 82
+  },
+  "asal": "Tangerang",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "vin18507"
+ },
+ {
+  "id": "fa-809",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
+  "name": "Richy",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 61,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 76,
+   "pas": 53,
+   "dri": 65,
+   "def": 29,
+   "phy": 58
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "theesecrett25"
+ },
+ {
+  "id": "fa-810",
+  "rumor": "Hampir deal dengan Garuda Eleven FC",
+  "name": "Ady",
+  "pos": "ST",
+  "number": "77",
+  "role": "free",
+  "ciri": "Knuckle shot, trivela, dribble Neymar Jr, tendangan keras · asal Kuningan · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 87,
+   "sho": 80,
+   "pas": 79,
+   "dri": 83,
+   "def": 44,
+   "phy": 81
+  },
+  "asal": "Kuningan",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "dyxydzz"
+ },
+ {
+  "id": "fa-811",
+  "rumor": "Belum ada tawaran",
+  "name": "Hupner",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kiper · asal Jakarta · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 64,
+   "sho": 51,
+   "pas": 74,
+   "dri": 67,
+   "def": 75,
+   "phy": 88
+  },
+  "asal": "Jakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "rahmatputrabaroka"
+ },
+ {
+  "id": "fa-812",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Andre",
+  "pos": "CAM",
+  "number": "7",
+  "role": "free",
+  "ciri": "Lari kencang & tendangan kencang · asal Yogyakarta · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 74,
+   "pas": 87,
+   "dri": 81,
+   "def": 63,
+   "phy": 64
+  },
+  "asal": "Yogyakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "dans1__"
+ },
+ {
+  "id": "fa-813",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
+  "name": "Abil",
+  "pos": "LB",
+  "number": "19",
+  "role": "free",
+  "ciri": "Bek kiri tembok pertahanan · asal Jambi · daftar lewat komentar",
+  "value": 2,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 76,
+   "sho": 54,
+   "pas": 67,
+   "dri": 67,
+   "def": 65,
+   "phy": 65
+  },
+  "asal": "Jambi",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "abilbotak4"
+ },
+ {
+  "id": "fa-814",
+  "rumor": "Dipantau Real Madura",
+  "name": "Haikal",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kecepatan & umpan panjang manja · asal Kediri · daftar lewat komentar",
+  "value": 3,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 70,
+   "pas": 83,
+   "dri": 81,
+   "def": 70,
+   "phy": 65
+  },
+  "asal": "Kediri",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "wlee5286"
+ },
+ {
+  "id": "fa-815",
+  "rumor": "Katanya dilirik Macan Kandang",
+  "name": "Alvi",
+  "pos": "GK",
+  "number": "27",
+  "role": "free",
+  "ciri": "Kiper · asal Bekasi · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 58,
+   "sho": 53,
+   "pas": 63,
+   "dri": 61,
+   "def": 75,
+   "phy": 88
+  },
+  "asal": "Bekasi",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "alvisa9697"
+ },
+ {
+  "id": "fa-816",
+  "rumor": "Katanya dilirik Kampret United",
+  "name": "Dika",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Gaya Casillas, buang badan, refleks cepat · asal Naga Lawan · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 51,
+   "sho": 54,
+   "pas": 62,
+   "dri": 55,
+   "def": 78,
+   "phy": 80
+  },
+  "asal": "Naga Lawan",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1A33",
+   "skin": "#E5B68D",
+   "accessory": "gloves"
+  },
+  "tiktok": "dika_ajalah8"
+ },
+ {
+  "id": "fa-817",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
+  "name": "Defrand",
+  "pos": "CAM",
+  "number": "28",
+  "role": "free",
+  "ciri": "Lari kencang · asal Sidoarjo · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 75,
+   "sho": 77,
+   "pas": 83,
+   "dri": 80,
+   "def": 54,
+   "phy": 65
+  },
+  "asal": "Sidoarjo",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "defrand_777"
+ },
+ {
+  "id": "fa-818",
+  "rumor": "Katanya dilirik Dinamo Cimol",
+  "name": "Pedika",
+  "pos": "CB",
+  "number": "7",
+  "role": "free",
+  "ciri": "Otot kuat ala Pepe · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 65,
+   "sho": 50,
+   "pas": 66,
+   "dri": 61,
+   "def": 69,
+   "phy": 76
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "verinadriani916"
+ },
+ {
+  "id": "fa-819",
+  "rumor": "Hampir deal dengan Real Madura",
+  "name": "Naufal",
+  "pos": "CM",
+  "number": "22",
+  "role": "free",
+  "ciri": "Serba bisa, trivela & umpan silang · asal Bandung · daftar lewat komentar",
+  "value": 4,
+  "ovr": 74,
+  "trend": "+2",
+  "stats": {
+   "pac": 72,
+   "sho": 67,
+   "pas": 81,
+   "dri": 78,
+   "def": 81,
+   "phy": 77
+  },
+  "asal": "Bandung",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "plengerzz33"
+ },
+ {
+  "id": "fa-820",
+  "rumor": "Belum ada tawaran",
+  "name": "Inzagi",
+  "pos": "RW",
+  "number": "11",
+  "role": "free",
+  "ciri": "Sayap kanan, usia 19 · daftar lewat komentar",
+  "value": 4,
+  "ovr": 77,
+  "trend": "+2",
+  "stats": {
+   "pac": 91,
+   "sho": 84,
+   "pas": 85,
+   "dri": 93,
+   "def": 49,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "faskho09012015"
+ },
+ {
+  "id": "fa-821",
+  "rumor": "Katanya dilirik Kampret United",
+  "name": "Nizam",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Refleks menepis tendangan · asal Jawa Tengah · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 63,
+   "sho": 48,
+   "pas": 74,
+   "dri": 67,
+   "def": 76,
+   "phy": 83
+  },
+  "asal": "Jawa Tengah",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "cahunik80"
+ },
+ {
+  "id": "fa-822",
+  "rumor": "Dipantau Elang Gang Sempit",
+  "name": "Luky",
+  "pos": "CM",
+  "number": "13",
+  "role": "free",
+  "ciri": "Dribble Yamal, tendangan roket, passing ala Modric · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 63,
+   "pas": 76,
+   "dri": 75,
+   "def": 77,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "apalah67673"
+ },
+ {
+  "id": "fa-823",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
+  "name": "Adam",
+  "pos": "ST",
+  "number": "42",
+  "role": "free",
+  "ciri": "Tembakan keras & jago dribble · asal Selangor · daftar lewat komentar",
+  "value": 5,
+  "ovr": 78,
+  "trend": "+2",
+  "stats": {
+   "pac": 82,
+   "sho": 91,
+   "pas": 69,
+   "dri": 81,
+   "def": 59,
+   "phy": 88
+  },
+  "asal": "Selangor",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "admm570"
+ },
+ {
+  "id": "fa-824",
+  "rumor": "Belum ada tawaran",
+  "name": "Pendi",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 86,
+   "sho": 81,
+   "pas": 84,
+   "dri": 85,
+   "def": 55,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "kkyaunan"
+ },
+ {
+  "id": "fa-825",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Dias",
+  "pos": "CAM",
+  "number": "10",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 70,
+   "sho": 72,
+   "pas": 78,
+   "dri": 81,
+   "def": 54,
+   "phy": 59
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "dianhan121"
+ },
+ {
+  "id": "fa-826",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Angga",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 64,
+  "trend": "+1",
+  "stats": {
+   "pac": 69,
+   "sho": 62,
+   "pas": 62,
+   "dri": 79,
+   "def": 49,
+   "phy": 58
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "jipanjuharta"
+ },
+ {
+  "id": "fa-827",
+  "rumor": "Dipantau Kampret United",
+  "name": "Arifcky",
+  "pos": "ST",
+  "number": "10",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 1,
+  "ovr": 62,
+  "trend": "+1",
+  "stats": {
+   "pac": 76,
+   "sho": 66,
+   "pas": 62,
+   "dri": 66,
+   "def": 41,
+   "phy": 72
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1A33",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "yanzkd762"
+ },
+ {
+  "id": "fa-828",
+  "rumor": "Belum ada tawaran",
+  "name": "Harus",
+  "pos": "GK",
+  "number": "99",
+  "role": "free",
+  "ciri": "Jago menepis · asal Bekasi · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 67,
+   "sho": 46,
+   "pas": 64,
+   "dri": 69,
+   "def": 86,
+   "phy": 80
+  },
+  "asal": "Bekasi",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "bandara866"
+ },
+ {
+  "id": "fa-829",
+  "rumor": "Hampir deal dengan Macan Kandang",
+  "name": "Dimas",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "LW/RW/ST/CAM, rapid & tembakan pojok kanan · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 77,
+   "sho": 74,
+   "pas": 79,
+   "dri": 77,
+   "def": 46,
+   "phy": 67
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "dimas.bolo15"
+ },
+ {
+  "id": "fa-830",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Alfarizi",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kiri · daftar lewat komentar",
+  "value": 1,
+  "ovr": 64,
+  "trend": "+1",
+  "stats": {
+   "pac": 77,
+   "sho": 64,
+   "pas": 71,
+   "dri": 67,
+   "def": 36,
+   "phy": 55
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "izialfarizi03"
+ },
+ {
+  "id": "fa-831",
+  "rumor": "Dipantau Banteng Cisalak",
+  "name": "Arya",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "CB/LB · daftar lewat komentar",
+  "value": 3,
+  "ovr": 71,
+  "trend": "+1",
+  "stats": {
+   "pac": 71,
+   "sho": 50,
+   "pas": 66,
+   "dri": 58,
+   "def": 80,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "candra33496"
+ },
+ {
+  "id": "fa-832",
+  "rumor": "Katanya dilirik Banteng Cisalak",
+  "name": "Rayyan",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 1,
+  "ovr": 61,
+  "trend": "+1",
+  "stats": {
+   "pac": 56,
+   "sho": 41,
+   "pas": 61,
+   "dri": 54,
+   "def": 66,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "ayah_rayyan85"
+ },
+ {
+  "id": "fa-833",
+  "rumor": "Hampir deal dengan Real Madura",
+  "name": "Child",
+  "pos": "CM",
+  "number": "20",
+  "role": "free",
+  "ciri": "Passing akurat · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 64,
+   "sho": 63,
+   "pas": 78,
+   "dri": 70,
+   "def": 65,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "rycell_gmw_aud"
+ },
+ {
+  "id": "fa-834",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
+  "name": "Hanif",
+  "pos": "ST",
+  "number": "19",
+  "role": "free",
+  "ciri": "Serba bisa, tendangan akurat & keras · asal Banjarmasin · daftar lewat komentar",
+  "value": 3,
+  "ovr": 71,
+  "trend": "+1",
+  "stats": {
+   "pac": 77,
+   "sho": 82,
+   "pas": 63,
+   "dri": 72,
+   "def": 44,
+   "phy": 69
+  },
+  "asal": "Banjarmasin",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "stmhanif"
+ },
+ {
+  "id": "fa-835",
+  "rumor": "Dipantau Kampret United",
+  "name": "Reza",
+  "pos": "LW",
+  "number": "11",
+  "role": "free",
+  "ciri": "Rapid & tendangan melengkung · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 86,
+   "sho": 68,
+   "pas": 66,
+   "dri": 85,
+   "def": 41,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "ezra50769"
+ },
+ {
+  "id": "fa-836",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
+  "name": "Abid",
+  "pos": "LW",
+  "number": "–",
+  "role": "free",
+  "ciri": "LW/RW/CAM, pace, shoot kencang & buka ruang · daftar lewat komentar",
+  "value": 3,
+  "ovr": 70,
+  "trend": "+1",
+  "stats": {
+   "pac": 83,
+   "sho": 79,
+   "pas": 71,
+   "dri": 75,
+   "def": 51,
+   "phy": 60
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "h4ll4hnyoc.com"
+ },
+ {
+  "id": "fa-837",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Nizhaar",
+  "pos": "CM",
+  "number": "96",
+  "role": "free",
+  "ciri": "Serba bisa, rapid, finesse shot & build pass · asal Tasikmalaya · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 67,
+   "pas": 82,
+   "dri": 78,
+   "def": 81,
+   "phy": 74
+  },
+  "asal": "Tasikmalaya",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "n1zh44r_4_10_13_7_77"
+ },
+ {
+  "id": "fa-838",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Azka",
+  "pos": "LW",
+  "number": "17",
+  "role": "free",
+  "ciri": "LW/ST · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 73,
+   "sho": 63,
+   "pas": 61,
+   "dri": 71,
+   "def": 39,
+   "phy": 59
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "tidakadaapp"
+ },
+ {
+  "id": "fa-839",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
+  "name": "Anugrah",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 78,
+   "sho": 82,
+   "pas": 69,
+   "dri": 77,
+   "def": 52,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "anugrah.11111"
+ },
+ {
+  "id": "fa-840",
+  "rumor": "Katanya dilirik Persatuan Ojol",
+  "name": "Jitu",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "Sayap kanan · daftar lewat komentar",
+  "value": 1,
+  "ovr": 62,
+  "trend": "+1",
+  "stats": {
+   "pac": 66,
+   "sho": 70,
+   "pas": 69,
+   "dri": 78,
+   "def": 47,
+   "phy": 53
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "ajithuleinati"
+ },
+ {
+  "id": "fa-841",
+  "rumor": "Dipantau Macan Kandang",
+  "name": "Tann",
+  "pos": "CB",
+  "number": "4",
+  "role": "free",
+  "ciri": "Tekel bersih, bisa bantu gelandang & umpan tajam · daftar lewat komentar",
+  "value": 1,
+  "ovr": 63,
+  "trend": "+1",
+  "stats": {
+   "pac": 65,
+   "sho": 44,
+   "pas": 65,
+   "dri": 57,
+   "def": 75,
+   "phy": 75
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "ghatannaufal960"
+ },
+ {
+  "id": "fa-842",
+  "rumor": "Belum ada tawaran",
+  "name": "Paolo Scholes",
+  "pos": "CDM",
+  "number": "–",
+  "role": "free",
+  "ciri": "DM/CM, box to box & playmaker · daftar lewat komentar",
+  "value": 1,
+  "ovr": 64,
+  "trend": "+1",
+  "stats": {
+   "pac": 62,
+   "sho": 48,
+   "pas": 66,
+   "dri": 62,
+   "def": 78,
+   "phy": 63
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "booth906"
+ },
+ {
+  "id": "fa-843",
+  "rumor": "Hampir deal dengan Kampret United",
+  "name": "Abbi",
+  "pos": "ST",
+  "number": "12",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 85,
+   "sho": 77,
+   "pas": 63,
+   "dri": 81,
+   "def": 51,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#1E1B1A",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "onlay_bi"
+ },
+ {
+  "id": "fa-844",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Althaf",
+  "pos": "CAM",
+  "number": "28",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 84,
+   "sho": 74,
+   "pas": 78,
+   "dri": 88,
+   "def": 57,
+   "phy": 72
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "muh.althafqinaarqa"
+ },
+ {
+  "id": "fa-845",
+  "rumor": "Hampir deal dengan Elang Gang Sempit",
+  "name": "Arka",
+  "pos": "RW",
+  "number": "31",
+  "role": "free",
+  "ciri": "RW/ST, finesse shoot & sprint · asal Makassar · daftar lewat komentar",
+  "value": 3,
+  "ovr": 73,
+  "trend": "+1",
+  "stats": {
+   "pac": 84,
+   "sho": 75,
+   "pas": 72,
+   "dri": 77,
+   "def": 47,
+   "phy": 65
+  },
+  "asal": "Makassar",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "azenmunknown"
+ },
+ {
+  "id": "fa-846",
+  "rumor": "Belum ada tawaran",
+  "name": "Adrian",
+  "pos": "GK",
+  "number": "15",
+  "role": "free",
+  "ciri": "Refleks ala Neuer · asal Karawang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 59,
+   "sho": 53,
+   "pas": 70,
+   "dri": 61,
+   "def": 85,
+   "phy": 81
+  },
+  "asal": "Karawang",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "gloves"
+  },
+  "tiktok": "adrian.pradita42"
+ },
+ {
+  "id": "fa-847",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Ronaldo",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Serba bisa, finesse shot, trivela, tiki-taka & tendangan bebas · asal Bone, Sulsel · daftar lewat komentar",
+  "value": 5,
+  "ovr": 79,
+  "trend": "+2",
+  "stats": {
+   "pac": 80,
+   "sho": 92,
+   "pas": 77,
+   "dri": 81,
+   "def": 53,
+   "phy": 87
+  },
+  "asal": "Bone, Sulsel",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "marlinaanthy"
+ },
+ {
+  "id": "fa-848",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Alif",
+  "pos": "CAM",
+  "number": "–",
+  "role": "free",
+  "ciri": "AMF & LWB · daftar lewat komentar",
+  "value": 2,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 62,
+   "sho": 65,
+   "pas": 69,
+   "dri": 77,
+   "def": 55,
+   "phy": 60
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "creambathku"
+ },
+ {
+  "id": "fa-849",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Debii",
+  "pos": "CB",
+  "number": "–",
+  "role": "free",
+  "ciri": "CB/ST/GK, stopper tembok cina, tendangan akurat & jago nepis · asal Malang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 80,
+   "sho": 56,
+   "pas": 67,
+   "dri": 61,
+   "def": 83,
+   "phy": 88
+  },
+  "asal": "Malang",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "fareliando0"
+ },
+ {
+  "id": "fa-850",
+  "rumor": "Hampir deal dengan Dinamo Cimol",
+  "name": "Aryan",
+  "pos": "GK",
+  "number": "–",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 1,
+  "ovr": 61,
+  "trend": "+1",
+  "stats": {
+   "pac": 52,
+   "sho": 35,
+   "pas": 58,
+   "dri": 44,
+   "def": 64,
+   "phy": 73
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "gloves"
+  },
+  "tiktok": "arya52530"
+ },
+ {
+  "id": "fa-851",
+  "rumor": "Dipantau Persatuan Ojol",
+  "name": "Aul",
+  "pos": "CB",
+  "number": "9",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 69,
+   "sho": 53,
+   "pas": 69,
+   "dri": 66,
+   "def": 73,
+   "phy": 77
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "dhiyaul.haq43"
+ },
+ {
+  "id": "fa-852",
+  "rumor": "Hampir deal dengan Persatuan Ojol",
+  "name": "Aka",
+  "pos": "GK",
+  "number": "17",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 53,
+   "sho": 46,
+   "pas": 64,
+   "dri": 65,
+   "def": 83,
+   "phy": 81
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "gloves"
+  },
+  "tiktok": "aka_iya.emng.ngapa"
+ },
+ {
+  "id": "fa-853",
+  "rumor": "Dipantau Dinamo Cimol",
+  "name": "Gus",
+  "pos": "LWB",
+  "number": "–",
+  "role": "free",
+  "ciri": "Bek sayap kiri · daftar lewat komentar",
+  "value": 3,
+  "ovr": 72,
+  "trend": "+1",
+  "stats": {
+   "pac": 79,
+   "sho": 56,
+   "pas": 71,
+   "dri": 71,
+   "def": 69,
+   "phy": 67
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "gc_al7"
+ },
+ {
+  "id": "fa-854",
+  "rumor": "Katanya dilirik Dinamo Cimol",
+  "name": "Naufal",
+  "pos": "ST",
+  "number": "–",
+  "role": "free",
+  "ciri": "Penyerang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 69,
+   "sho": 79,
+   "pas": 56,
+   "dri": 69,
+   "def": 42,
+   "phy": 69
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "pratama_naufal7"
+ },
+ {
+  "id": "fa-855",
+  "rumor": "Hampir deal dengan Real Madura",
+  "name": "Mahesha",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Gelandang · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 71,
+   "sho": 75,
+   "pas": 80,
+   "dri": 86,
+   "def": 77,
+   "phy": 79
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "messy",
+   "hairColor": "#1E1B1A",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "j.rubyyh"
+ },
+ {
+  "id": "fa-856",
+  "rumor": "Dipantau Banteng Cisalak",
+  "name": "Keke",
+  "pos": "CAM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Gelandang serang · daftar lewat komentar",
+  "value": 2,
+  "ovr": 65,
+  "trend": "+1",
+  "stats": {
+   "pac": 64,
+   "sho": 63,
+   "pas": 66,
+   "dri": 74,
+   "def": 58,
+   "phy": 52
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#2A1C12",
+   "skin": "#E5B68D",
+   "accessory": "none"
+  },
+  "tiktok": "estehgulaaren_"
+ },
+ {
+  "id": "fa-857",
+  "rumor": "Hampir deal dengan Banteng Cisalak",
+  "name": "Persie",
+  "pos": "LW",
+  "number": "20",
+  "role": "free",
+  "ciri": "Sayap kiri · asal Yogyakarta · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 80,
+   "sho": 77,
+   "pas": 73,
+   "dri": 84,
+   "def": 44,
+   "phy": 66
+  },
+  "asal": "Yogyakarta",
+  "src": "komentar",
+  "look": {
+   "hair": "spiky",
+   "hairColor": "#1E1A33",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "pppppp123_06"
+ },
+ {
+  "id": "fa-858",
+  "rumor": "Belum ada tawaran",
+  "name": "Rafa",
+  "pos": "GK",
+  "number": "1",
+  "role": "free",
+  "ciri": "Kiper · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 48,
+   "sho": 46,
+   "pas": 58,
+   "dri": 57,
+   "def": 78,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "buzz",
+   "hairColor": "#1E1B1A",
+   "skin": "#D9A272",
+   "accessory": "gloves"
+  },
+  "tiktok": "raffaandriansyah71"
+ },
+ {
+  "id": "fa-859",
+  "rumor": "Hampir deal dengan Macan Kandang",
+  "name": "Yuda",
+  "pos": "CM",
+  "number": "–",
+  "role": "free",
+  "ciri": "Serba bisa, umur 12 · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 72,
+   "sho": 61,
+   "pas": 67,
+   "dri": 65,
+   "def": 71,
+   "phy": 70
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "yuda_disamaorang2"
+ },
+ {
+  "id": "fa-860",
+  "rumor": "Belum ada tawaran",
+  "name": "Rian",
+  "pos": "RW",
+  "number": "16",
+  "role": "free",
+  "ciri": "Tendangan melengkung · asal Lampung · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 81,
+   "sho": 73,
+   "pas": 69,
+   "dri": 77,
+   "def": 45,
+   "phy": 64
+  },
+  "asal": "Lampung",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#D9A272",
+   "accessory": "none"
+  },
+  "tiktok": "kkw9980763kkw65"
+ },
+ {
+  "id": "fa-861",
+  "rumor": "Belum ada tawaran",
+  "name": "Alfin",
+  "pos": "CB",
+  "number": "2",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 1,
+  "ovr": 62,
+  "trend": "+1",
+  "stats": {
+   "pac": 64,
+   "sho": 43,
+   "pas": 51,
+   "dri": 52,
+   "def": 74,
+   "phy": 74
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "curly",
+   "hairColor": "#14110F",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "boboiy.ss"
+ },
+ {
+  "id": "fa-862",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Dzaky",
+  "pos": "CM",
+  "number": "10",
+  "role": "free",
+  "ciri": "Umpan terobosan manja · asal Kudus · daftar lewat komentar",
+  "value": 2,
+  "ovr": 66,
+  "trend": "+1",
+  "stats": {
+   "pac": 67,
+   "sho": 68,
+   "pas": 76,
+   "dri": 71,
+   "def": 70,
+   "phy": 65
+  },
+  "asal": "Kudus",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#14110F",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "izwarzuhair55"
+ },
+ {
+  "id": "fa-863",
+  "rumor": "Katanya dilirik Dinamo Cimol",
+  "name": "Fathan S",
+  "pos": "CM",
+  "number": "71",
+  "role": "free",
+  "ciri": "Serba bisa, rapid, finesse shot & build pass · asal Bengkulu Selatan · daftar lewat komentar",
+  "value": 2,
+  "ovr": 69,
+  "trend": "+1",
+  "stats": {
+   "pac": 72,
+   "sho": 70,
+   "pas": 75,
+   "dri": 79,
+   "def": 65,
+   "phy": 67
+  },
+  "asal": "Bengkulu Selatan",
+  "src": "komentar",
+  "look": {
+   "hair": "sidepart",
+   "hairColor": "#4A3426",
+   "skin": "#A86E45",
+   "accessory": "none"
+  },
+  "tiktok": "fatt_kids09"
+ },
+ {
+  "id": "fa-864",
+  "rumor": "Katanya dilirik Kampret United",
+  "name": "Alfa",
+  "pos": "CB",
+  "number": "4",
+  "role": "free",
+  "ciri": "Bek tengah · daftar lewat komentar",
+  "value": 3,
+  "ovr": 71,
+  "trend": "+1",
+  "stats": {
+   "pac": 62,
+   "sho": 55,
+   "pas": 63,
+   "dri": 63,
+   "def": 78,
+   "phy": 77
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "undercut",
+   "hairColor": "#2A1C12",
+   "skin": "#F2C9A0",
+   "accessory": "none"
+  },
+  "tiktok": "m.alfarizky69"
+ },
+ {
+  "id": "fa-865",
+  "rumor": "Dipantau Garuda Eleven FC",
+  "name": "Irham",
+  "pos": "CAM",
+  "number": "14",
+  "role": "free",
+  "ciri": "Umpan ala Toni Kroos & De Bruyne · daftar lewat komentar",
+  "value": 4,
+  "ovr": 75,
+  "trend": "+2",
+  "stats": {
+   "pac": 79,
+   "sho": 79,
+   "pas": 86,
+   "dri": 88,
+   "def": 67,
+   "phy": 68
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#4A3426",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "irhamciam"
+ },
+ {
+  "id": "fa-866",
+  "rumor": "Katanya dilirik Elang Gang Sempit",
+  "name": "Akmal",
+  "pos": "RW",
+  "number": "–",
+  "role": "free",
+  "ciri": "RW/LW · daftar lewat komentar",
+  "value": 4,
+  "ovr": 76,
+  "trend": "+2",
+  "stats": {
+   "pac": 88,
+   "sho": 82,
+   "pas": 81,
+   "dri": 84,
+   "def": 60,
+   "phy": 72
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "short",
+   "hairColor": "#3B2A1E",
+   "skin": "#8A5A34",
+   "accessory": "none"
+  },
+  "tiktok": "chavier_chavez"
+ },
+ {
+  "id": "fa-867",
+  "rumor": "Katanya dilirik Garuda Eleven FC",
+  "name": "Rezky",
+  "pos": "RW",
+  "number": "19",
+  "role": "free",
+  "ciri": "RW/LW, umpan tarik & dribble · daftar lewat komentar",
+  "value": 2,
+  "ovr": 67,
+  "trend": "+1",
+  "stats": {
+   "pac": 76,
+   "sho": 64,
+   "pas": 74,
+   "dri": 79,
+   "def": 49,
+   "phy": 62
+  },
+  "asal": "",
+  "src": "komentar",
+  "look": {
+   "hair": "fade",
+   "hairColor": "#3B2A1E",
+   "skin": "#C98B5E",
+   "accessory": "none"
+  },
+  "tiktok": "rezkymmnto10"
  }
 ].map((p) => ({
   ...p,
