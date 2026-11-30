@@ -2414,11 +2414,11 @@ const CLUBS = [
           "def": 35,
           "phy": 49
         },
-        "look": {
-          "hair": "middlepart",
-          "hairColor": "#E8C25A",
-          "skin": "#FBE3CF",
-          "accessory": "none"
+        "look": {
+          "hair": "middlepart",
+          "hairColor": "#E8C25A",
+          "skin": "#FBE3CF",
+          "accessory": "none"
         },
         "tiktok": "muhammadskye88",
         "rumorText": "Hampir deal dengan Elang Gang Sempit"
@@ -3278,7 +3278,7 @@ const CLUBS = [
       },
       {
         "id": "gar-22",
-        "name": "AL",
+        "name": "Al-dzikri",
         "pos": "CM",
         "number": "21",
         "role": "sub",
