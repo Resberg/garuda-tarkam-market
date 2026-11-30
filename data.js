@@ -108,7 +108,7 @@ const CLUBS = [
     "formation": "4-2-3-1",
     "tagline": "Sayap Garuda Emas",
     "playstyle": "Coach Dzaky: tiki-taka di tengah, kalau ditekan bola langsung ke Fizz. Comeback 4-3 lawan juara bertahan.",
-    "stadium": "Sayap Garuda Emas (lampu motor)",
+    "stadium": "Sayap Garuda Emas (lampu sorot)",
     "colors": {
       "primary": "#1C2552",
       "secondary": "#121839",
@@ -3516,7 +3516,7 @@ const CLUBS = [
 
 // Uang kas tiap klub (dalam juta Rupiah)
 const CLUB_CASH = {
-  'garuda-eleven': 41,
+  'garuda-eleven': 21,
   'real-madura': 59,
   'banteng-cisalak': 35,
   'macan-kandang': 29,
