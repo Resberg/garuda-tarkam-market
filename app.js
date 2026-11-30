@@ -397,6 +397,12 @@ function bindLineupDnD(club, containers) {
   }));
 }
 
+// TikTok account of the player (website only, never in videos). Handles are validated before they become a link.
+function tiktokLink(p, big = false) {
+  if (!p.tiktok || !/^[A-Za-z0-9._]{2,24}$/.test(p.tiktok)) return '';
+  return `<a class="tt-link${big ? ' big' : ''}" href="https://www.tiktok.com/@${p.tiktok}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">♪ @${p.tiktok}</a>`;
+}
+
 // ==================== VIEW 2: MARKET TABLE ====================
 function renderMvpPodium() {
   const top3 = [...ALL_PLAYERS].sort((a, b) => b.value - a.value).slice(0, 3);
@@ -530,6 +536,7 @@ function renderMarketTable() {
               ${p.newSigning ? '<span class="mini-tag new">New</span>' : ''}
             </div>
             ${p.claimedOvr ? `<span style="font-size:0.72rem;color:#c084fc;font-weight:700;">Klaim OVR ${p.claimedOvr}</span>` : ''}
+            ${tiktokLink(p)}
           </div>
         </div>
       </td>
@@ -643,6 +650,7 @@ function renderStandings() {
     switchView('clubs');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
+  renderCrosstable(rows);
   const byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
   document.getElementById('resultsList').innerHTML = MATCHES.length ? [...MATCHES].reverse().map((m) => `
     <div class="result-card">
@@ -655,6 +663,85 @@ function renderStandings() {
       <div class="result-note">${m.note}</div>
     </div>
   `).join('') : '<div class="rumor-more">Belum ada pertandingan.</div>';
+}
+
+function renderCrosstable(standingRows) {
+  const table = document.getElementById('crosstableGrid');
+  if (!table) return;
+  const clubs = standingRows.map((r) => r.club);
+
+  // Build head-to-head lookup: pair[rowId][colId] = [{ for, against, round, home, venue }]
+  const h2h = {};
+  clubs.forEach((c) => { h2h[c.id] = {}; });
+  MATCHES.forEach((m) => {
+    if (!h2h[m.home] || !h2h[m.away]) return;
+    (h2h[m.home][m.away] ||= []).push({ for: m.hs, against: m.as, round: m.round, home: true, venue: m.venue });
+    (h2h[m.away][m.home] ||= []).push({ for: m.as, against: m.hs, round: m.round, home: false, venue: m.venue });
+  });
+
+  const bodyRows = clubs.map((rowClub) => {
+    const cells = clubs.map((colClub) => {
+      if (rowClub.id === colClub.id) {
+        return '<td class="ct-cell ct-diag" aria-hidden="true"></td>';
+      }
+      const games = h2h[rowClub.id][colClub.id];
+      if (!games || games.length === 0) {
+        return `<td class="ct-cell ct-empty" title="${rowClub.name} vs ${colClub.name} · Belum bertanding"><span class="ct-dash">–</span></td>`;
+      }
+      const totFor = games.reduce((s, g) => s + g.for, 0);
+      const totAgainst = games.reduce((s, g) => s + g.against, 0);
+      const cls = totFor > totAgainst ? 'ct-win' : totFor < totAgainst ? 'ct-loss' : 'ct-draw';
+      const subText = games.length > 1
+        ? games.map((g) => `${g.for}-${g.against}`).join(', ')
+        : `Pekan ${games[0].round}`;
+      const tooltip = games
+        .map((g) => `${rowClub.name} ${g.for}-${g.against} ${colClub.name} (Pekan ${g.round} · ${g.venue})`)
+        .join(' | ');
+      return `
+        <td class="ct-cell ${cls}" title="${tooltip}">
+          <div class="ct-score">${totFor}-${totAgainst}</div>
+          <div class="ct-sub">${subText}</div>
+        </td>
+      `;
+    }).join('');
+
+    return `
+      <tr>
+        <th scope="row" class="ct-team-head" data-jump-club="${rowClub.id}" title="${rowClub.name}">
+          <div class="ct-team-wrap">
+            ${renderClubCrestSVG(rowClub, 34)}
+            <span class="ct-abbr">${rowClub.shortName}</span>
+          </div>
+        </th>
+        ${cells}
+      </tr>
+    `;
+  }).join('');
+
+  const bottomRow = `
+    <tr class="ct-bottom-row">
+      <th class="ct-corner" aria-hidden="true"></th>
+      ${clubs.map((colClub) => `
+        <th scope="col" class="ct-team-head" data-jump-club="${colClub.id}" title="${colClub.name}">
+          <div class="ct-team-wrap">
+            ${renderClubCrestSVG(colClub, 34)}
+            <span class="ct-abbr">${colClub.shortName}</span>
+          </div>
+        </th>
+      `).join('')}
+    </tr>
+  `;
+
+  table.innerHTML = `<tbody>${bodyRows}${bottomRow}</tbody>`;
+  table.querySelectorAll('[data-jump-club]').forEach((th) => {
+    th.addEventListener('click', () => {
+      state.activeClubId = th.dataset.jumpClub;
+      renderClubSelector();
+      renderActiveClub();
+      switchView('clubs');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 }
 
 // ==================== VIEW: TRANSFER RUMOURS ====================
@@ -821,6 +908,7 @@ function openPlayerModal(playerId) {
           ${p.newSigning ? '<span class="mini-tag new">🆕 Rekrutan Baru</span>' : ''}
         </div>
         <h2 class="modal-name" id="modalPlayerName">${p.name}</h2>
+        ${tiktokLink(p, true)}
         <div class="modal-price-banner">
           <span class="modal-price-main">${formatRupiah(p.value)}</span>
           <span class="ovr-badge" style="height:34px;padding:0 10px;">OVR ${p.ovr}</span>
