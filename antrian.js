@@ -17173,35 +17173,6 @@ const FREE_AGENTS = [
   "tiktok": "bronding_2t3cu"
  },
  {
-  "id": "fa-602",
-  "rumor": "Belum ada tawaran",
-  "name": "Ikoo",
-  "pos": "CAM",
-  "number": "12",
-  "role": "free",
-  "ciri": "Mengatur tempo dan menciptakan peluang · daftar lewat komentar",
-  "value": 2,
-  "ovr": 70,
-  "trend": "+1",
-  "stats": {
-   "pac": 74,
-   "sho": 70,
-   "pas": 80,
-   "dri": 80,
-   "def": 52,
-   "phy": 65
-  },
-  "asal": "",
-  "src": "komentar",
-  "look": {
-   "hair": "curly",
-   "hairColor": "#2A1C12",
-   "skin": "#F2C9A0",
-   "accessory": "none"
-  },
-  "tiktok": "ikoooo212"
- },
- {
   "id": "fa-603",
   "rumor": "Belum ada tawaran",
   "name": "Zayann",

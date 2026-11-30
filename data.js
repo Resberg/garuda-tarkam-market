@@ -1515,6 +1515,33 @@ const CLUBS = [
           "accessory": "none"
         },
         "newSigning": true
+      },
+      {
+        "id": "egs-18",
+        "name": "Ikoo",
+        "pos": "CM",
+        "number": "12",
+        "role": "sub",
+        "ciri": "Mengatur tempo, menciptakan peluang & baca permainan · asal Samarinda · rekrutan baru dari Free Agent",
+        "value": 10,
+        "ovr": 74,
+        "trend": "+3",
+        "newSigning": true,
+        "stats": {
+          "pac": 75,
+          "sho": 72,
+          "pas": 82,
+          "dri": 81,
+          "def": 60,
+          "phy": 67
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#2A1C12",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "ikoooo212"
       }
     ],
     "coach": {
@@ -4020,6 +4047,7 @@ const MATCHES = [
 
 // Log Bursa Transfer resmi Liga Tarkam Nusantara (terbaru di atas)
 const TRANSFERS = [
+  { playerId: 'egs-18', from: 'free-agent', to: 'elang-gang-sempit', fee: 0, period: 'Pekan 2', type: 'free', note: 'Promosi dari Free Agent (@ikoooo212) · gelandang pengatur tempo asal Samarinda gabung Elang' },
   { playerId: 'rmd-16', from: 'free-agent', to: 'real-madura', fee: 0, period: 'Pekan 2', type: 'free', note: 'Promosi dari Free Agent (@.sanzz08) · sayap kiri OVR 83 merapat ke Santiago Bernamadura' },
   { playerId: 'rmd-15', from: 'free-agent', to: 'real-madura', fee: 0, period: 'Pekan 2', type: 'free', note: 'Rekrutan serba bisa #67 · langsung cetak gol debut vs Kampret (10-0)' },
   { playerId: 'gar-19', from: 'garuda-eleven', to: 'real-madura', fee: 6, period: 'Pekan 2', type: 'club', note: 'Paket jual 7 cadangan Garuda (kas lampu sorot) · gol debut vs Kampret' },
