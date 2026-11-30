@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130d" />
+  <link rel="stylesheet" href="styles.css?v=20261130e" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -302,9 +302,50 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>⚽ TARKAMMARKT · Terinspirasi dari <strong>@garudafc.id</strong> (Garuda Eleven FC · Liga Tarkam Nusantara)</span>
-      <span>Klik karakter mana pun untuk detail harga &amp; komentar aslinya</span>
+      <div class="footer-actions">
+        <button type="button" class="footer-support-btn" id="footerSupportBtn">⛽ Patungan Bensin Lampu Stadion</button>
+      </div>
     </div>
   </footer>
+
+  <!-- FLOATING SUPPORT BUTTON -->
+  <button type="button" class="floating-support-btn" id="floatingSupportBtn" aria-label="Support Kreator Team Garuda">
+    <span>⛽</span>
+    <span>Support Kreator</span>
+  </button>
+
+  <!-- SUPPORT KREATOR MODAL (SUKARELA / NON PAY-TO-WIN) -->
+  <div class="modal-backdrop" id="supportModal" aria-hidden="true">
+    <div class="modal-dialog support-dialog" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+      <button type="button" class="modal-close support-close" id="supportCloseBtn" aria-label="Tutup popup support">✕</button>
+      <div class="support-badge">⛽ SUPPORT KREATOR · 100% SUKARELA</div>
+      <h2 class="support-title" id="supportModalTitle">Patungan Bensin Lampu Motor Stadion</h2>
+      <p class="support-desc">
+        Traktir kopi buat admin yang begadang bikin 600+ karakter Liga Tarkam Nusantara ☕
+      </p>
+
+      <div class="support-qr-wrap">
+        <img src="support-qr.jpg?v=20261130e" alt="QRIS Support Kreator Team Garuda" class="support-qr-img" />
+      </div>
+
+      <div class="support-actions">
+        <a href="support-qr.jpg" download="support-team-garuda-qr.jpg" class="support-download-btn">
+          📥 Simpan Gambar QR (Scan via DANA / E-Wallet)
+        </a>
+      </div>
+
+      <div class="support-note">
+        <strong>⚡ Apresiasi Kosmetik · Bukan Pay-to-Win!</strong>
+        <p>
+          Support ini murni sukarela — <strong>tidak</strong> menaikkan OVR atau menjamin masuk Starting XI.
+          Sebagai ucapan terima kasih, namamu bisa masuk kredit akhir video (<em>"Lampu stadion hari ini dinyalakan oleh..."</em>)
+          dan dapat badge kecil <span class="donatur-pill">⚡ Donatur Genset</span> di website.
+        </p>
+      </div>
+
+      <button type="button" class="support-skip-btn" id="supportSkipBtn">Nanti aja, lanjut lihat liga →</button>
+    </div>
+  </div>
 
   <!-- PLAYER DETAIL MODAL -->
   <div class="modal-backdrop" id="playerModal" aria-hidden="true">
@@ -314,9 +355,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261130d"></script>
-  <script src="antrian.js?v=20261130d"></script>
-  <script src="characterSvg.js?v=20261130d"></script>
-  <script src="app.js?v=20261130d"></script>
+  <script src="data.js?v=20261130e"></script>
+  <script src="antrian.js?v=20261130e"></script>
+  <script src="characterSvg.js?v=20261130e"></script>
+  <script src="app.js?v=20261130e"></script>
 </body>
 </html>

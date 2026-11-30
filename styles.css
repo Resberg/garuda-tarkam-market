@@ -1585,3 +1585,209 @@ body {
   .ct-score { font-size: .82rem; }
   .ct-sub { font-size: .56rem; }
 }
+
+/* ==================== SUPPORT KREATOR POPUP ==================== */
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-support-btn {
+  appearance: none;
+  background: rgba(245, 196, 67, 0.14);
+  color: var(--gold-bright);
+  border: 2px solid rgba(245, 196, 67, 0.55);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+
+.footer-support-btn:hover {
+  background: var(--gold);
+  color: #0b0f1d;
+  transform: translateY(-1px);
+}
+
+.floating-support-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #1a2242;
+  color: var(--gold-bright);
+  border: 2.5px solid var(--ink-outline);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: .84rem;
+  box-shadow: 0 4px 0 var(--ink-outline), 0 8px 20px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+
+.floating-support-btn:hover {
+  background: var(--gold);
+  color: #0b0f1d;
+  transform: translateY(-2px);
+}
+
+.support-dialog {
+  max-width: 420px;
+  text-align: center;
+  padding: 18px 20px 16px;
+}
+
+.support-close {
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+
+.support-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 196, 67, 0.14);
+  border: 1.5px solid rgba(245, 196, 67, 0.5);
+  color: var(--gold-bright);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.support-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.26rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.support-desc {
+  margin-top: 5px;
+  font-size: .8rem;
+  color: #cbd5e1;
+}
+
+.support-qr-wrap {
+  margin: 10px auto 10px;
+  max-width: 202px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 15px;
+  border: 3px solid var(--ink-outline);
+  box-shadow: 0 4px 0 var(--ink-outline);
+}
+
+.support-qr-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.support-actions {
+  margin-bottom: 12px;
+}
+
+.support-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: var(--gold);
+  color: #0b0f1d;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: .84rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink-outline);
+  box-shadow: 0 3px 0 var(--ink-outline);
+  transition: transform .14s ease, filter .14s ease;
+}
+
+.support-download-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.support-note {
+  background: rgba(9, 13, 26, 0.72);
+  border: 1.5px dashed rgba(245, 196, 67, 0.45);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: .76rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.support-note strong {
+  color: var(--gold-bright);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.support-note p strong {
+  display: inline;
+  color: #ffffff;
+}
+
+.donatur-pill {
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: .7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.support-skip-btn {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.support-skip-btn:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .floating-support-btn {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: .78rem;
+  }
+  .support-qr-wrap {
+    max-width: 210px;
+  }
+}

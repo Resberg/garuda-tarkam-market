@@ -20,6 +20,7 @@ function init() {
   bindMarketFilters();
   bindFrameControls();
   bindModalEvents();
+  bindSupportModal();
 
   renderClubSelector();
   renderActiveClub();
@@ -976,6 +977,58 @@ function closePlayerModal() {
   const backdrop = document.getElementById('playerModal');
   backdrop.classList.remove('open');
   backdrop.setAttribute('aria-hidden', 'true');
+}
+
+// ==================== SUPPORT KREATOR MODAL ====================
+const SUPPORT_SEEN_KEY = 'tarkam-support-seen-at';
+const SUPPORT_COOLDOWN_MS = 24 * 60 * 60 * 1000; // muncul otomatis maks 1x per 24 jam
+
+function openSupportModal() {
+  const modal = document.getElementById('supportModal');
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeSupportModal() {
+  const modal = document.getElementById('supportModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  try { localStorage.setItem(SUPPORT_SEEN_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+}
+
+function bindSupportModal() {
+  const modal = document.getElementById('supportModal');
+  if (!modal) return;
+  const closeBtn = document.getElementById('supportCloseBtn');
+  const skipBtn = document.getElementById('supportSkipBtn');
+  const footerBtn = document.getElementById('footerSupportBtn');
+  const floatBtn = document.getElementById('floatingSupportBtn');
+
+  if (closeBtn) closeBtn.addEventListener('click', closeSupportModal);
+  if (skipBtn) skipBtn.addEventListener('click', closeSupportModal);
+  if (footerBtn) footerBtn.addEventListener('click', openSupportModal);
+  if (floatBtn) floatBtn.addEventListener('click', openSupportModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeSupportModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeSupportModal();
+  });
+
+  // Tampilkan otomatis 1x secara sopan (cooldown 24 jam setelah ditutup)
+  let lastSeen = 0;
+  try { lastSeen = parseInt(localStorage.getItem(SUPPORT_SEEN_KEY) || '0', 10) || 0; } catch (e) { lastSeen = 0; }
+  if (Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
+    setTimeout(() => {
+      const playerModal = document.getElementById('playerModal');
+      if (!playerModal || !playerModal.classList.contains('open')) {
+        openSupportModal();
+      }
+    }, 800);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
