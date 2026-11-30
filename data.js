@@ -378,8 +378,8 @@ const CLUBS = [
         "name": "Fizz",
         "pos": "ST",
         "number": "23",
-        "role": "starter",
-        "ciri": "Target man. Hattrick vs Banteng, MOTM 9.1, pemain termahal liga",
+        "role": "sub",
+        "ciri": "CEDERA: dilanggar Jiyad (Elang), absen 6 bulan · Target man. Hattrick vs Banteng, MOTM 9.1, pemain termahal liga",
         "value": 25,
         "ovr": 85,
         "trend": "+8",
@@ -397,15 +397,16 @@ const CLUBS = [
           "skin": "#F7C99C",
           "accessory": "headband"
         },
-        "featured": true
+        "featured": true,
+        "injury": "Cedera pergelangan kaki · absen 6 bulan"
       },
       {
         "id": "gar-12",
         "name": "Daeng",
         "pos": "ST",
         "number": "22",
-        "role": "sub",
-        "ciri": "Serba bisa CB/ST, menang duel udara lawan Jajang",
+        "role": "starter",
+        "ciri": "Gantiin Fizz di depan, gol sundulan 3-3 lawan Elang · Serba bisa CB/ST, menang duel udara lawan Jajang",
         "value": 10,
         "ovr": 74,
         "trend": "+3",
@@ -3615,6 +3616,27 @@ const MATCHES = [
       ],
     },
     note: 'Cristiano Vansz buka skor, tapi lumpur Benteng Macan bikin Real Madura kehabisan napas. Alex menyamakan. Macan belum pernah kalah di kandang.',
+  },
+  {
+    round: 2,
+    home: 'elang-gang-sempit',
+    away: 'garuda-eleven',
+    hs: 3,
+    as: 3,
+    venue: 'Arena Gang Buntu',
+    goals: {
+      home: [
+        { player: 'Bariq', min: "61'" },
+        { player: 'Seno', min: "70'" },
+        { player: 'Raka', min: "87'" },
+      ],
+      away: [
+        { player: 'Yan Jr', min: "12'" },
+        { player: 'Adrian', min: "30'" },
+        { player: 'Daeng', min: "82'" },
+      ],
+    },
+    note: 'Garuda unggul 2-0 (Yan Jr MOTM babak 1). Fizz cedera dilanggar Jiyad, Elang balik 2-2. Daeng sundul 3-2, Raka (mantan Garuda) samakan 3-3. Seri pertama Garuda.',
   },
 ];
 

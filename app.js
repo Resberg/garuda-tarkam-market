@@ -293,7 +293,7 @@ function renderActiveClub() {
           <div class="roster-player-name">
             <span>${p.name}</span>
             ${p.number !== '–' ? `<span style="color:#94a3b8;font-size:0.78rem;">#${p.number}</span>` : ''}
-            ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}
+            ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}${p.injury ? '<span class="mini-tag claim" title="' + p.injury + '">🩹 Cedera</span>' : ''}
             ${p.newSigning ? '<span class="mini-tag new">New Signing</span>' : ''}
             ${p.claimedOvr ? `<span class="mini-tag claim">Klaim OVR ${p.claimedOvr}</span>` : ''}
           </div>
@@ -538,7 +538,7 @@ function renderMarketTable() {
           <div>
             <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span>${p.name}</span>
-              ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}
+              ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}${p.injury ? '<span class="mini-tag claim" title="' + p.injury + '">🩹 Cedera</span>' : ''}
               ${p.role === 'free' ? '<span class="mini-tag new">FA</span>' : ''}
               ${p.newSigning ? '<span class="mini-tag new">New</span>' : ''}
             </div>
