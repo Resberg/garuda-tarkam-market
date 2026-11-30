@@ -1478,33 +1478,33 @@ body {
 .tt-link.big { font-size: .9rem; margin: 2px 0 6px; }
 
 /* ==================== HEAD-TO-HEAD CROSSTABLE ==================== */
-.crosstable-header { flex-wrap: wrap; }
-.ct-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-.ct-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 700; color: #cbd5e1; }
-.ct-swatch { display: inline-block; width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid #090d1a; }
+.crosstable-header { flex-wrap: wrap; max-width: 720px; }
+.ct-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.ct-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 700; color: #cbd5e1; }
+.ct-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid #090d1a; }
 .ct-swatch.ct-win { background: #214a1c; }
 .ct-swatch.ct-draw { background: #463e17; }
 .ct-swatch.ct-loss { background: #561a1d; }
 .ct-swatch.ct-empty { background: #14192e; }
 
-.crosstable-card { background: #0d111e; }
+.crosstable-card { background: #0d111e; max-width: 720px; }
 .crosstable {
   width: 100%;
-  min-width: 680px;
+  min-width: 480px;
   border-collapse: collapse;
   table-layout: fixed;
 }
 .crosstable th,
 .crosstable td {
-  border: 1.5px solid #23293f;
+  border: 1px solid #23293f;
   text-align: center;
   vertical-align: middle;
-  padding: 8px 6px;
+  padding: 4px 3px;
 }
 .ct-team-head,
 .ct-corner {
   background: #0d111e;
-  width: 82px;
+  width: 56px;
 }
 .ct-team-head {
   cursor: pointer;
@@ -1518,18 +1518,19 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
 }
 .ct-abbr {
   font-family: 'JetBrains Mono', monospace;
-  font-size: .64rem;
+  font-size: .56rem;
   font-weight: 800;
   color: #94a3b8;
   letter-spacing: .04em;
+  line-height: 1;
 }
 .ct-cell {
-  height: 64px;
-  transition: filter .14s ease, transform .14s ease;
+  height: 44px;
+  transition: background .14s ease;
 }
 .ct-cell.ct-diag {
   background: #282c38;
@@ -1540,7 +1541,7 @@ body {
 .ct-dash {
   color: rgba(148, 163, 184, 0.35);
   font-weight: 800;
-  font-size: .95rem;
+  font-size: .8rem;
 }
 .ct-cell.ct-win {
   background: #1e461b;
@@ -1566,21 +1567,21 @@ body {
 .ct-score {
   font-family: 'Outfit', sans-serif;
   font-weight: 900;
-  font-size: 1.15rem;
-  line-height: 1.1;
+  font-size: .92rem;
+  line-height: 1.05;
   color: #ffffff;
   letter-spacing: .01em;
 }
 .ct-sub {
-  margin-top: 3px;
+  margin-top: 2px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: .7rem;
+  font-size: .6rem;
   font-weight: 600;
   color: rgba(248, 250, 252, 0.78);
   white-space: nowrap;
 }
 @media (max-width: 640px) {
-  .ct-cell { height: 56px; }
-  .ct-score { font-size: 1rem; }
-  .ct-sub { font-size: .64rem; }
+  .ct-cell { height: 38px; }
+  .ct-score { font-size: .82rem; }
+  .ct-sub { font-size: .56rem; }
 }

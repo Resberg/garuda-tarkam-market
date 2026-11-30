@@ -709,7 +709,7 @@ function renderCrosstable(standingRows) {
       <tr>
         <th scope="row" class="ct-team-head" data-jump-club="${rowClub.id}" title="${rowClub.name}">
           <div class="ct-team-wrap">
-            ${renderClubCrestSVG(rowClub, 34)}
+            ${renderClubCrestSVG(rowClub, 24)}
             <span class="ct-abbr">${rowClub.shortName}</span>
           </div>
         </th>
@@ -724,7 +724,7 @@ function renderCrosstable(standingRows) {
       ${clubs.map((colClub) => `
         <th scope="col" class="ct-team-head" data-jump-club="${colClub.id}" title="${colClub.name}">
           <div class="ct-team-wrap">
-            ${renderClubCrestSVG(colClub, 34)}
+            ${renderClubCrestSVG(colClub, 24)}
             <span class="ct-abbr">${colClub.shortName}</span>
           </div>
         </th>
