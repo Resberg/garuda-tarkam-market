@@ -783,7 +783,7 @@ const CLUBS = [
         "id": "gar-27",
         "name": "Adrian",
         "pos": "ST",
-        "number": "19",
+        "number": "9",
         "role": "sub",
         "ciri": "Jago gocek dan shooting keras",
         "value": 4,
