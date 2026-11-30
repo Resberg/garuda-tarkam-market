@@ -243,7 +243,8 @@ const CLUBS = [
           "skin": "#D9A272",
           "accessory": "none"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "jonah.ds6"
       },
       {
         "id": "gar-6",
@@ -319,7 +320,8 @@ const CLUBS = [
           "skin": "#8A5A34",
           "accessory": "speed"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "gua_jj"
       },
       {
         "id": "gar-9",
@@ -472,7 +474,8 @@ const CLUBS = [
           "hairColor": "#1B1A1F",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "zoya_animasi01"
       },
       {
         "id": "gar-15",
@@ -773,7 +776,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#D9A272",
           "accessory": "none"
-        }
+        },
+        "tiktok": "rayyanndipanggilyan"
       }
     ],
     "coach": {
@@ -1146,7 +1150,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#E7B68E",
           "accessory": "gloves"
-        }
+        },
+        "tiktok": "anzdarul"
       },
       {
         "id": "egs-2",
@@ -1196,7 +1201,8 @@ const CLUBS = [
           "hairColor": "#1B1A1F",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "orangbiasa8363"
       },
       {
         "id": "egs-4",
@@ -1272,7 +1278,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#D9A272",
           "accessory": "none"
-        }
+        },
+        "tiktok": "ayoofcm"
       },
       {
         "id": "egs-7",
@@ -1297,7 +1304,8 @@ const CLUBS = [
           "hairColor": "#6E4424",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": "ryzzt2"
       },
       {
         "id": "egs-8",
@@ -1349,7 +1357,8 @@ const CLUBS = [
           "skin": "#E7B68E",
           "accessory": "none"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "meme_kucing65"
       },
       {
         "id": "egs-10",
@@ -1374,7 +1383,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#E7B68E",
           "accessory": "none"
-        }
+        },
+        "tiktok": "no.vidio83"
       },
       {
         "id": "egs-11",
@@ -1400,7 +1410,8 @@ const CLUBS = [
           "skin": "#6E4424",
           "accessory": "speed"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "yahhhh12334"
       },
       {
         "id": "egs-12",
@@ -1425,7 +1436,8 @@ const CLUBS = [
           "hairColor": "#6E4424",
           "skin": "#E7B68E",
           "accessory": "gloves"
-        }
+        },
+        "tiktok": "fasmine5"
       },
       {
         "id": "egs-13",
@@ -1450,7 +1462,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "farel.syahputra06"
       },
       {
         "id": "egs-14",
@@ -1475,7 +1488,8 @@ const CLUBS = [
           "hairColor": "#2A1C12",
           "skin": "#8A5A34",
           "accessory": "none"
-        }
+        },
+        "tiktok": "ind.lutfi"
       },
       {
         "id": "egs-15",
@@ -1500,7 +1514,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#8A5A34",
           "accessory": "none"
-        }
+        },
+        "tiktok": "raihanal47"
       },
       {
         "id": "egs-16",
@@ -1525,7 +1540,8 @@ const CLUBS = [
           "hairColor": "#4A3020",
           "skin": "#C98B5E",
           "accessory": "none"
-        }
+        },
+        "tiktok": "muhammad.habibie538"
       },
       {
         "id": "egs-17",
@@ -1595,7 +1611,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#D9A272",
           "accessory": "gloves"
-        }
+        },
+        "tiktok": "yudhistiralinggap"
       },
       {
         "id": "kmp-2",
@@ -1621,7 +1638,8 @@ const CLUBS = [
           "skin": "#B97E50",
           "accessory": "none"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "dhika_agustus92013"
       },
       {
         "id": "kmp-3",
@@ -1671,7 +1689,8 @@ const CLUBS = [
           "hairColor": "#1B1A1F",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "rahfm35"
       },
       {
         "id": "kmp-5",
@@ -1696,7 +1715,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": "kokobianko8"
       },
       {
         "id": "kmp-6",
@@ -1721,7 +1741,8 @@ const CLUBS = [
           "hairColor": "#6E4424",
           "skin": "#6E4424",
           "accessory": "none"
-        }
+        },
+        "tiktok": "jieeee781"
       },
       {
         "id": "kmp-7",
@@ -1797,7 +1818,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#C98B5E",
           "accessory": "none"
-        }
+        },
+        "tiktok": "figo.manuel.putra"
       },
       {
         "id": "kmp-10",
@@ -1849,7 +1871,8 @@ const CLUBS = [
           "skin": "#C98B5E",
           "accessory": "speed"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "arif_holic9"
       },
       {
         "id": "kmp-12",
@@ -1899,7 +1922,8 @@ const CLUBS = [
           "hairColor": "#4A3020",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": "bayen_1236"
       },
       {
         "id": "kmp-14",
@@ -1924,7 +1948,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": "fomotrendtiktok"
       }
     ]
   },
@@ -2019,7 +2044,8 @@ const CLUBS = [
           "hairColor": "#2A1C12",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "dylanfaitrrohim"
       },
       {
         "id": "dcm-4",
@@ -2045,7 +2071,8 @@ const CLUBS = [
           "skin": "#C98B5E",
           "accessory": "none"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "athallah.1181"
       },
       {
         "id": "dcm-5",
@@ -2146,7 +2173,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#C98B5E",
           "accessory": "none"
-        }
+        },
+        "tiktok": "i.love.youuu907"
       },
       {
         "id": "dcm-9",
@@ -2273,7 +2301,8 @@ const CLUBS = [
           "hairColor": "#4A3020",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": "davitgiann88"
       },
       {
         "id": "dcm-14",
@@ -2344,7 +2373,8 @@ const CLUBS = [
           "skin": "#E7B68E",
           "accessory": "gloves"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "rilzzsad"
       },
       {
         "id": "ojl-2",
@@ -2369,7 +2399,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#6E4424",
           "accessory": "none"
-        }
+        },
+        "tiktok": "16balqis"
       },
       {
         "id": "ojl-3",
@@ -2419,7 +2450,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#6E4424",
           "accessory": "none"
-        }
+        },
+        "tiktok": "aditz_jipanggilankuu"
       },
       {
         "id": "ojl-5",
@@ -2444,7 +2476,8 @@ const CLUBS = [
           "hairColor": "#2A1C12",
           "skin": "#D9A272",
           "accessory": "none"
-        }
+        },
+        "tiktok": "ismail.agus93"
       },
       {
         "id": "ojl-6",
@@ -2597,7 +2630,8 @@ const CLUBS = [
           "skin": "#F7C99C",
           "accessory": "rocket"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "muzakiarkanpscp3"
       },
       {
         "id": "ojl-12",
@@ -2647,7 +2681,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#E7B68E",
           "accessory": "none"
-        }
+        },
+        "tiktok": "subur.saja.aufar"
       },
       {
         "id": "ojl-14",
@@ -2718,7 +2753,8 @@ const CLUBS = [
           "skin": "#8A5A34",
           "accessory": "gloves"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "n42hu4n_4ja3"
       },
       {
         "id": "mck-2",
@@ -2744,7 +2780,8 @@ const CLUBS = [
           "skin": "#D9A272",
           "accessory": "none"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "khanzul.imani"
       },
       {
         "id": "mck-3",
@@ -2769,7 +2806,8 @@ const CLUBS = [
           "hairColor": "#3B2A1E",
           "skin": "#6E4424",
           "accessory": "none"
-        }
+        },
+        "tiktok": "wentull.123"
       },
       {
         "id": "mck-4",
@@ -2794,7 +2832,8 @@ const CLUBS = [
           "hairColor": "#2A1C12",
           "skin": "#D9A272",
           "accessory": "none"
-        }
+        },
+        "tiktok": "mhd.delfin0"
       },
       {
         "id": "mck-5",
@@ -2819,7 +2858,8 @@ const CLUBS = [
           "hairColor": "#4A3020",
           "skin": "#8A5A34",
           "accessory": "none"
-        }
+        },
+        "tiktok": "editz.anime92"
       },
       {
         "id": "mck-6",
@@ -2870,7 +2910,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": ".kimm77"
       },
       {
         "id": "mck-8",
@@ -2946,7 +2987,8 @@ const CLUBS = [
           "skin": "#D9A272",
           "accessory": "none"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "bloxzy_game"
       },
       {
         "id": "mck-11",
@@ -2971,7 +3013,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#D9A272",
           "accessory": "none"
-        }
+        },
+        "tiktok": "lonzzstecu057"
       },
       {
         "id": "mck-12",
@@ -2996,7 +3039,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#C98B5E",
           "accessory": "gloves"
-        }
+        },
+        "tiktok": "izan.x.mewing"
       },
       {
         "id": "mck-13",
@@ -3021,7 +3065,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#8A5A34",
           "accessory": "none"
-        }
+        },
+        "tiktok": "n4zzz_6"
       },
       {
         "id": "mck-14",
@@ -3046,7 +3091,8 @@ const CLUBS = [
           "hairColor": "#4A3020",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "alfian.zikri34"
       }
     ]
   },
@@ -3092,7 +3138,8 @@ const CLUBS = [
           "skin": "#E7B68E",
           "accessory": "gloves"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "lionelbweeee"
       },
       {
         "id": "rmd-2",
@@ -3142,7 +3189,8 @@ const CLUBS = [
           "hairColor": "#120F22",
           "skin": "#F7C99C",
           "accessory": "none"
-        }
+        },
+        "tiktok": "halamadrit429"
       },
       {
         "id": "rmd-4",
@@ -3168,7 +3216,8 @@ const CLUBS = [
           "skin": "#B97E50",
           "accessory": "crown"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "novani2658"
       },
       {
         "id": "rmd-5",
@@ -3194,7 +3243,8 @@ const CLUBS = [
           "skin": "#8A5A34",
           "accessory": "rocket"
         },
-        "featured": true
+        "featured": true,
+        "tiktok": "maulana.radithya"
       },
       {
         "id": "rmd-6",
@@ -3219,7 +3269,8 @@ const CLUBS = [
           "hairColor": "#1B1A1F",
           "skin": "#B97E50",
           "accessory": "none"
-        }
+        },
+        "tiktok": "nozz879"
       },
       {
         "id": "rmd-7",
@@ -3244,7 +3295,8 @@ const CLUBS = [
           "hairColor": "#6E4424",
           "skin": "#6E4424",
           "accessory": "none"
-        }
+        },
+        "tiktok": "romlahaja112"
       },
       {
         "id": "rmd-8",
@@ -3294,7 +3346,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#D9A272",
           "accessory": "none"
-        }
+        },
+        "tiktok": "ahmad_ar58"
       },
       {
         "id": "rmd-10",
@@ -3370,7 +3423,8 @@ const CLUBS = [
           "hairColor": "#2A1C12",
           "skin": "#D9A272",
           "accessory": "gloves"
-        }
+        },
+        "tiktok": "user738726943"
       },
       {
         "id": "rmd-13",
@@ -3395,7 +3449,8 @@ const CLUBS = [
           "hairColor": "#C9A227",
           "skin": "#8A5A34",
           "accessory": "none"
-        }
+        },
+        "tiktok": "abdalah0735"
       },
       {
         "id": "rmd-14",

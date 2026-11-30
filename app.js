@@ -401,7 +401,8 @@ function bindLineupDnD(club, containers) {
 // TikTok account of the player (website only, never in videos). Handles are validated before they become a link.
 function tiktokLink(p, big = false) {
   if (!p.tiktok || !/^[A-Za-z0-9._]{2,24}$/.test(p.tiktok)) return '';
-  return `<a class="tt-link${big ? ' big' : ''}" href="https://www.tiktok.com/@${p.tiktok}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">♪ @${p.tiktok}</a>`;
+  const a = `<a class="tt-link${big ? ' big' : ''}" href="https://www.tiktok.com/@${p.tiktok}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">♪ @${p.tiktok}</a>`;
+  return big ? `${a}<div class="tt-note">Bukan akunmu atau mau dihapus? DM @garudafc.id</div>` : a;
 }
 
 // ==================== VIEW 2: MARKET TABLE ====================
