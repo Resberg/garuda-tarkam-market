@@ -301,7 +301,7 @@ const CLUBS = [
         "name": "Imam",
         "pos": "RW",
         "number": "–",
-        "role": "starter",
+        "role": "sub",
         "ciri": "Speedster. Assist gol penentu 4-3 lawan Banteng",
         "value": 14,
         "ovr": 75,
@@ -353,7 +353,7 @@ const CLUBS = [
         "name": "Shakes",
         "pos": "LW",
         "number": "10",
-        "role": "starter",
+        "role": "sub",
         "ciri": "Inverted winger, potong ke dalam lalu tembak",
         "value": 10,
         "ovr": 84,
@@ -583,7 +583,7 @@ const CLUBS = [
         "name": "Yan Jr",
         "pos": "LW",
         "number": "–",
-        "role": "sub",
+        "role": "starter",
         "ciri": "MOTM babak 1 vs Elang: 1 gol, 1 assist, belasan gocekan · Playstyle mirip Neymar: gocekan, skill trik, kreatif dari sayap kiri",
         "value": 9,
         "ovr": 81,
@@ -610,7 +610,7 @@ const CLUBS = [
         "name": "Adrian",
         "pos": "ST",
         "number": "9",
-        "role": "sub",
+        "role": "starter",
         "ciri": "Gol tembakan keras ke tiang jauh vs Elang (30') · Jago gocek dan shooting keras",
         "value": 5,
         "ovr": 76,
@@ -635,7 +635,20 @@ const CLUBS = [
     "coach": {
       "name": "Coach Dzaky",
       "note": "4-2-3-1 · \"di bawah saya Garuda bakal juara\""
-    }
+    },
+    "starterOrder": [
+      "gar-1",
+      "gar-2",
+      "gar-3",
+      "gar-4",
+      "gar-5",
+      "gar-6",
+      "gar-7",
+      "gar-27",
+      "gar-9",
+      "gar-26",
+      "gar-12"
+    ]
   },
   {
     "id": "banteng-cisalak",
