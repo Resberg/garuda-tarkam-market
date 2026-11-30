@@ -3507,8 +3507,21 @@ const CLUBS = [
   }
 ];
 
+// Uang kas tiap klub (dalam juta Rupiah)
+const CLUB_CASH = {
+  'garuda-eleven': 10,
+  'real-madura': 65,
+  'banteng-cisalak': 38,
+  'macan-kandang': 32,
+  'dinamo-cimol': 28,
+  'elang-gang-sempit': 22,
+  'persatuan-ojol': 18,
+  'kampret-united': 12,
+};
+
 // Normalize club players & compute club totals
 CLUBS.forEach((club) => {
+  club.cash = CLUB_CASH[club.id] ?? 10;
   club.totalValue = club.players.reduce((sum, p) => sum + p.value, 0);
   club.avgOvr = Math.round(
     club.players.reduce((sum, p) => sum + p.ovr, 0) / club.players.length

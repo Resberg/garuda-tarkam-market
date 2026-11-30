@@ -128,6 +128,7 @@ function renderClubSelector() {
       <div class="club-pill-meta">
         <div class="club-pill-name">${club.name}</div>
         <div class="club-pill-val">${club.formation} · ${formatRupiah(club.totalValue)}</div>
+        <div class="club-pill-cash">💵 Kas ${formatRupiah(club.cash)}</div>
       </div>
     </button>
   `).join('');
@@ -197,6 +198,10 @@ function renderActiveClub() {
       <div class="hero-stat-box gold">
         <small>Total Nilai Skuad</small>
         <strong>${formatRupiah(club.totalValue)}</strong>
+      </div>
+      <div class="hero-stat-box cash">
+        <small>Uang Kas Klub</small>
+        <strong>${formatRupiah(club.cash)}</strong>
       </div>
       <div class="hero-stat-box">
         <small>Rata-rata OVR</small>
@@ -581,6 +586,7 @@ function renderClubRanking() {
           </div>
           <div style="text-align:right;">
             <div class="price-tag" style="font-size:1rem;">${formatRupiah(club.totalValue)}</div>
+            <div class="rank-cash">💵 Kas ${formatRupiah(club.cash)}</div>
             <div style="font-size:0.72rem;color:#94a3b8;">Avg OVR ${club.avgOvr}</div>
           </div>
         </div>

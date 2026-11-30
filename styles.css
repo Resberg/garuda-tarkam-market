@@ -233,7 +233,7 @@ body {
 /* ==================== CLUB SELECTOR STRIP ==================== */
 .club-selector {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
   gap: 10px;
   margin-bottom: 20px;
 }
@@ -1832,5 +1832,31 @@ body {
   .support-qr-wrap {
     max-width: 210px;
   }
+}
+
+/* ==================== UANG KAS KLUB ==================== */
+.club-pill-cash {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #4ade80;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.hero-stat-box.cash {
+  border-color: rgba(74, 222, 128, 0.38);
+}
+
+.hero-stat-box.cash strong {
+  color: #4ade80;
+}
+
+.rank-cash {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #4ade80;
+  margin-top: 2px;
 }
 .tt-note { font-size: .7rem; color: #94a3b8; margin-bottom: 6px; }
