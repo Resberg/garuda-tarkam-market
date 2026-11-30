@@ -1158,17 +1158,292 @@ function bindSupportModal() {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeSupportModal();
   });
 
-  // Tampilkan otomatis 1x secara sopan (cooldown 24 jam setelah ditutup)
+  // Tampilkan otomatis 1x secara sopan (cooldown 24 jam setelah ditutup), kecuali saat buka mode #admin
+  const isAdminUrl = location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1';
   let lastSeen = 0;
   try { lastSeen = parseInt(localStorage.getItem(SUPPORT_SEEN_KEY) || '0', 10) || 0; } catch (e) { lastSeen = 0; }
-  if (Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
+  if (!isAdminUrl && Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
     setTimeout(() => {
       const playerModal = document.getElementById('playerModal');
-      if (!playerModal || !playerModal.classList.contains('open')) {
+      const adminModal = document.getElementById('adminModal');
+      if ((!playerModal || !playerModal.classList.contains('open')) && (!adminModal || !adminModal.classList.contains('open'))) {
         openSupportModal();
       }
     }, 800);
   }
 }
 
-document.addEventListener('DOMContentLoaded', init);
+// ==================== LIVE ADMIN UPDATES ENGINE ====================
+const ADMIN_UPDATES_EMPTY = {
+  version: 1,
+  updatedAt: null,
+  addedPlayers: [],
+  transfers: [],
+  playerEdits: {},
+  clubCashOverrides: {},
+};
+
+let BASE_SNAPSHOT = null;
+window.__ADMIN_UPDATES__ = JSON.parse(JSON.stringify(ADMIN_UPDATES_EMPTY));
+
+function captureBaseSnapshot() {
+  if (BASE_SNAPSHOT) return;
+  BASE_SNAPSHOT = {
+    clubs: JSON.parse(JSON.stringify(CLUBS.map((c) => ({
+      ...c,
+      starters: undefined,
+      subs: undefined,
+    })))),
+    freeAgents: JSON.parse(JSON.stringify(FREE_AGENTS)),
+    transfers: typeof TRANSFERS !== 'undefined' ? JSON.parse(JSON.stringify(TRANSFERS)) : [],
+    clubCash: typeof CLUB_CASH !== 'undefined' ? JSON.parse(JSON.stringify(CLUB_CASH)) : {},
+  };
+}
+
+function normalizeFAPlayer(p) {
+  return {
+    ...p,
+    role: 'free',
+    clubId: FREE_AGENT_CLUB.id,
+    clubName: FREE_AGENT_CLUB.name,
+    clubShort: FREE_AGENT_CLUB.shortName,
+    clubEmoji: FREE_AGENT_CLUB.emoji,
+    clubColors: FREE_AGENT_CLUB.colors,
+    posGroup: posGroup(p.pos),
+  };
+}
+
+function applyAdminUpdates(rawUpdates) {
+  captureBaseSnapshot();
+  const u = {
+    ...ADMIN_UPDATES_EMPTY,
+    ...(rawUpdates || {}),
+    addedPlayers: Array.isArray(rawUpdates && rawUpdates.addedPlayers) ? rawUpdates.addedPlayers : [],
+    transfers: Array.isArray(rawUpdates && rawUpdates.transfers) ? rawUpdates.transfers : [],
+    playerEdits: (rawUpdates && rawUpdates.playerEdits && typeof rawUpdates.playerEdits === 'object') ? rawUpdates.playerEdits : {},
+    clubCashOverrides: (rawUpdates && rawUpdates.clubCashOverrides && typeof rawUpdates.clubCashOverrides === 'object') ? rawUpdates.clubCashOverrides : {},
+  };
+  window.__ADMIN_UPDATES__ = JSON.parse(JSON.stringify(u));
+
+  // Restore base state in-place
+  const nextClubs = JSON.parse(JSON.stringify(BASE_SNAPSHOT.clubs));
+  const nextFA = JSON.parse(JSON.stringify(BASE_SNAPSHOT.freeAgents));
+  const nextTransfers = JSON.parse(JSON.stringify(BASE_SNAPSHOT.transfers));
+  const nextCash = JSON.parse(JSON.stringify(BASE_SNAPSHOT.clubCash));
+
+  // 1. Apply addedPlayers
+  u.addedPlayers.forEach((entry) => {
+    if (!entry || !entry.player || !entry.player.id) return;
+    const p = JSON.parse(JSON.stringify(entry.player));
+    if (entry.targetClubId === 'free-agent') {
+      if (!nextFA.some((x) => x.id === p.id)) {
+        nextFA.unshift(normalizeFAPlayer(p));
+      }
+    } else {
+      const club = nextClubs.find((c) => c.id === entry.targetClubId);
+      if (club && !club.players.some((x) => x.id === p.id)) {
+        club.players.push(p);
+        if (entry.logTransfer) {
+          nextTransfers.unshift({
+            playerId: p.id,
+            from: entry.logTransfer.from || 'free-agent',
+            to: club.id,
+            fee: Number(entry.logTransfer.fee) || 0,
+            period: entry.logTransfer.period || 'Pekan 2',
+            type: entry.logTransfer.type || 'free',
+            note: entry.logTransfer.note || `Rekrutan baru ${club.name}`,
+          });
+        }
+      }
+    }
+  });
+
+  // 2. Apply transfers (promotions from Free Agent OR club-to-club transfers)
+  u.transfers.forEach((tr) => {
+    if (!tr || !tr.playerId || !tr.to) return;
+    const toClub = nextClubs.find((c) => c.id === tr.to);
+    if (!toClub) return;
+
+    let moved = null;
+    let actualFrom = tr.from || 'free-agent';
+
+    // Check Free Agents first
+    const faIdx = nextFA.findIndex((x) => x.id === tr.playerId);
+    if (faIdx !== -1) {
+      moved = nextFA.splice(faIdx, 1)[0];
+      actualFrom = 'free-agent';
+    } else {
+      // Check existing clubs
+      for (const c of nextClubs) {
+        const idx = c.players.findIndex((x) => x.id === tr.playerId);
+        if (idx !== -1) {
+          moved = c.players.splice(idx, 1)[0];
+          actualFrom = c.id;
+          if (Array.isArray(c.starterOrder)) {
+            c.starterOrder = c.starterOrder.filter((sid) => sid !== tr.playerId);
+          }
+          break;
+        }
+      }
+    }
+
+    if (!moved) return;
+
+    // Strip FA metadata and apply new fields
+    const cleanPlayer = {
+      id: moved.id,
+      name: tr.newName || moved.name,
+      pos: tr.newPos || moved.pos,
+      number: tr.newNumber !== undefined && tr.newNumber !== '' ? String(tr.newNumber) : (moved.number || '–'),
+      role: tr.newRole || 'sub',
+      ciri: tr.newCiri || moved.ciri || '',
+      value: Number.isFinite(Number(tr.newValue)) && Number(tr.newValue) > 0 ? Number(tr.newValue) : moved.value,
+      ovr: Number.isFinite(Number(tr.newOvr)) && Number(tr.newOvr) > 0 ? Number(tr.newOvr) : moved.ovr,
+      trend: tr.newTrend || moved.trend || '+2',
+      newSigning: true,
+      stats: moved.stats,
+      look: moved.look,
+    };
+    if (moved.tiktok) cleanPlayer.tiktok = moved.tiktok;
+
+    toClub.players.push(cleanPlayer);
+
+    const fee = Number(tr.fee) || 0;
+    if (tr.updateCash && fee > 0) {
+      nextCash[toClub.id] = Math.max(0, (nextCash[toClub.id] ?? 10) - fee);
+      if (actualFrom !== 'free-agent') {
+        nextCash[actualFrom] = (nextCash[actualFrom] ?? 10) + fee;
+      }
+    }
+
+    nextTransfers.unshift({
+      playerId: cleanPlayer.id,
+      from: actualFrom,
+      to: toClub.id,
+      fee,
+      period: tr.period || 'Pekan 2',
+      type: actualFrom === 'free-agent' ? 'free' : 'club',
+      note: tr.note || (actualFrom === 'free-agent' ? `Promosi dari Free Agent ke ${toClub.name}` : `Transfer ke ${toClub.name}`),
+    });
+  });
+
+  // 3. Apply playerEdits (OVR, value, trend, pos, number, ciri)
+  Object.entries(u.playerEdits).forEach(([pid, patch]) => {
+    if (!patch || typeof patch !== 'object') return;
+    let target = null;
+    for (const c of nextClubs) {
+      target = c.players.find((p) => p.id === pid);
+      if (target) break;
+    }
+    if (!target) {
+      target = nextFA.find((p) => p.id === pid);
+    }
+    if (!target) return;
+    if (Number.isFinite(Number(patch.ovr))) target.ovr = Number(patch.ovr);
+    if (Number.isFinite(Number(patch.value))) target.value = Number(patch.value);
+    if (typeof patch.trend === 'string' && patch.trend.trim()) target.trend = patch.trend.trim();
+    if (typeof patch.pos === 'string' && patch.pos.trim()) {
+      target.pos = patch.pos.trim().toUpperCase();
+      if (target.role === 'free') target.posGroup = posGroup(target.pos);
+    }
+    if (typeof patch.number === 'string' && patch.number.trim()) target.number = patch.number.trim();
+    if (typeof patch.ciri === 'string' && patch.ciri.trim()) target.ciri = patch.ciri.trim();
+    if (patch.stats && typeof patch.stats === 'object') {
+      target.stats = { ...(target.stats || {}), ...patch.stats };
+    }
+  });
+
+  // 4. Apply clubCashOverrides (explicit final values win)
+  Object.entries(u.clubCashOverrides).forEach(([cid, val]) => {
+    if (Number.isFinite(Number(val))) {
+      nextCash[cid] = Math.max(0, Number(val));
+    }
+  });
+
+  // Recompute club aggregates
+  nextClubs.forEach((club) => {
+    club.cash = nextCash[club.id] ?? 10;
+    club.totalValue = club.players.reduce((sum, p) => sum + p.value, 0);
+    club.avgOvr = club.players.length
+      ? Math.round(club.players.reduce((sum, p) => sum + p.ovr, 0) / club.players.length)
+      : 0;
+    if (Array.isArray(club.starterOrder) && club.starterOrder.length === 11) {
+      const mapped = club.starterOrder.map((id) => club.players.find((p) => p.id === id)).filter(Boolean);
+      club.starters = mapped.length === 11 ? mapped : club.players.filter((p) => p.role === 'starter');
+    } else {
+      club.starters = club.players.filter((p) => p.role === 'starter');
+    }
+    club.subs = club.players.filter((p) => !club.starters.includes(p));
+  });
+
+  // Commit in-place to globals
+  CLUBS.splice(0, CLUBS.length, ...nextClubs);
+  FREE_AGENTS.splice(0, FREE_AGENTS.length, ...nextFA);
+  if (typeof TRANSFERS !== 'undefined') {
+    TRANSFERS.splice(0, TRANSFERS.length, ...nextTransfers);
+  }
+  if (typeof CLUB_CASH !== 'undefined') {
+    Object.keys(nextCash).forEach((k) => { CLUB_CASH[k] = nextCash[k]; });
+  }
+
+  const rebuiltAll = CLUBS.flatMap((club) =>
+    club.players.map((p) => ({
+      ...p,
+      clubId: club.id,
+      clubName: club.name,
+      clubShort: club.shortName,
+      clubEmoji: club.emoji,
+      clubColors: club.colors,
+      posGroup: posGroup(p.pos),
+      rumor: clubRumor(p, club),
+    }))
+  );
+  ALL_PLAYERS.splice(0, ALL_PLAYERS.length, ...rebuiltAll);
+  MARKET_PLAYERS.splice(0, MARKET_PLAYERS.length, ...ALL_PLAYERS.concat(FREE_AGENTS));
+}
+
+function rerenderAllViews() {
+  renderHeaderStats();
+  // Rebuild dropdown counts cleanly
+  const marketClubSelect = document.getElementById('marketClubFilter');
+  const frameClubSelect = document.getElementById('frameClubSelect');
+  const prevMarketClub = marketClubSelect ? marketClubSelect.value : 'all';
+  const prevFrameClub = frameClubSelect ? frameClubSelect.value : 'all';
+  if (marketClubSelect) marketClubSelect.innerHTML = `<option value="all">Semua Klub (${CLUBS.length})</option>`;
+  if (frameClubSelect) frameClubSelect.innerHTML = `<option value="all">Semua Klub (${CLUBS.length})</option>`;
+  populateFilterDropdowns();
+  if (marketClubSelect) marketClubSelect.value = prevMarketClub;
+  if (frameClubSelect) frameClubSelect.value = prevFrameClub;
+
+  renderClubSelector();
+  renderActiveClub();
+  renderMvpPodium();
+  renderMarketTable();
+  renderTransferLog();
+  renderClubRanking();
+  renderStandings();
+  renderRumorBoard();
+  renderFrameStage();
+}
+
+window.applyAdminUpdates = applyAdminUpdates;
+window.rerenderAllViews = rerenderAllViews;
+
+async function bootstrap() {
+  captureBaseSnapshot();
+  try {
+    const res = await fetch(`admin-updates.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      applyAdminUpdates(data);
+    }
+  } catch (e) {
+    // Offline/file:// fallback: keep base data.js + antrian.js
+  }
+  init();
+  if (typeof initAdminPanel === 'function') {
+    initAdminPanel();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', bootstrap);
