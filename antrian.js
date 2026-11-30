@@ -1,5 +1,5 @@
 // Free agent: daftar lewat komentar & DM TikTok @garudafc.id, belum masuk klub mana pun di Liga Tarkam Nusantara.
-// Diperbarui dari komentar & DM terbaru (30 Nov 2026). Total 867 pemain free agent.
+// Diperbarui dari komentar & DM terbaru (30 Nov 2026). Total 861 pemain free agent.
 const FREE_AGENT_CLUB = {id: 'free-agent', name: 'Free Agent', shortName: 'FA', emoji: '🆓', colors: {primary: '#64748B', secondary: '#475569', accent: '#E8B64A', gk: '#1E9C55', pattern: 'hoops'}};
 const FREE_AGENTS = [
  {
@@ -7959,35 +7959,6 @@ const FREE_AGENTS = [
   "tiktok": "ghifar215"
  },
  {
-  "id": "fa-277",
-  "rumor": "Dipantau Real Madura",
-  "name": "Skye",
-  "pos": "CAM",
-  "number": "23",
-  "role": "free",
-  "ciri": "Playmaker · asal Bogor · daftar lewat komentar",
-  "value": 2,
-  "ovr": 70,
-  "trend": "+2",
-  "stats": {
-   "pac": 72,
-   "sho": 67,
-   "pas": 79,
-   "dri": 81,
-   "def": 54,
-   "phy": 65
-  },
-  "asal": "Bogor",
-  "src": "komentar",
-  "look": {
-   "hair": "undercut",
-   "hairColor": "#3B2A1E",
-   "skin": "#A86E45",
-   "accessory": "none"
-  },
-  "tiktok": "muhammadskye88"
- },
- {
   "id": "fa-278",
   "rumor": "Katanya dilirik Elang Gang Sempit",
   "name": "Danz",
@@ -11117,35 +11088,6 @@ const FREE_AGENTS = [
    "accessory": "none"
   },
   "tiktok": "matox_football23"
- },
- {
-  "id": "fa-387",
-  "rumor": "Belum ada tawaran",
-  "name": "Zicko",
-  "pos": "GK",
-  "number": "13",
-  "role": "free",
-  "ciri": "Menepis dan refelx · daftar lewat komentar",
-  "value": 1,
-  "ovr": 60,
-  "trend": "+1",
-  "stats": {
-   "pac": 57,
-   "sho": 51,
-   "pas": 66,
-   "dri": 51,
-   "def": 75,
-   "phy": 68
-  },
-  "asal": "",
-  "src": "komentar",
-  "look": {
-   "hair": "sidepart",
-   "hairColor": "#3B2A1E",
-   "skin": "#C98B5E",
-   "accessory": "gloves"
-  },
-  "tiktok": "ronaldo_fans790"
  },
  {
   "id": "fa-388",
@@ -16584,34 +16526,6 @@ const FREE_AGENTS = [
   }
  },
  {
-  "id": "fa-577",
-  "rumor": "Belum ada tawaran",
-  "name": "Bie",
-  "pos": "RW",
-  "number": "–",
-  "role": "free",
-  "ciri": "Penyerang sayap · daftar lewat DM",
-  "value": 1,
-  "ovr": 60,
-  "trend": "+1",
-  "stats": {
-   "pac": 86,
-   "sho": 67,
-   "pas": 63,
-   "dri": 78,
-   "def": 38,
-   "phy": 62
-  },
-  "asal": "",
-  "src": "DM",
-  "look": {
-   "hair": "messy",
-   "hairColor": "#2A1C12",
-   "skin": "#D9A272",
-   "accessory": "none"
-  }
- },
- {
   "id": "fa-578",
   "rumor": "Dipantau Kampret United",
   "name": "Doue",
@@ -17226,34 +17140,6 @@ const FREE_AGENTS = [
    "hair": "buzz",
    "hairColor": "#4A3426",
    "skin": "#8A5A34",
-   "accessory": "none"
-  }
- },
- {
-  "id": "fa-600",
-  "rumor": "Katanya dilirik Kampret United",
-  "name": "Zaky Erlangga",
-  "pos": "RB",
-  "number": "20",
-  "role": "free",
-  "ciri": "Bek kanan · daftar lewat DM",
-  "value": 1,
-  "ovr": 64,
-  "trend": "+1",
-  "stats": {
-   "pac": 74,
-   "sho": 50,
-   "pas": 67,
-   "dri": 68,
-   "def": 70,
-   "phy": 75
-  },
-  "asal": "",
-  "src": "DM",
-  "look": {
-   "hair": "messy",
-   "hairColor": "#2A1C12",
-   "skin": "#A86E45",
    "accessory": "none"
   }
  },
@@ -21579,35 +21465,6 @@ const FREE_AGENTS = [
   "tiktok": "leonjr24685"
  },
  {
-  "id": "fa-750",
-  "rumor": "Dipantau Macan Kandang",
-  "name": "Fatir Hernandez",
-  "pos": "GK",
-  "number": "–",
-  "role": "free",
-  "ciri": "Tinggi 190 cm · daftar lewat komentar",
-  "value": 2,
-  "ovr": 68,
-  "trend": "+1",
-  "stats": {
-   "pac": 60,
-   "sho": 45,
-   "pas": 66,
-   "dri": 55,
-   "def": 72,
-   "phy": 75
-  },
-  "asal": "",
-  "src": "komentar",
-  "look": {
-   "hair": "curly",
-   "hairColor": "#14110F",
-   "skin": "#8A5A34",
-   "accessory": "gloves"
-  },
-  "tiktok": "network260611"
- },
- {
   "id": "fa-751",
   "rumor": "Belum ada tawaran",
   "name": "Lamine Iyan",
@@ -22766,35 +22623,6 @@ const FREE_AGENTS = [
    "accessory": "none"
   },
   "tiktok": "rusherego78"
- },
- {
-  "id": "fa-791",
-  "rumor": "Dipantau Dinamo Cimol",
-  "name": "Parijal",
-  "pos": "ST",
-  "number": "–",
-  "role": "free",
-  "ciri": "Penyerang · daftar lewat komentar",
-  "value": 4,
-  "ovr": 74,
-  "trend": "+2",
-  "stats": {
-   "pac": 84,
-   "sho": 83,
-   "pas": 75,
-   "dri": 85,
-   "def": 43,
-   "phy": 81
-  },
-  "asal": "",
-  "src": "komentar",
-  "look": {
-   "hair": "sidepart",
-   "hairColor": "#4A3426",
-   "skin": "#C98B5E",
-   "accessory": "none"
-  },
-  "tiktok": "pajiral"
  },
  {
   "id": "fa-792",

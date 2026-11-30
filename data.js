@@ -997,6 +997,32 @@ const CLUBS = [
           "accessory": "gloves"
         },
         "newSigning": true
+      },
+      {
+        "id": "dm-5",
+        "name": "Zaky Erlangga",
+        "pos": "RB",
+        "number": "20",
+        "role": "sub",
+        "ciri": "Bek kanan · rekrutan baru via DM",
+        "value": 10,
+        "ovr": 72,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 75,
+          "sho": 52,
+          "pas": 70,
+          "dri": 64,
+          "def": 68,
+          "phy": 65
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#3B2A1E",
+          "skin": "#A86E45",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
@@ -1903,12 +1929,41 @@ const CLUBS = [
           "accessory": "gloves"
         },
         "newSigning": true
+      },
+      {
+        "id": "dm-4",
+        "name": "Danu Jr",
+        "pos": "RWB",
+        "number": "21",
+        "role": "sub",
+        "ciri": "Bek sayap kanan, siap jadi ST kalau dibutuhkan · Jakarta Utara · rekrutan baru via DM",
+        "value": 4,
+        "ovr": 72,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 71,
+          "sho": 44,
+          "pas": 61,
+          "dri": 62,
+          "def": 61,
+          "phy": 57
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#2A1C12",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
       "name": "Coach Aska",
       "tiktok": "andi.aska336",
       "note": "3-5-2 · \"rancangan utama: kuasai & tingkatkan lini tengah\""
+    },
+    "assistantCoach": {
+      "name": "Adelard",
+      "note": "Jakarta · fleksibel: penguasaan bola, serangan balik cepat, gegenpressing · serang 3-4-3/3-5-2, bertahan 5-4-1/5-3-2"
     }
   },
   {
@@ -2312,6 +2367,60 @@ const CLUBS = [
           "accessory": "none"
         },
         "newSigning": true
+      },
+      {
+        "id": "dm-1",
+        "name": "Parijal",
+        "pos": "ST",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Striker, minta jadi penyerang utama · rekrutan baru via DM",
+        "value": 9,
+        "ovr": 72,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 80,
+          "sho": 83,
+          "pas": 64,
+          "dri": 74,
+          "def": 40,
+          "phy": 74
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#1E1B1A",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        },
+        "tiktok": "pajiral"
+      },
+      {
+        "id": "dm-7",
+        "name": "Skye Paz",
+        "pos": "CAM",
+        "number": "18",
+        "role": "sub",
+        "ciri": "Playmaker, spesialis bola mati, dribel lengket · rekrutan baru via DM",
+        "value": 11,
+        "ovr": 75,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 64,
+          "sho": 59,
+          "pas": 68,
+          "dri": 74,
+          "def": 35,
+          "phy": 49
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#1E1B1A",
+          "accessory": "none"
+        },
+        "tiktok": "muhammadskye88",
+        "rumorText": "Hampir deal dengan Elang Gang Sempit"
       }
     ],
     "coach": {
@@ -2723,6 +2832,58 @@ const CLUBS = [
           "accessory": "none"
         },
         "newSigning": true
+      },
+      {
+        "id": "dm-6",
+        "name": "Zicko",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper refleks, spesialis menepis · rekrutan baru via DM",
+        "value": 4,
+        "ovr": 71,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 57,
+          "sho": 47,
+          "pas": 64,
+          "dri": 54,
+          "def": 78,
+          "phy": 75
+        },
+        "look": {
+          "hair": "buzz",
+          "hairColor": "#3B2A1E",
+          "skin": "#E5B68D",
+          "accessory": "gloves"
+        },
+        "tiktok": "ronaldo_fans790"
+      },
+      {
+        "id": "dm-8",
+        "name": "Florian Ikram",
+        "pos": "CM",
+        "number": "9",
+        "role": "sub",
+        "ciri": "Gelandang, bisa main CB juga · rekrutan baru via DM",
+        "value": 5,
+        "ovr": 73,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 63,
+          "sho": 57,
+          "pas": 67,
+          "dri": 59,
+          "def": 54,
+          "phy": 60
+        },
+        "look": {
+          "hair": "curly",
+          "hairColor": "#1E1B1A",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
@@ -3118,9 +3279,9 @@ const CLUBS = [
         "id": "gar-22",
         "name": "AL",
         "pos": "CM",
-        "number": "–",
+        "number": "21",
         "role": "sub",
-        "ciri": "Rekrutan dari Garuda Eleven FC (Rp 3 Jt) · Pelapis lini tengah",
+        "ciri": "Pakai nomor 21, sudah follow & kirim video · Rekrutan dari Garuda Eleven FC (Rp 3 Jt) · Pelapis lini tengah",
         "value": 3,
         "ovr": 68,
         "trend": "+1",
@@ -3139,6 +3300,33 @@ const CLUBS = [
           "accessory": "none"
         },
         "newSigning": true
+      },
+      {
+        "id": "dm-2",
+        "name": "Fatir Hernandez",
+        "pos": "GK",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Kiper jangkung 190 cm · rekrutan baru via DM",
+        "value": 9,
+        "ovr": 74,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 52,
+          "sho": 44,
+          "pas": 58,
+          "dri": 55,
+          "def": 79,
+          "phy": 71
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#1E1B1A",
+          "skin": "#D9A272",
+          "accessory": "gloves"
+        },
+        "tiktok": "network260611"
       }
     ],
     "coach": {
@@ -3553,6 +3741,32 @@ const CLUBS = [
           "accessory": "none"
         },
         "newSigning": true
+      },
+      {
+        "id": "dm-3",
+        "name": "Bie",
+        "pos": "RW",
+        "number": "–",
+        "role": "sub",
+        "ciri": "Winger, \"sayap paling gacor sepanjang karier\" · rekrutan baru via DM",
+        "value": 11,
+        "ovr": 73,
+        "trend": "+1",
+        "newSigning": true,
+        "stats": {
+          "pac": 82,
+          "sho": 67,
+          "pas": 64,
+          "dri": 80,
+          "def": 40,
+          "phy": 63
+        },
+        "look": {
+          "hair": "spiky",
+          "hairColor": "#3B2A1E",
+          "skin": "#E5B68D",
+          "accessory": "none"
+        }
       }
     ],
     "coach": {
@@ -3690,6 +3904,7 @@ const MATCHES = [
 
 // Transfer rumours for club players (for fun, fixed per name): stars get chased by another club.
 function clubRumor(p, club) {
+  if (p.rumorText) return p.rumorText;
   if (p.injury) return 'Cedera, rumor transfer ditunda';
   let h = 0;
   for (const ch of p.name + club.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;

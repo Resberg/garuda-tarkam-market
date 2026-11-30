@@ -176,6 +176,7 @@ function renderActiveClub() {
           <span class="formation-pill">${club.formation}</span>
         </div>
         <p class="club-hero-desc">${club.playstyle}</p>
+        ${club.assistantCoach ? `<p class="club-hero-desc" style="font-size:0.8rem;color:#ffe175;margin-top:4px;">🧑‍🏫 Asisten pelatih: <strong>${club.assistantCoach.name}</strong> · ${club.assistantCoach.note}</p>` : ''}
         <p class="club-hero-desc" style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">
           🏟️ ${club.stadium} &nbsp;·&nbsp; 📋 ${clubRecord(club)}
         </p>
