@@ -2414,10 +2414,11 @@ const CLUBS = [
           "def": 35,
           "phy": 49
         },
-        "look": {
-          "hair": "sidepart",
-          "hairColor": "#1E1B1A",
-          "accessory": "none"
+        "look": {
+          "hair": "middlepart",
+          "hairColor": "#E8C25A",
+          "skin": "#FBE3CF",
+          "accessory": "none"
         },
         "tiktok": "muhammadskye88",
         "rumorText": "Hampir deal dengan Elang Gang Sempit"

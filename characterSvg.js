@@ -47,6 +47,14 @@ function renderHair(style, color) {
         <path d="M28 27 L28 19 Q28 15 35 15 L65 15 Q72 15 72 19 L72 27 L67 24 L33 24 Z"
               fill="${color}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
       `;
+    case 'middlepart': // belah tengah: two curtains falling from a centre parting
+      return `
+        <path d="M27 31 L27 19 Q27 13 36 13 L49 13 L49 16 Q42 18 37 25 L33 31 Z"
+              fill="${color}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M73 31 L73 19 Q73 13 64 13 L51 13 L51 16 Q58 18 63 25 L67 31 Z"
+              fill="${color}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M49 13 L50 17 L51 13 Z" fill="${stroke}"/>
+      `;
     default: // short
       return `
         <path d="M27 28 L27 19 Q27 15 34 15 L66 15 Q73 15 73 19 L73 28 L66 25 L34 25 Z"
