@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:37:25.609Z",
+  "updatedAt": "2026-12-01T11:39:06.609Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -185,6 +185,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "daftar dari live tiktok"
+      }
+    },
+    {
+      "targetClubId": "real-madura",
+      "player": {
+        "id": "adm-mx4mjccj",
+        "name": "lamine arip",
+        "pos": "RW",
+        "number": "10",
+        "role": "sub",
+        "ciri": "drible + crossing · rekrutan baru",
+        "value": 22,
+        "ovr": 80,
+        "trend": "+4",
+        "stats": {
+          "pac": 87,
+          "sho": 81,
+          "pas": 81,
+          "dri": 86,
+          "def": 58,
+          "phy": 75
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#3B2A1E",
+          "skin": "#A86E45",
+          "accessory": "none"
+        },
+        "tiktok": "alip di panggil nengok",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "real-madura",
+        "fee": 0,
+        "period": "Pekan 2",
+        "type": "free",
+        "note": "Rekrutan baru (@alip di panggil nengok) · RW OVR 80"
       }
     }
   ],
