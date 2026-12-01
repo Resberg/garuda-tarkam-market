@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:46:47.320Z",
+  "updatedAt": "2026-12-01T11:51:11.375Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -412,6 +412,24 @@
       "newRole": "sub",
       "newCiri": "Rekrutan dari Garuda Eleven FC (Rp 10 Jt) · Rekrutan dari Persatuan Ojol (Rp 10 Jt) · Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
       "updateCash": true
+    },
+    {
+      "id": "tr-mx4myve7",
+      "playerId": "fa-671",
+      "playerName": "Devan Jr",
+      "from": "free-agent",
+      "to": "garuda-eleven",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Promosi dari Free Agent (@sonaldo696)",
+      "newPos": "LW",
+      "newNumber": "–",
+      "newOvr": 74,
+      "newValue": 10,
+      "newRole": "sub",
+      "newCiri": "Dribel dan umpan silang · rekrutan baru dari Free Agent",
+      "updateCash": false
     }
   ],
   "playerEdits": {},
