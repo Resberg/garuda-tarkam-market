@@ -1,8 +1,27 @@
 {
   "version": 1,
-  "updatedAt": null,
+  "updatedAt": "2026-12-01T11:23:48.921Z",
   "addedPlayers": [],
-  "transfers": [],
+  "transfers": [
+    {
+      "id": "tr-mx4lzocx",
+      "playerId": "btc-5",
+      "playerName": "Opik",
+      "from": "banteng-cisalak",
+      "to": "macan-kandang",
+      "fee": 11,
+      "period": "Pekan 3",
+      "type": "club",
+      "note": "Pindah ke Macan Kandang",
+      "newPos": "LB",
+      "newNumber": "3",
+      "newOvr": 75,
+      "newValue": 11,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Banteng Cisalak (Rp 11 Jt) · Bek kiri",
+      "updateCash": true
+    }
+  ],
   "playerEdits": {},
   "clubCashOverrides": {}
 }
