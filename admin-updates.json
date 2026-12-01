@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:32:29.521Z",
+  "updatedAt": "2026-12-01T11:36:18.617Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -109,6 +109,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "daftar dari live tiktok"
+      }
+    },
+    {
+      "targetClubId": "real-madura",
+      "player": {
+        "id": "adm-mx4mfqr3",
+        "name": "ziyo",
+        "pos": "RW",
+        "number": "7",
+        "role": "sub",
+        "ciri": "rekrutan baru",
+        "value": 18,
+        "ovr": 79,
+        "trend": "+2",
+        "stats": {
+          "pac": 86,
+          "sho": 80,
+          "pas": 80,
+          "dri": 85,
+          "def": 57,
+          "phy": 74
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "s1ziy055",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "real-madura",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "Rekrutan baru (@s1ziy055) · RW OVR 79"
       }
     }
   ],
