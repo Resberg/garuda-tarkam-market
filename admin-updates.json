@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:57:41.081Z",
+  "updatedAt": "2026-12-01T11:58:43.999Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -467,6 +467,24 @@
       "newValue": 10,
       "newRole": "sub",
       "newCiri": "Dribel dan umpan silang · rekrutan baru dari Free Agent",
+      "updateCash": false
+    },
+    {
+      "id": "tr-mx4n8ks1",
+      "playerId": "fa-772",
+      "playerName": "Gianluigi Faid",
+      "from": "free-agent",
+      "to": "garuda-eleven",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Promosi dari Free Agent (@lynnn4819)",
+      "newPos": "GK",
+      "newNumber": "78",
+      "newOvr": 74,
+      "newValue": 10,
+      "newRole": "sub",
+      "newCiri": "Kiper bertahan · rekrutan baru dari Free Agent",
       "updateCash": false
     }
   ],
