@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:27:29.843Z",
+  "updatedAt": "2026-12-01T11:30:17.507Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -39,6 +39,39 @@
         "type": "free",
         "note": "daftar dari live tiktok"
       }
+    },
+    {
+      "targetClubId": "free-agent",
+      "player": {
+        "id": "fa-mx4m802l",
+        "name": "Galang",
+        "pos": "RW",
+        "number": "23",
+        "role": "free",
+        "ciri": "dribble + lari kenceng · asal Bandung · daftar lewat komentar",
+        "value": 5,
+        "ovr": 80,
+        "trend": "+4",
+        "stats": {
+          "pac": 87,
+          "sho": 81,
+          "pas": 81,
+          "dri": 86,
+          "def": 58,
+          "phy": 75
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "essecekekk14_",
+        "asal": "Bandung",
+        "src": "komentar",
+        "rumor": "Belum ada tawaran"
+      },
+      "logTransfer": null
     }
   ],
   "transfers": [
