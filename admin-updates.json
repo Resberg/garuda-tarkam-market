@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:42:03.753Z",
+  "updatedAt": "2026-12-01T11:43:20.935Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -320,6 +320,24 @@
       "newRole": "sub",
       "newCiri": "Rekrutan dari Banteng Cisalak (Rp 11 Jt) · Bek kiri",
       "updateCash": true
+    },
+    {
+      "id": "tr-mx4moslo",
+      "playerId": "fa-144",
+      "playerName": "Loki",
+      "from": "free-agent",
+      "to": "persatuan-ojol",
+      "fee": 0,
+      "period": "Pekan 2",
+      "type": "free",
+      "note": "Promosi dari Free Agent (@amarsukalego4)",
+      "newPos": "CM",
+      "newNumber": "23",
+      "newOvr": 74,
+      "newValue": 10,
+      "newRole": "sub",
+      "newCiri": "Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
+      "updateCash": false
     }
   ],
   "playerEdits": {},
