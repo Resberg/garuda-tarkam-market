@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:58:43.999Z",
+  "updatedAt": "2026-12-01T13:07:24.983Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -488,6 +488,35 @@
       "updateCash": false
     }
   ],
-  "playerEdits": {},
-  "clubCashOverrides": {}
+  "playerEdits": {
+    "fa-144": {
+      "name": "Loki",
+      "pos": "ST",
+      "ovr": 74,
+      "value": 10,
+      "trend": "+2",
+      "number": "23",
+      "ciri": "Rekrutan dari Garuda Eleven FC (Rp 10 Jt) · Rekrutan dari Persatuan Ojol (Rp 10 Jt) · Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
+      "tiktok": "amarsukalego4",
+      "stats": {
+        "pac": 81,
+        "sho": 65,
+        "pas": 76,
+        "dri": 73,
+        "def": 67,
+        "phy": 79
+      },
+      "look": {
+        "hair": "buzz",
+        "hairColor": "#1E1A33",
+        "skin": "#E5B68D",
+        "accessory": "none"
+      }
+    }
+  },
+  "clubCashOverrides": {},
+  "addedMatches": [],
+  "playerDiscipline": {},
+  "clubLineupOverrides": {},
+  "customRumors": {}
 }
