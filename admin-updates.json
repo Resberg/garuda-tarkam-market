@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:43:20.935Z",
+  "updatedAt": "2026-12-01T11:43:32.292Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -338,6 +338,24 @@
       "newRole": "sub",
       "newCiri": "Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
       "updateCash": false
+    },
+    {
+      "id": "tr-mx4mp198",
+      "playerId": "fa-144",
+      "playerName": "Loki",
+      "from": "persatuan-ojol",
+      "to": "garuda-eleven",
+      "fee": 10,
+      "period": "Pekan 2",
+      "type": "club",
+      "note": "Pindah ke Garuda Eleven FC",
+      "newPos": "CM",
+      "newNumber": "23",
+      "newOvr": 74,
+      "newValue": 10,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Persatuan Ojol (Rp 10 Jt) · Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
+      "updateCash": true
     }
   ],
   "playerEdits": {},
