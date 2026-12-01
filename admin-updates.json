@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:51:11.375Z",
+  "updatedAt": "2026-12-01T11:57:41.081Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -337,6 +337,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "Rekrutan baru (@18 februari) · CB OVR 80"
+      }
+    },
+    {
+      "targetClubId": "garuda-eleven",
+      "player": {
+        "id": "adm-mx4n78ak",
+        "name": "Jay",
+        "pos": "CB",
+        "number": "95",
+        "role": "sub",
+        "ciri": "anti jebok dan mainnya tenang seperi virgil van djik stecu · asal lubuklinggau · rekrutan baru",
+        "value": 22,
+        "ovr": 80,
+        "trend": "+4",
+        "stats": {
+          "pac": 77,
+          "sho": 58,
+          "pas": 75,
+          "dri": 70,
+          "def": 87,
+          "phy": 86
+        },
+        "look": {
+          "hair": "short",
+          "hairColor": "#3B2A1E",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "tiktok": "jay IDN",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "garuda-eleven",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "daftar dari live tiktok"
       }
     }
   ],
