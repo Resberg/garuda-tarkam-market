@@ -29,12 +29,26 @@ const ADMIN_SKINS = [
 ];
 const ADMIN_POSITIONS = ['ST', 'LW', 'RW', 'CAM', 'CM', 'CDM', 'LB', 'RB', 'LWB', 'RWB', 'CB', 'GK'];
 
+const FORMATION_SLOTS = {
+  '4-2-3-1': ['GK', 'RB', 'CB', 'CB', 'LB', 'CDM', 'CDM', 'RW', 'CAM', 'LW', 'ST'],
+  '4-3-3':   ['GK', 'RB', 'CB', 'CB', 'LB', 'CM', 'CM', 'CM', 'LW', 'ST', 'RW'],
+  '4-4-2':   ['GK', 'RB', 'CB', 'CB', 'LB', 'RM', 'CM', 'CM', 'LM', 'ST', 'ST'],
+  '3-5-2':   ['GK', 'CB', 'CB', 'CB', 'RWB', 'LWB', 'CM', 'CM', 'CM', 'ST', 'ST'],
+  '5-3-2':   ['GK', 'CB', 'CB', 'CB', 'LWB', 'RWB', 'CM', 'CM', 'CM', 'ST', 'ST'],
+  '4-3-1-2': ['GK', 'RB', 'CB', 'CB', 'LB', 'CM', 'CM', 'CM', 'CAM', 'ST', 'ST'],
+};
+
 const adminState = {
   tab: 'add',
   connectedUser: null,
   busy: false,
   selectedTransferPlayerId: null,
   selectedEditPlayerId: null,
+  selectedDisciplinePlayerId: null,
+  disciplineClubFilter: 'all',
+  matchDraft: null,
+  lineupDraft: null,
+  lineupSwapPick: null,
   statusMsg: null, // { type: 'ok' | 'err' | 'info', text: string }
 };
 
@@ -172,7 +186,17 @@ async function ghFetchUpdatesFile(token) {
   if (res.status === 404) {
     return {
       sha: null,
-      data: { version: 1, updatedAt: null, addedPlayers: [], transfers: [], playerEdits: {}, clubCashOverrides: {} },
+      data: {
+        version: 1,
+        updatedAt: null,
+        addedPlayers: [],
+        transfers: [],
+        playerEdits: {},
+        clubCashOverrides: {},
+        addedMatches: [],
+        playerDiscipline: {},
+        clubLineupOverrides: {},
+      },
     };
   }
   if (!res.ok) {
@@ -190,6 +214,9 @@ async function ghFetchUpdatesFile(token) {
       transfers: Array.isArray(parsed.transfers) ? parsed.transfers : [],
       playerEdits: (parsed.playerEdits && typeof parsed.playerEdits === 'object') ? parsed.playerEdits : {},
       clubCashOverrides: (parsed.clubCashOverrides && typeof parsed.clubCashOverrides === 'object') ? parsed.clubCashOverrides : {},
+      addedMatches: Array.isArray(parsed.addedMatches) ? parsed.addedMatches : [],
+      playerDiscipline: (parsed.playerDiscipline && typeof parsed.playerDiscipline === 'object') ? parsed.playerDiscipline : {},
+      clubLineupOverrides: (parsed.clubLineupOverrides && typeof parsed.clubLineupOverrides === 'object') ? parsed.clubLineupOverrides : {},
     },
   };
 }
@@ -369,7 +396,10 @@ function renderAdminModalBody() {
     (window.__ADMIN_UPDATES__.addedPlayers || []).length +
     (window.__ADMIN_UPDATES__.transfers || []).length +
     Object.keys(window.__ADMIN_UPDATES__.playerEdits || {}).length +
-    Object.keys(window.__ADMIN_UPDATES__.clubCashOverrides || {}).length;
+    Object.keys(window.__ADMIN_UPDATES__.clubCashOverrides || {}).length +
+    (window.__ADMIN_UPDATES__.addedMatches || []).length +
+    Object.keys(window.__ADMIN_UPDATES__.playerDiscipline || {}).length +
+    Object.keys(window.__ADMIN_UPDATES__.clubLineupOverrides || {}).length;
 
   root.innerHTML = `
     <div class="admin-topbar">
@@ -386,9 +416,12 @@ function renderAdminModalBody() {
     ${renderStatusBanner()}
 
     <div class="admin-tabs">
-      <button type="button" class="admin-tab ${adminState.tab === 'add' ? 'active' : ''}" data-atab="add">➕ Tambah Pemain</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'transfer' ? 'active' : ''}" data-atab="transfer">🔄 Transfer / Promosi</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'edit' ? 'active' : ''}" data-atab="edit">📈 OVR, Harga &amp; Kas</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'add' ? 'active' : ''}" data-atab="add">➕ Tambah</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'transfer' ? 'active' : ''}" data-atab="transfer">🔄 Transfer</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'edit' ? 'active' : ''}" data-atab="edit">✏️ Edit &amp; Kas</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'match' ? 'active' : ''}" data-atab="match">⚽ Pertandingan</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'discipline' ? 'active' : ''}" data-atab="discipline">🩹 Kartu &amp; Cedera</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'lineup' ? 'active' : ''}" data-atab="lineup">📋 Starting XI</button>
       <button type="button" class="admin-tab ${adminState.tab === 'history' ? 'active' : ''}" data-atab="history">🕘 Riwayat (${uCount})</button>
     </div>
 
@@ -442,6 +475,12 @@ function renderAdminModalBody() {
     renderTransferTab(content);
   } else if (adminState.tab === 'edit') {
     renderEditTab(content);
+  } else if (adminState.tab === 'match') {
+    renderMatchTab(content);
+  } else if (adminState.tab === 'discipline') {
+    renderDisciplineTab(content);
+  } else if (adminState.tab === 'lineup') {
+    renderLineupTab(content);
   } else {
     renderHistoryTab(content);
   }
@@ -968,7 +1007,7 @@ function renderEditTab(container) {
     <div class="admin-section-card">
       <h3 class="admin-section-title">✏️ Edit Lengkap Pemain (Nama, Posisi, OVR, Harga, Stat &amp; Avatar)</h3>
       <label class="admin-field">
-        <span>Cari Pemain (atau klik tombol ✏️ langsung di kartu / tabel pemain)</span>
+        <span>Cari Pemain</span>
         <input type="text" id="edSearchInput" placeholder="Ketik nama pemain atau @tiktok (mis. Cristiano, Yan Jr, Fizz, Hisyam)..." autocomplete="off" />
       </label>
       <div class="admin-search-results" id="edSearchResults"></div>
@@ -1230,15 +1269,749 @@ function renderEditTab(container) {
   });
 }
 
-// ==================== TAB 4: HISTORY & UNDO ====================
+// ==================== TAB 4: INPUT HASIL PERTANDINGAN ====================
+function ensureMatchDraft() {
+  if (adminState.matchDraft) return adminState.matchDraft;
+  const maxRound = (typeof MATCHES !== 'undefined' && MATCHES.length)
+    ? Math.max(...MATCHES.map((m) => Number(m.round) || 1))
+    : 1;
+  const home = CLUBS[0].id;
+  const away = CLUBS[1].id;
+  const homeClub = CLUBS.find((c) => c.id === home);
+  adminState.matchDraft = {
+    round: maxRound + 1,
+    home,
+    away,
+    venue: homeClub ? homeClub.stadium.replace(/\s*\(.*?\)\s*$/, '') : '',
+    hs: 0,
+    as: 0,
+    homeGoals: [],
+    awayGoals: [],
+    motmKey: '',
+    note: '',
+    autoTagCiri: true,
+  };
+  return adminState.matchDraft;
+}
+
+function renderMatchTab(container) {
+  const d = ensureMatchDraft();
+  const homeClub = CLUBS.find((c) => c.id === d.home) || CLUBS[0];
+  const awayClub = CLUBS.find((c) => c.id === d.away) || CLUBS[1];
+
+  const clubOpts = (selId, disableId) =>
+    CLUBS.map((c) => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''} ${c.id === disableId ? 'disabled' : ''}>${c.emoji} ${escapeHtml(c.name)}</option>`).join('');
+
+  const playerOpts = (clubObj, selName, includeEmpty) =>
+    (includeEmpty ? '<option value="">— Tanpa Assist —</option>' : '') +
+    clubObj.players
+      .map((p) => `<option value="${escapeHtml(p.name)}" ${p.name === selName ? 'selected' : ''}>${escapeHtml(p.name)} (${p.pos}${p.number !== '–' ? ' #' + p.number : ''})</option>`)
+      .join('');
+
+  const renderGoalRows = (side, list, clubObj) => {
+    if (!list.length) return `<div class="admin-mini-empty">Belum ada gol ${escapeHtml(clubObj.name)}.</div>`;
+    return list.map((g, idx) => `
+      <div class="admin-goal-row">
+        <select data-goal-side="${side}" data-goal-idx="${idx}" data-goal-field="player">
+          ${playerOpts(clubObj, g.player, false)}
+        </select>
+        <input type="text" class="admin-min-inp" data-goal-side="${side}" data-goal-idx="${idx}" data-goal-field="min" value="${escapeHtml(g.min)}" placeholder="23'" maxlength="6" />
+        <select data-goal-side="${side}" data-goal-idx="${idx}" data-goal-field="assist">
+          ${playerOpts(clubObj, g.assist || '', true)}
+        </select>
+        <button type="button" class="admin-danger-btn" data-goal-del="${side}" data-goal-idx="${idx}" title="Hapus gol">✕</button>
+      </div>
+    `).join('');
+  };
+
+  const motmOptions = `
+    <option value="">— Pilih Man of the Match (opsional) —</option>
+    <optgroup label="${escapeHtml(homeClub.name)}">
+      ${homeClub.players.map((p) => {
+        const k = `${homeClub.id}|${p.name}`;
+        return `<option value="${escapeHtml(k)}" ${d.motmKey === k ? 'selected' : ''}>${escapeHtml(p.name)} (${p.pos})</option>`;
+      }).join('')}
+    </optgroup>
+    <optgroup label="${escapeHtml(awayClub.name)}">
+      ${awayClub.players.map((p) => {
+        const k = `${awayClub.id}|${p.name}`;
+        return `<option value="${escapeHtml(k)}" ${d.motmKey === k ? 'selected' : ''}>${escapeHtml(p.name)} (${p.pos})</option>`;
+      }).join('')}
+    </optgroup>
+  `;
+
+  container.innerHTML = `
+    <form id="adminMatchForm" class="admin-form">
+      <div class="admin-section-card">
+        <h3 class="admin-section-title">⚽ Input Hasil Pertandingan Baru</h3>
+        <div class="admin-grid-3">
+          <label class="admin-field">
+            <span>Pekan</span>
+            <input type="number" id="mRound" min="1" max="50" value="${d.round}" required />
+          </label>
+          <label class="admin-field">
+            <span>Tuan Rumah</span>
+            <select id="mHome">${clubOpts(d.home, d.away)}</select>
+          </label>
+          <label class="admin-field">
+            <span>Tim Tamu</span>
+            <select id="mAway">${clubOpts(d.away, d.home)}</select>
+          </label>
+        </div>
+
+        <div class="admin-grid-3" style="margin-top:10px;">
+          <label class="admin-field">
+            <span>Stadion</span>
+            <input type="text" id="mVenue" value="${escapeHtml(d.venue)}" required />
+          </label>
+          <label class="admin-field">
+            <span>Skor ${escapeHtml(homeClub.shortName)}</span>
+            <input type="number" id="mHs" min="0" max="30" value="${d.hs}" required />
+          </label>
+          <label class="admin-field">
+            <span>Skor ${escapeHtml(awayClub.shortName)}</span>
+            <input type="number" id="mAs" min="0" max="30" value="${d.as}" required />
+          </label>
+        </div>
+      </div>
+
+      <div class="admin-section-card">
+        <div class="admin-goal-head">
+          <strong>⚽ Gol &amp; Assist · ${homeClub.emoji} ${escapeHtml(homeClub.name)}</strong>
+          <button type="button" class="admin-ghost-btn" id="mAddHomeGoal">+ Tambah Gol</button>
+        </div>
+        <div class="admin-goal-list">${renderGoalRows('home', d.homeGoals, homeClub)}</div>
+
+        <div class="admin-goal-head" style="margin-top:14px;">
+          <strong>⚽ Gol &amp; Assist · ${awayClub.emoji} ${escapeHtml(awayClub.name)}</strong>
+          <button type="button" class="admin-ghost-btn" id="mAddAwayGoal">+ Tambah Gol</button>
+        </div>
+        <div class="admin-goal-list">${renderGoalRows('away', d.awayGoals, awayClub)}</div>
+      </div>
+
+      <div class="admin-section-card">
+        <div class="admin-grid-2">
+          <label class="admin-field">
+            <span>⭐ Man of the Match (MOTM)</span>
+            <select id="mMotm">${motmOptions}</select>
+          </label>
+          <label class="admin-field">
+            <span>Catatan Pertandingan</span>
+            <input type="text" id="mNote" value="${escapeHtml(d.note)}" placeholder="mis. Comeback dramatis babak kedua!" />
+          </label>
+        </div>
+        <label class="admin-checkbox" style="margin-top:10px;">
+          <input type="checkbox" id="mAutoTag" ${d.autoTagCiri ? 'checked' : ''} />
+          <span>Otomatis tambahkan catatan gol, assist &amp; MOTM ke kartu pemain</span>
+        </label>
+      </div>
+
+      <button type="submit" class="admin-primary-btn" ${adminState.busy ? 'disabled' : ''}>
+        💾 Simpan Hasil Pertandingan &amp; Update Klasemen
+      </button>
+    </form>
+  `;
+
+  const q = (id) => container.querySelector('#' + id);
+  q('mRound').addEventListener('input', () => { d.round = Math.max(1, Number(q('mRound').value) || 1); });
+  q('mVenue').addEventListener('input', () => { d.venue = q('mVenue').value; });
+  q('mHs').addEventListener('input', () => { d.hs = Math.max(0, Number(q('mHs').value) || 0); });
+  q('mAs').addEventListener('input', () => { d.as = Math.max(0, Number(q('mAs').value) || 0); });
+  q('mMotm').addEventListener('change', () => { d.motmKey = q('mMotm').value; });
+  q('mNote').addEventListener('input', () => { d.note = q('mNote').value; });
+  q('mAutoTag').addEventListener('change', () => { d.autoTagCiri = q('mAutoTag').checked; });
+
+  q('mHome').addEventListener('change', () => {
+    d.home = q('mHome').value;
+    const hc = CLUBS.find((c) => c.id === d.home);
+    if (hc) d.venue = hc.stadium.replace(/\s*\(.*?\)\s*$/, '');
+    d.homeGoals = [];
+    d.hs = 0;
+    d.motmKey = '';
+    renderAdminModalBody();
+  });
+  q('mAway').addEventListener('change', () => {
+    d.away = q('mAway').value;
+    d.awayGoals = [];
+    d.as = 0;
+    d.motmKey = '';
+    renderAdminModalBody();
+  });
+
+  q('mAddHomeGoal').addEventListener('click', () => {
+    const defP = homeClub.players[0] ? homeClub.players[0].name : '';
+    d.homeGoals.push({ player: defP, min: `${Math.min(89, 15 + d.homeGoals.length * 17)}'`, assist: '' });
+    d.hs = Math.max(d.hs, d.homeGoals.length);
+    renderAdminModalBody();
+  });
+  q('mAddAwayGoal').addEventListener('click', () => {
+    const defP = awayClub.players[0] ? awayClub.players[0].name : '';
+    d.awayGoals.push({ player: defP, min: `${Math.min(89, 20 + d.awayGoals.length * 17)}'`, assist: '' });
+    d.as = Math.max(d.as, d.awayGoals.length);
+    renderAdminModalBody();
+  });
+
+  container.querySelectorAll('[data-goal-side]').forEach((inp) => {
+    const syncGoal = () => {
+      const side = inp.dataset.goalSide;
+      const idx = Number(inp.dataset.goalIdx);
+      const field = inp.dataset.goalField;
+      const arr = side === 'home' ? d.homeGoals : d.awayGoals;
+      if (arr[idx]) arr[idx][field] = inp.value;
+    };
+    inp.addEventListener('change', syncGoal);
+    inp.addEventListener('input', syncGoal);
+  });
+
+  container.querySelectorAll('[data-goal-del]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const side = btn.dataset.goalDel;
+      const idx = Number(btn.dataset.goalIdx);
+      if (side === 'home') {
+        d.homeGoals.splice(idx, 1);
+        d.hs = d.homeGoals.length;
+      } else {
+        d.awayGoals.splice(idx, 1);
+        d.as = d.awayGoals.length;
+      }
+      renderAdminModalBody();
+    });
+  });
+
+  q('adminMatchForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (d.home === d.away) {
+      setAdminStatus('err', '❌ Tuan rumah dan tim tamu tidak boleh klub yang sama.');
+      renderAdminModalBody();
+      return;
+    }
+    const cleanMin = (m) => {
+      const s = String(m || '').trim();
+      if (!s) return "45'";
+      return s.endsWith("'") ? s : `${s}'`;
+    };
+    const normGoals = (arr) => arr
+      .filter((g) => g.player)
+      .map((g) => {
+        const out = { player: g.player, min: cleanMin(g.min) };
+        if (g.assist && g.assist !== g.player) out.assist = g.assist;
+        return out;
+      });
+    let motm = null;
+    if (d.motmKey && d.motmKey.includes('|')) {
+      const [club, player] = d.motmKey.split('|');
+      motm = { club, player };
+    }
+
+    const matchObj = {
+      id: 'm-' + Date.now().toString(36),
+      round: Math.max(1, Number(d.round) || 1),
+      home: d.home,
+      away: d.away,
+      hs: Math.max(0, Number(d.hs) || 0),
+      as: Math.max(0, Number(d.as) || 0),
+      venue: d.venue.trim() || homeClub.stadium,
+      goals: {
+        home: normGoals(d.homeGoals),
+        away: normGoals(d.awayGoals),
+      },
+      note: d.note.trim() || `${homeClub.name} ${d.hs}-${d.as} ${awayClub.name} (Pekan ${d.round}).`,
+      autoTagCiri: d.autoTagCiri,
+    };
+    if (motm) matchObj.motm = motm;
+
+    const ok = await commitAdminUpdates(
+      (data) => {
+        data.addedMatches.push(matchObj);
+      },
+      `Admin: Pekan ${matchObj.round} ${homeClub.name} ${matchObj.hs}-${matchObj.as} ${awayClub.name}`
+    );
+    if (ok) {
+      adminState.matchDraft = null;
+    }
+  });
+}
+
+// ==================== TAB 5: KARTU & CEDERA ====================
+function renderDisciplineTab(container) {
+  const flagged = ALL_PLAYERS.filter((p) => p.injury || p.redCard || p.yellowCards > 0);
+  const selected = adminState.selectedDisciplinePlayerId
+    ? ALL_PLAYERS.find((p) => p.id === adminState.selectedDisciplinePlayerId)
+    : null;
+
+  const clubOpts =
+    `<option value="all">Semua Klub (8)</option>` +
+    CLUBS.map((c) => `<option value="${c.id}" ${adminState.disciplineClubFilter === c.id ? 'selected' : ''}>${c.emoji} ${escapeHtml(c.name)}</option>`).join('');
+
+  const flaggedHtml = flagged.length
+    ? flagged.map((p) => `
+        <button type="button" class="admin-flag-chip" data-pick-disc="${p.id}">
+          <strong>${escapeHtml(p.name)}</strong>
+          <span>${p.clubShort}</span>
+          ${p.injury ? `<span class="mini-tag injury-tag">🩹 ${escapeHtml(p.injury.slice(0, 22))}</span>` : ''}
+          ${p.redCard ? `<span class="mini-tag redcard-tag">🟥 ${escapeHtml(p.redCard.slice(0, 18))}</span>` : ''}
+          ${p.yellowCards > 0 ? `<span class="mini-tag yellowcard-tag">🟨 ${p.yellowCards}</span>` : ''}
+        </button>
+      `).join('')
+    : '<div class="admin-mini-empty">Tidak ada pemain yang cedera atau terkena kartu saat ini.</div>';
+
+  container.innerHTML = `
+    <div class="admin-section-card">
+      <h3 class="admin-section-title">🚨 Daftar Pemain Cedera &amp; Kartu Saat Ini (${flagged.length})</h3>
+      <div class="admin-flag-list">${flaggedHtml}</div>
+    </div>
+
+    <div class="admin-section-card" style="margin-top:14px;">
+      <h3 class="admin-section-title">🩹 Kelola Kartu Kuning/Merah &amp; Cedera Pemain</h3>
+      <div class="admin-grid-2">
+        <label class="admin-field">
+          <span>Filter Klub</span>
+          <select id="discClubFilter">${clubOpts}</select>
+        </label>
+        <label class="admin-field">
+          <span>Cari Pemain Klub</span>
+          <input type="text" id="discSearchInput" placeholder="Ketik nama pemain (mis. Fizz, Jiyad, Cecep)..." autocomplete="off" />
+        </label>
+      </div>
+      <div class="admin-search-results" id="discSearchResults" style="margin-top:8px;"></div>
+
+      ${selected ? `
+        <form id="adminDisciplineForm" class="admin-selected-box" style="margin-top:12px;">
+          <div class="admin-preview-card" style="margin-bottom:12px;">
+            ${renderPlayerSVG(selected, selected.clubColors, { size: 48 })}
+            <div>
+              <div class="admin-preview-name">${escapeHtml(selected.name)} · ${selected.clubEmoji} ${escapeHtml(selected.clubName)}</div>
+              <div class="admin-preview-meta">${selected.pos} #${escapeHtml(selected.number || '–')} · OVR ${selected.ovr} · ${selected.role === 'starter' ? 'Starting XI' : 'Cadangan'}</div>
+            </div>
+          </div>
+
+          <label class="admin-field">
+            <span>🩹 Cedera &amp; Lama Absen (kosongkan jika sudah pulih)</span>
+            <input type="text" id="discInjury" value="${escapeHtml(selected.injury || '')}" placeholder="mis. Cedera hamstring · absen 3 minggu" />
+          </label>
+          <div class="admin-preset-row">
+            <button type="button" class="admin-mini-btn" data-inj-preset="">✅ Pulih</button>
+            <button type="button" class="admin-mini-btn" data-inj-preset="Absen 2 minggu">2 Minggu</button>
+            <button type="button" class="admin-mini-btn" data-inj-preset="Absen 1 bulan">1 Bulan</button>
+            <button type="button" class="admin-mini-btn" data-inj-preset="Absen 3 bulan">3 Bulan</button>
+            <button type="button" class="admin-mini-btn" data-inj-preset="Cedera parah · absen 6 bulan">6 Bulan</button>
+          </div>
+
+          <div class="admin-grid-2" style="margin-top:12px;">
+            <label class="admin-field">
+              <span>🟨 Kartu Kuning</span>
+              <div class="admin-cash-controls">
+                <button type="button" class="admin-mini-btn" id="discYcMinus">-1</button>
+                <input type="number" id="discYellow" class="admin-cash-input" min="0" max="20" value="${selected.yellowCards || 0}" />
+                <button type="button" class="admin-mini-btn" id="discYcPlus">+1</button>
+              </div>
+            </label>
+            <label class="admin-field">
+              <span>🟥 Kartu Merah / Skorsing (kosongkan jika bebas)</span>
+              <input type="text" id="discRed" value="${escapeHtml(selected.redCard || '')}" placeholder="mis. Skorsing 1 laga" />
+            </label>
+          </div>
+          <div class="admin-preset-row">
+            <button type="button" class="admin-mini-btn" data-red-preset="">✅ Bebas Skorsing</button>
+            <button type="button" class="admin-mini-btn" data-red-preset="Kartu merah · skorsing 1 laga">🟥 Skorsing 1 Laga</button>
+            <button type="button" class="admin-mini-btn" data-red-preset="Kartu merah langsung · skorsing 2 laga">🟥 Skorsing 2 Laga</button>
+          </div>
+
+          <div class="admin-rule-note">
+            ⚠️ Pemain dengan status <strong>🩹 Cedera</strong> atau <strong>🟥 Skorsing</strong> otomatis diberi label di seluruh website dan <strong>tidak bisa masuk Starting XI</strong> (otomatis digantikan cadangan terbaik).
+          </div>
+
+          <button type="submit" class="admin-primary-btn" style="margin-top:10px;" ${adminState.busy ? 'disabled' : ''}>
+            💾 Simpan Status Kartu &amp; Cedera
+          </button>
+        </form>
+      ` : `<div class="admin-empty-hint" style="margin-top:10px;">Klik salah satu pemain di atas atau cari nama pemain klub untuk mengatur cedera &amp; kartu.</div>`}
+    </div>
+  `;
+
+  container.querySelectorAll('[data-pick-disc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      adminState.selectedDisciplinePlayerId = btn.dataset.pickDisc;
+      renderAdminModalBody();
+    });
+  });
+
+  const clubSel = container.querySelector('#discClubFilter');
+  const searchInp = container.querySelector('#discSearchInput');
+  const resEl = container.querySelector('#discSearchResults');
+
+  const renderDiscHits = () => {
+    const cid = clubSel.value;
+    const term = searchInp.value.trim().toLowerCase();
+    if (!term && cid === 'all') { resEl.innerHTML = ''; return; }
+    const hits = ALL_PLAYERS.filter((p) => {
+      if (cid !== 'all' && p.clubId !== cid) return false;
+      if (!term) return true;
+      return p.name.toLowerCase().includes(term) || p.clubName.toLowerCase().includes(term);
+    }).slice(0, 12);
+    resEl.innerHTML = hits.length
+      ? hits.map((p) => `
+          <button type="button" class="admin-search-hit" data-pick-disc="${p.id}">
+            <span class="pos-badge pos-${posGroup(p.pos)}">${p.pos}</span>
+            <strong>${escapeHtml(p.name)}</strong>
+            <span class="admin-hit-sub">${p.clubEmoji} ${escapeHtml(p.clubName)} ${playerStatusIcons(p)}</span>
+          </button>
+        `).join('')
+      : '<div class="admin-search-empty">Tidak ada pemain yang cocok.</div>';
+
+    resEl.querySelectorAll('[data-pick-disc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        adminState.selectedDisciplinePlayerId = btn.dataset.pickDisc;
+        renderAdminModalBody();
+      });
+    });
+  };
+
+  clubSel.addEventListener('change', () => { adminState.disciplineClubFilter = clubSel.value; renderDiscHits(); });
+  searchInp.addEventListener('input', renderDiscHits);
+  if (adminState.disciplineClubFilter !== 'all') renderDiscHits();
+
+  const form = container.querySelector('#adminDisciplineForm');
+  if (form && selected) {
+    const injInp = container.querySelector('#discInjury');
+    const redInp = container.querySelector('#discRed');
+    const ycInp = container.querySelector('#discYellow');
+
+    container.querySelectorAll('[data-inj-preset]').forEach((b) => {
+      b.addEventListener('click', () => { injInp.value = b.dataset.injPreset; });
+    });
+    container.querySelectorAll('[data-red-preset]').forEach((b) => {
+      b.addEventListener('click', () => { redInp.value = b.dataset.redPreset; });
+    });
+    container.querySelector('#discYcMinus').addEventListener('click', () => {
+      ycInp.value = Math.max(0, (Number(ycInp.value) || 0) - 1);
+    });
+    container.querySelector('#discYcPlus').addEventListener('click', () => {
+      ycInp.value = Math.min(20, (Number(ycInp.value) || 0) + 1);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const injury = injInp.value.trim();
+      const redCard = redInp.value.trim();
+      const yellowCards = Math.max(0, Number(ycInp.value) || 0);
+
+      await commitAdminUpdates(
+        (data) => {
+          data.playerDiscipline[selected.id] = {
+            name: selected.name,
+            club: selected.clubName,
+            injury,
+            redCard,
+            yellowCards,
+          };
+        },
+        `Admin: Update kartu/cedera ${selected.name}`
+      );
+    });
+  }
+}
+
+// ==================== TAB 6: EDITOR STARTING XI & FORMASI ====================
+function initLineupDraftForClub(clubId) {
+  const club = CLUBS.find((c) => c.id === clubId) || CLUBS[0];
+  const numbers = {};
+  club.players.forEach((p) => { numbers[p.id] = p.number || '–'; });
+  adminState.lineupSwapPick = null;
+  adminState.lineupDraft = {
+    clubId: club.id,
+    formation: club.formation,
+    starters: club.starters.map((p) => p.id),
+    subs: club.subs.map((p) => p.id),
+    numbers,
+  };
+  return adminState.lineupDraft;
+}
+
+function findDuplicateJerseyNumbers(club, numbersMap) {
+  const buckets = new Map();
+  club.players.forEach((p) => {
+    const raw = String(numbersMap[p.id] ?? p.number ?? '').trim();
+    if (!raw || raw === '–' || raw === '-') return;
+    if (!buckets.has(raw)) buckets.set(raw, []);
+    buckets.get(raw).push(p);
+  });
+  const dups = [];
+  buckets.forEach((players, num) => {
+    if (players.length > 1) dups.push({ num, players });
+  });
+  return dups;
+}
+
+function renderLineupTab(container) {
+  if (!adminState.lineupDraft) initLineupDraftForClub(state.activeClubId || CLUBS[0].id);
+  const d = adminState.lineupDraft;
+  const club = CLUBS.find((c) => c.id === d.clubId) || CLUBS[0];
+  const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
+
+  // Keep draft synced if squad changed
+  const validStarters = d.starters.filter((id) => byId[id]);
+  const validSubs = d.subs.filter((id) => byId[id] && !validStarters.includes(id));
+  club.players.forEach((p) => {
+    if (!validStarters.includes(p.id) && !validSubs.includes(p.id)) validSubs.push(p.id);
+    if (d.numbers[p.id] === undefined) d.numbers[p.id] = p.number || '–';
+  });
+  d.starters = validStarters;
+  d.subs = validSubs;
+
+  const slotLabels = FORMATION_SLOTS[d.formation] || FORMATION_SLOTS['4-4-2'];
+  const dups = findDuplicateJerseyNumbers(club, d.numbers);
+  const dupNums = new Set(dups.map((x) => x.num));
+
+  const clubOpts = CLUBS.map((c) => `<option value="${c.id}" ${c.id === club.id ? 'selected' : ''}>${c.emoji} ${escapeHtml(c.name)}</option>`).join('');
+  const formOpts = Object.keys(FORMATIONS).map((f) => `<option value="${f}" ${f === d.formation ? 'selected' : ''}>${f}</option>`).join('');
+
+  const dupBanner = dups.length
+    ? `<div class="admin-status err">⚠️ <strong>Nomor punggung dobel terdeteksi:</strong> ${dups.map((x) => `#${escapeHtml(x.num)} (${x.players.map((p) => escapeHtml(p.name)).join(' & ')})`).join(' · ')}. Ubah salah satu nomor di bawah sebelum simpan!</div>`
+    : `<div class="admin-status ok" style="padding:7px 12px;font-size:0.78rem;">✅ Tidak ada nomor punggung dobel di ${escapeHtml(club.name)}.</div>`;
+
+  const renderPlayerRow = (pid, slot, idx) => {
+    const p = byId[pid];
+    if (!p) return '';
+    const absent = isPlayerUnavailable(p);
+    const numVal = String(d.numbers[pid] ?? p.number ?? '–').trim();
+    const isDup = dupNums.has(numVal);
+    const isPicked = adminState.lineupSwapPick && adminState.lineupSwapPick.slot === slot && adminState.lineupSwapPick.index === idx;
+    const slotTag = slot === 'xi' ? `<span class="xi-slot-pill">${idx + 1}. ${slotLabels[idx] || p.pos}</span>` : `<span class="xi-slot-pill sub">SUB</span>`;
+
+    return `
+      <div class="xi-row ${absent ? 'locked' : ''} ${isPicked ? 'picked' : ''}"
+           draggable="${!absent}"
+           data-xi-slot="${slot}"
+           data-xi-index="${idx}"
+           data-xi-pid="${pid}">
+        <span class="xi-drag-handle" title="${absent ? 'Absen · tidak bisa masuk XI' : 'Seret untuk pindah posisi'}">${absent ? '🔒' : '⋮⋮'}</span>
+        ${slotTag}
+        <span class="pos-badge pos-${posGroup(p.pos)}" style="font-size:0.66rem;padding:2px 6px;">${p.pos}</span>
+        <div class="xi-player-info">
+          <strong>${escapeHtml(p.name)}</strong>
+          <small>OVR ${p.ovr}${p.injury ? ` · 🩹 ${escapeHtml(p.injury)}` : ''}${p.redCard ? ` · 🟥 ${escapeHtml(p.redCard)}` : ''}</small>
+        </div>
+        <input type="text" class="xi-num-input ${isDup ? 'is-dup' : ''}" data-xi-num="${pid}" value="${escapeHtml(numVal)}" maxlength="3" title="Nomor punggung" />
+        ${absent
+          ? `<span class="xi-lock-tag">Absen</span>`
+          : `<button type="button" class="admin-mini-btn ${isPicked ? 'active' : ''}" data-xi-swap="${slot}:${idx}">${isPicked ? 'Batal' : (adminState.lineupSwapPick ? '⇄ Ke sini' : '⇄')}</button>`
+        }
+      </div>
+    `;
+  };
+
+  container.innerHTML = `
+    <div class="admin-form">
+      <div class="admin-grid-2">
+        <label class="admin-field">
+          <span>Pilih Klub</span>
+          <select id="luClubSel">${clubOpts}</select>
+        </label>
+        <label class="admin-field">
+          <span>Formasi Resmi</span>
+          <select id="luFormSel">${formOpts}</select>
+        </label>
+      </div>
+
+      ${dupBanner}
+
+      <div class="admin-rule-note" style="margin-top:0;">
+        💡 <strong>Seret (drag &amp; drop)</strong> pemain untuk tukar posisi, atau di HP klik tombol <strong>⇄</strong> lalu klik slot tujuan. Nomor punggung bisa langsung diedit di kolom kanan.
+      </div>
+
+      <div class="xi-editor-grid">
+        <div class="admin-section-card">
+          <h3 class="admin-section-title">🟢 Starting XI (${d.starters.length}/11 · ${d.formation})</h3>
+          <div class="xi-list" id="xiStartersList">
+            ${d.starters.map((pid, idx) => renderPlayerRow(pid, 'xi', idx)).join('')}
+          </div>
+        </div>
+
+        <div class="admin-section-card">
+          <h3 class="admin-section-title">🪑 Bangku Cadangan (${d.subs.length})</h3>
+          <div class="xi-list" id="xiSubsList">
+            ${d.subs.map((pid, idx) => renderPlayerRow(pid, 'sub', idx)).join('')}
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="admin-primary-btn" id="luSaveBtn" ${adminState.busy || dups.length > 0 || d.starters.length !== 11 ? 'disabled' : ''}>
+        💾 Simpan Formasi, Starting XI &amp; Nomor Punggung ke Website
+      </button>
+    </div>
+  `;
+
+  const doSwap = (from, to) => {
+    if (from.slot === to.slot && from.index === to.index) return;
+    const fromId = from.slot === 'xi' ? d.starters[from.index] : d.subs[from.index];
+    const toId = to.slot === 'xi' ? d.starters[to.index] : d.subs[to.index];
+    if ((to.slot === 'xi' && isPlayerUnavailable(byId[fromId])) || (from.slot === 'xi' && isPlayerUnavailable(byId[toId]))) {
+      setAdminStatus('err', '❌ Pemain yang cedera (🩹) atau kartu merah (🟥) tidak bisa dimasukkan ke Starting XI!');
+      renderAdminModalBody();
+      return;
+    }
+    if (from.slot === 'xi') d.starters[from.index] = toId; else d.subs[from.index] = toId;
+    if (to.slot === 'xi') d.starters[to.index] = fromId; else d.subs[to.index] = fromId;
+    adminState.lineupSwapPick = null;
+    adminState.statusMsg = null;
+    renderAdminModalBody();
+  };
+
+  container.querySelector('#luClubSel').addEventListener('change', (e) => {
+    initLineupDraftForClub(e.target.value);
+    adminState.statusMsg = null;
+    renderAdminModalBody();
+  });
+  container.querySelector('#luFormSel').addEventListener('change', (e) => {
+    d.formation = e.target.value;
+    renderAdminModalBody();
+  });
+
+  // Live jersey number editing + duplicate re-check
+  container.querySelectorAll('[data-xi-num]').forEach((inp) => {
+    inp.addEventListener('change', () => {
+      d.numbers[inp.dataset.xiNum] = inp.value.trim() || '–';
+      renderAdminModalBody();
+    });
+  });
+
+  // Tap-to-swap (great on mobile!)
+  container.querySelectorAll('[data-xi-swap]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [slot, idxStr] = btn.dataset.xiSwap.split(':');
+      const cur = { slot, index: Number(idxStr) };
+      if (!adminState.lineupSwapPick) {
+        adminState.lineupSwapPick = cur;
+        renderAdminModalBody();
+      } else if (adminState.lineupSwapPick.slot === cur.slot && adminState.lineupSwapPick.index === cur.index) {
+        adminState.lineupSwapPick = null;
+        renderAdminModalBody();
+      } else {
+        doSwap(adminState.lineupSwapPick, cur);
+      }
+    });
+  });
+
+  // HTML5 Drag & Drop (desktop)
+  let dragFrom = null;
+  container.querySelectorAll('.xi-row[draggable="true"]').forEach((row) => {
+    row.addEventListener('dragstart', (e) => {
+      dragFrom = { slot: row.dataset.xiSlot, index: Number(row.dataset.xiIndex) };
+      row.classList.add('dragging');
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+    });
+    row.addEventListener('dragend', () => {
+      row.classList.remove('dragging');
+      container.querySelectorAll('.xi-row.drag-over').forEach((r) => r.classList.remove('drag-over'));
+    });
+  });
+  container.querySelectorAll('.xi-row').forEach((row) => {
+    row.addEventListener('dragover', (e) => {
+      if (!dragFrom || row.classList.contains('locked')) return;
+      e.preventDefault();
+      row.classList.add('drag-over');
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+    row.addEventListener('drop', (e) => {
+      e.preventDefault();
+      row.classList.remove('drag-over');
+      if (!dragFrom || row.classList.contains('locked')) return;
+      doSwap(dragFrom, { slot: row.dataset.xiSlot, index: Number(row.dataset.xiIndex) });
+      dragFrom = null;
+    });
+  });
+
+  container.querySelector('#luSaveBtn').addEventListener('click', async () => {
+    const checkDups = findDuplicateJerseyNumbers(club, d.numbers);
+    if (checkDups.length > 0) {
+      setAdminStatus('err', '❌ Masih ada nomor punggung dobel! Rapikan dulu sebelum menyimpan.');
+      renderAdminModalBody();
+      return;
+    }
+    const ok = await commitAdminUpdates(
+      (data) => {
+        data.clubLineupOverrides[club.id] = {
+          clubName: club.name,
+          formation: d.formation,
+          starterOrder: d.starters.slice(),
+        };
+        club.players.forEach((p) => {
+          const newNum = String(d.numbers[p.id] ?? p.number ?? '–').trim() || '–';
+          if (newNum !== (p.number || '–')) {
+            data.playerEdits[p.id] = {
+              ...(data.playerEdits[p.id] || {}),
+              name: p.name,
+              number: newNum,
+            };
+          }
+        });
+      },
+      `Admin: Update Starting XI & formasi ${club.name} (${d.formation})`
+    );
+    if (ok && typeof resetLineup === 'function') {
+      resetLineup(club);
+      renderActiveClub();
+    }
+  });
+}
+
+// ==================== TAB 7: HISTORY & UNDO ====================
 function renderHistoryTab(container) {
   const u = window.__ADMIN_UPDATES__ || {};
   const added = u.addedPlayers || [];
   const transfers = u.transfers || [];
   const edits = Object.entries(u.playerEdits || {});
   const cashOvr = Object.entries(u.clubCashOverrides || {});
+  const matches = u.addedMatches || [];
+  const discipline = Object.entries(u.playerDiscipline || {});
+  const lineups = Object.entries(u.clubLineupOverrides || {});
 
   const rows = [];
+  matches.forEach((m, idx) => {
+    const hName = CLUBS.find((c) => c.id === m.home)?.name || m.home;
+    const aName = CLUBS.find((c) => c.id === m.away)?.name || m.away;
+    rows.push(`
+      <div class="admin-hist-row">
+        <div>
+          <strong>⚽ Pekan ${m.round}: ${escapeHtml(hName)} ${m.hs}–${m.as} ${escapeHtml(aName)}</strong>
+          <small>${escapeHtml(m.venue || '')}${m.motm ? ` · ⭐ MOTM: ${escapeHtml(m.motm.player)}` : ''}</small>
+        </div>
+        <button type="button" class="admin-danger-btn" data-undo-type="match" data-undo-key="${idx}" ${adminState.busy ? 'disabled' : ''}>🗑️ Hapus</button>
+      </div>
+    `);
+  });
+
+  discipline.forEach(([pid, d]) => {
+    const tags = [
+      d.injury ? `🩹 ${d.injury}` : '',
+      d.redCard ? `🟥 ${d.redCard}` : '',
+      d.yellowCards > 0 ? `🟨 ${d.yellowCards}` : '',
+    ].filter(Boolean).join(' · ') || 'Pulih / Bersih';
+    rows.push(`
+      <div class="admin-hist-row">
+        <div>
+          <strong>🩹 Status ${escapeHtml(d.name || pid)}</strong>
+          <small>${escapeHtml(tags)}</small>
+        </div>
+        <button type="button" class="admin-danger-btn" data-undo-type="discipline" data-undo-key="${escapeHtml(pid)}" ${adminState.busy ? 'disabled' : ''}>🗑️ Reset</button>
+      </div>
+    `);
+  });
+
+  lineups.forEach(([cid, lu]) => {
+    const cname = CLUBS.find((c) => c.id === cid)?.name || lu.clubName || cid;
+    rows.push(`
+      <div class="admin-hist-row">
+        <div>
+          <strong>📋 Starting XI ${escapeHtml(cname)}</strong>
+          <small>Formasi ${escapeHtml(lu.formation || '')} · 11 Pemain Inti resmi</small>
+        </div>
+        <button type="button" class="admin-danger-btn" data-undo-type="lineup" data-undo-key="${escapeHtml(cid)}" ${adminState.busy ? 'disabled' : ''}>🗑️ Reset</button>
+      </div>
+    `);
+  });
+
   added.forEach((a, idx) => {
     const club = a.targetClubId === 'free-agent' ? 'Free Agent' : (CLUBS.find((c) => c.id === a.targetClubId)?.name || a.targetClubId);
     rows.push(`
@@ -1267,11 +2040,16 @@ function renderHistoryTab(container) {
   });
 
   edits.forEach(([pid, patch]) => {
+    const info = [
+      patch.ovr ? `OVR ${patch.ovr}` : '',
+      patch.value ? formatRupiah(patch.value) : '',
+      patch.number ? `#${patch.number}` : '',
+    ].filter(Boolean).join(' · ');
     rows.push(`
       <div class="admin-hist-row">
         <div>
-          <strong>📈 Edit ${escapeHtml(patch.name || pid)}</strong>
-          <small>OVR ${patch.ovr} · ${formatRupiah(patch.value)} (${escapeHtml(patch.trend || '')})</small>
+          <strong>✏️ Edit ${escapeHtml(patch.name || pid)}</strong>
+          <small>${escapeHtml(info || 'Perubahan profil')}</small>
         </div>
         <button type="button" class="admin-danger-btn" data-undo-type="edit" data-undo-key="${escapeHtml(pid)}" ${adminState.busy ? 'disabled' : ''}>🗑️ Reset</button>
       </div>
@@ -1305,6 +2083,9 @@ function renderHistoryTab(container) {
           else if (type === 'transfer') data.transfers.splice(Number(key), 1);
           else if (type === 'edit') delete data.playerEdits[key];
           else if (type === 'cash') delete data.clubCashOverrides[key];
+          else if (type === 'match') data.addedMatches.splice(Number(key), 1);
+          else if (type === 'discipline') delete data.playerDiscipline[key];
+          else if (type === 'lineup') delete data.clubLineupOverrides[key];
         },
         `Admin: Undo perubahan (${type})`
       );

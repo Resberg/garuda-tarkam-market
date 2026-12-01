@@ -248,15 +248,18 @@ function renderActiveClub() {
         ${changed ? '<button class="sim-reset" id="simReset">↺ Susunan asli</button>' : ''}
       </div>
       <div class="bench-grid">
-        ${lineup.subs.map((p, idx) => `
-          <button class="bench-chip dnd-item ${p.role === 'starter' ? 'sim-out' : ''}" data-player-id="${p.id}" data-slot="bench" data-index="${idx}">
+        ${lineup.subs.map((p, idx) => {
+          const absent = isPlayerUnavailable(p);
+          return `
+          <button class="bench-chip dnd-item ${p.role === 'starter' ? 'sim-out' : ''} ${absent ? 'is-absent' : ''}" data-player-id="${p.id}" data-slot="bench" data-index="${idx}" ${absent ? `title="Tidak bisa masuk XI: ${p.injury || p.redCard}"` : ''}>
             ${renderPlayerSVG(p, club.colors, { size: 38 })}
             <div class="bench-chip-info">
-              <div class="bench-chip-name">${p.name} ${p.number !== '–' ? `#${p.number}` : ''}</div>
+              <div class="bench-chip-name">${p.name} ${p.number !== '–' ? `#${p.number}` : ''} ${playerStatusIcons(p)}</div>
               <div class="bench-chip-sub">${p.pos} · ${formatRupiah(p.value)}</div>
             </div>
           </button>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     `;
     const rs = document.getElementById('simReset');
@@ -285,7 +288,7 @@ function renderActiveClub() {
           <div class="roster-player-name">
             <span>${p.name}</span>
             ${p.number !== '–' ? `<span style="color:#94a3b8;font-size:0.78rem;">#${p.number}</span>` : ''}
-            ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}${p.injury ? '<span class="mini-tag claim" title="' + p.injury + '">🩹 Cedera</span>' : ''}
+            ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}${playerStatusBadges(p)}
             ${p.newSigning ? '<span class="mini-tag new">New Signing</span>' : ''}
             ${p.claimedOvr ? `<span class="mini-tag claim">Klaim OVR ${p.claimedOvr}</span>` : ''}
           </div>
@@ -295,17 +298,9 @@ function renderActiveClub() {
           <div class="price-tag">${formatRupiah(p.value)}</div>
           <div class="ovr-small">OVR ${p.ovr}</div>
         </div>
-        ${typeof isAdminOwner === 'function' && isAdminOwner() ? `<button type="button" class="owner-inline-edit-btn" data-admin-edit="${p.id}" title="Edit ${p.name} (Owner)">✏️</button>` : ''}
       </div>
     `;
   }).join('');
-
-  listEl.querySelectorAll('[data-admin-edit]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (typeof openAdminEditPlayer === 'function') openAdminEditPlayer(btn.dataset.adminEdit);
-    });
-  });
 
   listEl.querySelectorAll('.roster-row').forEach((row) => {
     row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
@@ -319,13 +314,55 @@ let lineupStore = {};
 try { lineupStore = JSON.parse(localStorage.getItem(LINEUP_KEY) || '{}') || {}; } catch (e) { lineupStore = {}; }
 const saveLineups = () => { try { localStorage.setItem(LINEUP_KEY, JSON.stringify(lineupStore)); } catch (e) { /* private mode: keep in memory */ } };
 
+function isPlayerUnavailable(p) {
+  return Boolean(p && (p.injury || p.redCard));
+}
+
+function playerStatusIcons(p) {
+  if (!p) return '';
+  let out = '';
+  if (p.injury) out += '🩹';
+  if (p.redCard) out += '🟥';
+  if (p.yellowCards > 0) out += `🟨${p.yellowCards > 1 ? p.yellowCards : ''}`;
+  return out;
+}
+
+function playerStatusBadges(p) {
+  if (!p) return '';
+  let out = '';
+  if (p.injury) out += `<span class="mini-tag injury-tag" title="${String(p.injury).replace(/"/g, '&quot;')}">🩹 Cedera</span>`;
+  if (p.redCard) out += `<span class="mini-tag redcard-tag" title="${String(p.redCard).replace(/"/g, '&quot;')}">🟥 Skorsing</span>`;
+  if (p.yellowCards > 0) out += `<span class="mini-tag yellowcard-tag" title="${p.yellowCards} kartu kuning">🟨 ${p.yellowCards}</span>`;
+  return out;
+}
+
+function computePlayerMatchStats(playerName, clubId) {
+  let goals = 0, assists = 0, motms = 0;
+  const target = (playerName || '').trim().toLowerCase();
+  if (!target || typeof MATCHES === 'undefined') return { goals, assists, motms };
+  MATCHES.forEach((m) => {
+    ['home', 'away'].forEach((side) => {
+      if (clubId && m[side] !== clubId) return;
+      ((m.goals && m.goals[side]) || []).forEach((g) => {
+        if ((g.player || '').trim().toLowerCase() === target) goals++;
+        if (g.assist && g.assist.trim().toLowerCase() === target) assists++;
+      });
+    });
+    if (m.motm && (m.motm.player || '').trim().toLowerCase() === target && (!clubId || m.motm.club === clubId)) {
+      motms++;
+    }
+  });
+  return { goals, assists, motms };
+}
+
 function getLineup(club) {
   const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
   const saved = lineupStore[club.id];
   const base = {starters: club.starters.map((p) => p.id), subs: club.subs.map((p) => p.id)};
-  // a saved lineup is used only if it still holds exactly the club's current players
+  // a saved lineup is used only if it still holds exactly the club's current players and no absent player is in XI
   const ok = saved && saved.starters.length === base.starters.length &&
-    [...saved.starters, ...saved.subs].sort().join() === [...base.starters, ...base.subs].sort().join();
+    [...saved.starters, ...saved.subs].sort().join() === [...base.starters, ...base.subs].sort().join() &&
+    saved.starters.every((id) => !isPlayerUnavailable(byId[id]));
   const ids = ok ? saved : base;
   return {starters: ids.starters.map((id) => byId[id]), subs: ids.subs.map((id) => byId[id])};
 }
@@ -337,11 +374,17 @@ function xiAvg(lineup) { return Math.round(lineup.starters.reduce((a, p) => a + 
 
 function swapInLineup(club, from, to) {
   const lu = getLineup(club);
+  const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
   const ids = {xi: lu.starters.map((p) => p.id), bench: lu.subs.map((p) => p.id)};
   const a = ids[from.slot][from.index], b = ids[to.slot][to.index];
+  // Block moving injured or red-carded players into Starting XI
+  if ((to.slot === 'xi' && isPlayerUnavailable(byId[a])) || (from.slot === 'xi' && isPlayerUnavailable(byId[b]))) {
+    return false;
+  }
   ids[from.slot][from.index] = b; ids[to.slot][to.index] = a;
   lineupStore[club.id] = {starters: ids.xi, subs: ids.bench};
   saveLineups();
+  return true;
 }
 
 function bindLineupDnD(club, containers) {
@@ -538,7 +581,7 @@ function renderMarketTable() {
           <div>
             <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span>${p.name}</span>
-              ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}${p.injury ? '<span class="mini-tag claim" title="' + p.injury + '">🩹 Cedera</span>' : ''}
+              ${p.role === 'sub' ? '<span class="mini-tag sub">Cadangan</span>' : ''}${playerStatusBadges(p)}
               ${p.role === 'free' ? '<span class="mini-tag new">FA</span>' : ''}
               ${p.newSigning ? '<span class="mini-tag new">New</span>' : ''}
             </div>
@@ -557,17 +600,9 @@ function renderMarketTable() {
       <td class="text-right">
         <div class="price-tag">${formatRupiah(p.value)}</div>
         <span class="trend-up">▲ ${p.trend} Jt</span>
-        ${typeof isAdminOwner === 'function' && isAdminOwner() ? `<button type="button" class="owner-inline-edit-btn market" data-admin-edit="${p.id}" title="Edit ${p.name} (Owner)">✏️ Edit</button>` : ''}
       </td>
     </tr>
   `).join('');
-
-  tbody.querySelectorAll('[data-admin-edit]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (typeof openAdminEditPlayer === 'function') openAdminEditPlayer(btn.dataset.adminEdit);
-    });
-  });
 
   tbody.querySelectorAll('tr[data-player-id]').forEach((row) => {
     row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
@@ -774,11 +809,12 @@ function renderStandings() {
     const map = new Map();
     list.forEach((g) => {
       if (!map.has(g.player)) {
-        const entry = { player: g.player, mins: [] };
+        const entry = { player: g.player, mins: [], assists: [] };
         map.set(g.player, entry);
         grouped.push(entry);
       }
       map.get(g.player).mins.push(g.min);
+      if (g.assist) map.get(g.player).assists.push(g.assist);
     });
     const club = byId[clubId];
     return grouped.map((item) => {
@@ -787,9 +823,12 @@ function renderStandings() {
         ? `<button type="button" class="goal-player-btn" data-open-player="${found.id}">${item.player}</button>`
         : `<span class="goal-player-name">${item.player}</span>`;
       const minsHtml = `<span class="goal-mins">${item.mins.join(', ')}</span>`;
+      const astHtml = item.assists.length
+        ? `<span class="goal-assist">(ast. ${[...new Set(item.assists)].join(', ')})</span>`
+        : '';
       return alignRight
-        ? `<div class="goal-item away">${nameHtml} ${minsHtml} <span class="goal-ball" aria-hidden="true">⚽</span></div>`
-        : `<div class="goal-item"><span class="goal-ball" aria-hidden="true">⚽</span> ${nameHtml} ${minsHtml}</div>`;
+        ? `<div class="goal-item away">${astHtml} ${nameHtml} ${minsHtml} <span class="goal-ball" aria-hidden="true">⚽</span></div>`
+        : `<div class="goal-item"><span class="goal-ball" aria-hidden="true">⚽</span> ${nameHtml} ${minsHtml} ${astHtml}</div>`;
     }).join('');
   };
 
@@ -803,6 +842,15 @@ function renderStandings() {
         <div class="goal-col away">${formatGoalList(m.goals.away, m.away, true)}</div>
       </div>
     ` : '';
+    let motmHtml = '';
+    if (m.motm && m.motm.player) {
+      const mClub = byId[m.motm.club];
+      const mPlayer = mClub && mClub.players.find((p) => p.name.toLowerCase() === m.motm.player.toLowerCase());
+      const mBtn = mPlayer
+        ? `<button type="button" class="goal-player-btn" data-open-player="${mPlayer.id}">${m.motm.player}</button>`
+        : `<strong>${m.motm.player}</strong>`;
+      motmHtml = `<div class="result-motm">⭐ MOTM: ${mBtn}${mClub ? ` <span style="color:#94a3b8;">(${mClub.name})</span>` : ''}</div>`;
+    }
     return `
       <div class="result-card">
         <div class="result-round">Pekan ${m.round} · ${m.venue}</div>
@@ -812,6 +860,7 @@ function renderStandings() {
           <div class="result-team away"><strong>${byId[m.away].name}</strong>${renderClubCrestSVG(byId[m.away], 40)}</div>
         </div>
         ${goalsHtml}
+        ${motmHtml}
         <div class="result-note">${m.note}</div>
       </div>
     `;
@@ -1052,6 +1101,21 @@ function openPlayerModal(playerId) {
   ];
 
   const initialLetter = p.name.trim()[0].toUpperCase();
+  const mStats = computePlayerMatchStats(p.name, p.clubId === 'free-agent' ? null : p.clubId);
+  const statusDetailHtml = (p.injury || p.redCard || p.yellowCards > 0) ? `
+    <div class="modal-discipline-strip">
+      ${p.injury ? `<span class="disc-pill injury">🩹 Cedera: ${p.injury} (tidak bisa masuk XI)</span>` : ''}
+      ${p.redCard ? `<span class="disc-pill red">🟥 Skorsing: ${p.redCard} (tidak bisa masuk XI)</span>` : ''}
+      ${p.yellowCards > 0 ? `<span class="disc-pill yellow">🟨 ${p.yellowCards} Kartu Kuning</span>` : ''}
+    </div>
+  ` : '';
+  const matchStatStrip = (mStats.goals > 0 || mStats.assists > 0 || mStats.motms > 0) ? `
+    <div class="modal-season-stats">
+      <span>⚽ <strong>${mStats.goals}</strong> Gol</span>
+      <span>🎯 <strong>${mStats.assists}</strong> Assist</span>
+      <span>⭐ <strong>${mStats.motms}</strong> MOTM</span>
+    </div>
+  ` : '';
   document.getElementById('modalContent').innerHTML = `
     <div class="modal-hero">
       <div class="modal-avatar-box">
@@ -1074,8 +1138,10 @@ function openPlayerModal(playerId) {
         <div style="font-size:0.76rem;color:#94a3b8;margin-top:6px;">
           📈 Tren bursa: <strong style="color:#22c55e;">${p.trend} Jt</strong> · Setara <strong>${cimolPortions}</strong> porsi cimol bojot 🍡
         </div>
+        ${matchStatStrip}
       </div>
     </div>
+    ${statusDetailHtml}
 
     <div class="modal-comment-box">
       <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:800;margin-bottom:8px;">
@@ -1122,29 +1188,7 @@ function openPlayerModal(playerId) {
         }).join('')}
       </svg>
     </div>
-
-    ${typeof isAdminOwner === 'function' && isAdminOwner() ? `
-      <div class="owner-modal-actions">
-        <button type="button" class="owner-action-btn primary" id="modalAdminEditBtn">✏️ Edit Pemain Ini</button>
-        <button type="button" class="owner-action-btn" id="modalAdminTransferBtn">🔄 Transfer / Pindah Klub</button>
-      </div>
-    ` : ''}
   `;
-
-  const editBtn = document.getElementById('modalAdminEditBtn');
-  if (editBtn) {
-    editBtn.addEventListener('click', () => {
-      closePlayerModal();
-      if (typeof openAdminEditPlayer === 'function') openAdminEditPlayer(p.id);
-    });
-  }
-  const transferBtn = document.getElementById('modalAdminTransferBtn');
-  if (transferBtn) {
-    transferBtn.addEventListener('click', () => {
-      closePlayerModal();
-      if (typeof openAdminTransferPlayer === 'function') openAdminTransferPlayer(p.id);
-    });
-  }
 
   const backdrop = document.getElementById('playerModal');
   backdrop.classList.add('open');
@@ -1219,6 +1263,9 @@ const ADMIN_UPDATES_EMPTY = {
   transfers: [],
   playerEdits: {},
   clubCashOverrides: {},
+  addedMatches: [],
+  playerDiscipline: {},
+  clubLineupOverrides: {},
 };
 
 let BASE_SNAPSHOT = null;
@@ -1234,6 +1281,7 @@ function captureBaseSnapshot() {
     })))),
     freeAgents: JSON.parse(JSON.stringify(FREE_AGENTS)),
     transfers: typeof TRANSFERS !== 'undefined' ? JSON.parse(JSON.stringify(TRANSFERS)) : [],
+    matches: typeof MATCHES !== 'undefined' ? JSON.parse(JSON.stringify(MATCHES)) : [],
     clubCash: typeof CLUB_CASH !== 'undefined' ? JSON.parse(JSON.stringify(CLUB_CASH)) : {},
   };
 }
@@ -1260,6 +1308,9 @@ function applyAdminUpdates(rawUpdates) {
     transfers: Array.isArray(rawUpdates && rawUpdates.transfers) ? rawUpdates.transfers : [],
     playerEdits: (rawUpdates && rawUpdates.playerEdits && typeof rawUpdates.playerEdits === 'object') ? rawUpdates.playerEdits : {},
     clubCashOverrides: (rawUpdates && rawUpdates.clubCashOverrides && typeof rawUpdates.clubCashOverrides === 'object') ? rawUpdates.clubCashOverrides : {},
+    addedMatches: Array.isArray(rawUpdates && rawUpdates.addedMatches) ? rawUpdates.addedMatches : [],
+    playerDiscipline: (rawUpdates && rawUpdates.playerDiscipline && typeof rawUpdates.playerDiscipline === 'object') ? rawUpdates.playerDiscipline : {},
+    clubLineupOverrides: (rawUpdates && rawUpdates.clubLineupOverrides && typeof rawUpdates.clubLineupOverrides === 'object') ? rawUpdates.clubLineupOverrides : {},
   };
   window.__ADMIN_UPDATES__ = JSON.parse(JSON.stringify(u));
 
@@ -1267,6 +1318,7 @@ function applyAdminUpdates(rawUpdates) {
   const nextClubs = JSON.parse(JSON.stringify(BASE_SNAPSHOT.clubs));
   const nextFA = JSON.parse(JSON.stringify(BASE_SNAPSHOT.freeAgents));
   const nextTransfers = JSON.parse(JSON.stringify(BASE_SNAPSHOT.transfers));
+  const nextMatches = JSON.parse(JSON.stringify(BASE_SNAPSHOT.matches));
   const nextCash = JSON.parse(JSON.stringify(BASE_SNAPSHOT.clubCash));
 
   // 1. Apply addedPlayers
@@ -1410,20 +1462,121 @@ function applyAdminUpdates(rawUpdates) {
     }
   });
 
-  // Recompute club aggregates
+  // 5. Apply playerDiscipline (injury, yellowCards, redCard)
+  Object.entries(u.playerDiscipline).forEach(([pid, disc]) => {
+    if (!disc || typeof disc !== 'object') return;
+    let target = null;
+    for (const c of nextClubs) {
+      target = c.players.find((p) => p.id === pid);
+      if (target) break;
+    }
+    if (!target) return;
+    if (typeof disc.injury === 'string') {
+      const inj = disc.injury.trim();
+      if (inj) target.injury = inj;
+      else delete target.injury;
+    }
+    if (typeof disc.redCard === 'string') {
+      const rc = disc.redCard.trim();
+      if (rc) target.redCard = rc;
+      else delete target.redCard;
+    }
+    if (Number.isFinite(Number(disc.yellowCards))) {
+      const yc = Math.max(0, Number(disc.yellowCards));
+      if (yc > 0) target.yellowCards = yc;
+      else delete target.yellowCards;
+    }
+  });
+
+  // 6. Apply addedMatches (standings, crosstable, results, & automatic player match highlights)
+  u.addedMatches.forEach((m) => {
+    if (!m || !m.home || !m.away) return;
+    nextMatches.push(JSON.parse(JSON.stringify(m)));
+    if (m.autoTagCiri !== false) {
+      const hClub = nextClubs.find((c) => c.id === m.home);
+      const aClub = nextClubs.find((c) => c.id === m.away);
+      const tagMap = new Map();
+      const addTag = (clubObj, pname, label) => {
+        if (!clubObj || !pname) return;
+        const pl = clubObj.players.find((x) => x.name.toLowerCase() === pname.toLowerCase());
+        if (!pl) return;
+        if (!tagMap.has(pl.id)) tagMap.set(pl.id, { pl, parts: [] });
+        tagMap.get(pl.id).parts.push(label);
+      };
+      const goalCounts = (list) => {
+        const gMap = new Map(), aMap = new Map();
+        (list || []).forEach((g) => {
+          if (g.player) gMap.set(g.player, (gMap.get(g.player) || 0) + 1);
+          if (g.assist) aMap.set(g.assist, (aMap.get(g.assist) || 0) + 1);
+        });
+        return { gMap, aMap };
+      };
+      const hc = goalCounts(m.goals && m.goals.home);
+      const ac = goalCounts(m.goals && m.goals.away);
+      hc.gMap.forEach((cnt, nm) => addTag(hClub, nm, `${cnt} gol vs ${aClub ? aClub.name : m.away} (P${m.round})`));
+      hc.aMap.forEach((cnt, nm) => addTag(hClub, nm, `${cnt} assist vs ${aClub ? aClub.name : m.away} (P${m.round})`));
+      ac.gMap.forEach((cnt, nm) => addTag(aClub, nm, `${cnt} gol vs ${hClub ? hClub.name : m.home} (P${m.round})`));
+      ac.aMap.forEach((cnt, nm) => addTag(aClub, nm, `${cnt} assist vs ${hClub ? hClub.name : m.home} (P${m.round})`));
+      if (m.motm && m.motm.player) {
+        const mc = nextClubs.find((c) => c.id === m.motm.club);
+        addTag(mc, m.motm.player, `⭐ MOTM Pekan ${m.round}`);
+      }
+      tagMap.forEach(({ pl, parts }) => {
+        const prefix = parts.join(', ');
+        if (prefix && !(pl.ciri || '').includes(prefix)) {
+          pl.ciri = pl.ciri ? `${prefix} · ${pl.ciri}` : prefix;
+        }
+      });
+    }
+  });
+
+  // 7. Apply clubLineupOverrides (formation & official Starting XI) + enforce absent-player block
   nextClubs.forEach((club) => {
+    const ovr = u.clubLineupOverrides[club.id];
+    if (ovr && typeof ovr === 'object') {
+      if (typeof ovr.formation === 'string' && FORMATIONS[ovr.formation]) {
+        club.formation = ovr.formation;
+      }
+      if (Array.isArray(ovr.starterOrder) && ovr.starterOrder.length === 11) {
+        club.starterOrder = ovr.starterOrder.slice();
+      }
+    }
+
     club.cash = nextCash[club.id] ?? 10;
     club.totalValue = club.players.reduce((sum, p) => sum + p.value, 0);
     club.avgOvr = club.players.length
       ? Math.round(club.players.reduce((sum, p) => sum + p.ovr, 0) / club.players.length)
       : 0;
+
+    let starters = [];
     if (Array.isArray(club.starterOrder) && club.starterOrder.length === 11) {
       const mapped = club.starterOrder.map((id) => club.players.find((p) => p.id === id)).filter(Boolean);
-      club.starters = mapped.length === 11 ? mapped : club.players.filter((p) => p.role === 'starter');
+      starters = mapped.length === 11 ? mapped : club.players.filter((p) => p.role === 'starter');
     } else {
-      club.starters = club.players.filter((p) => p.role === 'starter');
+      starters = club.players.filter((p) => p.role === 'starter');
     }
-    club.subs = club.players.filter((p) => !club.starters.includes(p));
+
+    // Strictly enforce: injured (🩹) or red-carded (🟥) players CANNOT be in Starting XI
+    const eligibleSubs = () =>
+      club.players
+        .filter((p) => !starters.includes(p) && !isPlayerUnavailable(p))
+        .sort((a, b) => b.ovr - a.ovr);
+
+    for (let i = 0; i < starters.length; i++) {
+      if (isPlayerUnavailable(starters[i])) {
+        const replacement = eligibleSubs()[0];
+        if (replacement) {
+          starters[i] = replacement;
+        }
+      }
+    }
+    // Keep role flags cleanly synchronized with official starters/subs
+    const starterIdSet = new Set(starters.map((p) => p.id));
+    club.players.forEach((p) => {
+      p.role = starterIdSet.has(p.id) ? 'starter' : 'sub';
+    });
+    club.starters = starters;
+    club.subs = club.players.filter((p) => !starterIdSet.has(p.id));
   });
 
   // Commit in-place to globals
@@ -1431,6 +1584,9 @@ function applyAdminUpdates(rawUpdates) {
   FREE_AGENTS.splice(0, FREE_AGENTS.length, ...nextFA);
   if (typeof TRANSFERS !== 'undefined') {
     TRANSFERS.splice(0, TRANSFERS.length, ...nextTransfers);
+  }
+  if (typeof MATCHES !== 'undefined') {
+    MATCHES.splice(0, MATCHES.length, ...nextMatches);
   }
   if (typeof CLUB_CASH !== 'undefined') {
     Object.keys(nextCash).forEach((k) => { CLUB_CASH[k] = nextCash[k]; });
