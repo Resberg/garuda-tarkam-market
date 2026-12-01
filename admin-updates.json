@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:44:11.491Z",
+  "updatedAt": "2026-12-01T11:46:47.320Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -299,6 +299,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "Rekrutan baru (@blams_uhuy) · RW OVR 78"
+      }
+    },
+    {
+      "targetClubId": "garuda-eleven",
+      "player": {
+        "id": "adm-mx4mt7u4",
+        "name": "khalil",
+        "pos": "CB",
+        "number": "18",
+        "role": "sub",
+        "ciri": "jago duel udara, cepat mundur bertahan · rekrutan baru",
+        "value": 22,
+        "ovr": 80,
+        "trend": "+4",
+        "stats": {
+          "pac": 77,
+          "sho": 58,
+          "pas": 75,
+          "dri": 70,
+          "def": 87,
+          "phy": 86
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#8A5A34",
+          "accessory": "none"
+        },
+        "tiktok": "18 februari",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "garuda-eleven",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "Rekrutan baru (@18 februari) · CB OVR 80"
       }
     }
   ],
