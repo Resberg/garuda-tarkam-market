@@ -295,9 +295,17 @@ function renderActiveClub() {
           <div class="price-tag">${formatRupiah(p.value)}</div>
           <div class="ovr-small">OVR ${p.ovr}</div>
         </div>
+        ${typeof isAdminOwner === 'function' && isAdminOwner() ? `<button type="button" class="owner-inline-edit-btn" data-admin-edit="${p.id}" title="Edit ${p.name} (Owner)">✏️</button>` : ''}
       </div>
     `;
   }).join('');
+
+  listEl.querySelectorAll('[data-admin-edit]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof openAdminEditPlayer === 'function') openAdminEditPlayer(btn.dataset.adminEdit);
+    });
+  });
 
   listEl.querySelectorAll('.roster-row').forEach((row) => {
     row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
@@ -549,9 +557,17 @@ function renderMarketTable() {
       <td class="text-right">
         <div class="price-tag">${formatRupiah(p.value)}</div>
         <span class="trend-up">▲ ${p.trend} Jt</span>
+        ${typeof isAdminOwner === 'function' && isAdminOwner() ? `<button type="button" class="owner-inline-edit-btn market" data-admin-edit="${p.id}" title="Edit ${p.name} (Owner)">✏️ Edit</button>` : ''}
       </td>
     </tr>
   `).join('');
+
+  tbody.querySelectorAll('[data-admin-edit]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof openAdminEditPlayer === 'function') openAdminEditPlayer(btn.dataset.adminEdit);
+    });
+  });
 
   tbody.querySelectorAll('tr[data-player-id]').forEach((row) => {
     row.addEventListener('click', () => openPlayerModal(row.dataset.playerId));
@@ -1106,7 +1122,29 @@ function openPlayerModal(playerId) {
         }).join('')}
       </svg>
     </div>
+
+    ${typeof isAdminOwner === 'function' && isAdminOwner() ? `
+      <div class="owner-modal-actions">
+        <button type="button" class="owner-action-btn primary" id="modalAdminEditBtn">✏️ Edit Pemain Ini</button>
+        <button type="button" class="owner-action-btn" id="modalAdminTransferBtn">🔄 Transfer / Pindah Klub</button>
+      </div>
+    ` : ''}
   `;
+
+  const editBtn = document.getElementById('modalAdminEditBtn');
+  if (editBtn) {
+    editBtn.addEventListener('click', () => {
+      closePlayerModal();
+      if (typeof openAdminEditPlayer === 'function') openAdminEditPlayer(p.id);
+    });
+  }
+  const transferBtn = document.getElementById('modalAdminTransferBtn');
+  if (transferBtn) {
+    transferBtn.addEventListener('click', () => {
+      closePlayerModal();
+      if (typeof openAdminTransferPlayer === 'function') openAdminTransferPlayer(p.id);
+    });
+  }
 
   const backdrop = document.getElementById('playerModal');
   backdrop.classList.add('open');
@@ -1327,7 +1365,7 @@ function applyAdminUpdates(rawUpdates) {
     });
   });
 
-  // 3. Apply playerEdits (OVR, value, trend, pos, number, ciri)
+  // 3. Apply playerEdits (name, pos, number, role, ovr, value, trend, ciri, tiktok, stats, look)
   Object.entries(u.playerEdits).forEach(([pid, patch]) => {
     if (!patch || typeof patch !== 'object') return;
     let target = null;
@@ -1339,6 +1377,7 @@ function applyAdminUpdates(rawUpdates) {
       target = nextFA.find((p) => p.id === pid);
     }
     if (!target) return;
+    if (typeof patch.name === 'string' && patch.name.trim()) target.name = patch.name.trim();
     if (Number.isFinite(Number(patch.ovr))) target.ovr = Number(patch.ovr);
     if (Number.isFinite(Number(patch.value))) target.value = Number(patch.value);
     if (typeof patch.trend === 'string' && patch.trend.trim()) target.trend = patch.trend.trim();
@@ -1347,9 +1386,20 @@ function applyAdminUpdates(rawUpdates) {
       if (target.role === 'free') target.posGroup = posGroup(target.pos);
     }
     if (typeof patch.number === 'string' && patch.number.trim()) target.number = patch.number.trim();
-    if (typeof patch.ciri === 'string' && patch.ciri.trim()) target.ciri = patch.ciri.trim();
+    if (typeof patch.ciri === 'string') target.ciri = patch.ciri.trim();
+    if (typeof patch.tiktok === 'string') {
+      const cleanTt = patch.tiktok.trim().replace(/^@+/, '');
+      if (cleanTt) target.tiktok = cleanTt;
+      else delete target.tiktok;
+    }
+    if (target.role !== 'free' && (patch.role === 'starter' || patch.role === 'sub')) {
+      target.role = patch.role;
+    }
     if (patch.stats && typeof patch.stats === 'object') {
       target.stats = { ...(target.stats || {}), ...patch.stats };
+    }
+    if (patch.look && typeof patch.look === 'object') {
+      target.look = { ...(target.look || {}), ...patch.look };
     }
   });
 

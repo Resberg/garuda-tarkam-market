@@ -55,6 +55,22 @@ function setStoredToken(tok, userLogin) {
 function getStoredUser() {
   try { return (localStorage.getItem(ADMIN_CFG.userKey) || '').trim(); } catch (e) { return ''; }
 }
+function isAdminOwner() {
+  return Boolean(getStoredToken());
+}
+function openAdminEditPlayer(playerId) {
+  adminState.tab = 'edit';
+  adminState.selectedEditPlayerId = playerId;
+  openAdminModal();
+}
+function openAdminTransferPlayer(playerId) {
+  adminState.tab = 'transfer';
+  adminState.selectedTransferPlayerId = playerId;
+  openAdminModal();
+}
+window.isAdminOwner = isAdminOwner;
+window.openAdminEditPlayer = openAdminEditPlayer;
+window.openAdminTransferPlayer = openAdminTransferPlayer;
 
 // UTF-8 safe base64 encode/decode
 function utf8ToBase64(str) {
@@ -394,6 +410,7 @@ function renderAdminModalBody() {
       adminState.connectedUser = null;
       adminState.statusMsg = { type: 'info', text: 'Token sudah dihapus dari browser ini.' };
       updateOwnerFloatingPill();
+      if (typeof rerenderAllViews === 'function') rerenderAllViews();
       renderAdminModalBody();
     });
   }
@@ -498,7 +515,8 @@ function bindLoginEvents(root) {
           rerenderAllViews();
         } catch (syncErr) { /* non-fatal */ }
         updateOwnerFloatingPill();
-        setAdminStatus('ok', `✅ Terhubung sebagai @${login}! Siap tambah & update pemain langsung.`);
+        if (typeof rerenderAllViews === 'function') rerenderAllViews();
+        setAdminStatus('ok', `✅ Terhubung sebagai @${login}! Tombol ✏️ Edit Pemain juga sudah aktif di seluruh halaman.`);
       } catch (err) {
         setAdminStatus('err', `❌ ${err.message}`);
       } finally {
@@ -931,54 +949,115 @@ function renderEditTab(container) {
     </div>
   `).join('');
 
+  const selectedPosOpts = selected
+    ? ADMIN_POSITIONS.map((p) => `<option value="${p}" ${selected.pos === p ? 'selected' : ''}>${p}</option>`).join('')
+    : '';
+  const curLook = (selected && selected.look) || { hair: 'fade', hairColor: '#14110F', skin: '#D9A272', accessory: 'none' };
+  const selectedHairOpts = ADMIN_HAIRS.map((h) => `<option value="${h}" ${curLook.hair === h ? 'selected' : ''}>${h}</option>`).join('');
+  const hcolMatch = ADMIN_HCOLS.some((c) => c.val.toLowerCase() === (curLook.hairColor || '').toLowerCase());
+  const selectedHcolOpts =
+    (hcolMatch ? '' : `<option value="${escapeHtml(curLook.hairColor || '#14110F')}" selected>Bawaan (${escapeHtml(curLook.hairColor || '#14110F')})</option>`) +
+    ADMIN_HCOLS.map((c) => `<option value="${c.val}" ${c.val.toLowerCase() === (curLook.hairColor || '').toLowerCase() ? 'selected' : ''}>${c.label}</option>`).join('');
+  const skinMatch = ADMIN_SKINS.some((s) => s.val.toLowerCase() === (curLook.skin || '').toLowerCase());
+  const selectedSkinOpts =
+    (skinMatch ? '' : `<option value="${escapeHtml(curLook.skin || '#D9A272')}" selected>Bawaan (${escapeHtml(curLook.skin || '#D9A272')})</option>`) +
+    ADMIN_SKINS.map((s) => `<option value="${s.val}" ${s.val.toLowerCase() === (curLook.skin || '').toLowerCase() ? 'selected' : ''}>${s.label}</option>`).join('');
+  const curStats = (selected && selected.stats) || { pac: 70, sho: 70, pas: 70, dri: 70, def: 60, phy: 70 };
+
   container.innerHTML = `
     <div class="admin-section-card">
-      <h3 class="admin-section-title">⚡ Edit Cepat OVR, Harga &amp; Ciri Pemain</h3>
+      <h3 class="admin-section-title">✏️ Edit Lengkap Pemain (Nama, Posisi, OVR, Harga, Stat &amp; Avatar)</h3>
       <label class="admin-field">
-        <span>Cari Pemain</span>
-        <input type="text" id="edSearchInput" placeholder="Ketik nama pemain (mis. Cristiano, Yan Jr, Fizz, Hisyam)..." autocomplete="off" />
+        <span>Cari Pemain (atau klik tombol ✏️ langsung di kartu / tabel pemain)</span>
+        <input type="text" id="edSearchInput" placeholder="Ketik nama pemain atau @tiktok (mis. Cristiano, Yan Jr, Fizz, Hisyam)..." autocomplete="off" />
       </label>
       <div class="admin-search-results" id="edSearchResults"></div>
 
       ${selected ? `
         <form id="adminEditPlayerForm" class="admin-selected-box" style="margin-top:10px;">
-          <div class="admin-preview-card" style="margin-bottom:10px;">
-            ${renderPlayerSVG(selected, selected.clubColors, { size: 46 })}
-            <div>
-              <div class="admin-preview-name">${escapeHtml(selected.name)} · ${selected.clubEmoji} ${escapeHtml(selected.clubName)}</div>
-              <div class="admin-preview-meta">Saat ini: ${selected.pos} #${escapeHtml(selected.number || '–')} · OVR ${selected.ovr} · ${formatRupiah(selected.value)}</div>
+          <div class="admin-preview-card" style="margin-bottom:12px;">
+            <div id="edAvatarPreview">${renderPlayerSVG(selected, selected.clubColors, { size: 54 })}</div>
+            <div style="flex:1;min-width:0;">
+              <div class="admin-preview-name" id="edPreviewName">${escapeHtml(selected.name)} · ${selected.clubEmoji} ${escapeHtml(selected.clubName)}</div>
+              <div class="admin-preview-meta" id="edPreviewMeta">${selected.pos} #${escapeHtml(selected.number || '–')} · OVR ${selected.ovr} · ${formatRupiah(selected.value)}</div>
             </div>
+            <button type="button" class="admin-ghost-btn" id="edJumpTransferBtn" title="Pindahkan pemain ini ke klub lain">🔄 Transfer</button>
+          </div>
+
+          <div class="admin-grid-2">
+            <label class="admin-field">
+              <span>Nama Pemain *</span>
+              <input type="text" id="edName" value="${escapeHtml(selected.name)}" required />
+            </label>
+            <label class="admin-field">
+              <span>Akun TikTok (opsional, tanpa @)</span>
+              <input type="text" id="edTiktok" value="${escapeHtml(selected.tiktok || '')}" placeholder="mis. sanzz08" />
+            </label>
           </div>
 
           <div class="admin-grid-4">
             <label class="admin-field">
-              <span>OVR</span>
+              <span>Posisi</span>
+              <select id="edPos">${selectedPosOpts}</select>
+            </label>
+            <label class="admin-field">
+              <span>Nomor</span>
+              <input type="text" id="edNum" value="${escapeHtml(selected.number || '–')}" maxlength="3" />
+            </label>
+            <label class="admin-field">
+              <span>OVR (50–95)</span>
               <input type="number" id="edOvr" min="50" max="95" value="${selected.ovr}" required />
             </label>
             <label class="admin-field">
               <span>Harga (Rp Jt)</span>
               <input type="number" id="edVal" min="1" max="300" value="${selected.value}" required />
             </label>
+          </div>
+
+          <div class="admin-grid-2">
             <label class="admin-field">
-              <span>Tren</span>
+              <span>Tren Harga</span>
               <input type="text" id="edTrend" value="${escapeHtml(selected.trend || '+1')}" placeholder="+3" />
             </label>
             <label class="admin-field">
-              <span>Nomor</span>
-              <input type="text" id="edNum" value="${escapeHtml(selected.number || '–')}" maxlength="3" />
+              <span>Ciri / Catatan Laga</span>
+              <input type="text" id="edCiri" value="${escapeHtml(selected.ciri || '')}" />
             </label>
           </div>
 
-          <label class="admin-field">
-            <span>Ciri / Catatan Laga</span>
-            <input type="text" id="edCiri" value="${escapeHtml(selected.ciri || '')}" />
-          </label>
+          <div class="admin-stats-head">
+            <span>Statistik 6 Atribut (30–98)</span>
+            <button type="button" class="admin-mini-btn" id="edAutoStatsBtn">🎲 Auto-Hitung dari OVR &amp; Posisi</button>
+          </div>
+          <div class="admin-stats-grid-6">
+            <label class="admin-field"><span>PAC</span><input type="number" id="edStatPac" min="25" max="99" value="${curStats.pac ?? 70}" /></label>
+            <label class="admin-field"><span>SHO</span><input type="number" id="edStatSho" min="25" max="99" value="${curStats.sho ?? 70}" /></label>
+            <label class="admin-field"><span>PAS</span><input type="number" id="edStatPas" min="25" max="99" value="${curStats.pas ?? 70}" /></label>
+            <label class="admin-field"><span>DRI</span><input type="number" id="edStatDri" min="25" max="99" value="${curStats.dri ?? 70}" /></label>
+            <label class="admin-field"><span>DEF</span><input type="number" id="edStatDef" min="25" max="99" value="${curStats.def ?? 60}" /></label>
+            <label class="admin-field"><span>PHY</span><input type="number" id="edStatPhy" min="25" max="99" value="${curStats.phy ?? 70}" /></label>
+          </div>
+
+          <div class="admin-grid-3">
+            <label class="admin-field">
+              <span>Gaya Rambut</span>
+              <select id="edHair">${selectedHairOpts}</select>
+            </label>
+            <label class="admin-field">
+              <span>Warna Rambut</span>
+              <select id="edHcol">${selectedHcolOpts}</select>
+            </label>
+            <label class="admin-field">
+              <span>Warna Kulit</span>
+              <select id="edSkin">${selectedSkinOpts}</select>
+            </label>
+          </div>
 
           <button type="submit" class="admin-primary-btn" ${adminState.busy ? 'disabled' : ''}>
             💾 Simpan Edit Pemain &amp; Publish
           </button>
         </form>
-      ` : ''}
+      ` : `<div class="admin-empty-hint">Cari pemain di atas, atau klik tombol <strong>✏️ Edit</strong> langsung di daftar skuad / tabel / kartu pemain mana saja.</div>`}
     </div>
 
     <div class="admin-section-card" style="margin-top:16px;">
@@ -998,7 +1077,10 @@ function renderEditTab(container) {
     const term = searchInput.value.trim().toLowerCase();
     if (!term) { resultsEl.innerHTML = ''; return; }
     const hits = MARKET_PLAYERS.filter(
-      (p) => p.name.toLowerCase().includes(term) || p.clubName.toLowerCase().includes(term)
+      (p) =>
+        p.name.toLowerCase().includes(term) ||
+        p.clubName.toLowerCase().includes(term) ||
+        (p.tiktok && p.tiktok.toLowerCase().includes(term))
     ).slice(0, 10);
     resultsEl.innerHTML = hits.length
       ? hits.map((p) => `
@@ -1020,27 +1102,101 @@ function renderEditTab(container) {
 
   const editForm = container.querySelector('#adminEditPlayerForm');
   if (editForm && selected) {
+    const q = (id) => container.querySelector('#' + id);
+    const refreshEditPreview = () => {
+      const pos = q('edPos').value;
+      const name = q('edName').value.trim() || selected.name;
+      const num = q('edNum').value.trim() || '–';
+      const ovr = Number(q('edOvr').value) || selected.ovr;
+      const val = Number(q('edVal').value) || selected.value;
+      const previewPlayer = {
+        ...selected,
+        name,
+        pos,
+        number: num,
+        look: {
+          hair: q('edHair').value,
+          hairColor: q('edHcol').value,
+          skin: q('edSkin').value,
+          accessory: pos === 'GK' ? 'gloves' : 'none',
+        },
+      };
+      q('edAvatarPreview').innerHTML = renderPlayerSVG(previewPlayer, selected.clubColors, { size: 54 });
+      q('edPreviewName').textContent = `${name} · ${selected.clubEmoji} ${selected.clubName}`;
+      q('edPreviewMeta').textContent = `${pos} #${num} · OVR ${ovr} · ${formatRupiah(val)}`;
+    };
+
+    ['edName', 'edPos', 'edNum', 'edOvr', 'edVal', 'edHair', 'edHcol', 'edSkin'].forEach((id) => {
+      q(id).addEventListener('input', refreshEditPreview);
+      q(id).addEventListener('change', refreshEditPreview);
+    });
+
+    const autoBtn = q('edAutoStatsBtn');
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        const st = buildStatsForPos(q('edPos').value, Number(q('edOvr').value) || selected.ovr);
+        q('edStatPac').value = st.pac;
+        q('edStatSho').value = st.sho;
+        q('edStatPas').value = st.pas;
+        q('edStatDri').value = st.dri;
+        q('edStatDef').value = st.def;
+        q('edStatPhy').value = st.phy;
+      });
+    }
+
+    const jumpTrBtn = q('edJumpTransferBtn');
+    if (jumpTrBtn) {
+      jumpTrBtn.addEventListener('click', () => {
+        adminState.selectedTransferPlayerId = selected.id;
+        adminState.tab = 'transfer';
+        adminState.statusMsg = null;
+        renderAdminModalBody();
+      });
+    }
+
     editForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const ovr = Math.max(50, Math.min(95, Number(container.querySelector('#edOvr').value) || selected.ovr));
-      const value = Math.max(1, Number(container.querySelector('#edVal').value) || selected.value);
-      const trend = container.querySelector('#edTrend').value.trim() || selected.trend || '+1';
-      const number = container.querySelector('#edNum').value.trim() || '–';
-      const ciri = container.querySelector('#edCiri').value.trim();
+      const name = q('edName').value.trim() || selected.name;
+      const pos = q('edPos').value;
+      const ovr = Math.max(50, Math.min(95, Number(q('edOvr').value) || selected.ovr));
+      const value = Math.max(1, Number(q('edVal').value) || selected.value);
+      const trend = q('edTrend').value.trim() || selected.trend || '+1';
+      const number = q('edNum').value.trim() || '–';
+      const ciri = q('edCiri').value.trim();
+      const tiktok = q('edTiktok').value.trim().replace(/^@+/, '');
+      const clampStat = (v, fb) => Math.max(25, Math.min(99, Number(v) || fb));
+      const stats = {
+        pac: clampStat(q('edStatPac').value, curStats.pac ?? 70),
+        sho: clampStat(q('edStatSho').value, curStats.sho ?? 70),
+        pas: clampStat(q('edStatPas').value, curStats.pas ?? 70),
+        dri: clampStat(q('edStatDri').value, curStats.dri ?? 70),
+        def: clampStat(q('edStatDef').value, curStats.def ?? 60),
+        phy: clampStat(q('edStatPhy').value, curStats.phy ?? 70),
+      };
+      const look = {
+        hair: q('edHair').value,
+        hairColor: q('edHcol').value,
+        skin: q('edSkin').value,
+        accessory: pos === 'GK' ? 'gloves' : 'none',
+      };
 
       await commitAdminUpdates(
         (data) => {
           data.playerEdits[selected.id] = {
             ...(data.playerEdits[selected.id] || {}),
-            name: selected.name,
+            name,
+            pos,
             ovr,
             value,
             trend,
             number,
             ciri,
+            tiktok,
+            stats,
+            look,
           };
         },
-        `Admin: Update ${selected.name} (OVR ${ovr}, Rp ${value} Jt)`
+        `Admin: Edit ${name} (${pos}, OVR ${ovr}, Rp ${value} Jt)`
       );
     });
   }

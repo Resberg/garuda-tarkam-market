@@ -2460,3 +2460,99 @@ body {
   color: #94a3b8;
   margin-top: 2px;
 }
+
+.roster-row:has(.owner-inline-edit-btn) {
+  grid-template-columns: 44px 42px 1fr auto auto;
+}
+
+.owner-inline-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  margin-left: 6px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(232, 182, 74, 0.55);
+  background: rgba(232, 182, 74, 0.14);
+  color: #ffe175;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.owner-inline-edit-btn:hover {
+  background: rgba(232, 182, 74, 0.28);
+  transform: translateY(-1px);
+}
+.owner-inline-edit-btn.market {
+  margin-top: 5px;
+  margin-left: 0;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+}
+
+.owner-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px dashed rgba(232, 182, 74, 0.35);
+}
+.owner-action-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #2e3866;
+  background: #141a33;
+  color: #e2e8f0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.owner-action-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  color: #ffe175;
+}
+.owner-action-btn.primary {
+  background: linear-gradient(135deg, #f5c443, #e5a323);
+  border-color: var(--ink-outline);
+  color: #0b0f1d;
+}
+.owner-action-btn.primary:hover {
+  color: #0b0f1d;
+  filter: brightness(1.05);
+}
+
+.admin-stats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+.admin-stats-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.admin-stats-grid-6 input {
+  text-align: center;
+  padding: 8px 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+@media (max-width: 620px) {
+  .admin-stats-grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .owner-modal-actions {
+    grid-template-columns: 1fr;
+  }
+}
