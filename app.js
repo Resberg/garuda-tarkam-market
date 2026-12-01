@@ -68,6 +68,7 @@ function renderHeaderStats() {
 function populateFilterDropdowns() {
   const marketClubSelect = document.getElementById('marketClubFilter');
   const frameClubSelect = document.getElementById('frameClubSelect');
+  const rumorClubSelect = document.getElementById('rumorClubFilter');
 
   CLUBS.forEach((club) => {
     const opt1 = document.createElement('option');
@@ -79,6 +80,13 @@ function populateFilterDropdowns() {
     opt2.value = club.id;
     opt2.textContent = `${club.emoji} ${club.name} (${club.players.length} pemain)`;
     frameClubSelect.appendChild(opt2);
+
+    if (rumorClubSelect) {
+      const opt3 = document.createElement('option');
+      opt3.value = club.id;
+      opt3.textContent = `${club.emoji} Diincar ${club.name}`;
+      rumorClubSelect.appendChild(opt3);
+    }
   });
   const fa = document.createElement('option');
   fa.value = FREE_AGENT_CLUB.id;
@@ -950,24 +958,475 @@ function renderCrosstable(standingRows) {
   });
 }
 
-// ==================== VIEW: TRANSFER RUMOURS ====================
-// Rumour level comes from its wording; the rumoured fee is the market value times the hype of the rumour.
+// ==================== VIEW: TRANSFER RUMOURS (UPGRADED) ====================
 const RUMOR_LEVELS = [
-  {re: /^(Hampir deal dengan|Diincar) /, heat: 3, mult: 1.8, label: 'PANAS'},
-  {re: /^Dipantau /, heat: 2, mult: 1.4, label: 'HANGAT'},
-  {re: /^Katanya dilirik /, heat: 1, mult: 1.15, label: 'GOSIP'},
+  { re: /^Here we go! /, heat: 4, mult: 1.95, label: 'HERE WE GO!', icon: '🚨', baseProb: 90 },
+  { re: /^(Hampir deal dengan|Diincar) /, heat: 3, mult: 1.8, label: 'PANAS', icon: '🔥🔥🔥', baseProb: 74 },
+  { re: /^Dipantau /, heat: 2, mult: 1.4, label: 'HANGAT', icon: '🔥🔥', baseProb: 52 },
+  { re: /^Katanya dilirik /, heat: 1, mult: 1.15, label: 'GOSIP', icon: '🔥', baseProb: 28 },
 ];
+
+const RUMOR_SOURCES = [
+  { name: 'Fabrizio Warkop', icon: '🎙️', tier: 'Tier 1' },
+  { name: 'Bocoran Live TikTok', icon: '📱', tier: 'Tier 1' },
+  { name: 'Intel Tukang Gorengan', icon: '☕', tier: 'Tier 2' },
+  { name: 'Kurir Pangkalan Hijau', icon: '🛵', tier: 'Tier 2' },
+  { name: 'DM Orang Dalam', icon: '💬', tier: 'Tier 2' },
+  { name: 'Kang Parkir Stadion', icon: '👀', tier: 'Tier 3' },
+  { name: 'CCTV Jemuran Gang', icon: '📹', tier: 'Tier 2' },
+  { name: 'Wartawan Pinggir Lapangan', icon: '📰', tier: 'Tier 1' },
+];
+
+const RUMOR_CLUB_FLAVOR = {
+  'garuda-eleven': {
+    place: 'Stadion Sayap Garuda Emas',
+    perk: 'bonus patungan lampu sorot',
+    vibe: 'proyek tiki-taka Coach Dzaky',
+  },
+  'real-madura': {
+    place: 'karpet merah Santiago Bernamadura',
+    perk: 'gaji sultan dari kas Rp 59 Jt',
+    vibe: 'skuad Galacticos Tarkam',
+  },
+  'elang-gang-sempit': {
+    place: 'warkop bawah jemuran Gang Buntu',
+    perk: 'paket kontrak plus genset cadangan',
+    vibe: 'skema pressing tinggi Elang',
+  },
+  'banteng-cisalak': {
+    place: 'Kandang Sapi Cisalak',
+    perk: 'jatah kopi & gorengan habis latihan',
+    vibe: 'blok rendah juara bertahan',
+  },
+  'macan-kandang': {
+    place: 'pinggir lumpur Benteng Macan',
+    perk: 'sepatu pul besi khusus medan berat',
+    vibe: 'tembok 5 bek tak terkalahkan di kandang',
+  },
+  'dinamo-cimol': {
+    place: 'Alun-Alun Gerobak',
+    perk: 'voucher cimol bojot sepuasnya',
+    vibe: 'tiki-taka mini kenyal',
+  },
+  'persatuan-ojol': {
+    place: 'Pangkalan Hijau',
+    perk: 'uang bensin & prioritas orderan gacor',
+    vibe: 'serangan balik secepat order masuk',
+  },
+  'kampret-united': {
+    place: 'Goa Kalong diterangi obor',
+    perk: 'misi balas dendam habis kalah 10-0',
+    vibe: 'pasukan malam 3-5-2',
+  },
+};
+
+// Curated storyline sagas tied directly to Liga Tarkam Nusantara match lore
+const FEATURED_RUMOR_SAGAS = {
+  'rmd-10': {
+    targetClubId: 'elang-gang-sempit',
+    rivals: ['garuda-eleven', 'macan-kandang'],
+    heat: 3,
+    prob: 84,
+    kicker: '💣 REKOR BURSA TARKAM',
+    kickerStyle: 'hot',
+    headline: 'Elang Gang Sempit Nekat Pecahkan Rekor Rp 122 Jt untuk Cristiano Vansz!',
+    story: 'Habis borong 5 gol saat bantai Kampret 10-0, Elang Gang Sempit nekat goda bomber termahal liga. Kabarnya siap selipkan bonus 1 unit genset cadangan biar lampu Gang Buntu nggak pernah padam!',
+    source: '🎙️ Fabrizio Warkop · Tier 1',
+    featured: true,
+  },
+  'btc-10': {
+    targetClubId: 'real-madura',
+    rivals: ['garuda-eleven'],
+    heat: 3,
+    prob: 78,
+    kicker: '🔥 PERANG HARGA STRIKER',
+    kickerStyle: 'hot',
+    headline: 'Real Madura & Garuda Rebutan Cecep! Siapa Menang Tawar?',
+    story: 'Baru cetak brace ke gawang Ojol, Cecep langsung jadi rebutan! Real Madura unggul di kas tebal, tapi Garuda Eleven FC mendadak ikut menikung cari pengganti Fizz yang absen 6 bulan!',
+    source: '☕ Intel Warkop Cisalak · Tier 1',
+    featured: true,
+  },
+  'egs-8': {
+    targetClubId: 'real-madura',
+    rivals: ['dinamo-cimol'],
+    heat: 4,
+    prob: 88,
+    kicker: '🚨 HERE WE GO? · GALACTICOS',
+    kickerStyle: 'herewego',
+    headline: 'Seno Makin Dekat ke Santiago Bernamadura — Duet Impian Bareng Vansz!',
+    story: 'Bos Real Madura mau bikin lini tengah paling mengerikan se-liga. Negosiasi gaji tinggal bahas jatah nasi bebek habis tanding — ruang ganti Elang Gang Sempit mulai panas dingin!',
+    source: '🎙️ Fabrizio Warkop · Tier 1',
+    featured: true,
+  },
+  'egs-5': {
+    targetClubId: 'garuda-eleven',
+    rivals: ['banteng-cisalak'],
+    heat: 3,
+    prob: 75,
+    kicker: '💔 DRAMA ANAK HILANG',
+    kickerStyle: 'drama',
+    headline: 'Raka Kepergok Ngopi Dekat Markas Garuda! Mau Balik Kampung?',
+    story: 'Baru saja bikin sakit hati mantan lewat gol penyeimbang 3-3 di menit 87, Raka malah tertangkap kamera mampir ke depan Stadion Sayap Garuda Emas. Komentar TikTok terbelah dua!',
+    source: '📹 CCTV Jemuran Gang · Tier 1',
+    featured: true,
+  },
+  'btc-11': {
+    targetClubId: 'garuda-eleven',
+    rivals: ['elang-gang-sempit'],
+    heat: 3,
+    prob: 81,
+    kicker: '🩹 DARURAT PENGGANTI FIZZ',
+    kickerStyle: 'hot',
+    headline: 'Fizz Absen 6 Bulan, Coach Dzaky Kebut Transfer Ade dari Banteng Cisalak!',
+    story: 'Setelah tekel Jiyad bikin Fizz menepi panjang, Garuda Eleven FC langsung aktifkan mode darurat. Ade dianggap paling cocok jadi mesin gol baru — kabarnya Garuda nawar sistem DP + cicilan!',
+    source: '📱 Bocoran Live TikTok · Tier 1',
+    featured: true,
+  },
+  'gar-26': {
+    targetClubId: 'macan-kandang',
+    rivals: ['real-madura'],
+    heat: 3,
+    prob: 73,
+    kicker: '🐯 SERANGAN FAJAR MACAN',
+    kickerStyle: 'hot',
+    headline: 'MOTM Babak 1 vs Elang, Yan Jr Langsung Diburu Macan Kandang!',
+    story: 'Aksi liar Yan Jr di sisi kiri bikin pelatih Macan Kandang langsung angkat telepon. Siap gelontorkan Rp 47 Jt tunai biar serangan Benteng Macan makin mematikan di medan lumpur!',
+    source: '👀 Mandor Benteng Macan · Tier 2',
+    featured: true,
+  },
+  'dcm-11': {
+    targetClubId: 'macan-kandang',
+    rivals: ['persatuan-ojol', 'real-madura'],
+    heat: 3,
+    prob: 76,
+    kicker: '⚔️ REBUTAN 3 KLUB',
+    kickerStyle: 'drama',
+    headline: 'San Maoelana Jadi Rebutan 3 Klub! Gerobak Cimol Terancam Ditinggal Bintangnya',
+    story: 'Sayap kanan paling lincah di Alun-Alun Gerobak ini bikin 3 klub antre di ruang ganti. Dinamo Cimol mati-matian nahan pakai tawaran kontrak seumur hidup plus cimol gratis!',
+    source: '💬 DM Orang Dalam · Tier 1',
+    featured: true,
+  },
+  'fa-184': {
+    targetClubId: 'kampret-united',
+    rivals: ['persatuan-ojol'],
+    heat: 4,
+    prob: 91,
+    kicker: '🦇 OPERASI BANGKIT 10-0',
+    kickerStyle: 'herewego',
+    headline: 'Trauma Dibantai 10-0, Kampret United Kebut Rekrut Free Agent OVR 80 Aksha!',
+    story: 'Kas cuma Rp 8 Jt bukan halangan! Kampret United langsung tancap gas negosiasi Aksha (ST OVR 80) bebas transfer demi menambal lini depan Goa Kalong sebelum Pekan 3!',
+    source: '📰 Wartawan Goa Kalong · Tier 1',
+    featured: true,
+  },
+  'fa-144': {
+    targetClubId: 'garuda-eleven',
+    rivals: ['elang-gang-sempit'],
+    heat: 3,
+    prob: 69,
+    kicker: '🛵 SAGA TRANSFER TERGOKIL',
+    kickerStyle: 'drama',
+    headline: 'Loki Mau Pindah Lagi?! Baru Bolak-Balik Ojol–Garuda 3 Kali dalam Sepekan!',
+    story: 'Pemain dengan drama transfer paling plot-twist musim ini! Habis dibeli Garuda Rp 10 Jt lalu dijual balik ke Ojol Rp 10 Jt, kini beredar gosip bakal ada jilid 4!',
+    source: '🛵 Kurir Pangkalan Hijau · Tier 2',
+    featured: false,
+  },
+  'rmd-1': {
+    targetClubId: 'macan-kandang',
+    rivals: ['garuda-eleven'],
+    heat: 3,
+    prob: 71,
+    kicker: '🧤 KIPER BERNAMA LIONEL',
+    kickerStyle: 'hot',
+    headline: 'Macan Kandang Goda Kiper "Lionel" Tinggalkan Karpet Merah Bernamadura!',
+    story: 'Punya nama legenda tapi main di bawah mistar! Macan Kandang mau duetkan refleks Lionel dengan 5 bek baja biar rekor tak terkalahkan di Benteng Macan makin angker.',
+    source: '☕ Intel Tukang Gorengan · Tier 2',
+    featured: false,
+  },
+  'ojl-1': {
+    targetClubId: 'macan-kandang',
+    rivals: ['kampret-united'],
+    heat: 2,
+    prob: 58,
+    kicker: '🗼 TEMBOK 197 CM',
+    kickerStyle: 'hot',
+    headline: 'Kiper Raksasa 197 cm Fariel Dipantau Dua Klub Usai Bikin Cimol Frustrasi!',
+    story: 'Aksi penyelamatan Fariel saat Ojol tekuk Dinamo Cimol 3-2 langsung viral di FYP. Macan Kandang dan Kampret United diam-diam sudah kirim pemandu bakat ke Pangkalan Hijau!',
+    source: '🛵 Kurir Pangkalan Hijau · Tier 2',
+    featured: false,
+  },
+};
+
+function rumorEscapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function rumorHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+}
+
+function getRumorVotesMap() {
+  try {
+    return JSON.parse(localStorage.getItem('tarkam-rumor-votes-v1') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveRumorVotesMap(map) {
+  try {
+    localStorage.setItem('tarkam-rumor-votes-v1', JSON.stringify(map));
+  } catch (e) { /* ignore */ }
+}
+
+function getVoteTallies(playerId, prob, isFeatured) {
+  const h = rumorHash('vote-' + playerId);
+  const baseTotal = isFeatured ? 180 + (h % 260) : 24 + (h % 95);
+  const gasRatio = Math.max(0.22, Math.min(0.88, (prob + ((h % 17) - 8)) / 100));
+  let gas = Math.round(baseTotal * gasRatio);
+  let hoax = Math.max(3, baseTotal - gas);
+  const userVote = getRumorVotesMap()[playerId] || null;
+  if (userVote === 'gas') gas += 1;
+  if (userVote === 'hoax') hoax += 1;
+  const total = gas + hoax;
+  return {
+    gas,
+    hoax,
+    gasPct: Math.round((gas / total) * 100),
+    hoaxPct: Math.round((hoax / total) * 100),
+    userVote,
+  };
+}
+
+function toggleRumorVote(playerId, choice) {
+  const map = getRumorVotesMap();
+  if (map[playerId] === choice) {
+    delete map[playerId];
+  } else {
+    map[playerId] = choice;
+  }
+  saveRumorVotesMap(map);
+  renderRumorSagas();
+  renderRumorBoard();
+}
+
+function buildGeneratedRumorStory(p, rival, lv, rivalsList, h) {
+  const flavor = RUMOR_CLUB_FLAVOR[rival.id] || {
+    place: `markas ${rival.name}`,
+    perk: 'tawaran menggiurkan',
+    vibe: `gaya main ${rival.name}`,
+  };
+  const posWord = p.posGroup === 'GK' ? 'kiper' : p.posGroup === 'DEF' ? 'bek' : p.posGroup === 'MID' ? 'gelandang' : 'penyerang';
+  const isFree = p.role === 'free';
+  const isWar = rivalsList.length > 0;
+
+  if (isFree) {
+    const freeHotTemplates = [
+      `Agen ${p.name} kepergok ngopi saset di ${flavor.place} — negosiasi bebas transfer tinggal selangkah lagi!`,
+      `${rival.name} sudah kirim DM TikTok serius ke ${p.name}! Kabarnya tinggal cocokkan nomor punggung & ${flavor.perk}.`,
+      `Status Free Agent bikin ${rival.name} bergerak kilat! Cocok banget masuk ${flavor.vibe}.`,
+      `Bocoran live malam tadi: ${p.name} disebut hampir pasti merapat ke ${rival.name} tanpa biaya tebusan!`,
+      `Pelatih ${rival.name} kepincut profil ${posWord} OVR ${p.ovr} ini — kabarnya sudah siapkan jersey latihan!`,
+    ];
+    const freeWarmTemplates = [
+      `Pemandu bakat ${rival.name} rutin mantau komentar & highlight ${p.name}, masuk daftar pendek Pekan 3.`,
+      `${rival.name} masih hitung slot skuad sebelum resmi ajukan kontrak ke ${p.name} (${posWord} OVR ${p.ovr}).`,
+      `Kabar dari ${flavor.place}: nama ${p.name} sering disebut di rapat malam pelatih ${rival.name}.`,
+      `Belum ada tanda tangan, tapi ${p.name} sudah saling follow akun suporter ${rival.name}!`,
+    ];
+    const freeGossipTemplates = [
+      `Baru tahap cek ombak — ${rival.name} kabarnya lirik ${p.name} kalau bursa akhir pekan mulai panas.`,
+      `Gosip warkop menyebut ${rival.name} tertarik uji coba ${p.name} di sesi sparing malam.`,
+      `Masih rumor tipis: ada yang lihat nama ${p.name} di catatan kertas lecek asisten pelatih ${rival.name}.`,
+    ];
+    const pool = lv.heat >= 3 ? freeHotTemplates : lv.heat === 2 ? freeWarmTemplates : freeGossipTemplates;
+    return pool[h % pool.length];
+  }
+
+  if (isWar && lv.heat >= 3) {
+    const otherClub = rivalsList[0];
+    const warTemplates = [
+      `Perang harga memanas! ${rival.name} unggul tipis, tapi ${otherClub.name} siap menikung di tikungan terakhir!`,
+      `Dua klub rebutan ${p.name}! ${rival.name} sodorkan ${flavor.perk}, sementara ${otherClub.name} ikut memantau ketat.`,
+      `Ruang ganti ${p.clubName} geger — ${rival.name} & ${otherClub.name} sama-sama antre tebus ${posWord} OVR ${p.ovr} ini!`,
+      `Bursa mendidih! ${rival.name} jadi favorit, tapi ${otherClub.name} belum menyerah kejar tanda tangan ${p.name}.`,
+    ];
+    return warTemplates[h % warTemplates.length];
+  }
+
+  const clubHotTemplates = [
+    `${rival.name} serius membidik ${p.name} buat memperkuat ${flavor.vibe} — manajemen ${p.clubName} mulai pasang harga tinggi!`,
+    `Terendus kamera di sekitar ${flavor.place}! ${rival.name} kabarnya siap tebus mahal demi boyong ${posWord} andalan ${p.clubName} ini.`,
+    `Negosiasi antar bos klub mulai panas: ${rival.name} goda ${p.name} pakai ${flavor.perk}.`,
+    `Suporter ${p.clubName} ketar-ketir! ${rival.name} dikabarkan sudah ajukan penawaran resmi di atas harga pasar.`,
+  ];
+  const clubWarmTemplates = [
+    `${rival.name} terus memantau performa ${p.name} — cocok banget jadi tambahan tenaga di lini ${p.pos}.`,
+    `Belum ada proposal resmi, tapi pelatih ${rival.name} disebut penggemar berat gaya main ${p.name}.`,
+    `Gosip di ${flavor.place}: ${rival.name} bakal bergerak kalau ${p.clubName} membuka pintu negosiasi.`,
+    `${rival.name} menyiapkan rencana cadangan dengan mengincar ${p.name} menjelang bursa tengah musim.`,
+  ];
+  const clubGossipTemplates = [
+    `Baru sebatas lirikan mata — ${rival.name} kabarnya tanya-tanya harga ${p.name} lewat obrolan santai.`,
+    `Rumor tipis pinggir lapangan: nama ${p.name} masuk daftar pantauan jauh ${rival.name}.`,
+    `Masih jauh dari deal, tapi fans ${rival.name} ramai-ramai mention nama ${p.name} di kolom komentar!`,
+  ];
+  const pool = lv.heat >= 3 ? clubHotTemplates : lv.heat === 2 ? clubWarmTemplates : clubGossipTemplates;
+  return pool[h % pool.length];
+}
+
+function getCustomRumorsMap() {
+  return (window.__ADMIN_UPDATES__ && window.__ADMIN_UPDATES__.customRumors) || {};
+}
+
 function rumorInfo(p) {
+  if (!p) return null;
+  if (p.injury) return null;
+
+  const customMap = getCustomRumorsMap();
+  const custom = customMap[p.id];
+  const h = rumorHash(p.id + '|' + p.name + '|' + p.clubId);
+
+  // 1. Owner Admin custom rumor takes top priority
+  if (custom && typeof custom === 'object') {
+    if (custom.disabled) return null;
+    const rival = CLUBS.find((c) => c.id === custom.targetClubId);
+    if (rival && rival.id !== p.clubId) {
+      const heat = Math.max(1, Math.min(4, Number(custom.heat) || 3));
+      const lvMap = {
+        4: { mult: 1.95, label: 'HERE WE GO!', icon: '🚨' },
+        3: { mult: 1.8, label: 'PANAS', icon: '🔥🔥🔥' },
+        2: { mult: 1.4, label: 'HANGAT', icon: '🔥🔥' },
+        1: { mult: 1.15, label: 'GOSIP', icon: '🔥' },
+      };
+      const meta = lvMap[heat] || lvMap[3];
+      const fee = Number(custom.customFee) > 0
+        ? Number(custom.customFee)
+        : Math.max(p.value + 1, Math.round(p.value * meta.mult));
+      const prob = Math.max(10, Math.min(99, Number(custom.prob) || (heat === 4 ? 92 : heat === 3 ? 78 : heat === 2 ? 55 : 30)));
+      const rivalsList = (Array.isArray(custom.rivals) ? custom.rivals : [])
+        .map((cid) => CLUBS.find((c) => c.id === cid))
+        .filter((c) => c && c.id !== p.clubId && c.id !== rival.id);
+      return {
+        heat,
+        label: meta.label,
+        icon: meta.icon,
+        rival,
+        rivals: rivalsList,
+        fee,
+        pct: Math.round((fee / Math.max(1, p.value) - 1) * 100),
+        prob,
+        kicker: custom.kicker || (heat === 4 ? '🚨 HERE WE GO! · OWNER' : '⚡ BREAKING OWNER'),
+        kickerStyle: heat === 4 ? 'herewego' : 'custom',
+        headline: custom.headline || `${p.name} Dirumorkan Merapat ke ${rival.name}!`,
+        story: custom.story || `Kabar eksklusif langsung dari admin liga: ${p.name} masuk incaran serius ${rival.name}!`,
+        source: custom.source || '🎙️ Bocoran Resmi Owner · Tier 1',
+        featured: Boolean(custom.featured),
+        isCustom: true,
+      };
+    }
+  }
+
+  // 2. Curated storyline saga (if player hasn't already joined target club)
+  const saga = FEATURED_RUMOR_SAGAS[p.id];
+  if (saga) {
+    const rival = CLUBS.find((c) => c.id === saga.targetClubId);
+    if (rival && rival.id !== p.clubId) {
+      const lvMeta = saga.heat === 4
+        ? { mult: 1.95, label: 'HERE WE GO!', icon: '🚨' }
+        : saga.heat === 3
+          ? { mult: 1.8, label: 'PANAS', icon: '🔥🔥🔥' }
+          : { mult: 1.4, label: 'HANGAT', icon: '🔥🔥' };
+      const fee = Math.max(p.value + 1, Math.round(p.value * lvMeta.mult));
+      const rivalsList = (saga.rivals || [])
+        .map((cid) => CLUBS.find((c) => c.id === cid))
+        .filter((c) => c && c.id !== p.clubId && c.id !== rival.id);
+      return {
+        heat: saga.heat,
+        label: lvMeta.label,
+        icon: lvMeta.icon,
+        rival,
+        rivals: rivalsList,
+        fee,
+        pct: Math.round((fee / Math.max(1, p.value) - 1) * 100),
+        prob: saga.prob,
+        kicker: saga.kicker,
+        kickerStyle: saga.kickerStyle || 'hot',
+        headline: saga.headline,
+        story: saga.story,
+        source: saga.source,
+        featured: Boolean(saga.featured),
+        isCustom: false,
+      };
+    }
+  }
+
+  // 3. Standard generated rumor from p.rumor string
   if (!p.rumor) return null;
   const lv = RUMOR_LEVELS.find((l) => l.re.test(p.rumor));
   if (!lv) return null;
   const rival = CLUBS.find((c) => c.name === p.rumor.replace(lv.re, ''));
   if (!rival || rival.id === p.clubId) return null;
-  const fee = Math.max(p.value + 1, Math.round(p.value * lv.mult));
-  return {...lv, rival, fee, pct: Math.round((fee / p.value - 1) * 100)};
+
+  // Upgrade some top Free Agents / stars with "Hampir deal dengan" to heat 4 (HERE WE GO!)
+  const isHereWeGo = /^Hampir deal dengan /.test(p.rumor) && (p.ovr >= 80 || h % 5 === 0);
+  const heat = isHereWeGo ? 4 : lv.heat;
+  const label = isHereWeGo ? 'HERE WE GO!' : lv.label;
+  const icon = isHereWeGo ? '🚨' : lv.icon;
+  const mult = isHereWeGo ? 1.9 : lv.mult;
+  const fee = Math.max(p.value + 1, Math.round(p.value * mult));
+
+  const baseProb = isHereWeGo ? 87 : lv.baseProb;
+  const prob = Math.max(18, Math.min(95, baseProb + ((h % 15) - 6)));
+
+  // Generate 1-2 rival clubs for bidding wars on star players / hot targets
+  const rivalsList = [];
+  if (heat >= 3 && (p.ovr >= 79 || p.value >= 20)) {
+    const others = CLUBS.filter((c) => c.id !== p.clubId && c.id !== rival.id);
+    if (others.length) {
+      rivalsList.push(others[h % others.length]);
+      if (p.ovr >= 83 && others.length > 1) {
+        rivalsList.push(others[(h + 3) % others.length]);
+      }
+    }
+  }
+
+  const srcPool = heat >= 3 ? RUMOR_SOURCES.slice(0, 5) : RUMOR_SOURCES;
+  const srcObj = srcPool[h % srcPool.length];
+  const story = buildGeneratedRumorStory(p, rival, { ...lv, heat }, rivalsList, h);
+
+  return {
+    heat,
+    label,
+    icon,
+    rival,
+    rivals: rivalsList,
+    fee,
+    pct: Math.round((fee / Math.max(1, p.value) - 1) * 100),
+    prob,
+    kicker: rivalsList.length > 0 ? `⚔️ REBUTAN ${rivalsList.length + 1} KLUB` : `${icon} ${label}`,
+    kickerStyle: heat === 4 ? 'herewego' : 'hot',
+    headline: `${p.name} ➜ ${rival.name}`,
+    story,
+    source: `${srcObj.icon} ${srcObj.name} · ${srcObj.tier}`,
+    featured: false,
+    isCustom: false,
+  };
 }
-const RUMORS = MARKET_PLAYERS.map((p) => ({p, r: rumorInfo(p)})).filter((x) => x.r);
-const rumorState = {filter: 'all', q: ''};
+
+function getAllRumors() {
+  return MARKET_PLAYERS.map((p) => ({ p, r: rumorInfo(p) })).filter((x) => x.r);
+}
+
+const rumorState = { filter: 'all', club: 'all', sort: 'fee-desc', q: '', lastRandomId: null };
 
 function bindRumorFilters() {
   document.querySelectorAll('#rumorFilterRow .pos-pill').forEach((btn) => {
@@ -977,45 +1436,300 @@ function bindRumorFilters() {
       renderRumorBoard();
     });
   });
-  document.getElementById('rumorSearch').addEventListener('input', (e) => {
-    rumorState.q = e.target.value.trim().toLowerCase();
-    renderRumorBoard();
+
+  const searchInput = document.getElementById('rumorSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      rumorState.q = e.target.value.trim().toLowerCase();
+      renderRumorBoard();
+    });
+  }
+
+  const clubSel = document.getElementById('rumorClubFilter');
+  if (clubSel) {
+    clubSel.addEventListener('change', (e) => {
+      rumorState.club = e.target.value;
+      renderRumorBoard();
+    });
+  }
+
+  const sortSel = document.getElementById('rumorSort');
+  if (sortSel) {
+    sortSel.addEventListener('change', (e) => {
+      rumorState.sort = e.target.value;
+      renderRumorBoard();
+    });
+  }
+
+  const randBtn = document.getElementById('rumorRandomBtn');
+  if (randBtn) {
+    randBtn.addEventListener('click', () => {
+      const all = getAllRumors();
+      const hotPool = all.filter((x) => x.r.featured || x.r.heat >= 3 || x.r.rivals.length > 0);
+      const pool = hotPool.length > 1 ? hotPool : all;
+      if (!pool.length) return;
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && pick.p.id === rumorState.lastRandomId) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      rumorState.lastRandomId = pick.p.id;
+      openPlayerModal(pick.p.id);
+    });
+  }
+}
+
+function renderRumorTicker(allRumors) {
+  const track = document.getElementById('rumorTickerTrack');
+  if (!track) return;
+  const featured = allRumors
+    .filter((x) => x.r.featured || x.r.isCustom)
+    .sort((a, b) => Number(b.r.isCustom) - Number(a.r.isCustom) || b.r.fee - a.r.fee);
+
+  const items = featured.slice(0, 8).map(({ p, r }) => ({
+    id: p.id,
+    text: `${r.kicker}: ${r.headline}`,
+  }));
+  if (items.length < 4) {
+    allRumors.slice(0, 6).forEach(({ p, r }) => {
+      items.push({ id: p.id, text: `${r.icon} ${p.name} (${p.clubName}) ➜ ${r.rival.name} · Peluang ${r.prob}%` });
+    });
+  }
+
+  const buildRun = () =>
+    items
+      .map(
+        (it) =>
+          `<span class="rumor-ticker-item" data-player-id="${it.id}">${rumorEscapeHtml(it.text)}</span><span class="rumor-ticker-sep">✦</span>`
+      )
+      .join('');
+
+  // Duplicate twice for seamless infinite scroll
+  track.innerHTML = buildRun() + buildRun();
+  track.querySelectorAll('.rumor-ticker-item').forEach((el) => {
+    el.addEventListener('click', () => openPlayerModal(el.dataset.playerId));
   });
 }
 
-function renderRumorBoard() {
-  let list = RUMORS;
-  if (rumorState.filter === 'club') list = list.filter((x) => x.p.role !== 'free');
-  if (rumorState.filter === 'free') list = list.filter((x) => x.p.role === 'free');
-  if (rumorState.filter === 'hot') list = list.filter((x) => x.r.heat === 3);
-  if (rumorState.q) list = list.filter((x) => (x.p.name + ' ' + x.p.clubName + ' ' + x.r.rival.name).toLowerCase().includes(rumorState.q));
-  list = [...list].sort((a, b) => b.r.fee - a.r.fee || b.r.heat - a.r.heat || b.p.ovr - a.p.ovr);
-  document.getElementById('rumorResultCount').textContent = `${list.length} rumor`;
-  const shown = list.slice(0, 120); // shortcut: first 120 cards only, search finds the rest
-  const grid = document.getElementById('rumorGrid');
-  grid.innerHTML = shown.map(({p, r}) => `
-    <div class="rumor-card heat-${r.heat}" data-player-id="${p.id}">
-      <div class="rumor-badge">${'🔥'.repeat(r.heat)} ${r.label}</div>
+function renderRumorPulse(allRumors) {
+  const box = document.getElementById('rumorPulseStats');
+  if (!box) return;
+  const hotCount = allRumors.filter((x) => x.r.heat >= 3).length;
+  const warCount = allRumors.filter((x) => x.r.rivals.length > 0).length;
+  const clubCounts = new Map();
+  allRumors.forEach(({ r }) => {
+    clubCounts.set(r.rival.id, (clubCounts.get(r.rival.id) || 0) + 1);
+  });
+  let topClub = CLUBS[0];
+  let topClubCount = 0;
+  clubCounts.forEach((cnt, cid) => {
+    if (cnt > topClubCount) {
+      topClubCount = cnt;
+      topClub = CLUBS.find((c) => c.id === cid) || topClub;
+    }
+  });
+  const topDeal = [...allRumors].sort((a, b) => b.r.fee - a.r.fee)[0];
+
+  box.innerHTML = `
+    <div class="rumor-pulse-card">
+      <div class="rumor-pulse-k">📡 Total Gosip Aktif</div>
+      <div class="rumor-pulse-v">${allRumors.length} Rumor</div>
+      <div class="rumor-pulse-sub">${hotCount} panas / hampir deal</div>
+    </div>
+    <div class="rumor-pulse-card">
+      <div class="rumor-pulse-k">⚔️ Perang Harga</div>
+      <div class="rumor-pulse-v hot">${warCount} Rebutan</div>
+      <div class="rumor-pulse-sub">Diincar 2–3 klub sekaligus</div>
+    </div>
+    <div class="rumor-pulse-card">
+      <div class="rumor-pulse-k">💣 Rumor Termahal</div>
+      <div class="rumor-pulse-v gold">${topDeal ? `${topDeal.p.name.split(' ')[0]} · ${formatRupiah(topDeal.r.fee)}` : '–'}</div>
+      <div class="rumor-pulse-sub">${topDeal ? `➜ ${topDeal.r.rival.name} (▲ ${topDeal.r.pct}%)` : ''}</div>
+    </div>
+    <div class="rumor-pulse-card">
+      <div class="rumor-pulse-k">🎯 Klub Paling Agresif</div>
+      <div class="rumor-pulse-v">${topClub ? `${topClub.emoji} ${topClub.name}` : '–'}</div>
+      <div class="rumor-pulse-sub">Dikaitkan dengan ${topClubCount} pemain</div>
+    </div>
+  `;
+}
+
+function renderVoteButtonsHtml(p, r) {
+  const v = getVoteTallies(p.id, r.prob, r.featured);
+  return `
+    <div class="rumor-vote-bar">
+      <button type="button" class="rumor-vote-btn ${v.userVote === 'gas' ? 'voted-gas' : ''}" data-vote-pid="${p.id}" data-vote-choice="gas">
+        🔥 Gas (${v.gasPct}%)
+      </button>
+      <button type="button" class="rumor-vote-btn ${v.userVote === 'hoax' ? 'voted-hoax' : ''}" data-vote-pid="${p.id}" data-vote-choice="hoax">
+        ❄️ Hoax (${v.hoaxPct}%)
+      </button>
+    </div>
+  `;
+}
+
+function bindVoteButtons(root) {
+  root.querySelectorAll('.rumor-vote-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleRumorVote(btn.dataset.votePid, btn.dataset.voteChoice);
+    });
+  });
+}
+
+function renderRumorSagas(allRumorsInput) {
+  const section = document.getElementById('rumorSagaSection');
+  const grid = document.getElementById('rumorSagaGrid');
+  if (!section || !grid) return;
+
+  const allRumors = allRumorsInput || getAllRumors();
+  const sagas = allRumors
+    .filter((x) => x.r.featured)
+    .sort((a, b) => Number(b.r.isCustom) - Number(a.r.isCustom) || b.r.fee - a.r.fee || b.r.prob - a.r.prob)
+    .slice(0, 6);
+
+  if (!sagas.length) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = '';
+
+  grid.innerHTML = sagas.map(({ p, r }) => `
+    <div class="rumor-saga-card" data-player-id="${p.id}">
+      <div class="rumor-saga-top">
+        <span class="rumor-saga-kicker ${r.kickerStyle || 'hot'}">${rumorEscapeHtml(r.kicker)}</span>
+        <span class="rumor-source-tag">${rumorEscapeHtml(r.source)}</span>
+      </div>
+      <div class="rumor-saga-headline">${rumorEscapeHtml(r.headline)}</div>
       <div class="rumor-head">
         ${renderPlayerSVG(p, p.clubColors, { size: 64 })}
-        <div style="min-width:0;">
-          <div class="rumor-name">${p.name}</div>
-          <div class="rumor-sub"><span class="pos-badge pos-${p.posGroup}">${p.pos}</span> OVR ${p.ovr}</div>
+        <div style="min-width:0;flex:1;">
+          <div class="rumor-name">${rumorEscapeHtml(p.name)}</div>
+          <div class="rumor-sub">
+            <span class="pos-badge pos-${p.posGroup}">${p.pos}</span>
+            <span>OVR ${p.ovr}</span>
+            <span>·</span>
+            <span>${formatRupiah(p.value)} ➜ <strong style="color:#ffe175;">${formatRupiah(r.fee)}</strong></span>
+          </div>
         </div>
       </div>
       <div class="rumor-move">
-        <span>${p.clubEmoji} ${p.clubName}</span>
+        <span>${p.clubEmoji} ${rumorEscapeHtml(p.clubName)}</span>
         <span class="rumor-arrow">➜</span>
-        <span>${r.rival.emoji} ${r.rival.name}</span>
+        <span style="color:#ffe175;">${r.rival.emoji} ${rumorEscapeHtml(r.rival.name)}</span>
       </div>
-      <div class="rumor-text">"${p.rumor}"</div>
-      <div class="rumor-prices">
-        <div><div class="rumor-k">Harga pasar</div><div class="rumor-v">${formatRupiah(p.value)}</div></div>
-        <div style="text-align:right;"><div class="rumor-k">Valuasi rumor</div><div class="price-tag">${formatRupiah(r.fee)}</div><div class="trend-up">▲ ${r.pct}%</div></div>
+      ${r.rivals.length ? `
+        <div class="rumor-bidders">
+          <span class="rumor-war-pill">⚔️ Rebutan ${r.rivals.length + 1} Klub</span>
+          ${r.rivals.map((rv) => `<span class="rumor-rival-chip">👀 ${rv.emoji} ${rumorEscapeHtml(rv.name)}</span>`).join('')}
+        </div>
+      ` : ''}
+      <div class="rumor-prob-wrap">
+        <div class="rumor-prob-head">
+          <span>Peluang Deal</span>
+          <span class="rumor-prob-pct">${r.prob}%</span>
+        </div>
+        <div class="rumor-prob-track">
+          <div class="rumor-prob-fill p-${r.heat}" style="width:${r.prob}%;"></div>
+        </div>
       </div>
+      <div class="rumor-saga-story">${rumorEscapeHtml(r.story)}</div>
+      ${renderVoteButtonsHtml(p, r)}
     </div>
-  `).join('') + (list.length > shown.length ? `<div class="rumor-more">+${list.length - shown.length} rumor lain. Pakai kolom cari untuk menemukan nama kamu.</div>` : '');
+  `).join('');
+
+  grid.querySelectorAll('.rumor-saga-card').forEach((card) => {
+    card.addEventListener('click', () => openPlayerModal(card.dataset.playerId));
+  });
+  bindVoteButtons(grid);
+}
+
+function renderRumorBoard() {
+  const allRumors = getAllRumors();
+  renderRumorTicker(allRumors);
+  renderRumorPulse(allRumors);
+  renderRumorSagas(allRumors);
+
+  let list = allRumors;
+  if (rumorState.filter === 'club') list = list.filter((x) => x.p.role !== 'free');
+  if (rumorState.filter === 'free') list = list.filter((x) => x.p.role === 'free');
+  if (rumorState.filter === 'hot') list = list.filter((x) => x.r.heat >= 3);
+  if (rumorState.filter === 'war') list = list.filter((x) => x.r.rivals.length > 0 || x.r.featured);
+  if (rumorState.club && rumorState.club !== 'all') {
+    list = list.filter(
+      (x) => x.r.rival.id === rumorState.club || x.r.rivals.some((rv) => rv.id === rumorState.club)
+    );
+  }
+  if (rumorState.q) {
+    list = list.filter((x) => {
+      const hay = [
+        x.p.name,
+        x.p.clubName,
+        x.r.rival.name,
+        x.r.rivals.map((rv) => rv.name).join(' '),
+        x.r.headline,
+        x.r.story,
+        x.r.source,
+      ].join(' ').toLowerCase();
+      return hay.includes(rumorState.q);
+    });
+  }
+
+  list = [...list].sort((a, b) => {
+    if (rumorState.sort === 'prob-desc') return b.r.prob - a.r.prob || b.r.fee - a.r.fee;
+    if (rumorState.sort === 'ovr-desc') return b.p.ovr - a.p.ovr || b.r.fee - a.r.fee;
+    if (rumorState.sort === 'heat-desc') return b.r.heat - a.r.heat || b.r.prob - a.r.prob || b.r.fee - a.r.fee;
+    return Number(b.r.isCustom) - Number(a.r.isCustom) || b.r.fee - a.r.fee || b.r.heat - a.r.heat || b.p.ovr - a.p.ovr;
+  });
+
+  document.getElementById('rumorResultCount').textContent = `${list.length} rumor`;
+  const shown = list.slice(0, 120);
+  const grid = document.getElementById('rumorGrid');
+  grid.innerHTML = shown.length
+    ? shown.map(({ p, r }) => `
+      <div class="rumor-card heat-${r.heat}" data-player-id="${p.id}">
+        <div class="rumor-card-top">
+          <span class="rumor-source-tag" title="${rumorEscapeHtml(r.source)}">${rumorEscapeHtml(r.source)}</span>
+          <div class="rumor-badge">${r.icon} ${r.label}</div>
+        </div>
+        <div class="rumor-head">
+          ${renderPlayerSVG(p, p.clubColors, { size: 62 })}
+          <div style="min-width:0;">
+            <div class="rumor-name">${rumorEscapeHtml(p.name)}</div>
+            <div class="rumor-sub"><span class="pos-badge pos-${p.posGroup}">${p.pos}</span> OVR ${p.ovr}</div>
+          </div>
+        </div>
+        <div class="rumor-move">
+          <span>${p.clubEmoji} ${rumorEscapeHtml(p.clubName)}</span>
+          <span class="rumor-arrow">➜</span>
+          <span style="color:#ffe175;">${r.rival.emoji} ${rumorEscapeHtml(r.rival.name)}</span>
+        </div>
+        ${r.rivals.length ? `
+          <div class="rumor-bidders">
+            <span class="rumor-war-pill">⚔️ Rebutan ${r.rivals.length + 1} Klub</span>
+            ${r.rivals.map((rv) => `<span class="rumor-rival-chip">${rv.emoji} ${rumorEscapeHtml(rv.shortName)}</span>`).join('')}
+          </div>
+        ` : ''}
+        <div class="rumor-prob-wrap">
+          <div class="rumor-prob-head">
+            <span>Peluang Deal</span>
+            <span class="rumor-prob-pct">${r.prob}%</span>
+          </div>
+          <div class="rumor-prob-track">
+            <div class="rumor-prob-fill p-${r.heat}" style="width:${r.prob}%;"></div>
+          </div>
+        </div>
+        <div class="rumor-text">"${rumorEscapeHtml(r.story)}"</div>
+        <div class="rumor-prices">
+          <div><div class="rumor-k">Harga pasar</div><div class="rumor-v">${formatRupiah(p.value)}</div></div>
+          <div style="text-align:right;"><div class="rumor-k">Valuasi rumor</div><div class="price-tag">${formatRupiah(r.fee)}</div><div class="trend-up">▲ ${r.pct}%</div></div>
+        </div>
+        ${renderVoteButtonsHtml(p, r)}
+      </div>
+    `).join('') + (list.length > shown.length ? `<div class="rumor-more">+${list.length - shown.length} rumor lain. Pakai kolom cari atau filter klub peminat untuk menemukan nama kamu.</div>` : '')
+    : `<div class="rumor-more">Tidak ada rumor yang cocok dengan pencarianmu. Coba ganti filter atau klik <strong>🎲 Spill Gosip Acak</strong>!</div>`;
+
   grid.querySelectorAll('.rumor-card').forEach((card) => card.addEventListener('click', () => openPlayerModal(card.dataset.playerId)));
+  bindVoteButtons(grid);
 }
 
 // ==================== VIEW 4: ALL PLAYERS IN FRAME ====================
@@ -1102,6 +1816,40 @@ function openPlayerModal(playerId) {
 
   const initialLetter = p.name.trim()[0].toUpperCase();
   const mStats = computePlayerMatchStats(p.name, p.clubId === 'free-agent' ? null : p.clubId);
+  const pRumor = rumorInfo(p);
+  const modalRumorHtml = pRumor ? `
+    <div class="modal-rumor-box heat-${pRumor.heat}">
+      <div class="modal-rumor-head">
+        <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:#ffe175;font-weight:900;">
+          🗞️ Rumor Transfer · ${pRumor.icon} ${pRumor.label}
+        </span>
+        <span class="rumor-source-tag">${rumorEscapeHtml(pRumor.source)}</span>
+      </div>
+      ${pRumor.featured || pRumor.isCustom ? `<div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:0.98rem;color:#fff;margin-bottom:6px;">${rumorEscapeHtml(pRumor.headline)}</div>` : ''}
+      <div class="rumor-move" style="margin-top:4px;">
+        <span>${p.clubEmoji} ${rumorEscapeHtml(p.clubName)}</span>
+        <span class="rumor-arrow">➜</span>
+        <span style="color:#ffe175;">${pRumor.rival.emoji} ${rumorEscapeHtml(pRumor.rival.name)}</span>
+        <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#4ade80;">${formatRupiah(pRumor.fee)} (▲ ${pRumor.pct}%)</span>
+      </div>
+      ${pRumor.rivals.length ? `
+        <div class="rumor-bidders">
+          <span class="rumor-war-pill">⚔️ Rebutan ${pRumor.rivals.length + 1} Klub</span>
+          ${pRumor.rivals.map((rv) => `<span class="rumor-rival-chip">👀 ${rv.emoji} ${rumorEscapeHtml(rv.name)}</span>`).join('')}
+        </div>
+      ` : ''}
+      <div class="rumor-prob-wrap">
+        <div class="rumor-prob-head">
+          <span>Peluang Deal</span>
+          <span class="rumor-prob-pct">${pRumor.prob}%</span>
+        </div>
+        <div class="rumor-prob-track">
+          <div class="rumor-prob-fill p-${pRumor.heat}" style="width:${pRumor.prob}%;"></div>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:0.83rem;color:#e2e8f0;line-height:1.45;">"${rumorEscapeHtml(pRumor.story)}"</div>
+    </div>
+  ` : '';
   const statusDetailHtml = (p.injury || p.redCard || p.yellowCards > 0) ? `
     <div class="modal-discipline-strip">
       ${p.injury ? `<span class="disc-pill injury">🩹 Cedera: ${p.injury} (tidak bisa masuk XI)</span>` : ''}
@@ -1156,6 +1904,7 @@ function openPlayerModal(playerId) {
         <div class="tiktok-bubble-heart">❤️ ${Math.round(p.value / 7)}</div>
       </div>
     </div>
+    ${modalRumorHtml}
 
     <div class="modal-stats-grid">
       ${statDefs.map((s) => {
@@ -1311,6 +2060,7 @@ function applyAdminUpdates(rawUpdates) {
     addedMatches: Array.isArray(rawUpdates && rawUpdates.addedMatches) ? rawUpdates.addedMatches : [],
     playerDiscipline: (rawUpdates && rawUpdates.playerDiscipline && typeof rawUpdates.playerDiscipline === 'object') ? rawUpdates.playerDiscipline : {},
     clubLineupOverrides: (rawUpdates && rawUpdates.clubLineupOverrides && typeof rawUpdates.clubLineupOverrides === 'object') ? rawUpdates.clubLineupOverrides : {},
+    customRumors: (rawUpdates && rawUpdates.customRumors && typeof rawUpdates.customRumors === 'object') ? rawUpdates.customRumors : {},
   };
   window.__ADMIN_UPDATES__ = JSON.parse(JSON.stringify(u));
 
@@ -1613,13 +2363,17 @@ function rerenderAllViews() {
   // Rebuild dropdown counts cleanly
   const marketClubSelect = document.getElementById('marketClubFilter');
   const frameClubSelect = document.getElementById('frameClubSelect');
+  const rumorClubSelect = document.getElementById('rumorClubFilter');
   const prevMarketClub = marketClubSelect ? marketClubSelect.value : 'all';
   const prevFrameClub = frameClubSelect ? frameClubSelect.value : 'all';
+  const prevRumorClub = rumorClubSelect ? rumorClubSelect.value : 'all';
   if (marketClubSelect) marketClubSelect.innerHTML = `<option value="all">Semua Klub (${CLUBS.length})</option>`;
   if (frameClubSelect) frameClubSelect.innerHTML = `<option value="all">Semua Klub (${CLUBS.length})</option>`;
+  if (rumorClubSelect) rumorClubSelect.innerHTML = `<option value="all">🎯 Semua Klub Peminat</option>`;
   populateFilterDropdowns();
   if (marketClubSelect) marketClubSelect.value = prevMarketClub;
   if (frameClubSelect) frameClubSelect.value = prevFrameClub;
+  if (rumorClubSelect) rumorClubSelect.value = prevRumorClub;
 
   renderClubSelector();
   renderActiveClub();

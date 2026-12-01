@@ -45,6 +45,7 @@ const adminState = {
   selectedTransferPlayerId: null,
   selectedEditPlayerId: null,
   selectedDisciplinePlayerId: null,
+  selectedRumorPlayerId: null,
   disciplineClubFilter: 'all',
   matchDraft: null,
   lineupDraft: null,
@@ -82,9 +83,15 @@ function openAdminTransferPlayer(playerId) {
   adminState.selectedTransferPlayerId = playerId;
   openAdminModal();
 }
+function openAdminRumorPlayer(playerId) {
+  adminState.tab = 'rumor';
+  adminState.selectedRumorPlayerId = playerId;
+  openAdminModal();
+}
 window.isAdminOwner = isAdminOwner;
 window.openAdminEditPlayer = openAdminEditPlayer;
 window.openAdminTransferPlayer = openAdminTransferPlayer;
+window.openAdminRumorPlayer = openAdminRumorPlayer;
 
 // UTF-8 safe base64 encode/decode
 function utf8ToBase64(str) {
@@ -196,6 +203,7 @@ async function ghFetchUpdatesFile(token) {
         addedMatches: [],
         playerDiscipline: {},
         clubLineupOverrides: {},
+        customRumors: {},
       },
     };
   }
@@ -217,6 +225,7 @@ async function ghFetchUpdatesFile(token) {
       addedMatches: Array.isArray(parsed.addedMatches) ? parsed.addedMatches : [],
       playerDiscipline: (parsed.playerDiscipline && typeof parsed.playerDiscipline === 'object') ? parsed.playerDiscipline : {},
       clubLineupOverrides: (parsed.clubLineupOverrides && typeof parsed.clubLineupOverrides === 'object') ? parsed.clubLineupOverrides : {},
+      customRumors: (parsed.customRumors && typeof parsed.customRumors === 'object') ? parsed.customRumors : {},
     },
   };
 }
@@ -399,7 +408,8 @@ function renderAdminModalBody() {
     Object.keys(window.__ADMIN_UPDATES__.clubCashOverrides || {}).length +
     (window.__ADMIN_UPDATES__.addedMatches || []).length +
     Object.keys(window.__ADMIN_UPDATES__.playerDiscipline || {}).length +
-    Object.keys(window.__ADMIN_UPDATES__.clubLineupOverrides || {}).length;
+    Object.keys(window.__ADMIN_UPDATES__.clubLineupOverrides || {}).length +
+    Object.keys(window.__ADMIN_UPDATES__.customRumors || {}).length;
 
   root.innerHTML = `
     <div class="admin-topbar">
@@ -422,6 +432,7 @@ function renderAdminModalBody() {
       <button type="button" class="admin-tab ${adminState.tab === 'match' ? 'active' : ''}" data-atab="match">⚽ Pertandingan</button>
       <button type="button" class="admin-tab ${adminState.tab === 'discipline' ? 'active' : ''}" data-atab="discipline">🩹 Kartu &amp; Cedera</button>
       <button type="button" class="admin-tab ${adminState.tab === 'lineup' ? 'active' : ''}" data-atab="lineup">📋 Starting XI</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'rumor' ? 'active' : ''}" data-atab="rumor">🗞️ Rumor</button>
       <button type="button" class="admin-tab ${adminState.tab === 'history' ? 'active' : ''}" data-atab="history">🕘 Riwayat (${uCount})</button>
     </div>
 
@@ -481,6 +492,8 @@ function renderAdminModalBody() {
     renderDisciplineTab(content);
   } else if (adminState.tab === 'lineup') {
     renderLineupTab(content);
+  } else if (adminState.tab === 'rumor') {
+    renderRumorAdminTab(content);
   } else {
     renderHistoryTab(content);
   }
@@ -1956,6 +1969,247 @@ function renderLineupTab(container) {
   });
 }
 
+// ==================== TAB: CUSTOM RUMOR & SAGA OWNER ====================
+function renderRumorAdminTab(container) {
+  const customMap = (window.__ADMIN_UPDATES__ && window.__ADMIN_UPDATES__.customRumors) || {};
+  const selected = adminState.selectedRumorPlayerId
+    ? MARKET_PLAYERS.find((p) => p.id === adminState.selectedRumorPlayerId)
+    : null;
+  const curCustom = selected ? customMap[selected.id] : null;
+  const curAuto = selected && typeof rumorInfo === 'function' ? rumorInfo(selected) : null;
+
+  const targetClubId = (curCustom && curCustom.targetClubId) || (curAuto && curAuto.rival && curAuto.rival.id) || (CLUBS.find((c) => !selected || c.id !== selected.clubId)?.id || '');
+  const rivalClubId = (curCustom && Array.isArray(curCustom.rivals) && curCustom.rivals[0]) || (curAuto && curAuto.rivals && curAuto.rivals[0] && curAuto.rivals[0].id) || '';
+  const heatVal = (curCustom && curCustom.heat) || (curAuto && curAuto.heat) || 3;
+  const probVal = (curCustom && curCustom.prob) || (curAuto && curAuto.prob) || 80;
+  const feeVal = (curCustom && curCustom.customFee) || '';
+  const kickerVal = (curCustom && curCustom.kicker) || (curAuto && curAuto.kicker) || '💣 BREAKING OWNER';
+  const headlineVal = (curCustom && curCustom.headline) || (curAuto && curAuto.headline) || '';
+  const storyVal = (curCustom && curCustom.story) || (curAuto && curAuto.story) || '';
+  const sourceVal = (curCustom && curCustom.source) || (curAuto && curAuto.source) || '🎙️ Fabrizio Warkop · Tier 1';
+  const isFeatured = curCustom ? Boolean(curCustom.featured) : true;
+
+  const targetClubOpts = CLUBS
+    .filter((c) => !selected || c.id !== selected.clubId)
+    .map((c) => `<option value="${c.id}" ${c.id === targetClubId ? 'selected' : ''}>${c.emoji} ${escapeHtml(c.name)}</option>`)
+    .join('');
+  const rivalClubOpts = `<option value="">— Tanpa klub pesaing —</option>` + CLUBS
+    .filter((c) => !selected || c.id !== selected.clubId)
+    .map((c) => `<option value="${c.id}" ${c.id === rivalClubId ? 'selected' : ''}>${c.emoji} ${escapeHtml(c.name)}</option>`)
+    .join('');
+
+  const customList = Object.entries(customMap);
+
+  container.innerHTML = `
+    <div class="admin-section-card">
+      <h3 class="admin-section-title">🗞️ Buat / Edit Rumor &amp; Saga Transfer</h3>
+      <p class="admin-sub" style="margin-top:0;margin-bottom:10px;">
+        Pilih pemain mana saja (Klub atau Free Agent) untuk membuat gosip panas, perang harga, atau pin langsung ke <strong>💣 Saga Utama Pekan Ini</strong> &amp; <strong>Breaking Ticker</strong>!
+      </p>
+
+      <div class="admin-search-box">
+        <input type="text" id="rmSearchInput" placeholder="Ketik nama pemain / klub / @tiktok..." autocomplete="off" />
+        <div id="rmSearchResults" class="admin-search-results"></div>
+      </div>
+
+      ${selected ? `
+        <div class="admin-picked-card">
+          <div class="admin-picked-info">
+            <span class="pos-badge pos-${posGroup(selected.pos)}">${selected.pos}</span>
+            <strong>${escapeHtml(selected.name)}</strong>
+            <span class="admin-picked-sub">${selected.clubEmoji} ${escapeHtml(selected.clubName)} · OVR ${selected.ovr} · ${formatRupiah(selected.value)}</span>
+          </div>
+          <button type="button" class="admin-ghost-btn" id="rmClearPick">Ganti</button>
+        </div>
+
+        <form id="adminRumorForm" class="admin-form" style="margin-top:12px;">
+          <div class="admin-grid-2">
+            <label class="admin-field">
+              <span>Klub Peminat Utama</span>
+              <select id="rmTargetClub" required>${targetClubOpts}</select>
+            </label>
+            <label class="admin-field">
+              <span>Klub Pesaing (Perang Harga, opsional)</span>
+              <select id="rmRivalClub">${rivalClubOpts}</select>
+            </label>
+          </div>
+
+          <div class="admin-grid-3">
+            <label class="admin-field">
+              <span>Level Panas</span>
+              <select id="rmHeat">
+                <option value="4" ${Number(heatVal) === 4 ? 'selected' : ''}>🚨 HERE WE GO! (Level 4)</option>
+                <option value="3" ${Number(heatVal) === 3 ? 'selected' : ''}>🔥🔥🔥 PANAS (Level 3)</option>
+                <option value="2" ${Number(heatVal) === 2 ? 'selected' : ''}>🔥🔥 HANGAT (Level 2)</option>
+                <option value="1" ${Number(heatVal) === 1 ? 'selected' : ''}>🔥 GOSIP (Level 1)</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Peluang Deal (10–99%)</span>
+              <input type="number" id="rmProb" min="10" max="99" value="${probVal}" required />
+            </label>
+            <label class="admin-field">
+              <span>Valuasi Rumor (Rp Jt, opsional)</span>
+              <input type="number" id="rmFee" min="1" max="500" value="${feeVal}" placeholder="Otomatis" />
+            </label>
+          </div>
+
+          <div class="admin-grid-2">
+            <label class="admin-field">
+              <span>Label Kicker (Badge Atas)</span>
+              <input type="text" id="rmKicker" value="${escapeHtml(kickerVal)}" placeholder="mis. 💣 REKOR BURSA / 💔 DRAMA MANTAN" />
+            </label>
+            <label class="admin-field">
+              <span>Sumber Gosip</span>
+              <input type="text" id="rmSource" value="${escapeHtml(sourceVal)}" placeholder="mis. 🎙️ Fabrizio Warkop · Tier 1" />
+            </label>
+          </div>
+
+          <label class="admin-field">
+            <span>Headline Seru (tampil di Breaking Ticker &amp; Saga Utama)</span>
+            <input type="text" id="rmHeadline" value="${escapeHtml(headlineVal)}" placeholder="mis. Garuda Siap Tikung Cecep Pakai Dana Patungan Lampu Sorot!" required />
+          </label>
+
+          <label class="admin-field">
+            <span>Cerita / Bocoran Warkop</span>
+            <textarea id="rmStory" rows="3" style="width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #2d3867;background:#0e1329;color:#f8fafc;font-family:inherit;font-size:0.86rem;resize:vertical;" placeholder="Tulis gosip ruang ganti yang seru &amp; lucu..." required>${escapeHtml(storyVal)}</textarea>
+          </label>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;color:#ffe175;cursor:pointer;">
+            <input type="checkbox" id="rmFeatured" ${isFeatured ? 'checked' : ''} />
+            <span>⭐ Pin ke <strong>💣 Saga Utama Pekan Ini</strong> &amp; <strong>Breaking Ticker</strong></span>
+          </label>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button type="submit" class="admin-primary-btn" style="flex:1;" ${adminState.busy ? 'disabled' : ''}>
+              💾 Publish Rumor ke GitHub
+            </button>
+            ${curCustom ? `
+              <button type="button" class="admin-danger-btn" id="rmDeleteBtn" ${adminState.busy ? 'disabled' : ''}>
+                🗑️ Reset ke Otomatis
+              </button>
+            ` : ''}
+          </div>
+        </form>
+      ` : `<div class="admin-empty-hint">Cari pemain di atas untuk membuat atau mengubah rumor transfernya.</div>`}
+    </div>
+
+    ${customList.length ? `
+      <div class="admin-section-card" style="margin-top:16px;">
+        <h3 class="admin-section-title">📌 Rumor Custom Owner Aktif (${customList.length})</h3>
+        <div class="admin-hist-list">
+          ${customList.map(([pid, rm]) => {
+            const targetClub = CLUBS.find((c) => c.id === rm.targetClubId);
+            return `
+              <div class="admin-hist-row">
+                <div>
+                  <strong>${rm.featured ? '⭐ ' : '🗞️ '}${escapeHtml(rm.playerName || pid)} ➜ ${targetClub ? `${targetClub.emoji} ${escapeHtml(targetClub.name)}` : escapeHtml(rm.targetClubId)}</strong>
+                  <small>${escapeHtml(rm.headline || rm.story || '')} (${rm.prob || 80}%)</small>
+                </div>
+                <button type="button" class="admin-ghost-btn" data-pick-rumor="${escapeHtml(pid)}">✏️ Edit</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+
+  const searchInput = container.querySelector('#rmSearchInput');
+  const resultsEl = container.querySelector('#rmSearchResults');
+  searchInput.addEventListener('input', () => {
+    const term = searchInput.value.trim().toLowerCase();
+    if (!term) { resultsEl.innerHTML = ''; return; }
+    const hits = MARKET_PLAYERS.filter(
+      (p) =>
+        p.name.toLowerCase().includes(term) ||
+        p.clubName.toLowerCase().includes(term) ||
+        (p.tiktok && p.tiktok.toLowerCase().includes(term))
+    ).slice(0, 10);
+    resultsEl.innerHTML = hits.length
+      ? hits.map((p) => `
+          <button type="button" class="admin-search-hit" data-rm-id="${p.id}">
+            <span class="pos-badge pos-${posGroup(p.pos)}">${p.pos}</span>
+            <strong>${escapeHtml(p.name)}</strong>
+            <span class="admin-hit-sub">${p.clubEmoji} ${escapeHtml(p.clubName)} · OVR ${p.ovr} · ${formatRupiah(p.value)}</span>
+          </button>
+        `).join('')
+      : '<div class="admin-search-empty">Tidak ada pemain yang cocok.</div>';
+    resultsEl.querySelectorAll('[data-rm-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        adminState.selectedRumorPlayerId = btn.dataset.rmId;
+        renderAdminModalBody();
+      });
+    });
+  });
+
+  container.querySelectorAll('[data-pick-rumor]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      adminState.selectedRumorPlayerId = btn.dataset.pickRumor;
+      renderAdminModalBody();
+    });
+  });
+
+  const clearBtn = container.querySelector('#rmClearPick');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      adminState.selectedRumorPlayerId = null;
+      renderAdminModalBody();
+    });
+  }
+
+  const delBtn = container.querySelector('#rmDeleteBtn');
+  if (delBtn && selected) {
+    delBtn.addEventListener('click', async () => {
+      await commitAdminUpdates(
+        (data) => {
+          if (data.customRumors) delete data.customRumors[selected.id];
+        },
+        `Admin: Reset rumor ${selected.name} ke otomatis`
+      );
+    });
+  }
+
+  const form = container.querySelector('#adminRumorForm');
+  if (form && selected) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const targetId = container.querySelector('#rmTargetClub').value;
+      const rivalId = container.querySelector('#rmRivalClub').value;
+      const heat = Number(container.querySelector('#rmHeat').value) || 3;
+      const prob = Math.max(10, Math.min(99, Number(container.querySelector('#rmProb').value) || 80));
+      const customFeeRaw = container.querySelector('#rmFee').value.trim();
+      const customFee = customFeeRaw ? Math.max(1, Number(customFeeRaw)) : null;
+      const kicker = container.querySelector('#rmKicker').value.trim() || '💣 BREAKING OWNER';
+      const source = container.querySelector('#rmSource').value.trim() || '🎙️ Fabrizio Warkop · Tier 1';
+      const headline = container.querySelector('#rmHeadline').value.trim();
+      const story = container.querySelector('#rmStory').value.trim();
+      const featured = container.querySelector('#rmFeatured').checked;
+      const targetClub = CLUBS.find((c) => c.id === targetId);
+
+      await commitAdminUpdates(
+        (data) => {
+          if (!data.customRumors || typeof data.customRumors !== 'object') data.customRumors = {};
+          data.customRumors[selected.id] = {
+            playerName: selected.name,
+            targetClubId: targetId,
+            rivals: rivalId && rivalId !== targetId && rivalId !== selected.clubId ? [rivalId] : [],
+            heat,
+            prob,
+            ...(customFee ? { customFee } : {}),
+            kicker,
+            source,
+            headline,
+            story,
+            featured,
+          };
+        },
+        `Admin: Update rumor ${selected.name} -> ${targetClub ? targetClub.name : targetId}`
+      );
+    });
+  }
+}
+
 // ==================== TAB 7: HISTORY & UNDO ====================
 function renderHistoryTab(container) {
   const u = window.__ADMIN_UPDATES__ || {};
@@ -1966,6 +2220,7 @@ function renderHistoryTab(container) {
   const matches = u.addedMatches || [];
   const discipline = Object.entries(u.playerDiscipline || {});
   const lineups = Object.entries(u.clubLineupOverrides || {});
+  const customRumors = Object.entries(u.customRumors || {});
 
   const rows = [];
   matches.forEach((m, idx) => {
@@ -2069,6 +2324,19 @@ function renderHistoryTab(container) {
     `);
   });
 
+  customRumors.forEach(([pid, rm]) => {
+    const targetName = CLUBS.find((c) => c.id === rm.targetClubId)?.name || rm.targetClubId;
+    rows.push(`
+      <div class="admin-hist-row">
+        <div>
+          <strong>🗞️ Rumor ${escapeHtml(rm.playerName || pid)} ➜ ${escapeHtml(targetName)}</strong>
+          <small>${rm.featured ? '⭐ Saga Utama · ' : ''}${escapeHtml(rm.headline || rm.story || '')}</small>
+        </div>
+        <button type="button" class="admin-danger-btn" data-undo-type="rumor" data-undo-key="${escapeHtml(pid)}" ${adminState.busy ? 'disabled' : ''}>🗑️ Reset</button>
+      </div>
+    `);
+  });
+
   container.innerHTML = rows.length
     ? `<div class="admin-hist-list">${rows.join('')}</div>`
     : `<div class="admin-empty-hint">Belum ada perubahan tersimpan di <code>admin-updates.json</code>. Semua yang kamu tambah/edit dari Panel Admin akan muncul di sini dan bisa di-undo kapan saja.</div>`;
@@ -2086,6 +2354,7 @@ function renderHistoryTab(container) {
           else if (type === 'match') data.addedMatches.splice(Number(key), 1);
           else if (type === 'discipline') delete data.playerDiscipline[key];
           else if (type === 'lineup') delete data.clubLineupOverrides[key];
+          else if (type === 'rumor' && data.customRumors) delete data.customRumors[key];
         },
         `Admin: Undo perubahan (${type})`
       );
