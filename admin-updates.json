@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:40:04.156Z",
+  "updatedAt": "2026-12-01T11:42:03.753Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -261,6 +261,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "Rekrutan baru (@wahyu) · CDM OVR 79"
+      }
+    },
+    {
+      "targetClubId": "real-madura",
+      "player": {
+        "id": "adm-mx4mn511",
+        "name": "lamzy",
+        "pos": "RW",
+        "number": "11",
+        "role": "sub",
+        "ciri": "gocek + crossing · rekrutan baru",
+        "value": 18,
+        "ovr": 78,
+        "trend": "+2",
+        "stats": {
+          "pac": 85,
+          "sho": 79,
+          "pas": 79,
+          "dri": 84,
+          "def": 56,
+          "phy": 73
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "blams_uhuy",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "real-madura",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "Rekrutan baru (@blams_uhuy) · RW OVR 78"
       }
     }
   ],
