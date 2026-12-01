@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:39:06.609Z",
+  "updatedAt": "2026-12-01T11:40:04.156Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -223,6 +223,44 @@
         "period": "Pekan 2",
         "type": "free",
         "note": "Rekrutan baru (@alip di panggil nengok) · RW OVR 80"
+      }
+    },
+    {
+      "targetClubId": "dinamo-cimol",
+      "player": {
+        "id": "adm-mx4mkko5",
+        "name": "wahyu",
+        "pos": "CDM",
+        "number": "21",
+        "role": "sub",
+        "ciri": "box to box · asal medan · rekrutan baru",
+        "value": 18,
+        "ovr": 79,
+        "trend": "+2",
+        "stats": {
+          "pac": 77,
+          "sho": 69,
+          "pas": 83,
+          "dri": 80,
+          "def": 85,
+          "phy": 84
+        },
+        "look": {
+          "hair": "undercut",
+          "hairColor": "#3B2A1E",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "tiktok": "wahyu",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "dinamo-cimol",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "Rekrutan baru (@wahyu) · CDM OVR 79"
       }
     }
   ],
