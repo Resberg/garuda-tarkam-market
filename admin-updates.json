@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:36:18.617Z",
+  "updatedAt": "2026-12-01T11:37:25.609Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -147,6 +147,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "Rekrutan baru (@s1ziy055) · RW OVR 79"
+      }
+    },
+    {
+      "targetClubId": "macan-kandang",
+      "player": {
+        "id": "adm-mx4mh6em",
+        "name": "jiroland",
+        "pos": "ST",
+        "number": "99",
+        "role": "sub",
+        "ciri": "gaya main seperti raul · rekrutan baru",
+        "value": 22,
+        "ovr": 80,
+        "trend": "+4",
+        "stats": {
+          "pac": 85,
+          "sho": 87,
+          "pas": 76,
+          "dri": 84,
+          "def": 54,
+          "phy": 83
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": ":10.55",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "macan-kandang",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "daftar dari live tiktok"
       }
     }
   ],
