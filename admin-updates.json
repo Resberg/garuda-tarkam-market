@@ -1,7 +1,46 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:23:48.921Z",
-  "addedPlayers": [],
+  "updatedAt": "2026-12-01T11:27:29.843Z",
+  "addedPlayers": [
+    {
+      "targetClubId": "garuda-eleven",
+      "player": {
+        "id": "adm-mx4m4en5",
+        "name": "Adam",
+        "pos": "CB",
+        "number": "5",
+        "role": "sub",
+        "ciri": "kokoh · rekrutan baru",
+        "value": 10,
+        "ovr": 75,
+        "trend": "+2",
+        "stats": {
+          "pac": 72,
+          "sho": 53,
+          "pas": 70,
+          "dri": 65,
+          "def": 82,
+          "phy": 81
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "apriilio",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "garuda-eleven",
+        "fee": 0,
+        "period": "Pekan 3",
+        "type": "free",
+        "note": "daftar dari live tiktok"
+      }
+    }
+  ],
   "transfers": [
     {
       "id": "tr-mx4lzocx",
