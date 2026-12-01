@@ -211,7 +211,13 @@ async function commitAdminUpdates(mutatorFn, commitMessage) {
     );
     if (!putRes.ok) {
       const err = await putRes.json().catch(() => ({}));
-      throw new Error(err.message || `Gagal commit ke GitHub (HTTP ${putRes.status})`);
+      const msg = err.message || `Gagal commit ke GitHub (HTTP ${putRes.status})`;
+      if (putRes.status === 403 || /not accessible by personal access token/i.test(msg)) {
+        throw new Error(
+          'Token GitHub belum punya izin tulis! Buka github.com/settings/personal-access-tokens -> edit token -> Repository access pilih "Only select repositories" (garuda-tarkam-market) & ubah Permissions -> Contents menjadi "Read and write", lalu Save.'
+        );
+      }
+      throw new Error(msg);
     }
 
     // Apply immediately in current browser & refresh every tab
@@ -455,8 +461,8 @@ function renderLoginView() {
           <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
           <li><strong>Token name:</strong> isi bebas, misal <code>Tarkammarkt Admin</code></li>
           <li><strong>Expiration:</strong> pilih 90 days atau 1 year</li>
-          <li><strong>Repository access:</strong> pilih <em>Only select repositories</em> → centang <code>${ADMIN_CFG.owner}/${ADMIN_CFG.repo}</code></li>
-          <li><strong>Permissions → Repository permissions → Contents:</strong> ubah ke <strong>Read and write</strong></li>
+          <li><strong>Repository access:</strong> wajib pilih <em>Only select repositories</em> (JANGAN <em>Public Repositories (read-only)</em>) → centang <code>${ADMIN_CFG.owner}/${ADMIN_CFG.repo}</code></li>
+          <li><strong>Permissions → Repository permissions → Contents:</strong> wajib ubah ke <strong>Read and write</strong></li>
           <li>Klik <strong>Generate token</strong>, salin tokennya, lalu tempel di kotak atas!</li>
         </ol>
       </details>
