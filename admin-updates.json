@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T13:17:25.931Z",
+  "updatedAt": "2026-12-02T13:19:41.576Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -375,6 +375,44 @@
         "period": "Pekan 3",
         "type": "free",
         "note": "daftar dari live tiktok"
+      }
+    },
+    {
+      "targetClubId": "garuda-eleven",
+      "player": {
+        "id": "adm-mx65kjh1",
+        "name": "Fidzz JR",
+        "pos": "CM",
+        "number": "29",
+        "role": "sub",
+        "ciri": "control, dribbling, passing tinggi 181cm · rekrutan baru",
+        "value": 14,
+        "ovr": 76,
+        "trend": "+2",
+        "stats": {
+          "pac": 77,
+          "sho": 73,
+          "pas": 82,
+          "dri": 81,
+          "def": 77,
+          "phy": 77
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#3B2A1E",
+          "skin": "#C98B5E",
+          "accessory": "none"
+        },
+        "tiktok": "zxnvv",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "garuda-eleven",
+        "fee": 0,
+        "period": "Pekan 2",
+        "type": "free",
+        "note": "Rekrutan baru (@zxnvv) · CM OVR 76"
       }
     }
   ],
