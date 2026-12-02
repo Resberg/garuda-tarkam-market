@@ -2452,27 +2452,109 @@ function bindModalEvents() {
   });
 }
 
+function buildPlayerPriceHistory(p) {
+  const cur = Math.max(1, Number(p.value) || 1);
+  const trendMatch = String(p.trend || '+0').match(/([+-]?\d+)/);
+  const trendDelta = trendMatch ? parseInt(trendMatch[1], 10) : 0;
+
+  // Count goals per round from MATCHES so real match explosions shape the curve
+  let gR1 = 0;
+  let gR2Plus = 0;
+  const target = (p.name || '').trim().toLowerCase();
+  if (target && typeof MATCHES !== 'undefined') {
+    MATCHES.forEach((m) => {
+      ['home', 'away'].forEach((side) => {
+        if (p.clubId && p.clubId !== 'free-agent' && m[side] !== p.clubId) return;
+        ((m.goals && m.goals[side]) || []).forEach((g) => {
+          if ((g.player || '').trim().toLowerCase() === target) {
+            if (Number(m.round) <= 1) gR1++;
+            else gR2Plus++;
+          }
+        });
+      });
+    });
+  }
+
+  const startVal = trendDelta >= 0
+    ? Math.max(1, cur - trendDelta)
+    : Math.max(1, cur - trendDelta); // if negative trend, startVal > cur
+
+  let v0 = startVal;
+  let v1;
+  let v2;
+  const v3 = cur;
+
+  if (p.injury && gR1 > 0) {
+    // Peaked after strong Pekan 1, dipped slightly due to injury
+    const peak = Math.max(cur + 2, Math.round(cur + Math.max(2, trendDelta * 0.35)));
+    v0 = Math.max(1, cur - Math.max(3, Math.abs(trendDelta)));
+    v1 = peak;
+    v2 = Math.max(cur, Math.round((peak + cur) / 2));
+  } else if (cur === startVal) {
+    // Flat value (e.g. Rp 1 Jt players like Mang Cilok)
+    v0 = cur;
+    v1 = cur;
+    v2 = cur;
+  } else {
+    const diff = cur - startVal;
+    let w1 = 0.32;
+    let w2 = 0.72;
+    if (gR1 > 0 && gR2Plus === 0) {
+      w1 = 0.65;
+      w2 = 0.88;
+    } else if (gR1 === 0 && gR2Plus > 0) {
+      w1 = 0.18;
+      w2 = 0.74;
+    } else if (gR2Plus > gR1 * 2) {
+      w1 = 0.2;
+      w2 = 0.78;
+    }
+    v1 = Math.max(1, Math.round(startVal + diff * w1));
+    v2 = Math.max(1, Math.round(startVal + diff * w2));
+    // Keep monotonic progression with trend direction
+    if (diff > 0) {
+      v1 = Math.min(cur, Math.max(v0, v1));
+      v2 = Math.min(cur, Math.max(v1, v2));
+    } else {
+      v1 = Math.max(cur, Math.min(v0, v1));
+      v2 = Math.max(cur, Math.min(v1, v2));
+    }
+  }
+
+  const labels = ['Pra-Musim', 'Pekan 1', 'Pekan 2', 'Sekarang'];
+  const values = [v0, v1, v2, v3];
+  return {
+    labels,
+    values,
+    startVal: v0,
+    peakVal: Math.max(...values),
+    minVal: Math.min(...values),
+    isDown: v3 < v0,
+  };
+}
+
 function openPlayerModal(playerId) {
   const p = MARKET_PLAYERS.find((x) => x.id === playerId);
   if (!p) return;
 
   const cimolPortions = Math.round((p.value * 1000000) / 10000).toLocaleString('id-ID');
-  const trendNum = parseInt(p.trend.replace(/\D/g, ''), 10) || 25;
-  const history = [
-    Math.max(120, Math.round(p.value - trendNum * 2.2)),
-    Math.max(150, Math.round(p.value - trendNum * 1.4)),
-    Math.max(180, Math.round(p.value - trendNum * 0.7)),
-    p.value,
-  ];
-  const maxH = Math.max(...history) * 1.08;
-  const minH = Math.min(...history) * 0.85;
-  const points = history
-    .map((val, i) => {
-      const x = 14 + i * 94;
-      const y = 52 - ((val - minH) / (maxH - minH || 1)) * 40;
-      return `${x},${y.toFixed(1)}`;
-    })
-    .join(' ');
+  const priceChart = buildPlayerPriceHistory(p);
+  const history = priceChart.values;
+  const span = priceChart.peakVal - priceChart.minVal;
+  const padY = span === 0 ? Math.max(1, priceChart.peakVal * 0.25) : span * 0.22;
+  const maxH = priceChart.peakVal + padY;
+  const minH = Math.max(0, priceChart.minVal - padY * 0.6);
+  const chartXs = [36, 132, 228, 324];
+  const chartCoords = history.map((val, i) => {
+    const x = chartXs[i];
+    const ratio = span === 0 ? 0.5 : (val - minH) / (maxH - minH || 1);
+    const y = 78 - ratio * 50; // plot area y: 28..78 (room for value labels above & axis labels below)
+    return { x, y, val, label: priceChart.labels[i] };
+  });
+  const points = chartCoords.map((c) => `${c.x},${c.y.toFixed(1)}`).join(' ');
+  const areaPoints = `${chartCoords[0].x},84 ${points} ${chartCoords[chartCoords.length - 1].x},84`;
+  const strokeColor = priceChart.isDown ? '#f87171' : '#f5c443';
+  const dotStroke = priceChart.isDown ? '#fecaca' : '#ffe175';
 
   const statDefs = [
     { key: 'pac', label: 'PAC (Kecepatan)', color: '#38bdf8' },
@@ -2606,16 +2688,31 @@ function openPlayerModal(playerId) {
     </div>
 
     <div class="modal-chart-box">
-      <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:#94a3b8;font-weight:700;margin-bottom:6px;">
-        <span>📊 Riwayat Harga Pasar (Putaran 1 → Putaran 2)</span>
-        <span style="color:#ffe175;">Puncak: ${formatRupiah(p.value)}</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.74rem;color:#94a3b8;font-weight:700;margin-bottom:8px;">
+        <span>📊 Riwayat Harga Pasar</span>
+        <span>Awal: <strong style="color:#cbd5e1;">${formatRupiah(priceChart.startVal)}</strong> · Puncak: <strong style="color:#ffe175;">${formatRupiah(priceChart.peakVal)}</strong></span>
       </div>
-      <svg viewBox="0 0 320 64" width="100%" height="64" aria-label="Grafik harga pemain">
-        <polyline fill="none" stroke="#f5c443" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${points}" />
-        ${history.map((val, i) => {
-          const x = 14 + i * 94;
-          const y = 52 - ((val - minH) / (maxH - minH || 1)) * 40;
-          return `<circle cx="${x}" cy="${y.toFixed(1)}" r="4.5" fill="#0c1022" stroke="#ffe175" stroke-width="2.5" />`;
+      <svg viewBox="0 0 360 108" width="100%" height="108" aria-label="Grafik riwayat harga pasar ${p.name}">
+        <defs>
+          <linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <line x1="16" y1="28" x2="344" y2="28" stroke="#263056" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="16" y1="56" x2="344" y2="56" stroke="#263056" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="16" y1="84" x2="344" y2="84" stroke="#263056" stroke-width="1" />
+        <polygon fill="url(#priceAreaGrad)" points="${areaPoints}" />
+        <polyline fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points}" />
+        ${chartCoords.map((c, i) => {
+          const isLast = i === chartCoords.length - 1;
+          const shortRp = c.val >= 1000 ? `${(c.val / 1000).toFixed(1)}M` : `${c.val} Jt`;
+          return `
+            ${isLast ? `<circle cx="${c.x}" cy="${c.y.toFixed(1)}" r="8.5" fill="${strokeColor}" opacity="0.22" />` : ''}
+            <circle cx="${c.x}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.2 : 4.2}" fill="#0c1022" stroke="${dotStroke}" stroke-width="2.4" />
+            <text x="${c.x}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="${isLast ? '10.5' : '9.5'}" font-weight="800" fill="${isLast ? '#ffe175' : '#e2e8f0'}">${shortRp}</text>
+            <text x="${c.x}" y="100" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="${isLast ? '800' : '600'}" fill="${isLast ? '#f8fafc' : '#94a3b8'}">${c.label}</text>
+          `;
         }).join('')}
       </svg>
     </div>
