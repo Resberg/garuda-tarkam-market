@@ -676,12 +676,14 @@ function renderTransferLog() {
   }
 
   tbody.innerHTML = list.map((tr) => {
-    const player = ALL_PLAYERS.find((p) => p.id === tr.playerId);
-    const toClub = CLUBS.find((c) => c.id === tr.to);
+    const player = MARKET_PLAYERS.find((p) => p.id === tr.playerId);
+    const toClub = tr.to === 'free-agent' ? FREE_AGENT_CLUB : CLUBS.find((c) => c.id === tr.to);
     const grp = player ? posGroup(player.pos) : 'MID';
     const feeHtml = tr.fee > 0
       ? `<span class="transfer-fee-badge paid">${formatRupiah(tr.fee)}</span>`
-      : `<span class="transfer-fee-badge free">Bebas Transfer</span>`;
+      : tr.to === 'free-agent'
+        ? `<span class="transfer-fee-badge free">Pamit · Free Agent</span>`
+        : `<span class="transfer-fee-badge free">Bebas Transfer</span>`;
 
     return `
       <tr class="transfer-row" ${player ? `data-player-id="${player.id}" style="cursor:pointer"` : ''}>
@@ -2887,11 +2889,12 @@ function applyAdminUpdates(rawUpdates) {
     }
   });
 
-  // 2. Apply transfers (promotions from Free Agent OR club-to-club transfers)
+  // 2. Apply transfers (promotions from Free Agent, club-to-club transfers, OR club departures to Free Agent)
   u.transfers.forEach((tr) => {
     if (!tr || !tr.playerId || !tr.to) return;
-    const toClub = nextClubs.find((c) => c.id === tr.to);
-    if (!toClub) return;
+    const toFreeAgent = tr.to === 'free-agent';
+    const toClub = toFreeAgent ? null : nextClubs.find((c) => c.id === tr.to);
+    if (!toFreeAgent && !toClub) return;
 
     let moved = null;
     let actualFrom = tr.from || 'free-agent';
@@ -2918,6 +2921,38 @@ function applyAdminUpdates(rawUpdates) {
 
     if (!moved) return;
 
+    const fee = Number(tr.fee) || 0;
+
+    if (toFreeAgent) {
+      const faPlayer = normalizeFAPlayer({
+        id: moved.id,
+        rumor: tr.rumor || 'Baru pamit dari klub',
+        name: tr.newName || moved.name,
+        pos: tr.newPos || moved.pos,
+        number: tr.newNumber !== undefined && tr.newNumber !== '' ? String(tr.newNumber) : (moved.number || '–'),
+        ciri: tr.newCiri || `Eks ${nextClubs.find((c) => c.id === actualFrom)?.name || actualFrom} · ${moved.ciri || ''}`,
+        value: Number.isFinite(Number(tr.newValue)) && Number(tr.newValue) > 0 ? Number(tr.newValue) : moved.value,
+        ovr: Number.isFinite(Number(tr.newOvr)) && Number(tr.newOvr) > 0 ? Number(tr.newOvr) : moved.ovr,
+        trend: tr.newTrend || moved.trend || '+1',
+        stats: moved.stats,
+        asal: moved.asal || '',
+        src: 'eks-klub',
+        look: moved.look,
+        ...(moved.tiktok ? { tiktok: moved.tiktok } : {}),
+      });
+      nextFA.unshift(faPlayer);
+      nextTransfers.unshift({
+        playerId: faPlayer.id,
+        from: actualFrom,
+        to: 'free-agent',
+        fee: 0,
+        period: tr.period || 'Pekan 3',
+        type: 'free',
+        note: tr.note || `Pamit ke Free Agent`,
+      });
+      return;
+    }
+
     // Strip FA metadata and apply new fields
     const cleanPlayer = {
       id: moved.id,
@@ -2937,7 +2972,6 @@ function applyAdminUpdates(rawUpdates) {
 
     toClub.players.push(cleanPlayer);
 
-    const fee = Number(tr.fee) || 0;
     if (tr.updateCash && fee > 0) {
       nextCash[toClub.id] = Math.max(0, (nextCash[toClub.id] ?? 10) - fee);
       if (actualFrom !== 'free-agent') {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T13:19:41.576Z",
+  "updatedAt": "2026-12-02T13:32:47.280Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -542,6 +542,60 @@
       "newRole": "sub",
       "newCiri": "Rekrutan dari Persatuan Ojol · Rekrutan dari Garuda Eleven FC (Rp 10 Jt) · Rekrutan dari Persatuan Ojol (Rp 10 Jt) · Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
       "updateCash": true
+    },
+    {
+      "id": "tr-ep9-reski",
+      "playerId": "gar-1",
+      "playerName": "Reski",
+      "from": "garuda-eleven",
+      "to": "free-agent",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Pamit dari Garuda Eleven FC sebelum laga Pekan 3 vs Kampret United",
+      "rumor": "Baru pamit dari Garuda Eleven FC"
+    },
+    {
+      "id": "tr-ep9-syihab",
+      "playerId": "gar-3",
+      "playerName": "Syihab",
+      "from": "garuda-eleven",
+      "to": "free-agent",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Pamit dari Garuda Eleven FC sebelum laga Pekan 3 vs Kampret United",
+      "rumor": "Baru pamit dari Garuda Eleven FC"
+    },
+    {
+      "id": "tr-ep9-fariza",
+      "playerId": "gar-4",
+      "playerName": "Fariza",
+      "from": "garuda-eleven",
+      "to": "free-agent",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Pamit dari Garuda Eleven FC sebelum laga Pekan 3 vs Kampret United",
+      "rumor": "Baru pamit dari Garuda Eleven FC"
+    },
+    {
+      "id": "tr-ep9-rega",
+      "playerId": "gar-13",
+      "playerName": "Rega",
+      "from": "garuda-eleven",
+      "to": "real-madura",
+      "fee": 16,
+      "period": "Pekan 3",
+      "type": "club",
+      "note": "Pamit dari Garuda Eleven FC & merapat ke Real Madura yang sudah lama mengincarnya",
+      "newPos": "ST",
+      "newNumber": "20",
+      "newOvr": 76,
+      "newValue": 16,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Garuda Eleven FC (Rp 16 Jt) · Poacher, gol penentu menit 88 vs Banteng",
+      "updateCash": true
     }
   ],
   "playerEdits": {
@@ -571,8 +625,97 @@
     }
   },
   "clubCashOverrides": {},
-  "addedMatches": [],
-  "playerDiscipline": {},
-  "clubLineupOverrides": {},
+  "addedMatches": [
+    {
+      "id": "m-ep9-gar-kmp",
+      "round": 3,
+      "home": "garuda-eleven",
+      "away": "kampret-united",
+      "hs": 4,
+      "as": 5,
+      "venue": "Sayap Garuda Emas",
+      "goals": {
+        "home": [
+          {
+            "player": "Adrian",
+            "min": "5'",
+            "assist": "Yan Jr"
+          },
+          {
+            "player": "Yoel",
+            "min": "15'",
+            "assist": "Razan"
+          },
+          {
+            "player": "khalil",
+            "min": "28'",
+            "assist": "Keenan Jr"
+          },
+          {
+            "player": "Adrian",
+            "min": "40'",
+            "assist": "Fidzz JR"
+          }
+        ],
+        "away": [
+          {
+            "player": "Arifin",
+            "min": "52'",
+            "assist": "Basit Jr"
+          },
+          {
+            "player": "Adit",
+            "min": "64'"
+          },
+          {
+            "player": "Vigo",
+            "min": "74'"
+          },
+          {
+            "player": "Koko",
+            "min": "87'"
+          },
+          {
+            "player": "Arifin",
+            "min": "90'"
+          }
+        ]
+      },
+      "motm": {
+        "club": "kampret-united",
+        "player": "Arifin"
+      },
+      "note": "Babak 1 Garuda unggul 4-0 (Adrian 2, Yoel, debut Khalil), tapi langit gelap di babak 2 menghidupkan Kampret United! Comeback gila 5 gol lewat Arifin (2), Adit, bebas Vigo (Rezz kartu kuning), dan Koko di sisi gelap.",
+      "autoTagCiri": true
+    }
+  ],
+  "playerDiscipline": {
+    "gar-7": {
+      "name": "Rezz",
+      "club": "Garuda Eleven FC",
+      "injury": "",
+      "redCard": "",
+      "yellowCards": 1
+    }
+  },
+  "clubLineupOverrides": {
+    "garuda-eleven": {
+      "clubName": "Garuda Eleven FC",
+      "formation": "4-2-3-1",
+      "starterOrder": [
+        "adm-mx4matyp",
+        "gar-2",
+        "adm-mx4mt7u4",
+        "adm-mx4n78ak",
+        "gar-5",
+        "gar-6",
+        "gar-7",
+        "gar-18",
+        "gar-9",
+        "gar-26",
+        "gar-27"
+      ]
+    }
+  },
   "customRumors": {}
 }
