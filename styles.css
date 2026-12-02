@@ -1662,6 +1662,31 @@ body {
   background: linear-gradient(135deg, #eab308, #f97316);
   color: #1a1003;
 }
+.rumor-saga-kicker.kocak {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: #031524;
+}
+.rumor-saga-card.style-herewego {
+  border-color: rgba(34, 197, 94, 0.72);
+  box-shadow: 0 12px 32px -14px rgba(34, 197, 94, 0.65), var(--shadow-cartoon);
+}
+.rumor-saga-card.style-herewego::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80, #f5c443);
+}
+.rumor-saga-card.style-drama {
+  border-color: rgba(219, 39, 119, 0.68);
+  box-shadow: 0 12px 32px -14px rgba(192, 38, 211, 0.55), var(--shadow-cartoon);
+}
+.rumor-saga-card.style-drama::before {
+  background: linear-gradient(90deg, #db2777, #9333ea, #f97316);
+}
+.rumor-saga-card.style-kocak {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 12px 32px -14px rgba(56, 189, 248, 0.52), var(--shadow-cartoon);
+}
+.rumor-saga-card.style-kocak::before {
+  background: linear-gradient(90deg, #06b6d4, #38bdf8, #f5c443);
+}
 .rumor-saga-headline {
   font-family: 'Outfit', sans-serif;
   font-weight: 900;
@@ -1970,10 +1995,491 @@ body {
   flex-wrap: wrap;
   margin-bottom: 8px;
 }
+.modal-rumor-foot {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+.rumor-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(245, 196, 67, 0.55);
+  background: rgba(245, 196, 67, 0.14);
+  color: var(--gold-bright);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: transform 0.14s, background 0.15s;
+}
+.rumor-next-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(245, 196, 67, 0.28);
+}
+
+/* Deadline Day Pill & Header Actions */
+.rumor-deadline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  color: #fdba74;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+.rumor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rumor-random-btn.rolling {
+  animation: diceShake 0.22s linear infinite;
+}
+@keyframes diceShake {
+  0%, 100% { transform: rotate(0deg) scale(1.02); }
+  25% { transform: rotate(-4deg) scale(1.04); }
+  75% { transform: rotate(4deg) scale(1.04); }
+}
+.rumor-gen-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.16));
+  color: #7dd3fc;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-cartoon-sm);
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+.rumor-gen-jump-btn:hover {
+  transform: translateY(-2px);
+  border-color: #7dd3fc;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.26));
+  color: #e0f2fe;
+}
+
+/* Live Timeline Bocoran Warkop */
+.rumor-wire-card {
+  background: linear-gradient(160deg, #161d3a 0%, #10152b 100%);
+  border: 2px solid rgba(245, 196, 67, 0.38);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-cartoon-sm);
+}
+.rumor-wire-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.rumor-wire-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  color: var(--gold-bright);
+}
+.wire-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: tickerPulse 1.2s ease-in-out infinite;
+}
+.rumor-wire-hint {
+  font-size: 0.73rem;
+  color: #94a3b8;
+  font-weight: 700;
+}
+.rumor-wire-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rumor-wire-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 13, 26, 0.56);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.13s, border-color 0.15s, background 0.15s;
+}
+.rumor-wire-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 196, 67, 0.55);
+  background: rgba(24, 32, 64, 0.88);
+}
+.rumor-wire-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rumor-wire-badge {
+  font-size: 0.64rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(249, 115, 22, 0.22);
+  color: #fdba74;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+.rumor-wire-badge.herewego {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.rumor-wire-badge.drama {
+  background: rgba(219, 39, 119, 0.22);
+  color: #f9a8d4;
+  border-color: rgba(219, 39, 119, 0.45);
+}
+.rumor-wire-badge.kocak {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+.rumor-wire-badge.custom {
+  background: rgba(245, 196, 67, 0.24);
+  color: var(--gold-bright);
+  border-color: rgba(245, 196, 67, 0.55);
+}
+.rumor-wire-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rumor-wire-go {
+  color: var(--gold-bright);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* Saga Tabs, Momentum Pill, Deal Stage Stepper, Quote Box, Expand Btn */
+.rumor-saga-tabs {
+  margin-bottom: 14px;
+}
+.rumor-momentum-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(245, 196, 67, 0.14);
+  border: 1px solid rgba(245, 196, 67, 0.4);
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+.rumor-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+}
+.rumor-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 4px;
+  border-radius: 9px;
+  background: rgba(9, 13, 26, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  opacity: 0.46;
+  transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+}
+.rumor-step.done {
+  opacity: 0.92;
+  background: rgba(245, 196, 67, 0.1);
+  border-color: rgba(245, 196, 67, 0.35);
+}
+.rumor-step.current {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.24), rgba(245, 196, 67, 0.2));
+  border-color: var(--gold-bright);
+}
+.rumor-step-dot {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.rumor-step-lbl {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+}
+.rumor-step.current .rumor-step-lbl {
+  color: var(--gold-bright);
+}
+
+.rumor-quote-box {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(245, 196, 67, 0.07);
+  border: 1px dashed rgba(245, 196, 67, 0.32);
+}
+.rumor-quote-text {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #fef08a;
+  line-height: 1.4;
+}
+.rumor-quote-by {
+  margin-top: 3px;
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #94a3b8;
+  text-align: right;
+}
+
+.rumor-saga-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+.rumor-expand-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 2px solid rgba(245, 196, 67, 0.5);
+  background: rgba(245, 196, 67, 0.12);
+  color: var(--gold-bright);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-cartoon-sm);
+  transition: transform 0.15s, background 0.15s;
+}
+.rumor-expand-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(245, 196, 67, 0.24);
+}
+
+/* Upgraded Vote Tug-of-War & Share Button */
+.rumor-vote-wrap {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.rumor-vote-wrap .rumor-vote-bar {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: none;
+}
+.rumor-vote-meter {
+  display: flex;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(9, 13, 26, 0.75);
+}
+.rumor-vote-meter-gas {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  transition: width 0.28s ease;
+}
+.rumor-vote-meter-hoax {
+  background: linear-gradient(90deg, #38bdf8, #0284c7);
+  transition: width 0.28s ease;
+}
+.rumor-vote-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.rumor-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 196, 67, 0.35);
+  background: rgba(245, 196, 67, 0.1);
+  color: var(--gold-bright);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s, background 0.15s;
+}
+.rumor-share-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(245, 196, 67, 0.24);
+}
+
+/* Interactive Warkop Rumor Generator */
+.rumor-gen-card {
+  margin-top: 26px;
+  background: linear-gradient(155deg, #172043 0%, #121731 60%, #1c1835 100%);
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 32px -16px rgba(56, 189, 248, 0.55), var(--shadow-cartoon);
+}
+.rumor-gen-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.rumor-gen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rumor-gen-field span {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+.rumor-gen-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid #2d3867;
+  background: #0d1226;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rumor-gen-result {
+  background: rgba(9, 13, 26, 0.55);
+  border: 1.5px solid rgba(245, 196, 67, 0.35);
+  border-radius: 16px;
+  padding: 15px 16px;
+}
+.rumor-gen-body {
+  margin-top: 10px;
+}
+.rumor-gen-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.rumor-copy-cta {
+  flex: 1;
+  min-width: 210px;
+  padding: 10px 15px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #f5c443, #f97316);
+  color: #161004;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-cartoon-sm);
+  transition: transform 0.14s, filter 0.15s;
+}
+.rumor-copy-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.rumor-profile-cta {
+  padding: 10px 15px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.15s;
+}
+.rumor-profile-cta:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+/* Rumor Toast Notification */
+.rumor-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 24px);
+  background: linear-gradient(135deg, #182144, #0f162e);
+  color: var(--gold-bright);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+.rumor-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
 
 @media (max-width: 900px) {
   .rumor-pulse-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rumor-wire-list {
+    grid-template-columns: 1fr;
+  }
+  .rumor-gen-controls {
+    grid-template-columns: 1fr;
   }
   .rumor-toolbar {
     grid-template-columns: 1fr;
@@ -1989,6 +2495,9 @@ body {
   }
   .rumor-pulse-v {
     font-size: 1.05rem;
+  }
+  .rumor-gen-card {
+    padding: 14px;
   }
 }
 

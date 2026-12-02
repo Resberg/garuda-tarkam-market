@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261201c" />
+  <link rel="stylesheet" href="styles.css?v=20261202a" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -294,7 +294,7 @@
       <div class="rumor-ticker" aria-label="Breaking News Bursa Transfer">
         <div class="rumor-ticker-label">
           <span class="ticker-dot"></span>
-          <span>BREAKING</span>
+          <span>BREAKING LIVE</span>
         </div>
         <div class="rumor-ticker-viewport">
           <div class="rumor-ticker-track" id="rumorTickerTrack"></div>
@@ -303,28 +303,93 @@
 
       <div class="card-header-row rumor-header-row" style="margin-bottom: 16px;">
         <div>
+          <div class="rumor-deadline-pill">
+            <span class="ticker-dot"></span>
+            <span>🔥 BURSA PEKAN 3 MEMANAS · EDISI DEADLINE DAY TARKAM</span>
+          </div>
           <h2 class="section-heading">🗞️ Ruang Gosip &amp; Rumor Transfer · Liga Tarkam</h2>
-          <p class="section-sub">Bocoran warkop, perang harga antar klub, sampai peluang <em>Here We Go!</em> — belum resmi, tapi udah bikin panas ruang ganti! 🔥</p>
+          <p class="section-sub">Bocoran warkop, drama plot twist, perang harga antar klub, sampai peluang <em>Here We Go!</em> — belum resmi, tapi ruang ganti udah panas dingin! 🔥</p>
         </div>
-        <button type="button" class="rumor-random-btn" id="rumorRandomBtn" title="Buka satu rumor panas secara acak">
-          <span>🎲</span>
-          <span>Spill Gosip Acak</span>
-        </button>
+        <div class="rumor-header-actions">
+          <button type="button" class="rumor-random-btn" id="rumorRandomBtn" title="Buka satu rumor panas secara acak">
+            <span>🎲</span>
+            <span>Spill Gosip Acak</span>
+          </button>
+          <a href="#rumorGeneratorSection" class="rumor-gen-jump-btn" id="rumorGenJumpBtn">
+            <span>☕</span>
+            <span>Bikin Gosip Liar</span>
+          </a>
+        </div>
       </div>
 
       <!-- Rumor Pulse Stats -->
       <div class="rumor-pulse-grid" id="rumorPulseStats"></div>
+
+      <!-- Live Timeline Bocoran Warkop -->
+      <div class="rumor-wire-card" id="rumorWireSection">
+        <div class="rumor-wire-head">
+          <div class="rumor-wire-title">
+            <span class="wire-live-dot"></span>
+            <span>⚡ LIVE TIMELINE BOCORAN WARKOP · PEKAN 3</span>
+          </div>
+          <span class="rumor-wire-hint">Klik berita untuk buka detail pemain &amp; gosipnya</span>
+        </div>
+        <div class="rumor-wire-list" id="rumorWireList"></div>
+      </div>
 
       <!-- Featured Mega Sagas -->
       <div class="rumor-saga-section" id="rumorSagaSection">
         <div class="rumor-section-head">
           <div>
             <h3 class="rumor-section-title">💣 Saga Utama Pekan Ini</h3>
-            <p class="rumor-section-sub">Gosip paling panas yang lagi ramai dibahas di warkop &amp; kolom komentar TikTok — vote <strong>Gas</strong> atau <strong>Hoax</strong>!</p>
+            <p class="rumor-section-sub">Drama bursa paling gila yang lagi ramai di warkop &amp; komentar TikTok — vote <strong>Gas</strong> atau <strong>Hoax</strong>, lalu share gosipnya!</p>
           </div>
           <span class="rumor-live-chip">🎙️ Fabrizio Warkop LIVE</span>
         </div>
+        <div class="pos-filter-row rumor-saga-tabs" id="rumorSagaTabs">
+          <button type="button" class="pos-pill active" data-saga-cat="all">🔥 Semua Saga</button>
+          <button type="button" class="pos-pill" data-saga-cat="herewego">🚨 Here We Go!</button>
+          <button type="button" class="pos-pill" data-saga-cat="drama">💔 Plot Twist &amp; Drama</button>
+          <button type="button" class="pos-pill" data-saga-cat="war">⚔️ Perang Harga</button>
+          <button type="button" class="pos-pill" data-saga-cat="kocak">😂 Absurd &amp; Kocak</button>
+          <span class="market-result-count" id="rumorSagaCount"></span>
+        </div>
         <div class="rumor-saga-grid" id="rumorSagaGrid"></div>
+        <div class="rumor-saga-footer" id="rumorSagaFooter"></div>
+      </div>
+
+      <!-- Interactive Warkop Rumor Generator -->
+      <div class="rumor-gen-card" id="rumorGeneratorSection">
+        <div class="rumor-section-head" style="margin-bottom: 12px;">
+          <div>
+            <h3 class="rumor-section-title">☕ Mesin Gosip Warkop · Bikin Teori Liarmu!</h3>
+            <p class="rumor-section-sub">Pilih pemain &amp; klub tujuan (atau klik acak) untuk bikin headline gosip versi kamu — siap tempel ke komentar TikTok <strong>@garudafc.id</strong>!</p>
+          </div>
+          <button type="button" class="rumor-random-btn rumor-gen-rand-btn" id="rumorGenRandomBtn">
+            <span>🎰</span>
+            <span>Acak Teori Liar</span>
+          </button>
+        </div>
+        <div class="rumor-gen-controls">
+          <label class="rumor-gen-field">
+            <span>Pilih Pemain</span>
+            <select id="rumorGenPlayer" aria-label="Pilih pemain untuk gosip"></select>
+          </label>
+          <label class="rumor-gen-field">
+            <span>Dirumorkan ke Klub</span>
+            <select id="rumorGenClub" aria-label="Pilih klub tujuan gosip"></select>
+          </label>
+          <label class="rumor-gen-field">
+            <span>Gaya Drama</span>
+            <select id="rumorGenStyle" aria-label="Pilih gaya gosip">
+              <option value="herewego">🚨 Here We Go! (Hampir Resmi)</option>
+              <option value="drama">💔 Plot Twist / Khianat Mantan</option>
+              <option value="barter">🍡 Barter Kocak (Cilok / Genset / Cimol)</option>
+              <option value="war">⚔️ Perang Harga Sultan</option>
+            </select>
+          </label>
+        </div>
+        <div class="rumor-gen-preview" id="rumorGenPreview"></div>
       </div>
 
       <!-- Filter & Search Bar -->
@@ -338,7 +403,7 @@
       <div class="market-toolbar rumor-toolbar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" id="rumorSearch" placeholder="Cari nama pemain, klub, atau gosip (mis. Vansz, Cecep, Raka, genset)..." />
+          <input type="text" id="rumorSearch" placeholder="Cari nama pemain, klub, atau gosip (mis. Vansz, Jiyad, Mang Cilok, Loki, genset)..." />
         </div>
         <select id="rumorClubFilter" aria-label="Filter Klub Peminat">
           <option value="all">🎯 Semua Klub Peminat</option>
@@ -457,10 +522,12 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261201c"></script>
-  <script src="antrian.js?v=20261201c"></script>
-  <script src="characterSvg.js?v=20261201c"></script>
-  <script src="app.js?v=20261201c"></script>
-  <script src="admin.js?v=20261201c"></script>
+  <div id="rumorToast" class="rumor-toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=20261202a"></script>
+  <script src="antrian.js?v=20261202a"></script>
+  <script src="characterSvg.js?v=20261202a"></script>
+  <script src="app.js?v=20261202a"></script>
+  <script src="admin.js?v=20261202a"></script>
 </body>
 </html>
