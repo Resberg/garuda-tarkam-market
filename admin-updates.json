@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T13:32:47.280Z",
+  "updatedAt": "2026-12-03T12:27:40.605Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -596,6 +596,34 @@
       "newRole": "sub",
       "newCiri": "Rekrutan dari Garuda Eleven FC (Rp 16 Jt) · Poacher, gol penentu menit 88 vs Banteng",
       "updateCash": true
+    },
+    {
+      "id": "tr-ep10-vann",
+      "playerId": "fa-175",
+      "playerName": "Vann",
+      "from": "free-agent",
+      "to": "garuda-eleven",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Gabung usai laga sparing, bagian rencana balas dendam vs Kampret United",
+      "newNumber": "16",
+      "newRole": "starter",
+      "newCiri": "Kiper kode \"keluar\" · 2 penyelamatan beruntun vs Kampret · Epik blok · asal Cimahi"
+    },
+    {
+      "id": "tr-ep10-ahza",
+      "playerId": "fa-162",
+      "playerName": "Ahza",
+      "from": "free-agent",
+      "to": "garuda-eleven",
+      "fee": 0,
+      "period": "Pekan 3",
+      "type": "free",
+      "note": "Gabung usai laga sparing, bagian rencana balas dendam vs Kampret United",
+      "newNumber": "3",
+      "newRole": "starter",
+      "newCiri": "Jantung pertahanan 4-3-3 · sliding bersih detik terakhir vs Kampret · Miripin Ramos · asal Bekasi"
     }
   ],
   "playerEdits": {
@@ -622,98 +650,99 @@
         "skin": "#E5B68D",
         "accessory": "none"
       }
+    },
+    "gar-26": {
+      "value": 35,
+      "ovr": 86,
+      "trend": "+9"
+    },
+    "fa-175": {
+      "value": 15,
+      "ovr": 81,
+      "trend": "+10"
+    },
+    "fa-162": {
+      "value": 14,
+      "ovr": 81,
+      "trend": "+9"
+    },
+    "gar-27": {
+      "value": 21,
+      "ovr": 80,
+      "trend": "+4"
+    },
+    "gar-18": {
+      "value": 11,
+      "trend": "+3"
+    },
+    "adm-mx65kjh1": {
+      "value": 16,
+      "trend": "+2"
+    },
+    "kmp-8": {
+      "value": 9,
+      "trend": "+3"
+    },
+    "kmp-10": {
+      "value": 9,
+      "trend": "+2"
     }
   },
   "clubCashOverrides": {},
   "addedMatches": [
     {
-      "id": "m-ep9-gar-kmp",
+      "id": "m-ep10-kmp-gar",
       "round": 3,
-      "home": "garuda-eleven",
-      "away": "kampret-united",
-      "hs": 4,
-      "as": 5,
-      "venue": "Sayap Garuda Emas",
+      "home": "kampret-united",
+      "away": "garuda-eleven",
+      "hs": 1,
+      "as": 2,
+      "venue": "Goa Kalong",
       "goals": {
         "home": [
           {
-            "player": "Adrian",
-            "min": "5'",
-            "assist": "Yan Jr"
-          },
-          {
-            "player": "Yoel",
-            "min": "15'",
-            "assist": "Razan"
-          },
-          {
-            "player": "khalil",
-            "min": "28'",
-            "assist": "Keenan Jr"
-          },
-          {
-            "player": "Adrian",
-            "min": "40'",
-            "assist": "Fidzz JR"
+            "player": "Adit",
+            "min": "61'",
+            "assist": "Basit Jr"
           }
         ],
         "away": [
           {
-            "player": "Arifin",
-            "min": "52'",
-            "assist": "Basit Jr"
+            "player": "Adrian",
+            "min": "12'",
+            "assist": "Yan Jr"
           },
           {
-            "player": "Adit",
-            "min": "64'"
-          },
-          {
-            "player": "Vigo",
-            "min": "74'"
-          },
-          {
-            "player": "Koko",
-            "min": "87'"
-          },
-          {
-            "player": "Arifin",
-            "min": "90'"
+            "player": "Yan Jr",
+            "min": "78'"
           }
         ]
       },
       "motm": {
-        "club": "kampret-united",
-        "player": "Arifin"
+        "club": "garuda-eleven",
+        "player": "Yan Jr"
       },
-      "note": "Babak 1 Garuda unggul 4-0 (Adrian 2, Yoel, debut Khalil), tapi langit gelap di babak 2 menghidupkan Kampret United! Comeback gila 5 gol lewat Arifin (2), Adit, bebas Vigo (Rezz kartu kuning), dan Koko di sisi gelap.",
+      "note": "Tanding ulang di Goa Kalong. Garuda ganti 4-3-3 dengan Vann & Ahza. Yan Jr elastico Koko lalu assist sundulan Adrian, Basit kena tiang dan Adit samakan, Vann 2x tepis tembakan Adit, Yan Jr nutmeg Nico & gol pojok jauh menit 78. Detik terakhir Ahza sliding bersih ke Arifin. Balas dendam tuntas!",
       "autoTagCiri": true
     }
   ],
-  "playerDiscipline": {
-    "gar-7": {
-      "name": "Rezz",
-      "club": "Garuda Eleven FC",
-      "injury": "",
-      "redCard": "",
-      "yellowCards": 1
-    }
-  },
+  "playerDiscipline": {},
   "clubLineupOverrides": {
     "garuda-eleven": {
       "clubName": "Garuda Eleven FC",
-      "formation": "4-2-3-1",
+      "formation": "4-3-3",
       "starterOrder": [
-        "adm-mx4matyp",
+        "fa-175",
         "gar-2",
         "adm-mx4mt7u4",
-        "adm-mx4n78ak",
+        "fa-162",
         "gar-5",
+        "adm-mx65kjh1",
         "gar-6",
         "gar-7",
-        "gar-18",
-        "gar-9",
         "gar-26",
-        "gar-27"
+        "gar-27",
+        "gar-18"
       ]
     }
   },
