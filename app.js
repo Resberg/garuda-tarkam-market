@@ -3168,34 +3168,72 @@ function applyAdminUpdates(rawUpdates) {
       ? Math.round(club.players.reduce((sum, p) => sum + p.ovr, 0) / club.players.length)
       : 0;
 
-    let starters = [];
+    const baseClub = (BASE_SNAPSHOT && BASE_SNAPSHOT.clubs || []).find((c) => c.id === club.id);
+    const baseStarterSlots = baseClub
+      ? baseClub.players.filter((p) => p.role === 'starter').map((p) => ({ id: p.id, group: posGroup(p.pos) }))
+      : [];
+
+    let slotSpecs = [];
     if (Array.isArray(club.starterOrder) && club.starterOrder.length === 11) {
-      const mapped = club.starterOrder.map((id) => club.players.find((p) => p.id === id)).filter(Boolean);
-      starters = mapped.length === 11 ? mapped : club.players.filter((p) => p.role === 'starter');
+      slotSpecs = club.starterOrder.map((id, idx) => {
+        const cur = club.players.find((p) => p.id === id);
+        const baseMatch = baseClub && baseClub.players.find((p) => p.id === id);
+        const fallbackGroup = idx === 0 ? 'GK' : (baseStarterSlots[idx] ? baseStarterSlots[idx].group : null);
+        return { id, group: cur ? posGroup(cur.pos) : (baseMatch ? posGroup(baseMatch.pos) : fallbackGroup) };
+      });
+    } else if (baseStarterSlots.length === 11) {
+      slotSpecs = baseStarterSlots;
     } else {
-      starters = club.players.filter((p) => p.role === 'starter');
+      slotSpecs = club.players.filter((p) => p.role === 'starter').map((p) => ({ id: p.id, group: posGroup(p.pos) }));
     }
 
-    // Strictly enforce: injured (🩹) or red-carded (🟥) players CANNOT be in Starting XI
-    const eligibleSubs = () =>
-      club.players
-        .filter((p) => !starters.includes(p) && !isPlayerUnavailable(p))
-        .sort((a, b) => b.ovr - a.ovr);
+    // Preserve exact formation slot indices so a transferred-out starter never shifts remaining players
+    const starters = slotSpecs.map((slot) => club.players.find((p) => p.id === slot.id) || null);
+    const usedIds = new Set(starters.filter((p) => p && !isPlayerUnavailable(p)).map((p) => p.id));
 
+    const pickReplacement = (preferredGroup, isGkSlot) => {
+      const pool = club.players
+        .filter((p) => !usedIds.has(p.id) && !isPlayerUnavailable(p))
+        .sort((a, b) => b.ovr - a.ovr);
+      if (!pool.length) return null;
+      if (preferredGroup) {
+        const exact = pool.find((p) => posGroup(p.pos) === preferredGroup);
+        if (exact) return exact;
+      }
+      if (!isGkSlot) {
+        const outfield = pool.find((p) => posGroup(p.pos) !== 'GK');
+        if (outfield) return outfield;
+      }
+      return pool[0];
+    };
+
+    // Fill vacated (transferred-out) or unavailable (🩹/🟥) slots in-place
     for (let i = 0; i < starters.length; i++) {
-      if (isPlayerUnavailable(starters[i])) {
-        const replacement = eligibleSubs()[0];
+      if (!starters[i] || isPlayerUnavailable(starters[i])) {
+        const expectedGroup = slotSpecs[i] ? slotSpecs[i].group : (i === 0 ? 'GK' : null);
+        const replacement = pickReplacement(expectedGroup, i === 0);
         if (replacement) {
           starters[i] = replacement;
+          usedIds.add(replacement.id);
         }
       }
     }
+
+    // Compact any still-empty slots and top up to 11 if the club has enough eligible players
+    const finalStarters = starters.filter(Boolean);
+    while (finalStarters.length < 11) {
+      const replacement = pickReplacement(finalStarters.length === 0 ? 'GK' : null, finalStarters.length === 0);
+      if (!replacement) break;
+      finalStarters.push(replacement);
+      usedIds.add(replacement.id);
+    }
+
     // Keep role flags cleanly synchronized with official starters/subs
-    const starterIdSet = new Set(starters.map((p) => p.id));
+    const starterIdSet = new Set(finalStarters.map((p) => p.id));
     club.players.forEach((p) => {
       p.role = starterIdSet.has(p.id) ? 'starter' : 'sub';
     });
-    club.starters = starters;
+    club.starters = finalStarters;
     club.subs = club.players.filter((p) => !starterIdSet.has(p.id));
   });
 

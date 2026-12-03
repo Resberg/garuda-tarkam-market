@@ -1808,7 +1808,9 @@ function renderLineupTab(container) {
         <input type="text" class="xi-num-input ${isDup ? 'is-dup' : ''}" data-xi-num="${pid}" value="${escapeHtml(numVal)}" maxlength="3" title="Nomor punggung" />
         ${absent
           ? `<span class="xi-lock-tag">Absen</span>`
-          : `<button type="button" class="admin-mini-btn ${isPicked ? 'active' : ''}" data-xi-swap="${slot}:${idx}">${isPicked ? 'Batal' : (adminState.lineupSwapPick ? '⇄ Ke sini' : '⇄')}</button>`
+          : (slot === 'sub' && d.starters.length < 11
+            ? `<button type="button" class="admin-mini-btn active" data-xi-promote="${idx}" title="Masukkan ke slot XI yang kosong">+ XI</button>`
+            : `<button type="button" class="admin-mini-btn ${isPicked ? 'active' : ''}" data-xi-swap="${slot}:${idx}">${isPicked ? 'Batal' : (adminState.lineupSwapPick ? '⇄ Ke sini' : '⇄')}</button>`)
         }
       </div>
     `;
@@ -1885,6 +1887,20 @@ function renderLineupTab(container) {
   container.querySelectorAll('[data-xi-num]').forEach((inp) => {
     inp.addEventListener('change', () => {
       d.numbers[inp.dataset.xiNum] = inp.value.trim() || '–';
+      renderAdminModalBody();
+    });
+  });
+
+  // Promote sub directly into XI if there are fewer than 11 starters
+  container.querySelectorAll('[data-xi-promote]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.xiPromote);
+      const pid = d.subs[idx];
+      if (!pid || d.starters.length >= 11 || isPlayerUnavailable(byId[pid])) return;
+      d.subs.splice(idx, 1);
+      d.starters.push(pid);
+      adminState.lineupSwapPick = null;
+      adminState.statusMsg = null;
       renderAdminModalBody();
     });
   });

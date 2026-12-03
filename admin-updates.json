@@ -854,6 +854,23 @@
         "gar-27",
         "gar-18"
       ]
+    },
+    "banteng-cisalak": {
+      "clubName": "Banteng Cisalak",
+      "formation": "4-4-2",
+      "starterOrder": [
+        "btc-1",
+        "btc-2",
+        "btc-3",
+        "btc-4",
+        "dm-5",
+        "btc-6",
+        "btc-7",
+        "btc-8",
+        "btc-9",
+        "btc-10",
+        "btc-11"
+      ]
     }
   },
   "customRumors": {}
