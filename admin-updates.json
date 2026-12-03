@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T12:27:40.605Z",
+  "updatedAt": "2026-12-03T12:31:55.003Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -723,6 +723,116 @@
         "player": "Yan Jr"
       },
       "note": "Tanding ulang di Goa Kalong. Garuda ganti 4-3-3 dengan Vann & Ahza. Yan Jr elastico Koko lalu assist sundulan Adrian, Basit kena tiang dan Adit samakan, Vann 2x tepis tembakan Adit, Yan Jr nutmeg Nico & gol pojok jauh menit 78. Detik terakhir Ahza sliding bersih ke Arifin. Balas dendam tuntas!",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-ep10-rm-egs",
+      "round": 3,
+      "home": "real-madura",
+      "away": "elang-gang-sempit",
+      "hs": 5,
+      "as": 0,
+      "venue": "Santiago Bernamadura",
+      "goals": {
+        "home": [
+          {
+            "player": "Cristiano Vansz",
+            "min": "9'",
+            "assist": "Rizal"
+          },
+          {
+            "player": "Rega",
+            "min": "27'",
+            "assist": "Hazim"
+          },
+          {
+            "player": "Cristiano Vansz",
+            "min": "44'",
+            "assist": "Ahmad"
+          },
+          {
+            "player": "Hazim",
+            "min": "63'"
+          },
+          {
+            "player": "ziyo",
+            "min": "81'",
+            "assist": "Rega"
+          }
+        ],
+        "away": []
+      },
+      "motm": {
+        "club": "real-madura",
+        "player": "Cristiano Vansz"
+      },
+      "note": "Real Madura menang besar lagi! Cristiano Vansz brace + selebrasi SIUUU dua kali, debut gol Rega usai pindah dari Garuda, Hazim & ziyo menutup pesta 5-0 di karpet merah.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-ep10-btc-dmc",
+      "round": 3,
+      "home": "banteng-cisalak",
+      "away": "dinamo-cimol",
+      "hs": 2,
+      "as": 1,
+      "venue": "Kandang Sapi Cisalak",
+      "goals": {
+        "home": [
+          {
+            "player": "Cecep",
+            "min": "34'",
+            "assist": "Nana"
+          },
+          {
+            "player": "Cecep",
+            "min": "86'",
+            "assist": "Ade"
+          }
+        ],
+        "away": [
+          {
+            "player": "Yoga",
+            "min": "58'",
+            "assist": "Cello"
+          }
+        ]
+      },
+      "motm": {
+        "club": "banteng-cisalak",
+        "player": "Cecep"
+      },
+      "note": "Rumput tinggi Cisalak bikin umpan Cimol nyangkut. Yoga sempat samakan, tapi Cecep cetak gol kedua menit 86.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-ep10-mck-poj",
+      "round": 3,
+      "home": "macan-kandang",
+      "away": "persatuan-ojol",
+      "hs": 0,
+      "as": 2,
+      "venue": "Benteng Macan",
+      "goals": {
+        "home": [],
+        "away": [
+          {
+            "player": "Yafiq",
+            "min": "40'",
+            "assist": "Muzaki"
+          },
+          {
+            "player": "Muzaki",
+            "min": "77'",
+            "assist": "Alwi"
+          }
+        ]
+      },
+      "motm": {
+        "club": "persatuan-ojol",
+        "player": "Fariel"
+      },
+      "note": "Ojol curi 3 poin di lumpur Benteng Macan. Yafiq & Muzaki bergantian cetak gol, Fariel clean sheet dengan 5 penyelamatan.",
       "autoTagCiri": true
     }
   ],
