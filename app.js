@@ -812,6 +812,7 @@ function renderStandings() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
   renderCrosstable(rows);
+  renderLeaders();
   const byId = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
   const formatGoalList = (list, clubId, alignRight = false) => {
     if (!list || !list.length) return '';
@@ -878,6 +879,52 @@ function renderStandings() {
 
   resultsEl.querySelectorAll('[data-open-player]').forEach((btn) => {
     btn.addEventListener('click', () => openPlayerModal(btn.dataset.openPlayer));
+  });
+}
+
+// Top skor & top assist from MATCHES; a player who changed club keeps one row (matched by name, scoring club first).
+function renderLeaders() {
+  const grid = document.getElementById('leadersGrid');
+  if (!grid) return;
+  const findPlayer = (name, clubId) => {
+    const n = name.toLowerCase();
+    const scoring = CLUBS.find((c) => c.id === clubId);
+    const inScoring = scoring && scoring.players.find((p) => p.name.toLowerCase() === n);
+    if (inScoring) return { p: inScoring, club: scoring };
+    for (const c of CLUBS) {
+      const p = c.players.find((x) => x.name.toLowerCase() === n);
+      if (p) return { p, club: c };
+    }
+    return { p: null, club: scoring };
+  };
+  const tally = (field) => {
+    const map = new Map();
+    MATCHES.forEach((m) => [['home', m.home], ['away', m.away]].forEach(([side, clubId]) => {
+      ((m.goals && m.goals[side]) || []).forEach((g) => {
+        const name = g[field];
+        if (!name) return;
+        const { p, club } = findPlayer(name, clubId);
+        const key = p ? p.id : `${clubId}:${name.toLowerCase()}`;
+        if (!map.has(key)) map.set(key, { name: p ? p.name : name, p, club, n: 0 });
+        map.get(key).n += 1;
+      });
+    }));
+    return [...map.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 10);
+  };
+  const board = (title, unit, list) => `
+    <div class="table-card leaders-card">
+      <div class="leaders-title">${title}</div>
+      ${list.length ? list.map((r, i) => `
+        <div class="leader-row${i === 0 ? ' leader-top' : ''}" ${r.p ? `data-open-player="${r.p.id}"` : ''}>
+          <span class="leader-rank">${i + 1}</span>
+          ${r.club ? renderClubCrestSVG(r.club, 28) : ''}
+          <span class="leader-name"><strong>${r.name}</strong><small>${r.club ? r.club.name : ''}</small></span>
+          <span class="leader-count">${r.n}<small> ${unit}</small></span>
+        </div>`).join('') : '<div class="rumor-more">Belum ada data.</div>'}
+    </div>`;
+  grid.innerHTML = board('⚽ Top Gol', 'gol', tally('player')) + board('🎯 Top Assist', 'assist', tally('assist'));
+  grid.querySelectorAll('[data-open-player]').forEach((row) => {
+    row.addEventListener('click', () => openPlayerModal(row.dataset.openPlayer));
   });
 }
 

@@ -3894,15 +3894,15 @@ const MATCHES = [
     venue: 'Sayap Garuda Emas',
     goals: {
       home: [
-        { player: 'Fizz', min: "19'" },
-        { player: 'Fizz', min: "38'" },
-        { player: 'Fizz', min: "67'" },
-        { player: 'Rega', min: "88'" },
+        { player: 'Fizz', min: "19'", assist: 'Yoel' },
+        { player: 'Fizz', min: "38'", assist: 'Yan Jr' },
+        { player: 'Fizz', min: "67'", assist: 'Keenan Jr' },
+        { player: 'Rega', min: "88'", assist: 'Daeng' },
       ],
       away: [
-        { player: 'Cecep', min: "12'" },
-        { player: 'Ade', min: "29'" },
-        { player: 'Cecep', min: "42'" },
+        { player: 'Cecep', min: "12'", assist: 'Ade' },
+        { player: 'Ade', min: "29'", assist: 'Cecep' },
+        { player: 'Cecep', min: "42'", assist: 'Iwan' },
       ],
     },
     note: 'Babak 1 Garuda tertinggal 2-3, comeback di babak 2. Fizz hattrick, Rega gol menit 88.',
@@ -3917,8 +3917,8 @@ const MATCHES = [
     goals: {
       home: [],
       away: [
-        { player: 'Bariq', min: "34'" },
-        { player: 'Syamil', min: "79'" },
+        { player: 'Bariq', min: "34'", assist: 'Seno' },
+        { player: 'Syamil', min: "79'", assist: 'Ryan' },
       ],
     },
     note: 'Elang menang di kandang lawan. Seno atur tempo di gelapnya Goa Kalong, Bariq cetak gol pertama, Syamil kunci kemenangan lewat serangan balik.',
@@ -3932,13 +3932,13 @@ const MATCHES = [
     venue: 'Pangkalan Hijau',
     goals: {
       home: [
-        { player: 'Yafiq', min: "14'" },
-        { player: 'Yafiq', min: "52'" },
-        { player: 'Muzaki', min: "68'" },
+        { player: 'Yafiq', min: "14'", assist: 'Muzaki' },
+        { player: 'Yafiq', min: "52'", assist: 'Fatir' },
+        { player: 'Muzaki', min: "68'", assist: 'Yafiq' },
       ],
       away: [
-        { player: 'San Maoelana', min: "37'" },
-        { player: 'Cello', min: "76'" },
+        { player: 'San Maoelana', min: "37'", assist: 'Cello' },
+        { player: 'Cello', min: "76'", assist: 'Dzakir' },
       ],
     },
     note: 'Serangan balik secepat order masuk: Yafiq 2 gol, Muzaki 1. Cimol sempat balas lewat San dan Cello, tapi kiper Fariel (197 cm) tutup peluang terakhir.',
@@ -3952,10 +3952,10 @@ const MATCHES = [
     venue: 'Benteng Macan',
     goals: {
       home: [
-        { player: 'Alex', min: "71'" },
+        { player: 'Alex', min: "71'", assist: 'Lonzzy' },
       ],
       away: [
-        { player: 'Cristiano Vansz', min: "23'" },
+        { player: 'Cristiano Vansz', min: "23'", assist: 'Hazim' },
       ],
     },
     note: 'Cristiano Vansz buka skor, tapi lumpur Benteng Macan bikin Real Madura kehabisan napas. Alex menyamakan. Macan belum pernah kalah di kandang.',
@@ -3969,14 +3969,14 @@ const MATCHES = [
     venue: 'Arena Gang Buntu',
     goals: {
       home: [
-        { player: 'Bariq', min: "61'" },
-        { player: 'Seno', min: "70'" },
-        { player: 'Raka', min: "87'" },
+        { player: 'Bariq', min: "61'", assist: 'Syamil' },
+        { player: 'Seno', min: "70'", assist: 'Ryan' },
+        { player: 'Raka', min: "87'", assist: 'Abkar' },
       ],
       away: [
-        { player: 'Yan Jr', min: "12'" },
-        { player: 'Adrian', min: "30'" },
-        { player: 'Daeng', min: "82'" },
+        { player: 'Yan Jr', min: "12'", assist: 'Yoel' },
+        { player: 'Adrian', min: "30'", assist: 'Yan Jr' },
+        { player: 'Daeng', min: "82'", assist: 'Keenan Jr' },
       ],
     },
     note: 'Garuda unggul 2-0 (Yan Jr MOTM babak 1). Fizz cedera dilanggar Jiyad, Elang balik 2-2. Daeng sundul 3-2, Raka (mantan Garuda) samakan 3-3. Seri pertama Garuda.',
@@ -3990,16 +3990,16 @@ const MATCHES = [
     venue: 'Santiago Bernamadura',
     goals: {
       home: [
-        { player: 'Cristiano Vansz', min: "6'" },
-        { player: 'Cristiano Vansz', min: "18'" },
-        { player: 'Ahmad', min: "24'" },
-        { player: 'Cristiano Vansz', min: "31'" },
-        { player: 'Hazim', min: "41'" },
-        { player: 'Cristiano Vansz', min: "54'" },
-        { player: 'Ahmad', min: "63'" },
-        { player: 'Kvaratskelia', min: "72'" },
-        { player: 'Cristiano Vansz', min: "77'" },
-        { player: 'Hisyam', min: "85'" },
+        { player: 'Cristiano Vansz', min: "6'", assist: 'Ahmad' },
+        { player: 'Cristiano Vansz', min: "18'", assist: 'Rizal' },
+        { player: 'Ahmad', min: "24'", assist: 'Cristiano Vansz' },
+        { player: 'Cristiano Vansz', min: "31'", assist: 'Hazim' },
+        { player: 'Hazim', min: "41'", assist: 'Opay' },
+        { player: 'Cristiano Vansz', min: "54'", assist: 'Ahmad' },
+        { player: 'Ahmad', min: "63'", assist: 'Rizal' },
+        { player: 'Kvaratskelia', min: "72'", assist: 'Roy' },
+        { player: 'Cristiano Vansz', min: "77'", assist: 'Kvaratskelia' },
+        { player: 'Hisyam', min: "85'", assist: 'Aqmar' },
       ],
       away: [],
     },
@@ -4014,12 +4014,12 @@ const MATCHES = [
     venue: 'Kandang Sapi Cisalak',
     goals: {
       home: [
-        { player: 'Cecep', min: "16'" },
-        { player: 'Cecep', min: "64'" },
-        { player: 'Acil', min: "81'" },
+        { player: 'Cecep', min: "16'", assist: 'Nana' },
+        { player: 'Cecep', min: "64'", assist: 'Ade' },
+        { player: 'Acil', min: "81'", assist: 'Cecep' },
       ],
       away: [
-        { player: 'Fathan Jr', min: "44'" },
+        { player: 'Fathan Jr', min: "44'", assist: 'Alwi' },
       ],
     },
     note: 'Juara bertahan bangkit di rumput tinggi Kandang Sapi Cisalak! Cecep cetak 2 gol dan Acil kunci kemenangan 3-1. Ojol sempat membalas lewat gol debut Fathan Jr.',
@@ -4033,12 +4033,12 @@ const MATCHES = [
     venue: 'Alun-Alun Gerobak',
     goals: {
       home: [
-        { player: 'San Maoelana', min: "21'" },
-        { player: 'Arka', min: "74'" },
+        { player: 'San Maoelana', min: "21'", assist: 'Cello' },
+        { player: 'Arka', min: "74'", assist: 'Gerarrd' },
       ],
       away: [
-        { player: 'Alex', min: "39'" },
-        { player: 'Lonzzy', min: "86'" },
+        { player: 'Alex', min: "39'", assist: 'Hakim' },
+        { player: 'Lonzzy', min: "86'", assist: 'Hasby' },
       ],
     },
     note: 'Tiki-taka mini Cimol unggul dua kali lewat San Maoelana dan gol debut Arka, tapi Macan Kandang bangkit lewat Alex dan sundulan telat Lonzzy di menit 86.',
