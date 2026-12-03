@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T12:31:55.003Z",
+  "updatedAt": "2026-12-03T13:55:49.104Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -633,7 +633,7 @@
       "ovr": 74,
       "value": 10,
       "trend": "+2",
-      "number": "23",
+      "number": "24",
       "ciri": "Rekrutan dari Garuda Eleven FC (Rp 10 Jt) · Rekrutan dari Persatuan Ojol (Rp 10 Jt) · Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
       "tiktok": "amarsukalego4",
       "stats": {
@@ -851,8 +851,8 @@
         "gar-6",
         "gar-7",
         "gar-26",
-        "gar-27",
-        "gar-18"
+        "gar-12",
+        "gar-27"
       ]
     },
     "banteng-cisalak": {
