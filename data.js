@@ -108,7 +108,8 @@ const CLUBS = [
     "formation": "4-2-3-1",
     "tagline": "Sayap Garuda Emas",
     "playstyle": "Coach Dzaky: tiki-taka di tengah, kalau ditekan bola langsung ke Fizz. Comeback 4-3 lawan juara bertahan.",
-    "stadium": "Sayap Garuda Emas (lampu sorot)",
+    "stadium": "Sayap Garuda Emas (lampu sorot, tribun bambu 2 tingkat, ruang ganti, jaring & rumput baru + gerobak Mang Cilok)",
+    "cashNote": "🔒 Rp 20 Jt dikunci buat beli balik Fizz · 3.000 follower (+Rp 30 Jt, 1 follower = Rp 10 rb) lunas renovasi stadion",
     "colors": {
       "primary": "#1C2552",
       "secondary": "#121839",
@@ -659,6 +660,7 @@ const CLUBS = [
     "tagline": "Juara Bertahan",
     "playstyle": "Blok rendah 4-4-2, mematikan lewat bola mati. Kalah 3-4 dari Garuda setelah unggul 3-2 di babak 1.",
     "stadium": "Kandang Sapi Cisalak (rumput tinggi)",
+    "cashNote": "+Rp 20 Jt sponsor Juragan Sapi · Fizz dibeli Rp 15 Jt (klausul beli balik Garuda Rp 20 Jt)",
     "colors": {
       "primary": "#8E2B2B",
       "secondary": "#5E1A1A",
@@ -3372,6 +3374,7 @@ const CLUBS = [
     "tagline": "Galacticos Tarkam",
     "playstyle": "Penuh nama legenda: Maldini, Beckenbauer, Cristiano. Iya, beneran itu nama mereka.",
     "stadium": "Santiago Bernamadura (karpet merah)",
+    "cashNote": "+Rp 25 Jt sponsor Toko Emas",
     "colors": {
       "primary": "#FFFFFF",
       "secondary": "#C9C4DB",

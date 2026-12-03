@@ -191,6 +191,7 @@ function renderActiveClub() {
         <p class="club-hero-desc" style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">
           🏟️ ${club.stadium} &nbsp;·&nbsp; 📋 ${clubRecord(club)}
         </p>
+        ${club.cashNote ? `<p class="club-hero-desc" style="font-size:0.76rem;color:#86efac;margin-top:4px;">💰 ${club.cashNote}</p>` : ''}
       </div>
     </div>
     <div class="club-hero-metrics">
@@ -736,6 +737,7 @@ function renderClubRanking() {
             <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:1.15rem;">${club.name}</div>
             <div style="font-size:0.78rem;color:#94a3b8;">${club.formation} · "${club.tagline}"</div>
             ${club.coach ? `<div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">🧢 ${club.coach.name}${club.coach.tiktok ? ` <span style="color:#64748b;">(@${club.coach.tiktok})</span>` : ''}</div>` : ''}
+            ${club.cashNote ? `<div style="font-size:0.7rem;color:#86efac;margin-top:3px;">💰 ${club.cashNote}</div>` : ''}
           </div>
           <div style="text-align:right;">
             <div class="price-tag" style="font-size:1rem;">${formatRupiah(club.totalValue)}</div>

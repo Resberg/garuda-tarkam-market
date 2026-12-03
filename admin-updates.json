@@ -624,6 +624,78 @@
       "newNumber": "3",
       "newRole": "starter",
       "newCiri": "Jantung pertahanan 4-3-3 · sliding bersih detik terakhir vs Kampret · Miripin Ramos · asal Bekasi"
+    },
+    {
+      "id": "tr-ep11-zoya",
+      "playerId": "gar-14",
+      "playerName": "Zoya",
+      "from": "garuda-eleven",
+      "to": "persatuan-ojol",
+      "fee": 7,
+      "period": "Pekan 3",
+      "type": "club",
+      "note": "Dilepas Garuda demi dana stadion · pindah ke Persatuan Ojol (Rp 7 Jt)",
+      "newPos": "LW",
+      "newNumber": "27",
+      "newOvr": 75,
+      "newValue": 7,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Garuda Eleven FC (Rp 7 Jt) · Spesialis serangan balik & umpan panjang",
+      "updateCash": true
+    },
+    {
+      "id": "tr-ep11-devan",
+      "playerId": "fa-671",
+      "playerName": "Devan Jr",
+      "from": "garuda-eleven",
+      "to": "macan-kandang",
+      "fee": 9,
+      "period": "Pekan 3",
+      "type": "club",
+      "note": "Dilepas Garuda demi dana stadion · pindah ke Macan Kandang (Rp 9 Jt)",
+      "newPos": "LW",
+      "newNumber": "18",
+      "newOvr": 74,
+      "newValue": 9,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Garuda Eleven FC (Rp 9 Jt) · Dribel dan umpan silang",
+      "updateCash": true
+    },
+    {
+      "id": "tr-ep11-alghazali",
+      "playerId": "gar-15",
+      "playerName": "Alghazali",
+      "from": "garuda-eleven",
+      "to": "dinamo-cimol",
+      "fee": 6,
+      "period": "Pekan 3",
+      "type": "club",
+      "note": "Dilepas Garuda (stok 5 bek tengah) · gabung Dinamo Cimol (Rp 6 Jt)",
+      "newPos": "CB",
+      "newNumber": "15",
+      "newOvr": 75,
+      "newValue": 6,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Garuda Eleven FC (Rp 6 Jt) · Cover CB, \"tukang sapu\" di belakang bek",
+      "updateCash": true
+    },
+    {
+      "id": "tr-ep11-fizz",
+      "playerId": "gar-11",
+      "playerName": "Fizz",
+      "from": "garuda-eleven",
+      "to": "banteng-cisalak",
+      "fee": 15,
+      "period": "Pekan 3",
+      "type": "club",
+      "note": "CEDERA 6 bulan · dilepas Rp 15 Jt dengan KLAUSUL BELI BALIK Rp 20 Jt oleh Garuda saat sembuh",
+      "newPos": "ST",
+      "newNumber": "23",
+      "newOvr": 85,
+      "newValue": 25,
+      "newRole": "sub",
+      "newCiri": "CEDERA 6 bulan · KLAUSUL BELI BALIK Garuda Rp 20 Jt · Eks bintang Garuda, hattrick vs Banteng (MOTM 9.1)",
+      "updateCash": true
     }
   ],
   "playerEdits": {
@@ -688,7 +760,11 @@
       "trend": "+2"
     }
   },
-  "clubCashOverrides": {},
+  "clubCashOverrides": {
+    "garuda-eleven": 40,
+    "real-madura": 68,
+    "banteng-cisalak": 51
+  },
   "addedMatches": [
     {
       "id": "m-ep10-kmp-gar",
@@ -836,7 +912,11 @@
       "autoTagCiri": true
     }
   ],
-  "playerDiscipline": {},
+  "playerDiscipline": {
+    "gar-11": {
+      "injury": "Cedera pergelangan kaki · absen 6 bulan (Klausul beli balik Garuda Rp 20 Jt)"
+    }
+  },
   "clubLineupOverrides": {
     "garuda-eleven": {
       "clubName": "Garuda Eleven FC",
