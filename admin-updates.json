@@ -910,6 +910,57 @@
       },
       "note": "Ojol curi 3 poin di lumpur Benteng Macan. Yafiq & Muzaki bergantian cetak gol, Fariel clean sheet dengan 5 penyelamatan.",
       "autoTagCiri": true
+    },
+    {
+      "id": "m-ep12-gar-rmd",
+      "round": 4,
+      "home": "garuda-eleven",
+      "away": "real-madura",
+      "hs": 3,
+      "as": 4,
+      "venue": "Sayap Garuda Emas",
+      "goals": {
+        "home": [
+          {
+            "player": "Ahza",
+            "min": "7'",
+            "assist": "Fidzz JR"
+          },
+          {
+            "player": "Yan Jr",
+            "min": "52'"
+          },
+          {
+            "player": "Fidzz JR",
+            "min": "67'"
+          }
+        ],
+        "away": [
+          {
+            "player": "Cristiano Vansz",
+            "min": "38'",
+            "assist": "Hazim"
+          },
+          {
+            "player": "Opay",
+            "min": "60'"
+          },
+          {
+            "player": "Cristiano Vansz",
+            "min": "75'"
+          },
+          {
+            "player": "Cristiano Vansz",
+            "min": "89'"
+          }
+        ]
+      },
+      "motm": {
+        "club": "real-madura",
+        "player": "Cristiano Vansz"
+      },
+      "note": "Laga perdana di stadion baru. Ahza sundul pojok Fidzz JR (7'), Cristiano Vansz balas lewat SALTO (38'). Babak 2 Ahza man-mark Vansz: Yan Jr 2-1, tembakan jauh Opay 2-2, tendangan bebas Fidzz JR 3-2. Vansz penalti 3-3 (75'), lalu menit 89 Garuda naik semua saat corner, Vansz lari sendirian & nyungkil Vann. Hattrick Vansz, tukar jersey dengan Ahza, suporter Madura tepuk tangan buat Garuda.",
+      "autoTagCiri": true
     }
   ],
   "playerDiscipline": {
