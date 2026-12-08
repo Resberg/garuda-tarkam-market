@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T03:27:37.309Z",
+  "updatedAt": "2026-12-08T04:28:20.927Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -451,6 +451,44 @@
         "period": "Pekan 4",
         "type": "free",
         "note": "Rekrutan baru (@Real Madura) · LW OVR 75"
+      }
+    },
+    {
+      "targetClubId": "garuda-eleven",
+      "player": {
+        "id": "adm-mxe78528",
+        "name": "dida jr",
+        "pos": "CM",
+        "number": "67",
+        "role": "sub",
+        "ciri": "ganteng · rekrutan baru",
+        "value": 18,
+        "ovr": 78,
+        "trend": "+2",
+        "stats": {
+          "pac": 79,
+          "sho": 75,
+          "pas": 84,
+          "dri": 83,
+          "def": 79,
+          "phy": 79
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "didajr",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "garuda-eleven",
+        "fee": 0,
+        "period": "Pekan 4",
+        "type": "free",
+        "note": "Rekrutan baru (@didajr) · CM OVR 78"
       }
     }
   ],
