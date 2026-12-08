@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T13:55:49.104Z",
+  "updatedAt": "2026-12-08T03:23:52.896Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -413,6 +413,44 @@
         "period": "Pekan 2",
         "type": "free",
         "note": "Rekrutan baru (@zxnvv) · CM OVR 76"
+      }
+    },
+    {
+      "targetClubId": "real-madura",
+      "player": {
+        "id": "adm-mxe4xbps",
+        "name": "radit",
+        "pos": "LW",
+        "number": "25",
+        "role": "sub",
+        "ciri": "crosing sama free kick · rekrutan baru",
+        "value": 10,
+        "ovr": 75,
+        "trend": "+2",
+        "stats": {
+          "pac": 82,
+          "sho": 76,
+          "pas": 76,
+          "dri": 81,
+          "def": 53,
+          "phy": 70
+        },
+        "look": {
+          "hair": "sidepart",
+          "hairColor": "#3B2A1E",
+          "skin": "#D9A272",
+          "accessory": "none"
+        },
+        "tiktok": "Real Madura",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "real-madura",
+        "fee": 0,
+        "period": "Pekan 4",
+        "type": "free",
+        "note": "Rekrutan baru (@Real Madura) · LW OVR 75"
       }
     }
   ],
