@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T03:23:52.896Z",
+  "updatedAt": "2026-12-08T03:27:37.309Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -796,6 +796,22 @@
     "kmp-10": {
       "value": 9,
       "trend": "+2"
+    },
+    "rmd-5": {
+      "name": "Maldini",
+      "number": "19"
+    },
+    "rmd-11": {
+      "name": "Hazim",
+      "number": "26"
+    },
+    "adm-mx4mfqr3": {
+      "name": "ziyo",
+      "number": "70"
+    },
+    "adm-mx4mn511": {
+      "name": "lamzy",
+      "number": "89"
     }
   },
   "clubCashOverrides": {
@@ -1039,6 +1055,23 @@
         "btc-9",
         "btc-10",
         "btc-11"
+      ]
+    },
+    "real-madura": {
+      "clubName": "Real Madura",
+      "formation": "4-3-3",
+      "starterOrder": [
+        "rmd-1",
+        "rmd-2",
+        "rmd-3",
+        "rmd-4",
+        "rmd-5",
+        "rmd-6",
+        "rmd-7",
+        "rmd-8",
+        "adm-mxe4xbps",
+        "rmd-10",
+        "rmd-11"
       ]
     }
   },
