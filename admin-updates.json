@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T04:28:20.927Z",
+  "updatedAt": "2026-12-09T10:34:59.567Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -850,6 +850,30 @@
     "adm-mx4mn511": {
       "name": "lamzy",
       "number": "89"
+    },
+    "adm-mxe4xbps": {
+      "name": "radit",
+      "pos": "LW",
+      "ovr": 85,
+      "value": 10,
+      "trend": "+2",
+      "number": "25",
+      "ciri": "crosing sama free kick · rekrutan baru",
+      "tiktok": "Real Madura",
+      "stats": {
+        "pac": 82,
+        "sho": 76,
+        "pas": 76,
+        "dri": 81,
+        "def": 53,
+        "phy": 70
+      },
+      "look": {
+        "hair": "sidepart",
+        "hairColor": "#3B2A1E",
+        "skin": "#D9A272",
+        "accessory": "none"
+      }
     }
   },
   "clubCashOverrides": {
