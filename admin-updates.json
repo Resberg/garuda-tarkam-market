@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T10:35:17.822Z",
+  "updatedAt": "2026-12-09T10:36:13.652Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -771,6 +771,24 @@
       "newValue": 25,
       "newRole": "sub",
       "newCiri": "CEDERA 6 bulan · KLAUSUL BELI BALIK Garuda Rp 20 Jt · Eks bintang Garuda, hattrick vs Banteng (MOTM 9.1)",
+      "updateCash": true
+    },
+    {
+      "id": "tr-mxfzta6v",
+      "playerId": "egs-18",
+      "playerName": "Ikoo",
+      "from": "elang-gang-sempit",
+      "to": "garuda-eleven",
+      "fee": 10,
+      "period": "Pekan 2",
+      "type": "club",
+      "note": "Pindah ke Garuda Eleven FC",
+      "newPos": "CM",
+      "newNumber": "12",
+      "newOvr": 74,
+      "newValue": 10,
+      "newRole": "sub",
+      "newCiri": "Rekrutan dari Elang Gang Sempit (Rp 10 Jt) · Mengatur tempo, menciptakan peluang & baca permainan · asal Samarinda · rekrutan baru dari Free Agent",
       "updateCash": true
     }
   ],
