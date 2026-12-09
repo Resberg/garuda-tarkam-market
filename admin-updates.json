@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T10:35:05.062Z",
+  "updatedAt": "2026-12-09T10:35:17.822Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -854,7 +854,7 @@
     "adm-mxe4xbps": {
       "name": "radit",
       "pos": "LW",
-      "ovr": 88,
+      "ovr": 85,
       "value": 10,
       "trend": "+2",
       "number": "25",
