@@ -1041,19 +1041,19 @@ const RUMOR_CLUB_FLAVOR = {
   'garuda-eleven': {
     place: 'tribun bambu 2 tingkat Stadion Sayap Garuda Emas',
     perk: 'fasilitas ruang ganti baru & bonus cilok sepuasnya dari Mang Cilok',
-    vibe: 'formasi 4-3-3 agresif Coach Dzaky',
+    vibe: 'formasi 4-3-3 agresif Coach Dzaky (skuad penuh 24 pemain!)',
     barter: '2 lampu sorot LED baru + voucher cilok 1 musim',
   },
   'real-madura': {
     place: 'karpet merah Santiago Bernamadura',
     perk: 'gaji sultan dari kas Rp 68 Jt (sponsor Toko Emas!) plus nasi bebek tiap tanding',
-    vibe: 'skuad Galacticos Tarkam pemuncak klasemen',
+    vibe: 'skuad Galacticos Tarkam 4-3-3 (tapi antrean 10 winger!)',
     barter: 'jatah nasi bebek bumbu hitam seumur hidup + 1 gram emas sponsor',
   },
   'elang-gang-sempit': {
     place: 'warkop bawah jemuran Gang Buntu',
-    perk: 'paket kontrak plus 1 unit genset anti-padam',
-    vibe: 'misi bangkit usai dibantai 5-0 di Bernamadura',
+    perk: 'paket kontrak dari kas Rp 26 Jt (hasil jual Ikoo ke Garuda!) plus 1 genset anti-padam',
+    vibe: 'misi balas dendam usai dibantai 5-0 & kehilangan Ikoo',
     barter: '1 genset cadangan + kopi saset 2 dus',
   },
   'banteng-cisalak': {
@@ -1088,8 +1088,245 @@ const RUMOR_CLUB_FLAVOR = {
   },
 };
 
-// Curated storyline sagas tied directly to Liga Tarkam Nusantara Pekan 1-4 (Ep.9-Ep.12) lore
+// Curated storyline sagas tied directly to Liga Tarkam Nusantara Pekan 1-4 (Ep.9-Ep.12 + Bursa Terbaru Radit/Ikoo/Dida Jr)
 const FEATURED_RUMOR_SAGAS = {
+  // === 🆕 EFEK DOMINO TRANSFER TERBARU (RADIT OVR 85, IKOO -> GARUDA, DIDA JR) ===
+  'rmd-16': {
+    targetClubId: 'garuda-eleven',
+    rivals: ['banteng-cisalak', 'elang-gang-sempit'],
+    heat: 4,
+    prob: 91,
+    customFee: 49,
+    kicker: '🆕 EFEK RADIT · NGAMBEK BENCH!',
+    kickerStyle: 'drama',
+    category: 'drama',
+    fresh: true,
+    momentum: '🚨 Digusur pemain Rp 10 Jt!',
+    headline: 'Kena Gusur Radit (Rp 10 Jt!) di Formasi 4-3-3 Madura, Sanzz (Rp 31 Jt) Ngambek — Garuda & Banteng Siap Bajak!',
+    story: 'Baru saja Real Madura beralih ke 4-3-3 dan langsung pasang rekrutan baru radit (OVR 85, Rp 10 Jt) di posisi LW utama! Sanzz (OVR 83, harga Rp 31 Jt!) yang tadinya bintang karpet merah langsung terlempar ke bangku cadangan bareng 7 winger lain — Garuda Eleven & Banteng Cisalak (kas Rp 51 Jt!) langsung kirim DM tengah malam!',
+    quote: 'Harga saya Rp 31 Jt tapi disuruh nonton dari pinggir karpet merah? Mending pindah ke tim yang kasih starter!',
+    quoteBy: 'Orang Dalam Ruang Ganti Bernamadura',
+    source: '🎙️ Fabrizio Warkop · Tier 1',
+    featured: true,
+  },
+  'adm-mxe4xbps': {
+    targetClubId: 'banteng-cisalak',
+    rivals: ['elang-gang-sempit', 'garuda-eleven'],
+    heat: 4,
+    prob: 84,
+    customFee: 44,
+    kicker: '💎 ANOMALI BURSA · OVR 85 RP 10 JT!',
+    kickerStyle: 'herewego',
+    category: 'war',
+    fresh: true,
+    momentum: '🔥 Viral 4x lipat harga!',
+    headline: 'OVR 85 CUMA RP 10 JT?! Banteng & Elang Nekat Tawar 4x Lipat Demi "Culik" Radit dari Madura!',
+    story: 'Seluruh bursa geger! Rekrutan baru Real Madura, radit, langsung meledak ke OVR 85 & masuk Starting XI 4-3-3 — tapi harga pasarnya masih tercatat Rp 10 Jt! Banteng Cisalak (kas Rp 51 Jt) & Elang Gang Sempit (baru dapat Rp 10 Jt hasil jual Ikoo!) langsung antre nawar Rp 44 Jt sebelum harganya naik ke langit!',
+    quote: 'Ini bukan transfer, ini perampokan di siang bolong! OVR 85 cuma Rp 10 Jt, kita tawar Rp 44 Jt tunai sekarang!',
+    quoteBy: 'Juragan Sapi · Sponsor Banteng',
+    source: '📱 Bocoran Live TikTok · Tier 1',
+    featured: true,
+  },
+  'gar-9': {
+    targetClubId: 'elang-gang-sempit',
+    rivals: ['dinamo-cimol', 'kampret-united'],
+    heat: 4,
+    prob: 89,
+    customFee: 21,
+    kicker: '🆕 BALAS DENDAM IKOO!',
+    kickerStyle: 'herewego',
+    category: 'drama',
+    fresh: true,
+    momentum: '🔥 8 Gelandang di Garuda!',
+    headline: 'Garuda Borong Ikoo (Rp 10 Jt) & Dida Jr! Elang Balas Dendam Siap Bajak Otak Tiki-Taka Yoel (OVR 80)!',
+    story: 'Lini tengah Garuda Eleven sekarang macet total — sudah ada Fidzz JR, Rasyad, Rezz, ditambah rekrutan baru dida jr (OVR 78) dan Ikoo yang baru ditebus Rp 10 Jt dari Elang! Elang Gang Sempit yang baru terima uang segar Rp 10 Jt (kas jadi Rp 26 Jt!) langsung membalas dengan membidik Yoel (passing 86!) yang tersisih di bench!',
+    quote: 'Kalian ambil Ikoo dari Gang Buntu Rp 10 Jt, ya kami bawa pulang Yoel biar jadi jenderal tengah kami!',
+    quoteBy: 'Manajer Elang Gang Sempit',
+    source: '📹 CCTV Jemuran Gang · Tier 1',
+    featured: true,
+  },
+  'adm-mxe78528': {
+    targetClubId: 'real-madura',
+    rivals: ['persatuan-ojol', 'banteng-cisalak'],
+    heat: 3,
+    prob: 77,
+    customFee: 32,
+    kicker: '✨ REKRUTAN "GANTENG" #67',
+    kickerStyle: 'kocak',
+    category: 'kocak',
+    fresh: true,
+    momentum: '📈 FYP TikTok Garuda!',
+    headline: 'Baru Gabung Garuda Langsung Viral! Real Madura & Ojol Goda Dida Jr (OVR 78) Demi Dongkrak Follower!',
+    story: 'Rekrutan anyar Garuda bernomor punggung 67 ini langsung bikin kolom komentar TikTok penuh ibu-ibu & bocil — bukan cuma OVR 78 dan passing 84, tapi di kartu resminya tertulis ciri: "ganteng"! Real Madura (kas Rp 68 Jt!) kabarnya siap goda dida jr demi proyek jualan jersey & konten karpet merah!',
+    quote: 'Umpannya 84, mukanya lolos kamera 4K — sponsor kopi saset langsung mau naikkin nilai kontrak!',
+    quoteBy: 'Admin Sosmed Real Madura',
+    source: '📱 Bocoran Live TikTok · Tier 1',
+    featured: true,
+  },
+  'rmd-9': {
+    targetClubId: 'elang-gang-sempit',
+    rivals: ['dinamo-cimol', 'macan-kandang'],
+    heat: 4,
+    prob: 87,
+    customFee: 35,
+    kicker: '🆕 KORBAN 10 WINGER MADURA',
+    kickerStyle: 'herewego',
+    category: 'herewego',
+    fresh: true,
+    momentum: '🚨 Kas Elang Rp 26 Jt!',
+    headline: 'Baru Assist 5-0 Eh Kena Gusur Radit! Elang Gang Sempit (Kas Rp 26 Jt) Kebut Tebus Ahmad (OVR 81)!',
+    story: 'Real Madura sekarang menumpuk 10 pemain sayap sekaligus (radit, Sanzz, Ahmad, Hazim, lamine arip, ziyo, lamzy, Kvaratskelia, dll)! Ahmad (OVR 81) yang baru saja memberi assist gol Vansz saat membantai Elang 5-0 malah duduk manis di bangku cadangan — Elang langsung sodorkan uang jual Ikoo + cicilan buat membawanya ke Gang Buntu!',
+    quote: 'Daripada antre 10 orang di sayap Madura, mending ke Gang Buntu langsung jaminan main 90 menit!',
+    quoteBy: 'Intel Warkop Gang Buntu',
+    source: '📰 Wartawan Pinggir Lapangan · Tier 1',
+    featured: true,
+  },
+  'egs-18': {
+    targetClubId: 'dinamo-cimol',
+    rivals: ['persatuan-ojol', 'kampret-united'],
+    heat: 3,
+    prob: 72,
+    customFee: 14,
+    kicker: '😂 BARU DATANG KENA MACET!',
+    kickerStyle: 'kocak',
+    category: 'kocak',
+    fresh: true,
+    momentum: '🆕 Baru pindah Rp 10 Jt!',
+    headline: 'Baru Ditebus Garuda Rp 10 Jt dari Elang, Ikoo Kaget Lihat 8 Gelandang — Cimol Langsung Tawar Pinjam!',
+    story: 'Belum juga seminggu resmi pindah dari Elang Gang Sempit ke Garuda Eleven FC seharga Rp 10 Jt, Ikoo kaget saat masuk ruang ganti baru Sayap Garuda: saingan gelandangnya ada 8 orang! Dinamo Cimol & Persatuan Ojol langsung melucu dengan kirim surat peminjaman kilat plus bonus cimol bojot!',
+    quote: 'Ikoo baru gantung tas di loker Garuda, eh sebelahnya Fidzz JR, Rasyad, Rezz, Yoel, sama Dida Jr semua!',
+    quoteBy: 'Intel Tribun Bambu Lt.2',
+    source: '☕ Intel Tukang Gorengan · Tier 1',
+    featured: true,
+  },
+  'adm-mx4matyp': {
+    targetClubId: 'kampret-united',
+    rivals: ['macan-kandang', 'elang-gang-sempit'],
+    heat: 3,
+    prob: 81,
+    customFee: 31,
+    kicker: '🧤 "COURTOIS BALI" DI BENCH!',
+    kickerStyle: 'hot',
+    category: 'war',
+    fresh: true,
+    momentum: '🔥 Kiper OVR 80 nganggur!',
+    headline: 'Kalah Starter dari Vann, "Courtois Bali" Bayu (OVR 80) Jadi Rebutan Kampret & Macan Kandang!',
+    story: 'Garuda sekarang punya 3 kiper sekaligus (Vann OVR 81, Bayu OVR 80, Gianluigi Faid OVR 74)! Bayu asal Bali yang berharga Rp 22 Jt belum kebagian menit utama — Kampret United (kebobolan 14 gol!) & Macan Kandang langsung memburu tanda tangan kiper jangkung ini!',
+    quote: 'Kiper OVR 80 kok cuma disuruh pegang botol minum di tribun bambu?! Sini jaga gawang Goa Kalong!',
+    quoteBy: 'Pelatih Kampret United',
+    source: '💬 DM Orang Dalam · Tier 1',
+    featured: true,
+  },
+  'adm-mx4n78ak': {
+    targetClubId: 'dinamo-cimol',
+    rivals: ['persatuan-ojol', 'kampret-united'],
+    heat: 3,
+    prob: 79,
+    customFee: 30,
+    kicker: '🧊 VAN DIJK STECU NGANGGUR',
+    kickerStyle: 'drama',
+    category: 'drama',
+    fresh: true,
+    momentum: '🔥 Duet Lubuklinggau?',
+    headline: 'Tersisih oleh Duet Ahza–Khalil, "Van Dijk Stecu" Jay (OVR 80) Diburu Dinamo Cimol & Ojol!',
+    story: 'Bek tengah asal Lubuklinggau (DEF 87, PHY 86, OVR 80!) ini masih betah di bangku cadangan sejak duet Ahza + Khalil tampil solid di 4-3-3 Garuda! Dinamo Cimol siap jadikan Jay komandan lini belakang, sementara Ojol menggoda dengan gaya main santai "stecu"!',
+    quote: 'Main setenang Virgil van Dijk tapi cuma duduk liatin Ahza tukar jersey sama Vansz — rugi bos!',
+    quoteBy: 'Intel Warkop Lubuklinggau',
+    source: '🎙️ Fabrizio Warkop · Tier 1',
+    featured: true,
+  },
+  'gar-4': {
+    targetClubId: 'elang-gang-sempit',
+    rivals: ['kampret-united', 'dinamo-cimol'],
+    heat: 4,
+    prob: 90,
+    customFee: 14,
+    kicker: '🚨 HERE WE GO! · EKS GARUDA',
+    kickerStyle: 'herewego',
+    category: 'herewego',
+    fresh: true,
+    momentum: '🚨 90% · Bebas Transfer!',
+    headline: 'Bocor 5 Gol di Bernamadura! Elang Gang Sempit Selangkah Lagi Ikat Eks Bek Garuda Fariza (OVR 80)!',
+    story: 'Menyusul Reski & Syihab yang jadi buruan panas usai pamit dari Garuda, kini giliran ball-playing CB Fariza (OVR 80, Free Agent!) yang langsung disambar Elang Gang Sempit! Gratis tanpa biaya transfer, kas Rp 26 Jt Elang tetap utuh buat belanja striker baru!',
+    quote: 'Gratis, OVR 80, dan tau rahasia taktik Coach Dzaky — ini rekrutan paket komplit buat Gang Buntu!',
+    quoteBy: 'Asisten Pelatih Elang Gang Sempit',
+    source: '📰 Wartawan Pinggir Lapangan · Tier 1',
+    featured: true,
+  },
+  'fa-mx4m802l': {
+    targetClubId: 'persatuan-ojol',
+    rivals: ['kampret-united', 'dinamo-cimol'],
+    heat: 4,
+    prob: 88,
+    customFee: 11,
+    kicker: '🆓 HARTA KARUN RP 0 · OVR 80',
+    kickerStyle: 'herewego',
+    category: 'herewego',
+    fresh: true,
+    momentum: '🚨 PAC 87 · DRI 86!',
+    headline: 'Masih "Belum Ada Tawaran" Padahal OVR 80! Ojol (Kas Rp 6 Jt) & Kampret Rebutan Galang Bandung!',
+    story: 'Winger lincah asal Bandung (PAC 87, DRI 86, OVR 80!) hasil komentar TikTok ini bikin klub-klub bermodal tipis langsung melek! Persatuan Ojol yang kasnya sisa Rp 6 Jt gerak paling cepat demi duetkan Galang bareng Yafiq & Zoya!',
+    quote: 'Kas kami Rp 6 Jt doang bang, ketemu Free Agent OVR 80 lari 87 itu rasanya kayak dapet orderan kakap!',
+    quoteBy: 'Kapten Pangkalan Hijau',
+    source: '🛵 Kurir Pangkalan Hijau · Tier 1',
+    featured: true,
+  },
+  'gar-18': {
+    targetClubId: 'persatuan-ojol',
+    rivals: ['elang-gang-sempit', 'macan-kandang'],
+    heat: 3,
+    prob: 78,
+    customFee: 23,
+    kicker: '⚡ REUNI SAYAP EKS GARUDA',
+    kickerStyle: 'hot',
+    category: 'war',
+    fresh: true,
+    momentum: '🔥 OVR 82 di bench!',
+    headline: 'Speedster OVR 82 Masih Cadangan! Persatuan Ojol Ingin Duetkan Razan + Zoya Eks Garuda!',
+    story: 'Punya PAC 89 dan SHO 88 tapi tetap belum tembus Starting XI 4-3-3 Coach Dzaky! Setelah sukses memboyong Zoya Rp 7 Jt dan menang 2-0 di Benteng Macan, Persatuan Ojol bermimpi menyatukan kembali duo sayap eks Garuda di Pangkalan Hijau!',
+    quote: 'Kiri Zoya, kanan Razan, tengah Yafiq — lawan baru kedip udah kebobolan serangan balik!',
+    quoteBy: 'Intel Pangkalan Hijau',
+    source: '🛵 Kurir Pangkalan Hijau · Tier 2',
+    featured: true,
+  },
+  'btc-12': {
+    targetClubId: 'kampret-united',
+    rivals: ['dinamo-cimol', 'persatuan-ojol'],
+    heat: 3,
+    prob: 76,
+    customFee: 27,
+    kicker: '🥟 KLAUSUL GORENGAN HANGAT',
+    kickerStyle: 'kocak',
+    category: 'kocak',
+    fresh: true,
+    momentum: '😂 Kalah saing 3 striker!',
+    headline: 'Di Banteng Ada Cecep, Ade & Fizz — Kampret United Goda Acil Pakai Kontrak + Gorengan Unlimited!',
+    story: 'Striker kultus Banteng Cisalak (OVR 79) yang terkenal "nggak mau main kalau nggak dikasih gorengan" makin susah dapat menit main! Kampret United yang baru cetak 1 gol dari 3 laga langsung sodorkan jaminan starter + 2 nampan bakwan & tahu isi tiap sebelum kick-off!',
+    quote: 'Asal gorengannya masih ngebul sama cabe rawitnya ijo, Acil siap bikin Goa Kalong pecah telur!',
+    quoteBy: 'Intel Tukang Gorengan',
+    source: '☕ Intel Tukang Gorengan · Tier 1',
+    featured: true,
+  },
+  'adm-mx4mh6em': {
+    targetClubId: 'elang-gang-sempit',
+    rivals: ['dinamo-cimol', 'kampret-united'],
+    heat: 3,
+    prob: 75,
+    customFee: 31,
+    kicker: '🎯 "RAUL" CADANGAN MACAN',
+    kickerStyle: 'hot',
+    category: 'war',
+    fresh: true,
+    momentum: '🔥 SHO 87 nganggur!',
+    headline: 'Macan Mandul 0-2 Lawan Ojol tapi Jiroland (OVR 80, SHO 87) Cuma Nonton! Elang Langsung Nawar!',
+    story: 'Striker bergaya Raul asal live TikTok ini punya finishing 87 dan harga Rp 22 Jt, tapi tetap duduk di bangku cadangan saat Macan Kandang tumbang 0-2 di kandang sendiri! Elang Gang Sempit (kas Rp 26 Jt) siap menebus langsung buat mempertajam lini depan!',
+    quote: 'Punya striker SHO 87 kok disimpan pas lagi kalah 0-2? Kalau nggak dipakai, sini kami tebus!',
+    quoteBy: 'Bos Elang Gang Sempit',
+    source: '💬 DM Orang Dalam · Tier 1',
+    featured: false,
+  },
+
+  // === 🔥 SAGA MEGA PEKAN 4 (PASCA LAGA 3-4 & DRAMA KLASIK) ===
   'fa-162': {
     targetClubId: 'real-madura',
     rivals: ['banteng-cisalak', 'macan-kandang'],
@@ -1118,8 +1355,8 @@ const FEATURED_RUMOR_SAGAS = {
     category: 'war',
     momentum: '🔥 OVR naik jadi 86!',
     headline: 'Acak-Acak Bernamadura & Goa Kalong, Sultan Madura Siapkan Rp 66 Jt Demi Yan Jr!',
-    story: 'MOTM di Goa Kalong (elastico Koko + nutmeg Nico) lalu cetak gol 2-1 di depan suporter Madura! Bos Real Madura (kas Rp 68 Jt!) langsung nekat pecahkan celengan demi duet maut Yan Jr + Cristiano Vansz — Macan Kandang & Banteng ikut menyalip!',
-    quote: 'Kalau Yan Jr duet sama Vansz, bek liga mending bawa matras buat tiduran aja.',
+    story: 'MOTM di Goa Kalong (elastico Koko + nutmeg Nico) lalu cetak gol 2-1 di depan suporter Madura! Meski baru saja angkat radit (OVR 85) ke XI 4-3-3, Bos Real Madura (kas Rp 68 Jt!) masih nekat pecahkan celengan demi trio maut Yan Jr + Vansz + Radit!',
+    quote: 'Kalau Yan Jr duet sama Vansz dan Radit, bek liga mending bawa matras buat tiduran aja.',
     quoteBy: 'Komentar Top TikTok · 3.8rb ❤️',
     source: '📱 Bocoran Live TikTok · Tier 1',
     featured: true,
@@ -1152,7 +1389,7 @@ const FEATURED_RUMOR_SAGAS = {
     category: 'kocak',
     momentum: '😂 Trending #1 Warkop',
     headline: 'Garuda Sudah Punya Ruang Ganti Baru, Cimol Goda Mang Cilok Rp 3 Jt + 1.000 Cimol Bojot!',
-    story: 'Sejak Stadion Sayap Garuda Emas selesai direnovasi dan punya ruang ganti permanen, Dinamo Cimol mencium celah emas! Alun-Alun Gerobak langsung tawarkan Rp 3 Jt + 1.000 porsi cimol bojot + hak monopoli parkiran buat bajak gerobak & stopwatch sakti Mang Cilok!',
+    story: 'Sejak Stadion Sayap Garuda Emas selesai direnovasi dan punya ruang ganti permanen (plus skuad Garuda makin penuh 24 pemain!), Dinamo Cimol mencium celah emas! Alun-Alun Gerobak tawarkan Rp 3 Jt + 1.000 porsi cimol bojot + monopoli parkiran buat bajak gerobak & stopwatch sakti Mang Cilok!',
     quote: 'Stadion boleh megah, tapi kalau Mang Cilok pindah, siapa yang jadi wasit stopwatch pas latihan?!',
     quoteBy: 'Suporter Garuda · Tribun Bambu',
     source: '☕ Intel Tukang Gorengan · Tier 1',
@@ -1169,7 +1406,7 @@ const FEATURED_RUMOR_SAGAS = {
     category: 'kocak',
     momentum: '😂 Bolak-balik 4x!',
     headline: 'LOKI JILID 5?! Baru Balik ke Garuda, Persatuan Ojol Siapkan Operasi Beli Balik Lagi!',
-    story: 'Transfer paling plot-twist sepanjang masa: Ojol ➜ Garuda (10 Jt) ➜ Ojol (10 Jt) ➜ Garuda! Belum sempat jersey Garuda-nya kering di jemuran, kurir Pangkalan Hijau membocorkan Ojol siap jemput Loki lagi jadi paket COD Jilid 5!',
+    story: 'Transfer paling plot-twist sepanjang masa: Ojol ➜ Garuda (10 Jt) ➜ Ojol (10 Jt) ➜ Garuda! Belum sempat jersey Garuda-nya kering di jemuran (apalagi Garuda baru beli Ikoo & Dida Jr!), kurir Pangkalan Hijau membocorkan Ojol siap jemput Loki lagi jadi paket COD Jilid 5!',
     quote: 'Kontrak Loki udah kayak paket COD, dikirim ke Garuda, diretur ke Ojol, dikirim lagi!',
     quoteBy: 'Kurir Pangkalan Hijau',
     source: '🛵 Kurir Pangkalan Hijau · Tier 1',
@@ -1202,9 +1439,9 @@ const FEATURED_RUMOR_SAGAS = {
     kickerStyle: 'herewego',
     category: 'herewego',
     momentum: '🚨 93% · Tes medis warkop!',
-    headline: 'Elang Dibantai 5-0 di Bernamadura, Seno Makin Dekat Gabung Real Madura!',
-    story: 'Kekalahan telak 0-5 di karpet merah bikin ruang ganti Elang Gang Sempit retak! Bos Real Madura (kas Rp 68 Jt!) langsung tancap gas menyatukan Seno (OVR 86) bareng Cristiano Vansz & Rega — tinggal sepakat jatah nasi bebek bumbu hitam!',
-    quote: 'Seno + Vansz + Rega + Sanzz di satu tim? Mending klub lain langsung patungan beli piala sendiri.',
+    headline: 'Elang Dibantai 5-0 & Kehilangan Ikoo, Seno (OVR 86) Makin Dekat Gabung Real Madura!',
+    story: 'Kekalahan telak 0-5 di karpet merah ditambah hengkangnya Ikoo ke Garuda bikin ruang ganti Elang Gang Sempit makin retak! Bos Real Madura (kas Rp 68 Jt!) langsung tancap gas menyatukan Seno (OVR 86) bareng Cristiano Vansz & Radit — tinggal sepakat jatah nasi bebek bumbu hitam!',
+    quote: 'Seno + Vansz + Radit di satu tim? Mending klub lain langsung patungan beli piala sendiri.',
     quoteBy: 'Komentar Top TikTok · 2.9rb ❤️',
     source: '🎙️ Fabrizio Warkop · Tier 1',
     featured: true,
@@ -1339,7 +1576,7 @@ const FEATURED_RUMOR_SAGAS = {
     category: 'war',
     momentum: '🔥 Viral gol ke Garuda!',
     headline: 'Gol Geledek Jarak Jauh ke Gawang Garuda Bikin Elang Gang Sempit Kejar Opay!',
-    story: 'Tembakan meriam Opay yang menyamakan skor 2-2 di Pekan 4 langsung tembus FYP! Elang Gang Sempit yang baru dibantai 0-5 langsung kirim proposal darurat demi punya penembak jarak jauh andalan di Gang Buntu!',
+    story: 'Tembakan meriam Opay yang menyamakan skor 2-2 di Pekan 4 langsung tembus FYP! Elang Gang Sempit yang baru dibantai 0-5 (dan kas naik jadi Rp 26 Jt!) langsung kirim proposal darurat demi punya penembak jarak jauh andalan di Gang Buntu!',
     quote: 'Dari luar kotak penalti aja bolanya nggak kelihatan, gimana kalau main di lapangan sempit Gang Buntu!',
     quoteBy: 'Manajer Elang Gang Sempit',
     source: '📱 Bocoran Live TikTok · Tier 1',
@@ -1355,9 +1592,9 @@ const FEATURED_RUMOR_SAGAS = {
     kickerStyle: 'drama',
     category: 'drama',
     momentum: '👀 Sulit geser Vansz',
-    headline: 'Baru Gol Debut 5-0 Tapi Kalah Saing Sama Vansz, Rega Digoda Pangkalan Hijau!',
-    story: 'Ditebus Rp 16 Jt dari Garuda & langsung cetak gol debut vs Elang, tapi selama Cristiano Vansz masih mengemas 11 gol dari 4 laga, Rega terancam cuma jadi penghangat karpet merah! Ojol & Elang siap tawarkan menit bermain penuh!',
-    quote: 'Di Madura cuma jadi cadangan Vansz, mending ke Ojol langsung jadi ujung tombak bareng Yafiq!',
+    headline: 'Baru Gol Debut 5-0 Tapi Kalah Saing Sama Vansz & Radit, Rega Digoda Pangkalan Hijau!',
+    story: 'Ditebus Rp 16 Jt dari Garuda & langsung cetak gol debut vs Elang, tapi di formasi baru 4-3-3 Real Madura (radit–Vansz–Hazim), Rega makin jauh dari Starting XI! Ojol & Elang siap tawarkan menit bermain penuh!',
+    quote: 'Di Madura cuma jadi cadangan Vansz & Radit, mending ke Ojol langsung jadi ujung tombak bareng Yafiq!',
     quoteBy: 'Kurir Pangkalan Hijau',
     source: '🛵 Kurir Pangkalan Hijau · Tier 2',
     featured: true,
@@ -1372,9 +1609,9 @@ const FEATURED_RUMOR_SAGAS = {
     kickerStyle: 'drama',
     category: 'drama',
     momentum: '🔥 Tertangkap CCTV!',
-    headline: 'Usai Elang Remuk 0-5, Raka Kepergok Ngintip Tribun Bambu Baru Sayap Garuda Emas!',
-    story: 'Dulu bikin sakit hati mantan lewat gol 3-3 menit 87, eh pas Elang baru dibantai 5-0 oleh Madura, Raka tertangkap CCTV jemuran lagi duduk dekat stadion baru Garuda! Netizen langsung ribut: kangen mantan atau cuma beli cilok?!',
-    quote: 'Cuma lihat tribun bambu 2 tingkatnya doang bang, keren banget... (kalau diajak balik ya dipikirin).',
+    headline: 'Usai Elang Remuk 0-5 & Ikoo Pindah, Raka Kepergok Ngintip Tribun Bambu Sayap Garuda Emas!',
+    story: 'Dulu bikin sakit hati mantan lewat gol 3-3 menit 87, eh pas Elang baru dibantai 5-0 dan Ikoo resmi pindah ke Garuda, Raka tertangkap CCTV jemuran lagi duduk dekat stadion baru Garuda! Netizen langsung ribut: nyusul Ikoo atau cuma beli cilok?!',
+    quote: 'Cuma lihat tribun bambu 2 tingkatnya doang bang, sama jengukin Ikoo... (kalau diajak balik ya dipikirin).',
     quoteBy: 'Klarifikasi Raka di Live',
     source: '📹 CCTV Jemuran Gang · Tier 1',
     featured: true,
@@ -1500,17 +1737,61 @@ const FEATURED_RUMOR_SAGAS = {
   },
 };
 
-// Breaking live wire items (latest Pekan 4 drama updates from the Tarkam rumor mill)
+// Breaking live wire items (latest Pekan 4 + Radit / Ikoo / Dida Jr drama updates)
 const RUMOR_LIVE_WIRE = [
-  { time: '1 mnt lalu', badge: '🚨 TUKAR JERSEY', style: 'herewego', playerId: 'fa-162', text: 'GEMPAR! Habis tukar jersey sama Vansz pasca-laga 3-4, Real Madura langsung lempar proposal Rp 34 Jt buat Ahza!' },
-  { time: '5 mnt lalu', badge: '💣 DUET MAUT', style: 'hot', playerId: 'gar-26', text: 'Bos Real Madura (kas Rp 68 Jt!) siap pecah celengan Rp 66 Jt demi duetkan Yan Jr (OVR 86) bareng Cristiano Vansz!' },
-  { time: '11 mnt lalu', badge: '👑 REKOR', style: 'hot', playerId: 'rmd-10', text: '11 gol di 4 laga + hattrick SALTO! Banteng Cisalak (sponsor Juragan Sapi!) nekat goda Vansz Rp 138 Jt + 10 sapi!' },
-  { time: '18 mnt lalu', badge: '🍡 ABSURD', style: 'kocak', playerId: 'gar-25', text: 'Garuda udah punya ruang ganti baru, Dinamo Cimol langsung rayu Mang Cilok Rp 3 Jt + 1.000 porsi cimol bojot!' },
-  { time: '26 mnt lalu', badge: '🛵 JILID 5', style: 'kocak', playerId: 'fa-144', text: 'Loki baru aja balik ke Garuda setelah 4x bolak-balik — eh Persatuan Ojol siapkan operasi COD Jilid 5!' },
-  { time: '34 mnt lalu', badge: '🚨 EKS GARUDA', style: 'herewego', playerId: 'gar-1', text: 'Fabrizio Warkop: Reski (OVR 83, Free Agent) 91% merapat ke Kampret United demi tutup kebobolan 14 gol!' },
-  { time: '42 mnt lalu', badge: '🎯 FREEKICK', style: 'hot', playerId: 'adm-mx65kjh1', text: 'Gol tendangan bebas 3-2 + assist corner lawan Madura bikin Fidzz JR langsung jadi rebutan 3 klub!' },
-  { time: '55 mnt lalu', badge: '🗼 TEMBOK', style: 'drama', playerId: 'ojl-1', text: 'Habis bikin Macan Kandang kalah perdana di kandang (0-2), Fariel (197 cm) malah diburu balik Macan Kandang!' },
+  { time: 'Baru saja', badge: '🆕 EFEK RADIT', style: 'drama', playerId: 'rmd-16', text: 'PANAS! Digusur radit (Rp 10 Jt!) dari XI 4-3-3 Madura, Sanzz (Rp 31 Jt) langsung dibidik Garuda & Banteng!' },
+  { time: '2 mnt lalu', badge: '💎 ANOMALI', style: 'herewego', playerId: 'adm-mxe4xbps', text: 'OVR 85 tapi harga cuma Rp 10 Jt! Banteng & Elang nekat ajukan Rp 44 Jt demi "culik" radit dari Madura!' },
+  { time: '6 mnt lalu', badge: '⚔️ DENDAM', style: 'herewego', playerId: 'gar-9', text: 'Garuda borong Ikoo (Rp 10 Jt) & Dida Jr — Elang langsung balas incar otak tiki-taka Yoel (OVR 80)!' },
+  { time: '11 mnt lalu', badge: '🚨 TUKAR JERSEY', style: 'herewego', playerId: 'fa-162', text: 'GEMPAR! Habis tukar jersey sama Vansz pasca-laga 3-4, Real Madura tetap ngejar Ahza Rp 34 Jt!' },
+  { time: '16 mnt lalu', badge: '✨ VIRAL #67', style: 'kocak', playerId: 'adm-mxe78528', text: 'Baru gabung Garuda dengan ciri "ganteng", Dida Jr (OVR 78) langsung dilirik Madura & Ojol buat konten!' },
+  { time: '23 mnt lalu', badge: '🆕 10 WINGER', style: 'hot', playerId: 'rmd-9', text: 'Antre 10 winger di karpet merah, Ahmad (OVR 81) langsung didekati Elang pakai uang jual Ikoo (kas Rp 26 Jt)!' },
+  { time: '31 mnt lalu', badge: '👑 REKOR', style: 'hot', playerId: 'rmd-10', text: '11 gol di 4 laga + hattrick SALTO! Banteng Cisalak (Juragan Sapi) masih goda Vansz Rp 138 Jt + 10 sapi!' },
+  { time: '39 mnt lalu', badge: '🍡 ABSURD', style: 'kocak', playerId: 'gar-25', text: 'Garuda udah punya ruang ganti baru + 24 pemain, Dinamo Cimol rayu Mang Cilok Rp 3 Jt + 1.000 cimol bojot!' },
+  { time: '48 mnt lalu', badge: '🚨 EKS GARUDA', style: 'herewego', playerId: 'gar-4', text: 'Habis dibantai 5-0, Elang Gang Sempit 90% selangkah lagi ikat eks bek Garuda Fariza (OVR 80, Rp 0)!' },
+  { time: '56 mnt lalu', badge: '🛵 JILID 5', style: 'kocak', playerId: 'fa-144', text: 'Skuad Garuda sesak 24 pemain, Persatuan Ojol siapkan operasi COD Jilid 5 buat tarik balik Loki!' },
 ];
+
+// Scripted Insider Group Chat ("Grup WA Orang Dalam Liga Tarkam")
+const WARKOP_CHAT_SCRIPT = [
+  { sender: 'Fabrizio Warkop 🎙️', role: 'admin', color: '#4ade80', time: '22:14', text: 'BREAKING MALAM INI! Real Madura baru ganti 4-3-3, {p:adm-mxe4xbps|radit (OVR 85)} langsung starter padahal harganya cuma Rp 10 Jt!! 😱', playerId: 'adm-mxe4xbps' },
+  { sender: 'Juragan Sapi (Banteng) 🐂', role: 'club', color: '#f87171', time: '22:15', text: 'Bentar bentar, OVR 85 cuma Rp 10 Jt?! Itu harga pasar apa diskon flash sale?! Kas kami Rp 51 Jt siap bayar 4x lipat sekarang juga!! 💸' },
+  { sender: 'Orang Dalam Bernamadura 👑', role: 'club', color: '#facc15', time: '22:16', text: 'Jangan sentuh {p:adm-mxe4xbps|radit} bos! Eh tapi jujur ruang ganti lagi panas... {p:rmd-16|Sanzz (Rp 31 Jt)} sama {p:rmd-9|Ahmad} ngambek berat kena geser ke bench 😭', playerId: 'rmd-16' },
+  { sender: 'Coach Dzaky (Garuda) 🦅', role: 'club', color: '#60a5fa', time: '22:18', text: 'Sanzz ngambek? Kirim ke Stadion Sayap Garuda Emas aja, kas kami Rp 40 Jt (tapi Rp 20 Jt jangan diusik buat beli balik Fizz ya! 🔒)' },
+  { sender: 'Admin Elang Gang Sempit 🦅', role: 'club', color: '#fb923c', time: '22:19', text: 'Heh @Garuda! Kalian udah ambil {p:egs-18|Ikoo} Rp 10 Jt, masih nambah {p:adm-mxe78528|dida jr}, skuad udah 24 orang! {p:gar-9|Yoel} kasih ke Gang Buntu sini, kas kami Rp 26 Jt siap tunai!! 🔥', playerId: 'gar-9' },
+  { sender: 'Mang Cilok 🍡', role: 'funny', color: '#38bdf8', time: '22:21', text: 'Halo bapak-bapak, info aja gerobak saya baru ditawar {p:gar-25|Dinamo Cimol Rp 3 Jt + 1.000 cimol bojot}. Kalau bonus cilok Garuda nggak naik, besok stopwatch latihan saya bawa kabur ya ⏱️😤', playerId: 'gar-25' },
+  { sender: 'Intel Tribun Bambu Lt.2 🏟️', role: 'insider', color: '#c084fc', time: '22:23', text: 'WADUH! Baru cek CCTV lapangan: habis tukar jersey sama {p:rmd-10|Vansz}, DM Bos Madura ke {p:fa-162|Ahza} masih centang biru dua! 34 Jt katanya!! 🚨', playerId: 'fa-162' },
+  { sender: 'Kurir Pangkalan Hijau 🛵', role: 'club', color: '#4ade80', time: '22:25', text: 'Permisi paket COD atas nama {p:fa-144|Loki Jilid 5} mau dijemput lagi ke Ojol ya bang. Sekalian nitip lirik {p:fa-mx4m802l|Galang Bandung (OVR 80, Rp 0)} mumpung kas kami sisa Rp 6 Jt 😂', playerId: 'fa-144' },
+  { sender: 'Pelatih Kampret United 🦇', role: 'club', color: '#f472b6', time: '22:27', text: 'Tolong banget ini serius, gawang Goa Kalong udah bobol 14 gol 0 poin 😭 {p:gar-1|Reski} atau {p:adm-mx4matyp|Bayu Courtois Bali} pilih salah satu deh, obor VIP 12 biji udah nyala!!', playerId: 'gar-1' },
+  { sender: 'Intel Tukang Gorengan ☕', role: 'funny', color: '#fde047', time: '22:29', text: 'Breaking dari penggorengan: {p:btc-12|Acil} kepergok nanya menu bakwan di Goa Kalong. Katanya di Banteng antre di belakang Cecep, Ade, sama Fizz! 🥟', playerId: 'btc-12' },
+  { sender: 'Fabrizio Warkop 🎙️', role: 'admin', color: '#4ade80', time: '22:31', text: 'UPDATE TERAKHIR: {p:egs-8|Seno (OVR 86)} 93% merapat ke Madura & {p:gar-4|Fariza (OVR 80)} 90% ke Elang! Siapkan kopi saset, bursa Pekan 4 belum selesai!! 🚨🔥', playerId: 'egs-8' },
+];
+
+const WARKOP_QUICK_REPLIES = {
+  gas: {
+    userText: '🔥 GASIN BOS! Transfer makin gila nih!',
+    replySender: 'Fabrizio Warkop 🎙️',
+    replyColor: '#4ade80',
+    replyText: 'NAH KAN! Netizen aja setuju GAS! Barusan masuk DM lagi: 2 klub lagi siap lempar tawaran sebelum subuh! 🚨🔥',
+  },
+  hoax: {
+    userText: '❄️ HOAX NIH! Palingan cuma mancing komentar TikTok!',
+    replySender: 'Intel Tribun Bambu Lt.2 🏟️',
+    replyColor: '#c084fc',
+    replyText: 'Eits jangan salah! Waktu Rega mau ke Madura & Ikoo mau ke Garuda juga dibilang hoax — eh besoknya langsung resmi! 👀📸',
+  },
+  cilok: {
+    userText: '🍡 Mending barter gerobak Mang Cilok + 1.000 cimol bojot aja!',
+    replySender: 'Mang Cilok 🍡',
+    replyColor: '#38bdf8',
+    replyText: 'Heh enak aja! Gerobak saya ini valuasinya naik terus, sekarang minimal Rp 3 Jt + es teh jumbo se-RT baru saya lepas! 😤🍡',
+  },
+  radit: {
+    userText: '😱 Serius radit OVR 85 cuma Rp 10 Jt?! Kena rampok itu!',
+    replySender: 'Orang Dalam Bernamadura 👑',
+    replyColor: '#facc15',
+    replyText: 'Sssttt diem-diem aja bang, kami juga kaget dapet OVR 85 harga Rp 10 Jt! Tapi gara-gara itu Sanzz sama Ahmad sekarang diem-dieman di bench 😅',
+  },
+};
 
 function rumorEscapeHtml(s) {
   return String(s ?? '')
@@ -1626,6 +1907,7 @@ function toggleRumorVote(playerId, choice) {
     showRumorToast(choice === 'gas' ? '🔥 Kamu vote GAS! Ruang ganti makin panas!' : '❄️ Kamu vote HOAX! Dasar gosip warkop!');
   }
   saveRumorVotesMap(map);
+  renderInsiderRankBar();
   renderRumorSpotlight();
   renderRumorSagas();
   renderRumorBoard();
@@ -1710,6 +1992,7 @@ function toggleWarkopReact(playerId, reactKey) {
   try {
     localStorage.setItem('tarkam-warkop-react-v1', JSON.stringify(map));
   } catch (e) { /* ignore */ }
+  renderInsiderRankBar();
   renderRumorSpotlight();
 }
 
@@ -1900,6 +2183,7 @@ function rumorInfo(p) {
         kicker: saga.kicker,
         kickerStyle: saga.kickerStyle || 'hot',
         category: saga.category || (saga.heat === 4 ? 'herewego' : 'war'),
+        fresh: Boolean(saga.fresh),
         momentum: saga.momentum || '🔥 Sedang ramai dibahas',
         headline: saga.headline,
         story: saga.story,
@@ -1982,7 +2266,324 @@ const rumorState = {
   q: '',
   lastRandomId: null,
   spotlightIdx: 0,
+  chatCount: 5,
+  chatExtras: [],
 };
+
+// ==================== INSIDER RANK BAR (PAKAR WARKOP) ====================
+function getWarkopChatCount() {
+  try {
+    return Number(localStorage.getItem('tarkam-warkop-chat-v1') || '0') || 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function bumpWarkopChatCount() {
+  try {
+    const next = getWarkopChatCount() + 1;
+    localStorage.setItem('tarkam-warkop-chat-v1', String(next));
+  } catch (e) { /* ignore */ }
+}
+
+function renderInsiderRankBar() {
+  const bar = document.getElementById('rumorInsiderRankBar');
+  if (!bar) return;
+  const votes = Object.keys(getRumorVotesMap()).length;
+  const reacts = Object.keys(getWarkopReactMap()).length;
+  const chats = getWarkopChatCount();
+  const xp = votes * 2 + reacts + chats;
+
+  const tiers = [
+    { min: 0, next: 3, icon: '👀', title: 'Penonton Tribun', hint: 'Vote Gas/Hoax atau kirim chat warkop biar naik pangkat!' },
+    { min: 3, next: 8, icon: '☕', title: 'Anak Warkop', hint: 'Udah mulai paham bocoran ruang ganti!' },
+    { min: 8, next: 15, icon: '📹', title: 'Mata-Mata CCTV Gang', hint: 'Info kamu makin akurat, lanjut spill!' },
+    { min: 15, next: 25, icon: '🎙️', title: 'Fabrizio Warkop KW', hint: 'Selangkah lagi jadi Orang Dalam Liga!' },
+    { min: 25, next: 25, icon: '👑', title: 'Orang Dalam Liga Tarkam', hint: 'Level maksimal! Semua bos klub takut sama bocoranmu!' },
+  ];
+  let cur = tiers[0];
+  for (const t of tiers) {
+    if (xp >= t.min) cur = t;
+  }
+  const pct = cur.next === cur.min ? 100 : Math.min(100, Math.round(((xp - cur.min) / (cur.next - cur.min)) * 100));
+
+  bar.innerHTML = `
+    <div class="rumor-rank-left">
+      <span class="rumor-rank-badge">${cur.icon} Pangkatmu: <strong>${cur.title}</strong></span>
+      <span class="rumor-rank-hint">${cur.hint}</span>
+    </div>
+    <div class="rumor-rank-right">
+      <div class="rumor-rank-stats">🗳️ ${votes} Vote · 💬 ${chats} Chat · ⚡ ${xp} XP</div>
+      <div class="rumor-rank-track" title="${pct}% menuju pangkat berikutnya">
+        <div class="rumor-rank-fill" style="width:${pct}%;"></div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== TERMOMETER BURSA 8 KLUB ====================
+function getClubTransferMood(club, inCount, outCount) {
+  if (club.id === 'real-madura') return { badge: '🤑 SULTAN 10 WINGER', cls: 'sultan', note: 'Kas Rp ' + club.cash + ' Jt · Baru tarik Radit (OVR 85)' };
+  if (club.id === 'garuda-eleven') return { badge: '📦 SKUAD SESAK (' + club.players.length + ')', cls: 'hot', note: '🔒 Rp 20 Jt kunci Fizz · Baru beli Ikoo & Dida Jr' };
+  if (club.id === 'banteng-cisalak') return { badge: '🐂 KANTONG TEBAL', cls: 'sultan', note: 'Kas Rp ' + club.cash + ' Jt (Juragan Sapi) · Siap tikung!' };
+  if (club.id === 'elang-gang-sempit') return { badge: '😤 DENDAM + KAS BARU', cls: 'hot', note: 'Kas Rp ' + club.cash + ' Jt (jual Ikoo) · Balas 0-5!' };
+  if (club.id === 'kampret-united') return { badge: '🚨 DARURAT 0 POIN', cls: 'panic', note: 'Kebobolan 14 gol · Berburu Free Agent!' };
+  if (club.id === 'dinamo-cimol') return { badge: '🍡 BUTUH PENYELAMAT', cls: 'panic', note: 'Posisi 7 · Goda barter cimol & eks Garuda' };
+  if (club.id === 'persatuan-ojol') return { badge: '🛵 MODAL TIPIS GACOR', cls: 'mid', note: 'Kas Rp ' + club.cash + ' Jt · Incar Rp 0 & Loki COD' };
+  return { badge: '🐯 BALAS KANDANG', cls: 'mid', note: 'Rekor kandang pecah 0-2 · Incar kiper & bek' };
+}
+
+function renderRumorClubHeat(allRumors) {
+  const grid = document.getElementById('rumorClubHeatGrid');
+  if (!grid) return;
+
+  const incoming = new Map();
+  const outgoing = new Map();
+  CLUBS.forEach((c) => { incoming.set(c.id, 0); outgoing.set(c.id, 0); });
+  allRumors.forEach(({ p, r }) => {
+    incoming.set(r.rival.id, (incoming.get(r.rival.id) || 0) + 1);
+    r.rivals.forEach((rv) => incoming.set(rv.id, (incoming.get(rv.id) || 0) + 1));
+    if (p.clubId && outgoing.has(p.clubId)) {
+      outgoing.set(p.clubId, (outgoing.get(p.clubId) || 0) + 1);
+    }
+  });
+
+  grid.innerHTML = CLUBS.map((c) => {
+    const inc = incoming.get(c.id) || 0;
+    const out = outgoing.get(c.id) || 0;
+    const mood = getClubTransferMood(c, inc, out);
+    const active = rumorState.club === c.id;
+    return `
+      <button type="button" class="rumor-club-heat-card ${active ? 'active' : ''}" data-heat-club="${c.id}">
+        <div class="rch-top">
+          <span class="rch-name">${c.emoji} ${rumorEscapeHtml(c.shortName)}</span>
+          <span class="rch-cash">💵 ${formatRupiah(c.cash)}</span>
+        </div>
+        <div class="rch-fullname">${rumorEscapeHtml(c.name)}</div>
+        <span class="rch-mood ${mood.cls}">${rumorEscapeHtml(mood.badge)}</span>
+        <div class="rch-note">${rumorEscapeHtml(mood.note)}</div>
+        <div class="rch-counts">
+          <span>📥 ${inc} incaran</span>
+          <span>📤 ${out} dibajak</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.rumor-club-heat-card').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cid = btn.dataset.heatClub;
+      rumorState.club = rumorState.club === cid ? 'all' : cid;
+      const sel = document.getElementById('rumorClubFilter');
+      if (sel) sel.value = rumorState.club;
+      renderRumorBoard();
+      const targetClub = CLUBS.find((c) => c.id === cid);
+      if (rumorState.club === 'all') {
+        showRumorToast('🌐 Filter klub direset — menampilkan semua rumor!');
+      } else {
+        showRumorToast(`🎯 Menyaring rumor ${targetClub ? targetClub.name : ''} di Radar bawah!`);
+        const toolbar = document.querySelector('.rumor-toolbar');
+        if (toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+}
+
+// ==================== GRUP WA ORANG DALAM LIGA TARKAM ====================
+function formatWarkopChatText(raw) {
+  const escaped = rumorEscapeHtml(raw);
+  return escaped.replace(/\{p:([^|]+)\|([^}]+)\}/g, (_, pid, label) => {
+    return `<button type="button" class="rumor-chat-mention" data-chat-pid="${pid}">@${label}</button>`;
+  });
+}
+
+function renderWarkopChat() {
+  const box = document.getElementById('rumorChatMessages');
+  const nextBtn = document.getElementById('rumorChatNextBtn');
+  if (!box) return;
+
+  const visibleScript = WARKOP_CHAT_SCRIPT.slice(0, rumorState.chatCount);
+  const items = [...visibleScript, ...rumorState.chatExtras];
+
+  box.innerHTML = items.map((msg) => `
+    <div class="rumor-chat-bubble ${msg.isUser ? 'is-user' : ''}">
+      ${msg.isUser ? '' : `<div class="rumor-chat-sender" style="color:${msg.color || '#ffe175'};">${rumorEscapeHtml(msg.sender)}</div>`}
+      <div class="rumor-chat-text">${msg.isUser ? rumorEscapeHtml(msg.text) : formatWarkopChatText(msg.text)}</div>
+      <div class="rumor-chat-meta">
+        ${msg.playerId && !msg.isUser ? `<button type="button" class="rumor-chat-open" data-chat-pid="${msg.playerId}">👀 Cek Pemain</button>` : '<span></span>'}
+        <span class="rumor-chat-time">${rumorEscapeHtml(msg.time)} ${msg.isUser ? '✓✓' : ''}</span>
+      </div>
+    </div>
+  `).join('');
+
+  box.querySelectorAll('[data-chat-pid]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPlayerModal(btn.dataset.chatPid);
+    });
+  });
+
+  if (nextBtn) {
+    const remaining = WARKOP_CHAT_SCRIPT.length - rumorState.chatCount;
+    nextBtn.textContent = remaining > 0 ? `⚡ Spill Chat (+${remaining})` : '↺ Ulangi Bocoran';
+  }
+}
+
+function bindWarkopChat() {
+  const nextBtn = document.getElementById('rumorChatNextBtn');
+  const box = document.getElementById('rumorChatMessages');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (rumorState.chatCount < WARKOP_CHAT_SCRIPT.length) {
+        rumorState.chatCount = Math.min(WARKOP_CHAT_SCRIPT.length, rumorState.chatCount + 2);
+        bumpWarkopChatCount();
+        renderInsiderRankBar();
+        renderWarkopChat();
+        if (box) box.scrollTop = box.scrollHeight;
+        showRumorToast('💬 Bocoran chat baru dari Grup WA Orang Dalam!');
+      } else {
+        rumorState.chatCount = 5;
+        rumorState.chatExtras = [];
+        renderWarkopChat();
+        if (box) box.scrollTop = 0;
+        showRumorToast('↺ Chat bocoran direset dari awal!');
+      }
+    });
+  }
+
+  document.querySelectorAll('#rumorChatQuickbar .rumor-quick-reply').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.chatReply;
+      const def = WARKOP_QUICK_REPLIES[key];
+      if (!def) return;
+      const now = new Date();
+      const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      rumorState.chatExtras.push({ isUser: true, time: hm, text: def.userText });
+      rumorState.chatExtras.push({
+        isUser: false,
+        sender: def.replySender,
+        color: def.replyColor,
+        time: hm,
+        text: def.replyText,
+      });
+      if (rumorState.chatExtras.length > 8) {
+        rumorState.chatExtras = rumorState.chatExtras.slice(-8);
+      }
+      bumpWarkopChatCount();
+      renderInsiderRankBar();
+      renderWarkopChat();
+      if (box) box.scrollTop = box.scrollHeight;
+      showRumorToast('💬 Pesanmu langsung dibalas di Grup WA Warkop!');
+    });
+  });
+}
+
+// ==================== BREAKING NEWS POSTER MODAL ====================
+function openBreakingCardModal(p, r) {
+  const modal = document.getElementById('breakingCardModal');
+  const content = document.getElementById('breakingCardContent');
+  if (!modal || !content || !p || !r) return;
+
+  const target = r.rival;
+  const isHereWeGo = r.heat >= 4;
+  const stampText = isHereWeGo ? 'HERE WE GO!' : 'BREAKING RUMOR';
+  const pct = Math.round((r.fee / Math.max(1, p.value) - 1) * 100);
+  const accentColor = (target && target.colors && target.colors.accent) || '#f5c443';
+  const primaryColor = (target && target.colors && target.colors.primary) || '#1c2552';
+
+  content.innerHTML = `
+    <div class="breaking-poster ${isHereWeGo ? 'is-hwg' : ''}" style="--bp-primary:${primaryColor};--bp-accent:${accentColor};">
+      <div class="bp-topbar">
+        <span class="bp-brand">⚽ TARKAMMARKT · @GARUDAFC.ID</span>
+        <span class="bp-live"><span class="ticker-dot"></span> ${isHereWeGo ? '🚨 EXCLUSIVE' : '🔥 BREAKING'}</span>
+      </div>
+      <div class="bp-stamp-row">
+        <span class="bp-stamp">${stampText}</span>
+        <span class="bp-prob">PELUANG ${r.prob}%</span>
+      </div>
+      <div class="bp-hero">
+        <div class="bp-avatar-wrap">
+          <div class="bp-halo"></div>
+          ${renderPlayerSVG(p, p.clubColors, { size: 124 })}
+          <div class="bp-ovr-chip">OVR ${p.ovr} · ${p.pos}</div>
+        </div>
+        <div class="bp-info">
+          <div class="bp-kicker">${rumorEscapeHtml(r.kicker)}</div>
+          <div class="bp-pname">${rumorEscapeHtml(p.name)}</div>
+          <div class="bp-route">
+            <span class="bp-club from">${p.clubEmoji} ${rumorEscapeHtml(p.clubName)}</span>
+            <span class="bp-arrow">➜</span>
+            <span class="bp-club to">${target.emoji} ${rumorEscapeHtml(target.name)}</span>
+          </div>
+          <div class="bp-fee-box">
+            <div>
+              <small>HARGA PASAR</small>
+              <strong>${formatRupiah(p.value)}</strong>
+            </div>
+            <span class="bp-arrow">➜</span>
+            <div>
+              <small>VALUASI RUMOR</small>
+              <strong class="gold">${formatRupiah(r.fee)} <span>(▲${pct}%)</span></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bp-headline">${rumorEscapeHtml(r.headline)}</div>
+      <div class="bp-story">${rumorEscapeHtml(r.story)}</div>
+      ${r.quote ? `<div class="bp-quote">“${rumorEscapeHtml(r.quote)}”${r.quoteBy ? ` <span>— ${rumorEscapeHtml(r.quoteBy)}</span>` : ''}</div>` : ''}
+      <div class="bp-footer">
+        <span>${rumorEscapeHtml(r.source)}</span>
+        <span>📸 Screenshot &amp; tag @garudafc.id!</span>
+      </div>
+    </div>
+    <div class="bp-modal-actions">
+      <button type="button" class="rumor-copy-cta" id="bpCopyCaptionBtn">📋 Salin Caption buat TikTok / WA</button>
+      <button type="button" class="rumor-profile-cta" id="bpOpenProfileBtn">👀 Buka Profil ${rumorEscapeHtml(p.name)}</button>
+    </div>
+  `;
+
+  const copyBtn = document.getElementById('bpCopyCaptionBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const caption = [
+        `${r.kicker} · TARKAMMARKT`,
+        `📰 ${r.headline}`,
+        `🔁 ${p.name} (${p.clubName}) ➜ ${target.name} · Valuasi ${formatRupiah(r.fee)} · Peluang ${r.prob}%`,
+        `💬 "${r.story}"`,
+        `Vote GAS atau HOAX di https://resberg.github.io/garuda-tarkam-market/ 🔥`,
+      ].join('\n');
+      copyTextToClipboard(caption, `📋 Caption Breaking News ${p.name} tersalin!`);
+    });
+  }
+  const openBtn = document.getElementById('bpOpenProfileBtn');
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      closeBreakingCardModal();
+      openPlayerModal(p.id);
+    });
+  }
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeBreakingCardModal() {
+  const modal = document.getElementById('breakingCardModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function bindBreakingCardModal() {
+  const modal = document.getElementById('breakingCardModal');
+  const closeBtn = document.getElementById('breakingCardCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeBreakingCardModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBreakingCardModal();
+    });
+  }
+}
 
 function openRandomHotRumor() {
   const all = getAllRumors();
@@ -2051,6 +2652,8 @@ function bindRumorFilters() {
   }
 
   bindRumorGenerator();
+  bindWarkopChat();
+  bindBreakingCardModal();
 }
 
 function renderRumorTicker(allRumors) {
@@ -2145,7 +2748,7 @@ function renderRumorWire(allRumors) {
     }));
 
   const curatedWire = RUMOR_LIVE_WIRE.filter((item) => byId.has(item.playerId));
-  const combined = [...customWire, ...curatedWire].slice(0, 8);
+  const combined = [...customWire, ...curatedWire].slice(0, 10);
 
   listEl.innerHTML = combined.map((it) => `
     <button type="button" class="rumor-wire-item" data-wire-pid="${it.playerId}">
@@ -2177,6 +2780,9 @@ function renderVoteButtonsHtml(p, r, includeShare = false) {
           ❄️ Hoax (${v.hoaxPct}%)
         </button>
         ${includeShare ? `
+          <button type="button" class="rumor-card-btn" data-card-pid="${p.id}" title="Buat Kartu Breaking News untuk screenshot / TikTok">
+            📸 Kartu
+          </button>
           <button type="button" class="rumor-share-btn" data-share-pid="${p.id}" title="Salin teks gosip untuk TikTok / WA">
             📋 Share
           </button>
@@ -2203,10 +2809,18 @@ function bindVoteButtons(root) {
       shareRumorById(btn.dataset.sharePid);
     });
   });
+  root.querySelectorAll('.rumor-card-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const p = MARKET_PLAYERS.find((x) => x.id === btn.dataset.cardPid);
+      const r = p ? rumorInfo(p) : null;
+      if (p && r) openBreakingCardModal(p, r);
+    });
+  });
 }
 
 function getSpotlightSagas(allRumors) {
-  const priorityOrder = ['fa-162', 'gar-26', 'rmd-10', 'gar-25', 'fa-144', 'gar-1', 'egs-8', 'adm-mx65kjh1'];
+  const priorityOrder = ['rmd-16', 'adm-mxe4xbps', 'fa-162', 'gar-9', 'adm-mxe78528', 'gar-26', 'rmd-10', 'gar-25'];
   const featured = allRumors.filter((x) => x.r.featured || x.r.isCustom);
   featured.sort((a, b) => {
     if (a.r.isCustom !== b.r.isCustom) return Number(b.r.isCustom) - Number(a.r.isCustom);
@@ -2219,7 +2833,7 @@ function getSpotlightSagas(allRumors) {
     }
     return b.r.heat - a.r.heat || b.r.prob - a.r.prob || b.r.fee - a.r.fee;
   });
-  return featured.slice(0, 6);
+  return featured.slice(0, 8);
 }
 
 function renderRumorSpotlight(allRumorsInput) {
@@ -2364,6 +2978,7 @@ function renderRumorSagas(allRumorsInput) {
 
   if (rumorState.sagaCat && rumorState.sagaCat !== 'all') {
     sagas = sagas.filter((x) => {
+      if (rumorState.sagaCat === 'fresh') return Boolean(x.r.fresh || x.r.isCustom);
       if (rumorState.sagaCat === 'herewego') return x.r.heat === 4 || x.r.category === 'herewego';
       if (rumorState.sagaCat === 'war') return x.r.category === 'war' || x.r.rivals.length >= 2;
       return x.r.category === rumorState.sagaCat;
@@ -2548,6 +3163,36 @@ function buildCustomWarkopGossip(p, targetClub, style) {
       source: '🏟️ Intel Tribun Bambu Lt.2 · Teori Netizen',
     };
   }
+  if (style === 'bench') {
+    const fee = Math.max(p.value + 4, Math.round(p.value * 1.75));
+    const prob = 79 + (h % 14);
+    return {
+      heat: 4,
+      prob,
+      fee,
+      kicker: '😤 NGAMBEK KENA GUSUR BENCH',
+      kickerStyle: 'drama',
+      headline: `PECAH! Kena Gusur di Bangku Cadangan ${p.clubName}, ${p.name} (OVR ${p.ovr}) Siap Dibajak ${targetClub.name}!`,
+      story: `Ruang ganti ${p.clubName} mendidih! ${p.name} yang punya OVR ${p.ovr} kabarnya kesal terus diparkir di bangku cadangan — ${targetClub.name} langsung tawarkan jaminan starter 90 menit & ${flavor.perk}!`,
+      quote: `Pemain OVR ${p.ovr} kok disuruh pegang botol minum terus? Sini ke ${targetClub.name} langsung jadi bintang utama!`,
+      source: '🎙️ Fabrizio Warkop · Mode Teori Netizen',
+    };
+  }
+  if (style === 'anomaly') {
+    const fee = Math.max(p.value * 3, Math.round(p.value * 3.4));
+    const prob = 82 + (h % 12);
+    return {
+      heat: 4,
+      prob,
+      fee,
+      kicker: '💎 ANOMALI HARGA PASAR!',
+      kickerStyle: 'herewego',
+      headline: `OVR ${p.ovr} HARGA CUMA ${formatRupiah(p.value)}?! ${targetClub.name} Nekat Tawar ${formatRupiah(fee)} Buat "Culik" ${p.name}!`,
+      story: `Gara-gara harga pasarnya masih terlalu murah dibanding OVR ${p.ovr}, ${targetClub.name} langsung ngebut di ${flavor.place} buat menebus ${p.name} 3x lipat sebelum harga pasarnya naik ke langit!`,
+      quote: `Ini bukan transfer biasa, ini diskon flash sale abad ini — langsung bayar tunai sebelum dibajak klub lain!`,
+      source: '📱 Bocoran Live TikTok · Mode Teori Netizen',
+    };
+  }
   if (style === 'drama') {
     const fee = Math.max(p.value + 2, Math.round(p.value * 1.65));
     const prob = 71 + (h % 16);
@@ -2647,6 +3292,7 @@ function renderRumorGenerator() {
         </div>
         <div class="rumor-gen-actions">
           <button type="button" class="rumor-copy-cta" id="rumorGenCopyBtn">📋 Salin Gosip buat Komen TikTok / WA</button>
+          <button type="button" class="rumor-next-btn" id="rumorGenBreakingBtn">📸 Preview Kartu Breaking</button>
           <button type="button" class="rumor-profile-cta" id="rumorGenOpenPlayerBtn">👀 Lihat Profil ${rumorEscapeHtml(p.name)}</button>
         </div>
       </div>
@@ -2669,6 +3315,17 @@ function renderRumorGenerator() {
   const openBtn = document.getElementById('rumorGenOpenPlayerBtn');
   if (openBtn) {
     openBtn.addEventListener('click', () => openPlayerModal(p.id));
+  }
+  const bpBtn = document.getElementById('rumorGenBreakingBtn');
+  if (bpBtn) {
+    bpBtn.addEventListener('click', () => {
+      openBreakingCardModal(p, {
+        ...g,
+        rival: targetClub,
+        rivals: [],
+        quoteBy: 'Teori Warkop Netizen',
+      });
+    });
   }
 }
 
@@ -2706,8 +3363,11 @@ function renderRumorBoard() {
   const allRumors = getAllRumors();
   renderRumorTicker(allRumors);
   renderRumorPulse(allRumors);
+  renderInsiderRankBar();
   renderRumorSpotlight(allRumors);
+  renderRumorClubHeat(allRumors);
   renderRumorWire(allRumors);
+  renderWarkopChat();
   renderRumorSagas(allRumors);
   populateRumorGenerator();
 
@@ -2843,7 +3503,10 @@ function bindModalEvents() {
     if (e.target === backdrop) closePlayerModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePlayerModal();
+    if (e.key === 'Escape') {
+      closePlayerModal();
+      closeBreakingCardModal();
+    }
   });
 }
 

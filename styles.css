@@ -4217,3 +4217,680 @@ body {
 .leader-name small { color: #94a3b8; font-size: 0.75rem; }
 .leader-count { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.15rem; color: #f8fafc; }
 .leader-count small { font-size: 0.7rem; color: #94a3b8; font-weight: 600; }
+
+/* ==================== RUMOR v3 UPGRADE (RANK, TERMOMETER 8 KLUB, GRUP WA, BREAKING POSTER) ==================== */
+.rumor-chat-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 2px solid rgba(34, 197, 94, 0.55);
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.2), rgba(16, 185, 129, 0.14));
+  color: #86efac;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-cartoon-sm);
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+.rumor-chat-jump-btn:hover {
+  transform: translateY(-2px);
+  border-color: #4ade80;
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.34), rgba(16, 185, 129, 0.26));
+  color: #dcfce7;
+}
+
+/* Insider Rank Bar (Pakar Warkop) */
+.rumor-rank-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: -10px;
+  margin-bottom: 18px;
+  padding: 11px 16px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(245, 196, 67, 0.11), rgba(249, 115, 22, 0.08));
+  border: 1.5px solid rgba(245, 196, 67, 0.36);
+}
+.rumor-rank-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rumor-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(9, 13, 26, 0.65);
+  border: 1px solid rgba(245, 196, 67, 0.45);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.rumor-rank-badge strong {
+  color: var(--gold-bright);
+  font-family: 'Outfit', sans-serif;
+}
+.rumor-rank-hint {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+.rumor-rank-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  min-width: 190px;
+}
+.rumor-rank-stats {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+.rumor-rank-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(9, 13, 26, 0.75);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rumor-rank-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f5c443, #f97316, #4ade80);
+  transition: width 0.35s ease;
+}
+
+/* Termometer Bursa 8 Klub */
+.rumor-club-heat-wrap {
+  margin-bottom: 24px;
+}
+.rumor-club-heat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.rumor-club-heat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+  padding: 12px 13px;
+  border-radius: 15px;
+  border: 1.5px solid #28325c;
+  background: linear-gradient(160deg, #171f3f 0%, #10162d 100%);
+  color: #e2e8f0;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-cartoon-sm);
+  transition: transform 0.14s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.rumor-club-heat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 196, 67, 0.65);
+}
+.rumor-club-heat-card.active {
+  border-color: var(--gold-bright);
+  background: linear-gradient(160deg, #242b57 0%, #151c3c 100%);
+  box-shadow: 0 0 0 1px rgba(245, 196, 67, 0.45), 0 10px 24px -12px rgba(245, 196, 67, 0.6);
+}
+.rch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+.rch-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: #fff;
+}
+.rch-cash {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.rch-fullname {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.rch-mood {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.rch-mood.sultan {
+  background: rgba(245, 196, 67, 0.2);
+  border: 1px solid rgba(245, 196, 67, 0.5);
+  color: var(--gold-bright);
+}
+.rch-mood.hot {
+  background: rgba(249, 115, 22, 0.2);
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  color: #fdba74;
+}
+.rch-mood.panic {
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid rgba(251, 113, 133, 0.55);
+  color: #fda4af;
+}
+.rch-mood.mid {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+.rch-note {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+.rch-counts {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+/* Split Intel Hub: Live Wire + Grup WA Warkop */
+.rumor-intel-hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: stretch;
+}
+.rumor-intel-hub .rumor-wire-card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+.rumor-intel-hub .rumor-wire-list {
+  grid-template-columns: 1fr;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Grup WA Orang Dalam Liga Tarkam */
+.rumor-chat-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #102421 0%, #0d1726 55%, #12172f 100%);
+  border: 2px solid rgba(34, 197, 94, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -16px rgba(34, 197, 94, 0.45), var(--shadow-cartoon-sm);
+}
+.rumor-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(15, 36, 31, 0.9);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.22);
+}
+.rumor-chat-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.rumor-chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+}
+.rumor-chat-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: #f0fdf4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rumor-chat-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #86efac;
+  margin-top: 2px;
+}
+.rumor-chat-next-btn {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(74, 222, 128, 0.55);
+  background: rgba(34, 197, 94, 0.2);
+  color: #dcfce7;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.12s, background 0.15s;
+}
+.rumor-chat-next-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(34, 197, 94, 0.36);
+}
+.rumor-chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 13px;
+  max-height: 330px;
+  overflow-y: auto;
+  background: radial-gradient(circle at 80% 10%, rgba(34, 197, 94, 0.06), transparent 50%);
+}
+.rumor-chat-bubble {
+  max-width: 92%;
+  align-self: flex-start;
+  padding: 9px 11px 7px;
+  border-radius: 4px 14px 14px 14px;
+  background: rgba(20, 29, 52, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.rumor-chat-bubble.is-user {
+  align-self: flex-end;
+  border-radius: 14px 4px 14px 14px;
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.38), rgba(16, 185, 129, 0.28));
+  border-color: rgba(74, 222, 128, 0.48);
+}
+.rumor-chat-sender {
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+.rumor-chat-text {
+  font-size: 0.79rem;
+  line-height: 1.44;
+  color: #e2e8f0;
+}
+.rumor-chat-mention {
+  appearance: none;
+  border: none;
+  background: rgba(245, 196, 67, 0.18);
+  color: var(--gold-bright);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rumor-chat-mention:hover {
+  background: rgba(245, 196, 67, 0.34);
+  text-decoration: underline;
+}
+.rumor-chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+.rumor-chat-open {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  color: #7dd3fc;
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rumor-chat-open:hover {
+  text-decoration: underline;
+  color: #bae6fd;
+}
+.rumor-chat-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  color: #94a3b8;
+}
+.rumor-chat-quickbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  background: rgba(9, 13, 26, 0.75);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rumor-quick-reply {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.38);
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.rumor-quick-reply:hover {
+  transform: translateY(-1px);
+  background: rgba(34, 197, 94, 0.28);
+  color: #fff;
+}
+
+.rumor-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s, background 0.15s;
+}
+.rumor-card-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(168, 85, 247, 0.32);
+  color: #fff;
+}
+
+/* Breaking News Poster Modal */
+.breaking-card-dialog {
+  max-width: 560px;
+  padding: 20px;
+}
+.breaking-poster {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 18px;
+  border: 2.5px solid var(--bp-accent, #f5c443);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(245, 196, 67, 0.24), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(249, 115, 22, 0.2), transparent 50%),
+    linear-gradient(155deg, var(--bp-primary, #1c2552) 0%, #0d1226 58%, #1a102b 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+}
+.breaking-poster.is-hwg {
+  border-color: #4ade80;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.28), transparent 48%),
+    radial-gradient(circle at 12% 85%, rgba(245, 196, 67, 0.2), transparent 50%),
+    linear-gradient(155deg, #102f2b 0%, #0d1326 58%, #151b38 100%);
+}
+.bp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+.bp-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.28);
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  color: #fecaca;
+}
+.bp-stamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bp-stamp {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5c443, #f97316);
+  color: #160e03;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45);
+}
+.breaking-poster.is-hwg .bp-stamp {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #052e16;
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.5);
+}
+.bp-prob {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  background: rgba(9, 13, 26, 0.72);
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 196, 67, 0.45);
+}
+.bp-hero {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.bp-avatar-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 8px 8px;
+  border-radius: 16px;
+  background: rgba(9, 13, 26, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+}
+.bp-halo {
+  position: absolute;
+  top: 12px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 196, 67, 0.36) 0%, transparent 72%);
+  pointer-events: none;
+}
+.bp-ovr-chip {
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(245, 196, 67, 0.2);
+  color: var(--gold-bright);
+}
+.bp-kicker {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #fdba74;
+  text-transform: uppercase;
+}
+.bp-pname {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  color: #fff;
+  margin: 3px 0 8px;
+}
+.bp-route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  font-weight: 800;
+}
+.bp-club {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(9, 13, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.bp-club.to {
+  color: var(--gold-bright);
+  border-color: rgba(245, 196, 67, 0.5);
+}
+.bp-arrow {
+  color: var(--gold-bright);
+  font-weight: 900;
+}
+.bp-fee-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(9, 13, 26, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bp-fee-box small {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+}
+.bp-fee-box strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+.bp-fee-box strong.gold {
+  color: var(--gold-bright);
+}
+.bp-fee-box strong.gold span {
+  color: #4ade80;
+  font-size: 0.74rem;
+}
+.bp-headline {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.06rem;
+  line-height: 1.28;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.bp-story {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #dbe4f3;
+  background: rgba(9, 13, 26, 0.5);
+  border-left: 3px solid var(--gold-bright);
+  padding: 8px 10px;
+  border-radius: 0 10px 10px 0;
+}
+.bp-quote {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  font-style: italic;
+  color: #fef08a;
+}
+.bp-quote span {
+  font-style: normal;
+  font-weight: 800;
+  color: #94a3b8;
+}
+.bp-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #94a3b8;
+}
+.bp-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .rumor-club-heat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rumor-intel-hub {
+    grid-template-columns: 1fr;
+  }
+  .rumor-rank-right {
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .rumor-club-heat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bp-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .bp-route, .bp-fee-box {
+    justify-content: center;
+  }
+}
