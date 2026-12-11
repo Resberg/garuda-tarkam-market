@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T10:36:13.652Z",
+  "updatedAt": "2026-12-11T13:02:54.454Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -489,6 +489,44 @@
         "period": "Pekan 4",
         "type": "free",
         "note": "Rekrutan baru (@didajr) · CM OVR 78"
+      }
+    },
+    {
+      "targetClubId": "macan-kandang",
+      "player": {
+        "id": "adm-mxizxmi9",
+        "name": "Bellion",
+        "pos": "ST",
+        "number": "10",
+        "role": "sub",
+        "ciri": "BINTANG MASA DEPAN YANG BARU · rekrutan baru",
+        "value": 45,
+        "ovr": 87,
+        "trend": "+4",
+        "stats": {
+          "pac": 92,
+          "sho": 94,
+          "pas": 83,
+          "dri": 91,
+          "def": 61,
+          "phy": 90
+        },
+        "look": {
+          "hair": "fade",
+          "hairColor": "#14110F",
+          "skin": "#F2C9A0",
+          "accessory": "none"
+        },
+        "tiktok": "Bellion",
+        "newSigning": true
+      },
+      "logTransfer": {
+        "from": "free-agent",
+        "to": "macan-kandang",
+        "fee": 0,
+        "period": "Pekan 2",
+        "type": "free",
+        "note": "Rekrutan baru (@Bellion) · ST OVR 87"
       }
     }
   ],
