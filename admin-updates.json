@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T10:20:00.000Z",
+  "updatedAt": "2026-12-14T12:25:00.000Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -856,9 +856,9 @@
       }
     },
     "gar-26": {
-      "value": 35,
-      "ovr": 86,
-      "trend": "+9"
+      "value": 40,
+      "ovr": 87,
+      "trend": "+5"
     },
     "fa-175": {
       "value": 15,
@@ -871,8 +871,8 @@
       "trend": "+9"
     },
     "gar-27": {
-      "value": 25,
-      "ovr": 82,
+      "value": 29,
+      "ovr": 84,
       "trend": "+4"
     },
     "gar-18": {
@@ -938,14 +938,24 @@
       "trend": "+5"
     },
     "adm-mxe78528": {
-      "value": 21,
-      "ovr": 80,
-      "trend": "+3"
+      "value": 25,
+      "ovr": 82,
+      "trend": "+4"
     },
     "btc-3": {
       "value": 27,
       "ovr": 83,
       "trend": "+5"
+    },
+    "adm-mxizxmi9": {
+      "value": 55,
+      "ovr": 89,
+      "trend": "+10"
+    },
+    "gar-12": {
+      "value": 26,
+      "ovr": 82,
+      "trend": "+8"
     }
   },
   "clubCashOverrides": {
@@ -1385,6 +1395,184 @@
       },
       "note": "Poin perdana Kampret United musim ini! Kiper Gilang bikin 6 penyelamatan gemilang di Alun-Alun Gerobak, dan Adit cetak gol penyama dramatis di menit 89 untuk membatalkan gol Yoga.",
       "autoTagCiri": true
+    },
+    {
+      "id": "m-ep14-gar-mck",
+      "round": 6,
+      "home": "garuda-eleven",
+      "away": "macan-kandang",
+      "hs": 5,
+      "as": 4,
+      "venue": "Sayap Garuda Emas",
+      "goals": {
+        "home": [
+          {
+            "player": "Adrian",
+            "min": "19'",
+            "assist": "Yan Jr"
+          },
+          {
+            "player": "Daeng",
+            "min": "59'",
+            "assist": "Keenan Jr"
+          },
+          {
+            "player": "Yan Jr",
+            "min": "67'",
+            "assist": "Fidzz JR"
+          },
+          {
+            "player": "Adrian",
+            "min": "78'",
+            "assist": "Rasyad"
+          },
+          {
+            "player": "Daeng",
+            "min": "90+4'",
+            "assist": "dida jr"
+          }
+        ],
+        "away": [
+          {
+            "player": "Bellion",
+            "min": "8'"
+          },
+          {
+            "player": "Bellion",
+            "min": "33'",
+            "assist": "Alex"
+          },
+          {
+            "player": "Bellion",
+            "min": "45'",
+            "assist": "M. Najid"
+          },
+          {
+            "player": "Bellion",
+            "min": "85'",
+            "assist": "Lonzzy"
+          }
+        ]
+      },
+      "motm": {
+        "club": "garuda-eleven",
+        "player": "Daeng"
+      },
+      "note": "LAGA TERGILA MUSIM INI! Wonderkid Rp 45 Jt Bellion mengamuk cetak QUATTRICK (4 gol!) dan hampir menggagalkan Garuda ke puncak! Tertinggal 1-3 di babak 1, Garuda bangkit lewat sundulan Daeng (59'), roket Yan Jr (67'), dan Adrian (78'). Bellion sempat membungkam stadion 4-4 di menit 85, sebelum umpan terobosan dida jr diselesaikan dingin Daeng melewati Nazhuan di detik terakhir (90+4')! Garuda menang 5-4 dan resmi merebut PERINGKAT #1!",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p6-dmc-rmd",
+      "round": 6,
+      "home": "dinamo-cimol",
+      "away": "real-madura",
+      "hs": 2,
+      "as": 2,
+      "venue": "Alun-Alun Gerobak",
+      "goals": {
+        "home": [
+          {
+            "player": "San Maoelana",
+            "min": "24'",
+            "assist": "Cello"
+          },
+          {
+            "player": "Cello",
+            "min": "86'",
+            "assist": "wahyu"
+          }
+        ],
+        "away": [
+          {
+            "player": "Cristiano Vansz",
+            "min": "14'",
+            "assist": "Hazim"
+          },
+          {
+            "player": "Ahmad",
+            "min": "63'",
+            "assist": "Rizal"
+          }
+        ]
+      },
+      "motm": {
+        "club": "dinamo-cimol",
+        "player": "Cello"
+      },
+      "note": "Real Madura kembali kehilangan poin! Cristiano Vansz & Ahmad sempat bawa tim tamu unggul 2-1, tapi tiki-taka Dinamo Cimol di Alun-Alun Gerobak menggagalkan kemenangan Madura lewat gol telat Cello menit 86! Madura tergusur dari puncak!",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p6-poj-egs",
+      "round": 6,
+      "home": "persatuan-ojol",
+      "away": "elang-gang-sempit",
+      "hs": 2,
+      "as": 1,
+      "venue": "Pangkalan Hijau",
+      "goals": {
+        "home": [
+          {
+            "player": "Yafiq",
+            "min": "29'",
+            "assist": "Alwi"
+          },
+          {
+            "player": "Muzaki",
+            "min": "76'",
+            "assist": "Fatir"
+          }
+        ],
+        "away": [
+          {
+            "player": "Seno",
+            "min": "52'",
+            "assist": "Bariq"
+          }
+        ]
+      },
+      "motm": {
+        "club": "persatuan-ojol",
+        "player": "Yafiq"
+      },
+      "note": "Persatuan Ojol langsung bangkit di Pangkalan Hijau! Duet maut Yafiq dan Muzaki kunci kemenangan 2-1 atas Elang Gang Sempit dan bawa Ojol meroket ke posisi 2 klasemen, menempel Garuda selisih 1 poin!",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p6-kmp-btc",
+      "round": 6,
+      "home": "kampret-united",
+      "away": "banteng-cisalak",
+      "hs": 2,
+      "as": 1,
+      "venue": "Goa Kalong",
+      "goals": {
+        "home": [
+          {
+            "player": "Adit",
+            "min": "37'",
+            "assist": "Basit Jr"
+          },
+          {
+            "player": "Arifin",
+            "min": "82'",
+            "assist": "Vigo"
+          }
+        ],
+        "away": [
+          {
+            "player": "Cecep",
+            "min": "18'",
+            "assist": "Nana"
+          }
+        ]
+      },
+      "motm": {
+        "club": "kampret-united",
+        "player": "Arifin"
+      },
+      "note": "KEJUTAN DI GOA KALONG! Usai menumbangkan Real Madura pekan lalu, juara bertahan Banteng Cisalak justru tersandung di gelapnya Goa Kalong! Adit dan Arifin persembahkan KEMENANGAN PERDANA Kampret United musim ini!",
+      "autoTagCiri": true
     }
   ],
   "playerDiscipline": {
@@ -1397,14 +1585,14 @@
       "clubName": "Garuda Eleven FC",
       "formation": "4-3-3",
       "starterOrder": [
-        "fa-175",
+        "fa-772",
         "gar-2",
         "adm-mx4mt7u4",
         "fa-162",
         "gar-5",
         "adm-mx65kjh1",
         "gar-6",
-        "gar-7",
+        "adm-mxe78528",
         "gar-26",
         "gar-12",
         "gar-27"
@@ -1442,6 +1630,23 @@
         "adm-mxe4xbps",
         "rmd-10",
         "rmd-11"
+      ]
+    },
+    "macan-kandang": {
+      "clubName": "Macan Kandang",
+      "formation": "5-3-2",
+      "starterOrder": [
+        "mck-1",
+        "mck-2",
+        "mck-3",
+        "mck-4",
+        "mck-5",
+        "mck-6",
+        "adm-mxizxmi9",
+        "mck-8",
+        "mck-9",
+        "mck-10",
+        "mck-11"
       ]
     }
   },
