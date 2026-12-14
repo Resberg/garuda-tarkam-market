@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T13:02:54.454Z",
+  "updatedAt": "2026-12-14T10:20:00.000Z",
   "addedPlayers": [
     {
       "targetClubId": "garuda-eleven",
@@ -834,9 +834,9 @@
     "fa-144": {
       "name": "Loki",
       "pos": "ST",
-      "ovr": 74,
-      "value": 10,
-      "trend": "+2",
+      "ovr": 78,
+      "value": 16,
+      "trend": "+6",
       "number": "24",
       "ciri": "Rekrutan dari Garuda Eleven FC (Rp 10 Jt) · Rekrutan dari Persatuan Ojol (Rp 10 Jt) · Dribble Neymar · asal Lubuklinggau · rekrutan baru dari Free Agent",
       "tiktok": "amarsukalego4",
@@ -871,8 +871,8 @@
       "trend": "+9"
     },
     "gar-27": {
-      "value": 21,
-      "ovr": 80,
+      "value": 25,
+      "ovr": 82,
       "trend": "+4"
     },
     "gar-18": {
@@ -880,8 +880,9 @@
       "trend": "+3"
     },
     "adm-mx65kjh1": {
-      "value": 16,
-      "trend": "+2"
+      "value": 20,
+      "ovr": 79,
+      "trend": "+4"
     },
     "kmp-8": {
       "value": 9,
@@ -930,6 +931,21 @@
         "skin": "#D9A272",
         "accessory": "none"
       }
+    },
+    "fa-772": {
+      "value": 15,
+      "ovr": 78,
+      "trend": "+5"
+    },
+    "adm-mxe78528": {
+      "value": 21,
+      "ovr": 80,
+      "trend": "+3"
+    },
+    "btc-3": {
+      "value": 27,
+      "ovr": 83,
+      "trend": "+5"
     }
   },
   "clubCashOverrides": {
@@ -1132,6 +1148,242 @@
         "player": "Cristiano Vansz"
       },
       "note": "Laga perdana di stadion baru. Ahza sundul pojok Fidzz JR (7'), Cristiano Vansz balas lewat SALTO (38'). Babak 2 Ahza man-mark Vansz: Yan Jr 2-1, tembakan jauh Opay 2-2, tendangan bebas Fidzz JR 3-2. Vansz penalti 3-3 (75'), lalu menit 89 Garuda naik semua saat corner, Vansz lari sendirian & nyungkil Vann. Hattrick Vansz, tukar jersey dengan Ahza, suporter Madura tepuk tangan buat Garuda.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p4-btc-mck",
+      "round": 4,
+      "home": "banteng-cisalak",
+      "away": "macan-kandang",
+      "hs": 1,
+      "as": 1,
+      "venue": "Kandang Sapi Cisalak",
+      "goals": {
+        "home": [
+          {
+            "player": "Cecep",
+            "min": "28'",
+            "assist": "Nana"
+          }
+        ],
+        "away": [
+          {
+            "player": "Alex",
+            "min": "74'",
+            "assist": "Hakim"
+          }
+        ]
+      },
+      "motm": {
+        "club": "macan-kandang",
+        "player": "Alex"
+      },
+      "note": "Banteng unggul duluan lewat Cecep (28'), tapi Macan Kandang bertarung keras dan Alex menyamakan skor menit 74. Kedua tim berbagi poin di Kandang Sapi Cisalak.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p4-poj-kmp",
+      "round": 4,
+      "home": "persatuan-ojol",
+      "away": "kampret-united",
+      "hs": 2,
+      "as": 0,
+      "venue": "Pangkalan Hijau",
+      "goals": {
+        "home": [
+          {
+            "player": "Yafiq",
+            "min": "22'",
+            "assist": "Alwi"
+          },
+          {
+            "player": "Muzaki",
+            "min": "69'",
+            "assist": "Yafiq"
+          }
+        ],
+        "away": []
+      },
+      "motm": {
+        "club": "persatuan-ojol",
+        "player": "Yafiq"
+      },
+      "note": "Ojol tampil klinis di Pangkalan Hijau! Yafiq dan Muzaki kembali jadi momok, sementara kiper Fariel catat clean sheet kedua beruntun. Kampret masih belum pecah telur.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p4-dmc-egs",
+      "round": 4,
+      "home": "dinamo-cimol",
+      "away": "elang-gang-sempit",
+      "hs": 2,
+      "as": 1,
+      "venue": "Alun-Alun Gerobak",
+      "goals": {
+        "home": [
+          {
+            "player": "San Maoelana",
+            "min": "31'",
+            "assist": "Cello"
+          },
+          {
+            "player": "Cello",
+            "min": "80'",
+            "assist": "Yoga"
+          }
+        ],
+        "away": [
+          {
+            "player": "Bariq",
+            "min": "55'",
+            "assist": "Seno"
+          }
+        ]
+      },
+      "motm": {
+        "club": "dinamo-cimol",
+        "player": "Cello"
+      },
+      "note": "Kemenangan perdana Dinamo Cimol! Tiki-taka mini di Alun-Alun Gerobak bikin Elang kewalahan, Cello cetak gol penentu menit 80.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-ep13-poj-gar",
+      "round": 5,
+      "home": "persatuan-ojol",
+      "away": "garuda-eleven",
+      "hs": 1,
+      "as": 2,
+      "venue": "Pangkalan Hijau",
+      "goals": {
+        "home": [
+          {
+            "player": "Muzaki",
+            "min": "10'",
+            "assist": "Alwi"
+          }
+        ],
+        "away": [
+          {
+            "player": "Adrian",
+            "min": "61'",
+            "assist": "Yan Jr"
+          },
+          {
+            "player": "Loki",
+            "min": "88'",
+            "assist": "Fidzz JR"
+          }
+        ]
+      },
+      "motm": {
+        "club": "garuda-eleven",
+        "player": "Loki"
+      },
+      "note": "Coach Dzaky bikin kejutan pasang debutan Gianluigi Faid & Dida Jr plus eks-Ojol Loki jadi starter! Muzaki buka skor menit 10, tapi Faid tampil heroik tepis peluang Yafiq. Babak 2 Yan Jr gocek Arda & Fauzan lalu umpan tarik disambar roket Adrian (61'). Menit 88 tendangan bebas Fidzz JR jatuh di kaki Loki — satu sentuhan tenang taklukkan Fariel! Detik terakhir Ahza sapu serangan balik Yafiq. Garuda comeback 2-1 dan raih 3 poin penuh!",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p5-btc-rmd",
+      "round": 5,
+      "home": "banteng-cisalak",
+      "away": "real-madura",
+      "hs": 2,
+      "as": 1,
+      "venue": "Kandang Sapi Cisalak",
+      "goals": {
+        "home": [
+          {
+            "player": "Cecep",
+            "min": "19'",
+            "assist": "Iwan"
+          },
+          {
+            "player": "Jajang",
+            "min": "83'",
+            "assist": "Nana"
+          }
+        ],
+        "away": [
+          {
+            "player": "Cristiano Vansz",
+            "min": "49'",
+            "assist": "radit"
+          }
+        ]
+      },
+      "motm": {
+        "club": "banteng-cisalak",
+        "player": "Jajang"
+      },
+      "note": "KEJUTAN BESAR PEKAN 5! Rekor tak terkalahkan Real Madura tiba-tiba pecah di rumput tinggi Kandang Sapi Cisalak! Cecep buka skor (19'), Cristiano Vansz sempat samakan dari umpan silang radit (49'), tapi sundulan keras bek jangkung Jajang dari sepak pojok Nana menit 83 bikin Real Madura tumbang perdana! Papan atas kembali rapat!",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p5-egs-mck",
+      "round": 5,
+      "home": "elang-gang-sempit",
+      "away": "macan-kandang",
+      "hs": 2,
+      "as": 1,
+      "venue": "Arena Gang Buntu",
+      "goals": {
+        "home": [
+          {
+            "player": "Seno",
+            "min": "26'",
+            "assist": "Ryan"
+          },
+          {
+            "player": "Syamil",
+            "min": "72'",
+            "assist": "Bariq"
+          }
+        ],
+        "away": [
+          {
+            "player": "Lonzzy",
+            "min": "41'",
+            "assist": "Alex"
+          }
+        ]
+      },
+      "motm": {
+        "club": "elang-gang-sempit",
+        "player": "Seno"
+      },
+      "note": "Elang bangkit di Arena Gang Buntu! Seno cetak gol pembuka lewat tendangan melengkung (26'), Lonzzy sempat membalas sebelum turun minum (41'), namun serangan balik cepat Syamil di menit 72 amankan 3 poin buat tuan rumah.",
+      "autoTagCiri": true
+    },
+    {
+      "id": "m-p5-dmc-kmp",
+      "round": 5,
+      "home": "dinamo-cimol",
+      "away": "kampret-united",
+      "hs": 1,
+      "as": 1,
+      "venue": "Alun-Alun Gerobak",
+      "goals": {
+        "home": [
+          {
+            "player": "Yoga",
+            "min": "35'",
+            "assist": "Dzakir"
+          }
+        ],
+        "away": [
+          {
+            "player": "Adit",
+            "min": "89'",
+            "assist": "Basit Jr"
+          }
+        ]
+      },
+      "motm": {
+        "club": "kampret-united",
+        "player": "Gilang"
+      },
+      "note": "Poin perdana Kampret United musim ini! Kiper Gilang bikin 6 penyelamatan gemilang di Alun-Alun Gerobak, dan Adit cetak gol penyama dramatis di menit 89 untuk membatalkan gol Yoga.",
       "autoTagCiri": true
     }
   ],
