@@ -5040,7 +5040,375 @@ body {
     font-size: 0.8rem;
     line-height: 1.35;
   }
-  .season2-tag {
-    display: none;
+  .season2-banner-cta {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.season2-banner-cta {
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.season2-banner-cta:hover {
+  background: var(--gold);
+  color: #0b0f1d;
+  border-color: var(--ink-outline);
+  transform: translateY(-1px);
+}
+
+/* ==================== SEASON SWITCHER BAR (S1 / S2) ==================== */
+.season-switcher-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+}
+
+.season-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background: rgba(9, 13, 26, 0.82);
+  border: 2.5px solid var(--ink-outline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-cartoon-sm);
+}
+
+.season-btn {
+  appearance: none;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 8px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.season-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.season-btn.active[data-season="s1"] {
+  background: linear-gradient(135deg, #1d2856 0%, #273775 100%);
+  color: #ffffff;
+  border-color: var(--gold);
+  box-shadow: 0 3px 10px rgba(245, 196, 67, 0.2);
+}
+
+.season-btn.active[data-season="s2"] {
+  background: linear-gradient(135deg, #991b2b 0%, #d92b3a 100%);
+  color: #ffffff;
+  border-color: var(--gold-bright);
+  box-shadow: 0 3px 14px rgba(217, 43, 58, 0.42);
+}
+
+.season-btn-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-outline);
+}
+
+.season-btn-badge.live {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.season-btn-badge.incoming {
+  background: var(--gold);
+  color: #0b0f1d;
+}
+
+.season-switcher-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.season-switcher-hint strong {
+  color: var(--gold-bright);
+}
+
+.main-nav.season-hidden {
+  display: none;
+}
+
+/* ==================== VIEW SEASON 2 INCOMING HUB ==================== */
+.s2-hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #151c3b 0%, #1c1532 52%, #2b1223 100%);
+  border: 3px solid var(--ink-outline);
+  border-radius: 24px;
+  box-shadow: var(--shadow-cartoon), 0 18px 46px rgba(0, 0, 0, 0.45);
+  padding: 28px;
+}
+
+.s2-hero-glow {
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 196, 67, 0.22) 0%, rgba(217, 43, 58, 0.16) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.s2-hero-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.s2-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 13, 26, 0.85);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.s2-hero-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: rgba(217, 43, 58, 0.22);
+  border: 2px solid rgba(217, 43, 58, 0.7);
+  color: #fecaca;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.s2-hero-title {
+  position: relative;
+  z-index: 2;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 0 var(--ink-outline);
+  margin-bottom: 12px;
+}
+
+.s2-hero-desc {
+  position: relative;
+  z-index: 2;
+  color: #e2e8f0;
+  font-size: 0.98rem;
+  max-width: 720px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.s2-features-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.s2-feature-card {
+  background: rgba(15, 22, 46, 0.85);
+  border: 2.5px solid var(--ink-outline);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow-cartoon-sm);
+}
+
+.s2-feature-icon {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.s2-feature-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.s2-feature-card p {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.s2-expansion-box {
+  position: relative;
+  z-index: 2;
+  background: rgba(9, 13, 26, 0.58);
+  border: 2px dashed rgba(245, 196, 67, 0.5);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.s2-expansion-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.s2-expansion-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.s2-expansion-sub {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.s2-expansion-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0b0f1d;
+  background: var(--gold);
+  border: 2px solid var(--ink-outline);
+  border-radius: 999px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.s2-mystery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+.s2-mystery-card {
+  background: rgba(26, 34, 66, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.s2-mystery-card.unlocked-preview {
+  border-color: rgba(245, 196, 67, 0.55);
+  background: rgba(245, 196, 67, 0.09);
+}
+
+.s2-mystery-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.s2-mystery-card strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.96rem;
+  color: #ffffff;
+}
+
+.s2-mystery-card small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.s2-hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.s2-back-btn {
+  appearance: none;
+  border: 2.5px solid var(--ink-outline);
+  background: var(--gold);
+  color: #0b0f1d;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 0.94rem;
+  padding: 11px 18px;
+  border-radius: 13px;
+  box-shadow: var(--shadow-cartoon-sm);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.s2-back-btn:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+}
+
+.s2-action-note {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.s2-action-note strong {
+  color: var(--gold-bright);
+}
+
+@media (max-width: 640px) {
+  .season-switcher {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .season-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+  .s2-hero-card {
+    padding: 20px 16px;
+  }
+  .s2-back-btn {
+    width: 100%;
+    text-align: center;
   }
 }

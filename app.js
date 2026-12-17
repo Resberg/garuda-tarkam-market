@@ -1,6 +1,7 @@
 // TARKAMMARKT · Interactive App Logic
 
 const state = {
+  activeSeason: 's1',
   activeView: 'clubs',
   activeClubId: 'garuda-eleven',
   marketSearch: '',
@@ -17,6 +18,7 @@ const state = {
 function init() {
   renderHeaderStats();
   populateFilterDropdowns();
+  bindSeasonSwitcher();
   bindNavigation();
   bindMarketFilters();
   bindFrameControls();
@@ -34,6 +36,10 @@ function init() {
   renderRumorBoard();
   bindRumorFilters();
   renderFrameStage();
+
+  if (window.location.hash === '#season2') {
+    switchSeason('s2');
+  }
 }
 
 // ==================== HEADER KPIS ====================
@@ -92,6 +98,70 @@ function populateFilterDropdowns() {
   fa.value = FREE_AGENT_CLUB.id;
   fa.textContent = `${FREE_AGENT_CLUB.emoji} ${FREE_AGENT_CLUB.name} (${FREE_AGENTS.length})`;
   marketClubSelect.appendChild(fa);
+}
+
+// ==================== SEASON SWITCHER (S1 / S2) ====================
+function bindSeasonSwitcher() {
+  document.querySelectorAll('.season-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchSeason(btn.dataset.season);
+    });
+  });
+
+  const bannerBtn = document.getElementById('bannerGoSeason2');
+  if (bannerBtn) {
+    bannerBtn.addEventListener('click', () => {
+      const next = state.activeSeason === 's2' ? 's1' : 's2';
+      switchSeason(next);
+      if (next === 's2') {
+        const s2El = document.getElementById('view-season2');
+        if (s2El) s2El.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  const backBtn = document.getElementById('s2BackToS1Btn');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      switchSeason('s1');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+function switchSeason(seasonId) {
+  const targetSeason = seasonId === 's2' ? 's2' : 's1';
+  state.activeSeason = targetSeason;
+
+  document.querySelectorAll('.season-btn').forEach((btn) => {
+    const isActive = btn.dataset.season === targetSeason;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+
+  const hintEl = document.getElementById('seasonSwitcherHint');
+  const mainNav = document.getElementById('mainNav');
+  const bannerBtn = document.getElementById('bannerGoSeason2');
+  const s2Section = document.getElementById('view-season2');
+
+  if (targetSeason === 's2') {
+    if (hintEl) {
+      hintEl.innerHTML = 'Menampilkan <strong>Season 2 (Incoming)</strong> · Tim Baru, Pemain Baru &amp; Klasemen Baru';
+    }
+    if (mainNav) mainNav.classList.add('season-hidden');
+    if (bannerBtn) bannerBtn.textContent = '← Kembali ke Season 1';
+    document.querySelectorAll('.view-section').forEach((sec) => {
+      sec.classList.toggle('active', sec === s2Section);
+    });
+  } else {
+    if (hintEl) {
+      hintEl.innerHTML = `Menampilkan <strong>Season 1</strong> · ${CLUBS.length} Klub &amp; Skuad Musim Perdana`;
+    }
+    if (mainNav) mainNav.classList.remove('season-hidden');
+    if (bannerBtn) bannerBtn.textContent = 'Buka Season 2 →';
+    if (s2Section) s2Section.classList.remove('active');
+    switchView(state.activeView || 'clubs');
+  }
 }
 
 // ==================== NAVIGATION ====================
