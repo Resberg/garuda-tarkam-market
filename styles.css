@@ -4894,3 +4894,153 @@ body {
     justify-content: center;
   }
 }
+
+/* ==================== SEASON 2 INCOMING ANNOUNCEMENT BANNER ==================== */
+.stadium-header:has(.season2-banner) {
+  padding-top: 0;
+}
+
+.season2-banner {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 24px;
+  background: linear-gradient(95deg, #2a0a14 0%, #5c1222 28%, #8f1d2c 52%, #4a1220 78%, #18132d 100%);
+  border-bottom: 3px solid var(--ink-outline);
+  box-shadow: 0 6px 24px rgba(217, 43, 58, 0.28);
+  overflow: hidden;
+}
+
+.season2-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 225, 117, 0.16) 46%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 225, 117, 0.14) 54%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: season2Sheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes season2Sheen {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+.season2-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.season2-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1 1 320px;
+}
+
+.season2-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gold);
+  color: #0b0f1d;
+  border: 2px solid var(--ink-outline);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: var(--shadow-cartoon-sm);
+  white-space: nowrap;
+}
+
+.season2-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--garuda-red);
+  box-shadow: 0 0 0 0 rgba(217, 43, 58, 0.85);
+  animation: season2Pulse 1.6s infinite;
+}
+
+@keyframes season2Pulse {
+  0% { box-shadow: 0 0 0 0 rgba(217, 43, 58, 0.85); }
+  70% { box-shadow: 0 0 0 8px rgba(217, 43, 58, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 43, 58, 0); }
+}
+
+.season2-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.season2-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 0 var(--ink-outline);
+  white-space: nowrap;
+}
+
+.season2-sub {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f8fafc;
+  opacity: 0.94;
+}
+
+.season2-tag {
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--gold-bright);
+  background: rgba(9, 13, 26, 0.72);
+  border: 2px solid rgba(245, 196, 67, 0.7);
+  border-radius: 10px;
+  padding: 5px 11px;
+  box-shadow: var(--shadow-cartoon-sm);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .season2-banner {
+    margin-bottom: 18px;
+  }
+  .season2-banner-inner {
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .season2-copy {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .season2-sub {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .season2-tag {
+    display: none;
+  }
+}
