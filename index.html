@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217b" />
+  <link rel="stylesheet" href="styles.css?v=20261219a" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -427,10 +427,10 @@
         <div>
           <div class="rumor-deadline-pill">
             <span class="ticker-dot"></span>
-            <span>🔥 BURSA PEKAN 4 MELEDAK · EFEK RADIT (OVR 85), IKOO ➜ GARUDA &amp; LAGA 3-4</span>
+            <span>🔥 BURSA PEKAN 6 MELEDAK · GARUDA #1 (5-4), QUATTRICK BELLION &amp; JELANG SEASON 2!</span>
           </div>
           <h2 class="section-heading">🗞️ Ruang Gosip &amp; Rumor Transfer · Liga Tarkam</h2>
-          <p class="section-sub">Efek domino Radit (OVR 85 cuma Rp 10 Jt!) bikin 10 winger Madura panik, Ikoo &amp; Dida Jr bikin lini tengah Garuda sesak, tukar jersey Ahza–Vansz, sampai barter Mang Cilok — ruang ganti makin mendidih! 🔥</p>
+          <p class="section-sub">Quattrick Bellion tetap bikin Macan juru kunci, gol 90+4' Daeng + assist Dida Jr bawa Garuda ke puncak #1, rekor Madura pecah di Cisalak, sampai intaian Tim Misteri Season 2 — ruang ganti makin mendidih! 🔥</p>
         </div>
         <div class="rumor-header-actions">
           <button type="button" class="rumor-random-btn" id="rumorRandomBtn" title="Buka satu rumor panas secara acak">
@@ -488,17 +488,23 @@
               <span class="rumor-chat-avatar">☕</span>
               <div>
                 <div class="rumor-chat-title">Grup WA "Orang Dalam Liga Tarkam"</div>
-                <div class="rumor-chat-sub"><span class="wire-live-dot" style="width:7px;height:7px;"></span> Fabrizio Warkop, Coach Dzaky, Bos Madura, Mang Cilok +5 online</div>
+                <div class="rumor-chat-sub"><span class="wire-live-dot" style="width:7px;height:7px;"></span> Fabrizio Warkop, Coach Dzaky, Bos Madura, Bellion, Scout S2 +6 online</div>
               </div>
             </div>
             <button type="button" class="rumor-chat-next-btn" id="rumorChatNextBtn" title="Bongkar chat bocoran berikutnya">⚡ Spill Chat</button>
           </div>
           <div class="rumor-chat-messages" id="rumorChatMessages"></div>
+          <form class="rumor-chat-compose" id="rumorChatForm" autocomplete="off">
+            <input type="text" id="rumorChatInput" class="rumor-chat-input" maxlength="160" placeholder="Ketik gosip / tanya orang dalam (mis. Bellion, Garuda, Season 2)..." aria-label="Ketik pesan ke Grup WA Orang Dalam" />
+            <button type="submit" class="rumor-chat-send-btn">Kirim ➤</button>
+          </form>
           <div class="rumor-chat-quickbar" id="rumorChatQuickbar" aria-label="Balas cepat ke grup warkop">
+            <button type="button" class="rumor-quick-reply" data-chat-reply="bellion">🦁 Bellion 4 Gol!</button>
+            <button type="button" class="rumor-quick-reply" data-chat-reply="garuda1">🦅 Garuda #1 (90+4')!</button>
+            <button type="button" class="rumor-quick-reply" data-chat-reply="season2">🆕 Tim Season 2?</button>
             <button type="button" class="rumor-quick-reply" data-chat-reply="gas">🔥 Gasin Bos!</button>
             <button type="button" class="rumor-quick-reply" data-chat-reply="hoax">❄️ Hoax Nih!</button>
             <button type="button" class="rumor-quick-reply" data-chat-reply="cilok">🍡 Barter Cilok!</button>
-            <button type="button" class="rumor-quick-reply" data-chat-reply="radit">😱 Radit 10 Jt?!</button>
           </div>
         </div>
       </div>
@@ -514,7 +520,7 @@
         </div>
         <div class="pos-filter-row rumor-saga-tabs" id="rumorSagaTabs">
           <button type="button" class="pos-pill active" data-saga-cat="all">🔥 Semua Saga</button>
-          <button type="button" class="pos-pill" data-saga-cat="fresh">🆕 Efek Transfer Baru</button>
+          <button type="button" class="pos-pill" data-saga-cat="fresh">🆕 Panas Pekan 6 &amp; S2</button>
           <button type="button" class="pos-pill" data-saga-cat="herewego">🚨 Here We Go!</button>
           <button type="button" class="pos-pill" data-saga-cat="drama">💔 Plot Twist &amp; Drama</button>
           <button type="button" class="pos-pill" data-saga-cat="war">⚔️ Perang Harga</button>
@@ -549,6 +555,8 @@
           <label class="rumor-gen-field">
             <span>Gaya Drama</span>
             <select id="rumorGenStyle" aria-label="Pilih gaya gosip">
+              <option value="quattrick">🦁 Efek Quattrick (Bintang Tim Terpuruk)</option>
+              <option value="season2">🆕 Bajakan Tim Misteri Season 2</option>
               <option value="herewego">🚨 Here We Go! (Hampir Resmi)</option>
               <option value="jersey">👕 Kode Tukar Jersey / Spill Live TikTok</option>
               <option value="bench">😤 Ngambek Kena Gusur di Bangku Cadangan</option>
@@ -573,7 +581,7 @@
       <div class="market-toolbar rumor-toolbar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" id="rumorSearch" placeholder="Cari nama pemain, klub, atau gosip (mis. Radit, Sanzz, Ikoo, Dida, Yoel, Ahza, Vansz, Mang Cilok)..." />
+          <input type="text" id="rumorSearch" placeholder="Cari nama pemain, klub, atau gosip (mis. Bellion, Daeng, Muzaki, Vansz, Dida Jr, Jajang, Loki, Mang Cilok)..." />
         </div>
         <select id="rumorClubFilter" aria-label="Filter Klub Peminat">
           <option value="all">🎯 Semua Klub Peminat</option>
@@ -705,7 +713,7 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=20261217b"></script>
+  <script src="app.js?v=20261219a"></script>
   <script src="admin.js?v=20261210a"></script>
 </body>
 </html>
