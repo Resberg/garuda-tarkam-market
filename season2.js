@@ -8,13 +8,27 @@
   const form = $('playerEditor');
   const draftKey = 'tarkam-s2-draft-v1';
   const options = list => list.map(v => `<option>${v}</option>`).join('');
-  $('teamFormation').innerHTML = options(Object.keys(FORMATION_SLOTS));
+  // Keep Season 1's formation picker unchanged.
+  const seasonSlots = {
+    ...FORMATION_SLOTS,
+    '4-2-4': ['GK','RB','CB','CB','LB','CM','CM','LW','ST','ST','RW']
+  };
+  const seasonPitch = {
+    ...FORMATIONS,
+    '4-2-4': [
+      {x:50,y:89},
+      {x:85,y:66},{x:62,y:69},{x:38,y:69},{x:15,y:66},
+      {x:65,y:45},{x:35,y:45},
+      {x:15,y:22},{x:38,y:15},{x:62,y:15},{x:85,y:22}
+    ]
+  };
+  $('teamFormation').innerHTML = options(Object.keys(seasonSlots));
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem(draftKey)) || {}; } catch {}
   $('teamName').value = draft.name || '';
-  $('teamFormation').value = Object.hasOwn(FORMATION_SLOTS, draft.formation) ? draft.formation : '4-3-3';
+  $('teamFormation').value = Object.hasOwn(seasonSlots, draft.formation) ? draft.formation : '4-3-3';
   const formation = () => $('teamFormation').value;
-  const slots = () => FORMATION_SLOTS[formation()];
+  const slots = () => seasonSlots[formation()];
   const name = () => $('teamName').value.trim().replace(/\s+/g, ' ');
   let players = Array.isArray(draft.players) ? draft.players.slice(0,99) : [];
   while (players.length < 11) players.push(null);
@@ -81,7 +95,7 @@
 
   function draw() {
     $('teamPitch').innerHTML = slots().map((pos,i)=>{
-      const {x,y} = FORMATIONS[formation()][i];
+      const {x,y} = seasonPitch[formation()][i];
       const p = players[i];
       const label = p?.team ? takenMessage(p) : p ? p.name+' · '+pos+' · OVR '+p.ovr : 'Tambah '+pos;
       return `<button type="button" class="squad-slot ${p?'filled':''} ${p?.team?'taken':''}" data-slot="${i}" style="left:${x}%;top:${y}%" aria-pressed="${selected===i}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
