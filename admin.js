@@ -53,6 +53,7 @@ const adminState = {
   statusMsg: null, // { type: 'ok' | 'err' | 'info', text: string }
 };
 
+let verifiedOwnerToken = '';
 function getStoredToken() {
   try { return (localStorage.getItem(ADMIN_CFG.tokenKey) || '').trim(); } catch (e) { return ''; }
 }
@@ -71,7 +72,7 @@ function getStoredUser() {
   try { return (localStorage.getItem(ADMIN_CFG.userKey) || '').trim(); } catch (e) { return ''; }
 }
 function isAdminOwner() {
-  return Boolean(getStoredToken());
+  return Boolean(verifiedOwnerToken) && verifiedOwnerToken === getStoredToken();
 }
 function openAdminEditPlayer(playerId) {
   adminState.tab = 'edit';
@@ -163,9 +164,10 @@ async function ghVerifyToken(token) {
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github+json',
   };
+  const options = { headers, cache: 'no-store', signal: AbortSignal.timeout(10000) };
   const [repoRes, userRes] = await Promise.all([
-    fetch(`https://api.github.com/repos/${ADMIN_CFG.owner}/${ADMIN_CFG.repo}`, { headers }),
-    fetch('https://api.github.com/user', { headers }),
+    fetch(`https://api.github.com/repos/${ADMIN_CFG.owner}/${ADMIN_CFG.repo}`, options),
+    fetch('https://api.github.com/user', options),
   ]);
   if (!repoRes.ok) {
     const err = await repoRes.json().catch(() => ({}));
@@ -232,7 +234,7 @@ async function ghFetchUpdatesFile(token) {
 
 async function commitAdminUpdates(mutatorFn, commitMessage) {
   const token = getStoredToken();
-  if (!token) throw new Error('Belum login token GitHub.');
+  if (!isAdminOwner()) throw new Error('Belum login token GitHub.');
   adminState.busy = true;
   setAdminStatus('info', '⏳ Menyimpan & publish ke GitHub...');
   renderAdminModalBody();
@@ -291,13 +293,16 @@ function setAdminStatus(type, text) {
 }
 
 // ==================== SECRET ENTRY & OWNER PILL ====================
-function updateOwnerFloatingPill() {
+function updateOwnerShortcuts() {
   let pill = document.getElementById('ownerAdminPill');
-  const hasToken = Boolean(getStoredToken());
-  if (!hasToken) {
-    if (pill) pill.remove();
+  const template = document.getElementById('s2AdminShortcut');
+  const shortcut = document.querySelector('.squad-invite a[href="#admin-s2"]');
+  if (!isAdminOwner()) {
+    pill?.remove();
+    shortcut?.remove();
     return;
   }
+  if (template && !shortcut) template.after(template.content.cloneNode(true));
   if (!pill) {
     pill = document.createElement('button');
     pill.id = 'ownerAdminPill';
@@ -313,7 +318,6 @@ function openAdminModal(section) {
   const modal = document.getElementById('adminModal');
   if (!modal) return;
   if (section === 'season2') adminState.tab = 'season2';
-  adminState.connectedUser = getStoredUser() || (getStoredToken() ? ADMIN_CFG.owner : null);
   adminState.statusMsg = null;
   renderAdminModalBody();
   modal.classList.add('open');
@@ -373,16 +377,36 @@ function initAdminPanel() {
     if (location.hash === '#admin-s2') {
       openAdminModal('season2');
     } else if (location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1') {
-      if (!getStoredToken()) adminState.tab = 'add';
+      if (!isAdminOwner()) adminState.tab = 'add';
       openAdminModal();
     } else if (modal.classList.contains('open')) {
       closeAdminModal();
     }
   };
   window.addEventListener('hashchange', checkAdminRoute);
-  checkAdminRoute();
-
-  updateOwnerFloatingPill();
+  // A saved credential can expire. Keep both entry points out of the page until verified.
+  async function restoreOwner() {
+    const token = getStoredToken();
+    verifiedOwnerToken = '';
+    adminState.connectedUser = null;
+    updateOwnerShortcuts();
+    if (!token) return;
+    try {
+      const login = await ghVerifyToken(token);
+      if (token !== getStoredToken()) return;
+      verifiedOwnerToken = token;
+      adminState.connectedUser = login;
+      updateOwnerShortcuts();
+    } catch {
+      // Leave the saved credential intact on network errors. Manual login stays available.
+    }
+  }
+  window.addEventListener('storage', event => {
+    if (event.key !== ADMIN_CFG.tokenKey && event.key !== null) return;
+    if (modal.classList.contains('open')) closeAdminModal();
+    restoreOwner();
+  });
+  restoreOwner().then(checkAdminRoute);
 }
 
 // ==================== MODAL RENDERING ====================
@@ -403,12 +427,12 @@ function renderAdminModalBody() {
   const root = document.getElementById('adminModalBody');
   if (!root) return;
 
-  const token = getStoredToken();
-  if (!token && adminState.tab === 'season2') {
+  const owner = isAdminOwner();
+  if (!owner && adminState.tab === 'season2') {
     window.season2.review(root);
     return;
   }
-  if (!token) {
+  if (!owner) {
     root.innerHTML = renderLoginView();
     bindLoginEvents(root);
     return;
@@ -468,10 +492,11 @@ function renderAdminModalBody() {
       window.season2?.lock();
       adminState.tab = 'add';
       if (location.hash === '#admin-s2') history.replaceState(null, '', '#admin');
+      verifiedOwnerToken = '';
       setStoredToken('', '');
       adminState.connectedUser = null;
       adminState.statusMsg = { type: 'info', text: 'Token sudah dihapus dari browser ini.' };
-      updateOwnerFloatingPill();
+      updateOwnerShortcuts();
       if (typeof rerenderAllViews === 'function') rerenderAllViews();
       renderAdminModalBody();
     });
@@ -580,6 +605,7 @@ function bindLoginEvents(root) {
       try {
         const login = await ghVerifyToken(token);
         setStoredToken(token, login);
+        verifiedOwnerToken = token;
         adminState.connectedUser = login;
         // Also pull latest admin-updates.json directly from GitHub
         try {
@@ -587,7 +613,7 @@ function bindLoginEvents(root) {
           applyAdminUpdates(data);
           rerenderAllViews();
         } catch (syncErr) { /* non-fatal */ }
-        updateOwnerFloatingPill();
+        updateOwnerShortcuts();
         if (typeof rerenderAllViews === 'function') rerenderAllViews();
         setAdminStatus('ok', `✅ Terhubung sebagai @${login}! Tombol ✏️ Edit Pemain juga sudah aktif di seluruh halaman.`);
       } catch (err) {
