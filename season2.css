@@ -331,7 +331,10 @@ body:has(#ownerDialog[open]) { overflow:hidden }
 #hallWinners strong { font:700 16px Outfit,system-ui }
 #hallWinners small,.hall-rank { color:#acb9d9; font-size:12px }
 #hallWinners b,.hall-rank { font:800 15px Outfit,system-ui }
-#hallWinners b { color:#ffe29a }
+#hallWinners b { color:#ffe29a; text-align:right }
+.hall-cups { display:flex; justify-content:flex-end; max-width:96px; margin-left:auto }
+.hall-cups svg { width:22px; height:26px; min-width:0; overflow:visible }
+.hall-cups svg+svg { margin-left:-2px }
 #hallWinners .hall-first { border-radius:10px; background:#e7ae3924; border:1px solid #94733e }
 .hall-first .hall-rank,.hall-first strong { color:var(--gold-bright) }
 #hallMessage:not(:empty) { padding:12px 0 }

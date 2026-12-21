@@ -582,7 +582,7 @@
       return `<li class="${rank===1?'hall-first':''}">
         <span class="hall-rank">#${rank}</span>
         <div><strong>${escapeHtml(name)}</strong>${tiktok?`<small>@${escapeHtml(tiktok)}</small>`:''}</div>
-        <b>${titles} gelar</b></li>`;
+        <b><span class="hall-cups" aria-hidden="true">${'<svg viewBox="0 0 80 94"><use href="#hallCup"/></svg>'.repeat(Math.min(12,titles))}</span>${titles} gelar</b></li>`;
     }).join('');
     $('hallWinners').innerHTML=rows;
     $('hallMessage').textContent=rows?'':champions.length?'Pemenang tidak ditemukan.':'Belum ada pemenang gala.';
