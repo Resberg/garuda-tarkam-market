@@ -42,10 +42,11 @@
     return method === 'POST' && !path.startsWith('rpc/') ? null : res.json();
   }
 
+  const takenMessage = p => '@'+p.tiktok+' sudah masuk tim '+p.team+'. Pilih pemain lain.';
   function sheet(team, actions='') {
     const rows = team.players.map((p,i) => !p ? '' : `<li>
       <b>#${escapeHtml(p.number)} · ${escapeHtml(p.pos)}</b>
-      <span>${escapeHtml(p.name)}${i>=11?' (cadangan)':''}<small>@${escapeHtml(p.tiktok)} · ${p.role?escapeHtml(liveRole(p.role))+' (LIVE) · ':''}${escapeHtml(p.style)}</small></span>
+      <span>${escapeHtml(p.name)}${i>=11?' (cadangan)':''}<small>@${escapeHtml(p.tiktok)} · ${p.role?escapeHtml(liveRole(p.role))+' (LIVE) · ':''}${escapeHtml(p.style)}</small>${p.team ? `<small class="taken-player">Sudah masuk ${escapeHtml(p.team)}</small>` : ''}</span>
       <strong>${escapeHtml(p.ovr)}</strong></li>`).join('');
     return `<details class="team-sheet"><summary>${escapeHtml(team.name || 'Skuad saya')} · ${escapeHtml(team.formation)} · ${team.players.filter(Boolean).length} pemain <b>OVR ${average(team.players.filter(Boolean))}</b></summary>
       <ul>${rows}</ul>${actions}</details>`;
@@ -69,11 +70,12 @@
     $('teamAverage').classList.toggle('over',excess>0);
     $('ovrWarning').textContent = excess>0 ? `Rata-rata melebihi 88. Ganti pemain agar total OVR turun ${excess} poin.` : '';
     const remaining = players.slice(0,11).filter(p=>!p).length;
+    const taken = roster.find(p=>p.team);
     const duplicate = roster.find((p,i)=>roster.slice(0,i).some(v=>Number(v.number)===Number(p.number) || v.tiktok===p.tiktok));
     const reason = busy ? 'Mengirim pengajuan…' : submitted || (!name() ? 'Isi nama tim.' : dirty ? 'Pilih pemain LIVE, lalu tekan Tambah atau Ganti.' :
-      duplicate ? 'Pemain atau nomor ganda. Periksa #'+duplicate.number+'.' : remaining ? `Lengkapi ${remaining} pemain inti lagi.` : sum(roster)>88*roster.length ? 'Turunkan rata-rata OVR ke 88 atau kurang.' : '');
+      taken ? takenMessage(taken) : duplicate ? 'Pemain atau nomor ganda. Periksa #'+duplicate.number+'.' : remaining ? `Lengkapi ${remaining} pemain inti lagi.` : sum(roster)>88*roster.length ? 'Turunkan rata-rata OVR ke 88 atau kurang.' : '');
     $('submissionStatus').textContent = reason || 'Admin meninjau tim sebelum tampil. Pastikan semua pemain setuju nama dan @TikTok mereka ditampilkan.';
-    $('submissionStatus').classList.remove('error');
+    $('submissionStatus').classList.toggle('error',!!taken && !busy && !dirty);
     $('submitTeam').disabled = !!reason;
   }
 
@@ -81,11 +83,11 @@
     $('teamPitch').innerHTML = slots().map((pos,i)=>{
       const {x,y} = FORMATIONS[formation()][i];
       const p = players[i];
-      const label = p ? p.name+' · '+pos+' · OVR '+p.ovr : 'Tambah '+pos;
-      return `<button type="button" class="squad-slot ${p?'filled':''}" data-slot="${i}" style="left:${x}%;top:${y}%" aria-pressed="${selected===i}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
-        <strong>${p?escapeHtml(p.number):'+'}</strong><span>${pos}${p?' '+escapeHtml(p.ovr):''}</span></button>`;
+      const label = p?.team ? takenMessage(p) : p ? p.name+' · '+pos+' · OVR '+p.ovr : 'Tambah '+pos;
+      return `<button type="button" class="squad-slot ${p?'filled':''} ${p?.team?'taken':''}" data-slot="${i}" style="left:${x}%;top:${y}%" aria-pressed="${selected===i}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
+        <strong>${p?escapeHtml(p.number):'+'}</strong><span>${p?.team?'Ganti':pos}${p&&!p.team?' '+escapeHtml(p.ovr):''}</span></button>`;
     }).join('');
-    $('bench').innerHTML = players.slice(11).map((p,i)=>`<button type="button" data-slot="${i+11}" aria-pressed="${selected===i+11}">#${escapeHtml(p.number)} ${escapeHtml(p.pos)}</button>`).join('') +
+    $('bench').innerHTML = players.slice(11).map((p,i)=>`<button type="button" class="${p.team?'taken':''}" data-slot="${i+11}" aria-pressed="${selected===i+11}">#${escapeHtml(p.number)} ${escapeHtml(p.pos)}</button>`).join('') +
       (players.length < 99 ? `<button type="button" data-slot="${players.length}" aria-pressed="${selected===players.length}">＋ Cadangan</button>` : '');
     updateReview();
     totals();
@@ -129,7 +131,7 @@
     }
     const others = players.filter((v,i)=>v && i!==selected);
     const used = p && others.find(v=>Number(v.number)===Number(p.number));
-    const problem = !p ? '' : others.some(v=>v.tiktok===p.tiktok) ? 'Pemain sudah ada di skuad.' :
+    const problem = !p ? '' : p.team ? takenMessage(p) : others.some(v=>v.tiktok===p.tiktok) ? 'Pemain sudah ada di skuad.' :
       used ? 'Nomor '+p.number+' sudah dipakai @'+used.tiktok+'. Pilih pemain lain.' : '';
     $('playerError').textContent = problem;
     $('savePlayer').disabled = !p || !!problem || !dirty;
@@ -162,7 +164,7 @@
         if (rows[0].tiktok===prefix) profile(rows[0]);
         results=rows;
         suggestions.innerHTML = results.map((p,i)=>`<div role="option" aria-selected="false" id="match-${i}" data-result="${i}">
-          <b>@${escapeHtml(p.tiktok)}</b><small>${escapeHtml(p.name)} · #${escapeHtml(p.number)} · ${escapeHtml(liveRole(p.role))}</small>
+          <b>@${escapeHtml(p.tiktok)}</b><small>${escapeHtml(p.name)} · #${escapeHtml(p.number)} · ${escapeHtml(liveRole(p.role))}${p.team?`<span class="taken-player">Sudah masuk ${escapeHtml(p.team)}</span>`:''}</small>
           <strong>${escapeHtml(p.ovr)} OVR</strong></div>`).join('');
         suggestions.hidden=false;
         suggestions.scrollTop=0;
@@ -253,13 +255,14 @@
       if (!old) return null;
       const p=byUser.get(normalize(old.tiktok));
       if (!p) { missing++; return null; }
-      if (Object.keys(p).some(k=>old[k]!==p[k])) changed++;
+      if (Object.keys(p).some(k=>(old[k]??null)!==p[k])) changed++;
       return {...p,pos:slots()[i]||p.role};
     });
     if (!changed && !missing) return false;
     players=next.slice(0,11).concat(next.slice(11).filter(Boolean));
     persist();
-    select(firstOpen());
+    const blocked=players.findIndex(p=>p?.team);
+    select(blocked<0?firstOpen():blocked);
     $('liveNotice').textContent=[changed && changed+' kartu diperbarui dari LIVE.',missing && missing+' pemain tidak lagi ditemukan. Pilih penggantinya.'].filter(Boolean).join(' ');
     return true;
   }
@@ -288,7 +291,10 @@
     totals();
     let error = '';
     try {
-      if (await refreshRoster()) throw Error('Data LIVE berubah. Periksa skuad, lalu ajukan lagi.');
+      if (await refreshRoster()) {
+        const taken=players.find(p=>p?.team);
+        throw Error(taken ? takenMessage(taken) : 'Data LIVE berubah. Periksa skuad, lalu ajukan lagi.');
+      }
       const team = {name:name(),formation:formation(),players};
       await request('season2_teams',{method:'POST',data:team});
       submitted = team.name+' sudah diajukan. Menunggu keputusan admin.';
@@ -369,10 +375,16 @@
       const rows=await request(`season2_teams?status=eq.${filter}&order=created_at.asc,id.asc&offset=${offset}&limit=${limit+1}`,{code:adminCode});
       if (!box.isConnected) return;
       if (!rows.length && offset) { offset-=limit; review(root); return; }
+      if (filter==='pending' && rows.length) {
+        const approved=await request('season2_teams?status=eq.approved&select=name,players');
+        if (!box.isConnected) return;
+        const owners=new Map(approved.flatMap(t=>t.players.map(p=>[normalize(p.tiktok),t.name])));
+        rows.forEach(t=>t.players.forEach(p=>{p.team=owners.get(normalize(p.tiktok));}));
+      }
       message.textContent=rows.length ? 'Buka nama tim untuk memeriksa skuad dan mengambil keputusan.' : 'Belum ada tim di daftar ini.';
       box.querySelector('.squad-list').innerHTML=rows.slice(0,limit).map((team,i)=>sheet(team,
         `<div class="squad-row"><p>${new Date(team.created_at).toLocaleString('id-ID')}</p>
-         ${filter==='pending' ? `<button class="squad-primary" data-index="${i}" data-to="approved">Terima tim</button>
+         ${filter==='pending' ? `<button class="squad-primary" data-index="${i}" data-to="approved" ${team.players.some(p=>p.team)?'disabled':''}>Terima tim</button>
           <button data-index="${i}" data-to="rejected">Tolak</button>` :
           `<button data-index="${i}" data-to="pending">Tinjau ulang</button>`}</div>`)).join('')+
         `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${rows.length>limit?'<button data-page="1">Berikutnya</button>':''}</div>`;

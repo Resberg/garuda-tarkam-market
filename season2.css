@@ -141,3 +141,9 @@ body:has(#teamBuilder[open]) { overflow:hidden }
   .live-identity strong { font-size:18px }
   #liveUsername { font-size:12px }
 }
+
+#liveSuggestions .taken-player, .team-sheet .taken-player {
+  display:block; color:#ffb4b4; font-weight:800; overflow-wrap:anywhere;
+}
+#teamPitch .taken :is(strong,span), #teamBuilder #bench .taken { background:#9b263d; color:white }
+#submissionStatus, #playerError { overflow-wrap:anywhere }
