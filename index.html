@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=6" />
+  <link rel="stylesheet" href="season2.css?v=7" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -705,6 +705,13 @@
 
   <div id="rumorToast" class="rumor-toast" role="status" aria-live="polite"></div>
 
+  <dialog id="ownerDialog" aria-labelledby="ownerTitle">
+    <header class="squad-row"><h2 id="ownerTitle">Ganti pemain</h2>
+      <button type="button" id="closeOwner" aria-label="Tutup">✕</button>
+    </header>
+    <div id="ownerBody"></div>
+  </dialog>
+
   <dialog id="teamBuilder" aria-labelledby="builderTitle">
     <header class="squad-row">
       <h2 id="builderTitle">Bikin Tim · Season 2</h2>
@@ -752,7 +759,7 @@
               <button type="button" id="removePlayer" hidden>Hapus</button>
             </div>
           </form>
-          <p class="squad-note" id="draftNote">Draf tersimpan di perangkat ini. Setelah diajukan, nama tim, formasi, pemain, dan status tampil untuk umum. Pilih kaus untuk mengganti pemain. Pemain yang sudah diterima di tim lain tidak bisa didaftarkan lagi.</p>
+          <p class="squad-note" id="draftNote">Simpan kode edit pribadi yang muncul setelah mengajukan tim. Draf tersimpan di perangkat ini. Setelah diajukan, nama tim, formasi, pemain, dan status tampil untuk umum. Pilih kaus untuk mengganti pemain. Pemain yang sudah diterima di tim lain tidak bisa didaftarkan lagi.</p>
         </div>
       </div>
       <p id="liveNotice" role="status"></p>
@@ -769,6 +776,6 @@
   <script src="characterSvg.js?v=20261210a"></script>
   <script src="app.js?v=s2-3"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=7"></script>
+  <script src="season2.js?v=8"></script>
 </body>
 </html>
