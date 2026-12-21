@@ -572,9 +572,42 @@
     filterBoard();
   }
 
+  let champions=[], hallVersion=0;
+  function renderHall() {
+    const query=normalize(lookupTerm($('hallSearch').value));
+    let rank=0;
+    const rows=champions.map(({name,tiktok,titles},i)=>{
+      if (!i || champions[i-1].titles!==titles) rank=i+1;
+      if (query && !name.toLowerCase().includes(query) && !normalize(tiktok).includes(query)) return '';
+      return `<li class="${rank===1?'hall-first':''}">
+        <span class="hall-rank">#${rank}</span>
+        <div><strong>${escapeHtml(name)}</strong>${tiktok?`<small>@${escapeHtml(tiktok)}</small>`:''}</div>
+        <b>${titles} gelar</b></li>`;
+    }).join('');
+    $('hallWinners').innerHTML=rows;
+    $('hallMessage').textContent=rows?'':champions.length?'Pemenang tidak ditemukan.':'Belum ada pemenang gala.';
+  }
+  async function loadHall() {
+    const version=++hallVersion;
+    $('hallRefresh').disabled=true;
+    try {
+      const rows=await request('rpc/s2_ballon_hall',{method:'POST',data:{}});
+      if (version!==hallVersion) return;
+      champions=rows;
+      $('hallTotals').innerHTML=`<span><b>${rows.reduce((sum,p)=>sum+p.titles,0)}</b>Total gelar</span><span><b>${rows.length}</b>Pemenang</span>`;
+      renderHall();
+    } catch {
+      if(version===hallVersion) $('hallMessage').textContent='Data gelar terbaru belum bisa dimuat. Coba muat ulang.';
+    } finally {
+      if(version===hallVersion) $('hallRefresh').disabled=false;
+    }
+  }
+  $('hallSearch').oninput=renderHall;
+  $('hallRefresh').onclick=loadHall;
   let boardSnapshot;
   async function showTeams() {
     const version=++publicVersion;
+    void loadHall();
     searchDirectory();
     $('boardRefresh').disabled=true;
     boardMessage.textContent='Memuat pengajuan…';
@@ -651,9 +684,10 @@
     const summary = `<span><strong>${escapeHtml(team.name)}</strong>
       <small>${escapeHtml(team.formation)} · ${team.players.length} pemain · <b>OVR ${average(team.players)}</b></small>
       <small>${submittedAt.format(new Date(team.created_at))} WIB</small>
+      ${pending ? '<small class="key-status">'+(team.hasCode===true?'Kode sudah terbit':team.hasCode===false?'Belum ada kode':'Status kode belum tersedia')+' · Identitas pengaju tidak tercatat</small>' : ''}
       ${conflicts.length ? `<small class="taken-player">@${escapeHtml(conflicts[0].tiktok)} sudah masuk ${escapeHtml(conflicts[0].team)}${conflicts.length>1?' (+'+(conflicts.length-1)+' lainnya)':''}</small>` : ''}
       </span>`;
-    const reject = `<div class="squad-row"><button type="button" data-edit="${i}">Edit pemain</button>${pending ? `<button type="button" data-issue="${i}">Terbitkan kode edit</button><button data-index="${i}" data-to="rejected">Tolak tim</button>` : ''}</div>`;
+    const reject = `<div class="squad-row"><button type="button" data-edit="${i}">Edit pemain</button>${pending ? `<button type="button" data-issue="${i}" ${team.hasCode==null?'disabled':''}>${team.hasCode?'Ganti kode edit':'Terbitkan kode edit'}</button><button data-index="${i}" data-to="rejected">Tolak tim</button>` : ''}</div>`;
     return `<article class="s2-application">
       ${sheet(team,reject,summary)}
       <button type="button" class="${pending?'squad-primary':''}" data-index="${i}"
@@ -739,7 +773,11 @@
       }
       if (!rows.length && offset) { offset-=limit; review(root,notice); return; }
       if (filter==='pending' && rows.length) {
-        const approved=await request('season2_teams?status=eq.approved&select=name,players');
+        const [approved,issued]=await Promise.all([
+          request('season2_teams?status=eq.approved&select=name,players'),
+          request('rpc/s2_key_status',{method:'POST',code:adminCode,data:{targets:rows.map(t=>t.id)}}).catch(()=>null)
+        ]);
+        if(Array.isArray(issued)) for(const t of rows) t.hasCode=issued.some(k=>k.team_id===t.id);
         if (!box.isConnected) return;
         markConflicts(rows,approved);
       }
@@ -754,11 +792,17 @@
       box.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{offset+=limit*Number(b.dataset.page);review(root);});
       box.querySelectorAll('[data-issue]').forEach(b=>b.onclick=async()=>{
         const team=rows[b.dataset.issue];
-        if(!confirm('Sudah memverifikasi pengaju '+team.name+'? Kode lama akan langsung tidak berlaku. Kirim kode baru hanya kepada pemilik tim.'))return;
+        const warning=team.hasCode?'Kode sudah pernah terbit. Jika diganti, kode sebelumnya langsung tidak berlaku.':'Identitas pengaju tidak tercatat.';
+        if(!confirm(team.name+' · '+warning+'\n\nCocokkan bukti dari akun pengaju, misalnya DM asli saat pendaftaran. Nama tim, waktu, dan susunan pemain bisa dilihat semua orang. Jika ragu, batalkan.\n\nSudah memverifikasi pengaju dan ingin menerbitkan kode pribadi?'))return;
         box.inert=true;
         try {
           const code=await request('rpc/s2_issue_edit_code',{method:'POST',code:adminCode,data:{target:team.id}});
-          if(box.isConnected)showCode(team,code,true);
+          if(box.isConnected){
+            team.hasCode=true;
+            b.textContent='Ganti kode edit';
+            b.closest('.s2-application').querySelector('.key-status').textContent='Kode sudah terbit · Identitas pengaju tidak tercatat';
+            showCode(team,code,true);
+          }
         } catch(err){message.textContent=err.message;message.scrollIntoView({block:'nearest'});}
         finally{box.inert=false;}
       });

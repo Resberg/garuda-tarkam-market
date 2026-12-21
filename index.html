@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=7" />
+  <link rel="stylesheet" href="season2.css?v=8" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -131,6 +131,7 @@
         <div class="squad-invite">
           <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
           <a href="#pengajuan-s2" class="s2-queue-link">Lihat pengajuan</a>
+          <a href="#hall-of-fame" class="s2-queue-link">Hall of Fame</a>
           <template id="s2AdminShortcut">
             <a href="#admin-s2" class="s2-queue-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Pengajuan tim · Admin</a>
           </template>
@@ -154,6 +155,34 @@
             <p>Klasemen reset dari 0 poin, bursa harga pemain diperbarui, peta transfer berubah, dan drama rumor Season 2 dimulai.</p>
           </div>
         </div>
+
+        <section id="hall-of-fame" class="s2-hall" aria-labelledby="hallTitle">
+          <div class="hall-head">
+            <svg viewBox="0 0 80 94" width="65" height="76" aria-hidden="true">
+              <defs>
+                <radialGradient id="hallGold" cx=".31" cy=".24" r=".8">
+                  <stop stop-color="#fffbd0"/><stop offset=".42" stop-color="#ffd662"/><stop offset=".8" stop-color="#bf721a"/><stop offset="1" stop-color="#ffe38a"/>
+                </radialGradient>
+              </defs>
+              <g stroke="#805521" stroke-width="1.6" stroke-linejoin="round" fill="url(#hallGold)">
+                <path d="M23 68 16 79 11 86 69 86 64 79 57 68Z"/>
+                <path d="M11 86H69V91H11Z"/>
+                <circle cx="40" cy="38" r="34"/>
+                <path d="M40 21 56 33 50 51H30L24 33Z M40 21V9L29 6M40 9 51 6M56 33 68 29 69 20M68 29 74 38M50 51 58 62 67 59M58 62 50 70M30 51 22 62 13 59M22 62 30 70M24 33 12 29 11 20M12 29 6 38" fill="none"/>
+              </g>
+              <path fill="#fffde4" d="m22 11 2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/>
+            </svg>
+            <div><span class="hall-kicker">HALL OF FAME</span><h3 id="hallTitle">Ballon d’Or</h3>
+              <p>LIVE @garudafc.id · Jumlah gelar sama berbagi peringkat.</p></div>
+            <div id="hallTotals" aria-live="polite"></div>
+          </div>
+          <div class="hall-tools">
+            <input type="search" id="hallSearch" placeholder="Cari juara" aria-label="Cari juara Ballon d’Or">
+            <button type="button" id="hallRefresh">↻ Muat ulang</button>
+          </div>
+          <p id="hallMessage" role="status">Memuat pemenang…</p>
+          <ol id="hallWinners" aria-label="Peringkat berdasarkan jumlah gelar"></ol>
+        </section>
 
         <section class="s2-expansion-box" id="pengajuan-s2" aria-labelledby="boardTitle">
           <div class="s2-expansion-head">
@@ -774,8 +803,8 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=s2-3"></script>
+  <script src="app.js?v=s2-4"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=8"></script>
+  <script src="season2.js?v=9"></script>
 </body>
 </html>

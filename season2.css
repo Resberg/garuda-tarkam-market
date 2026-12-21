@@ -291,3 +291,63 @@ body:has(#ownerDialog[open]) { overflow:hidden }
 .swap-results button { text-align:left; white-space:normal; overflow-wrap:anywhere }
 .swap-footer { background:#141b34; padding-block:8px; border-top:1px solid #364067 }
 .swap-footer button { width:100% }
+
+/* Ballon d'Or career standings */
+.s2-hall {
+  position:relative; z-index:2; scroll-margin-top:16px; text-align:left; margin-bottom:24px;
+  padding:22px; border:1px solid #906f32; border-radius:20px; color:#f7f8ff;
+  background:radial-gradient(ellipse at 0 0,#71502059,transparent 53%),linear-gradient(135deg,#171933,#0c1022 65%);
+}
+.hall-head,.hall-tools,#hallTotals { display:flex; align-items:center; gap:16px }
+.hall-head { flex-wrap:wrap }
+.hall-head svg { flex:none }
+.hall-kicker { font:800 12px Outfit,system-ui; color:#fcdc85; letter-spacing:.2em }
+#hallTitle { font:900 clamp(26px,3vw,36px)/1.15 Outfit,system-ui; margin:2px 0 }
+.hall-head p,#hallMessage { font-size:13px; color:#c1c9df }
+#hallTotals { margin-left:auto; gap:24px; text-align:center }
+#hallTotals span { font-size:12px; font-weight:700; color:#c1c9df }
+#hallTotals b { display:block; color:#ffdb77; font:900 34px/1.12 Outfit,system-ui }
+.hall-tools { margin:18px 0 10px; gap:10px }
+.hall-tools input,.hall-tools button {
+  min-width:0; padding:10px 12px; border:1px solid #434c6c; border-radius:10px;
+  background:#101529; color:white; font:600 14px 'Plus Jakarta Sans',system-ui; min-height:42px;
+}
+.hall-tools input { flex:1; color-scheme:dark }
+.hall-tools input::placeholder { color:#b0bbd8 }
+.hall-tools button { cursor:pointer; background:#242d4a; font-weight:800 }
+.hall-tools button:hover { background:#313e66 }
+.hall-tools button:disabled { opacity:.6; cursor:wait }
+.s2-hall :focus-visible { outline:2px solid #ffda70; outline-offset:2px }
+#hallWinners {
+  list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(62px,auto); align-content:start; height:318px; overflow-y:auto;
+  column-gap:18px; scrollbar-color:#56618b transparent;
+}
+#hallWinners li {
+  display:grid; grid-template-columns:36px minmax(0,1fr) auto; align-items:center;
+  padding:8px 12px; border-bottom:1px solid #313954; gap:6px;
+}
+#hallWinners strong,#hallWinners small { display:block; overflow-wrap:anywhere; line-height:1.35 }
+#hallWinners strong { font:700 16px Outfit,system-ui }
+#hallWinners small,.hall-rank { color:#acb9d9; font-size:12px }
+#hallWinners b,.hall-rank { font:800 15px Outfit,system-ui }
+#hallWinners b { color:#ffe29a }
+#hallWinners .hall-first { border-radius:10px; background:#e7ae3924; border:1px solid #94733e }
+.hall-first .hall-rank,.hall-first strong { color:var(--gold-bright) }
+#hallMessage:not(:empty) { padding:12px 0 }
+#hallMessage:not(:empty)+#hallWinners:empty { height:264px }
+.s2-application .team-sheet .key-status { color:#ffdd93; margin-top:3px }
+@media(max-width:730px){
+  .s2-hall { padding:14px }
+  .hall-head { gap:10px; display:grid; grid-template-columns:auto minmax(0,1fr) }
+  .hall-head svg { width:48px; height:60px }
+  .hall-head p { font-size:12px }
+  #hallTotals { grid-column:1/-1; width:100%; justify-content:space-around; gap:10px }
+  #hallTotals span { display:flex; gap:6px; align-items:center }
+  #hallTotals b { font-size:24px }
+  #hallWinners { grid-template-columns:100%; height:350px }
+  #hallWinners li { padding-inline:6px; grid-template-columns:28px minmax(0,1fr) auto }
+  #hallWinners b,.hall-rank { font-size:13px }
+  .hall-tools input { font-size:16px; padding-inline:8px }
+  .hall-tools button { padding-inline:8px; font-size:12px }
+}
