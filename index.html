@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261219a" />
-  <link rel="stylesheet" href="season2.css?v=1" />
+  <link rel="stylesheet" href="season2.css?v=2" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -130,7 +130,7 @@
 
         <div class="squad-invite">
           <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
-          <p>Susun 11 pemain inti dan tambahkan cadangan jika perlu. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
+          <p>Cari @TikTok pemain yang sudah terdaftar di LIVE. Susun 11 pemain inti dan cadangan. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
         </div>
         <div id="approvedTeams" hidden></div>
 
@@ -741,28 +741,33 @@
           <form id="playerEditor" autocomplete="off">
             <h3 id="slotTitle"></h3>
             <div class="squad-fields">
-              <label>Nama pemain<input required name="player" maxlength="32" placeholder="Mis. Raka"></label>
-              <label>TikTok<input required name="tiktok" maxlength="25" placeholder="@raka.fc" autocapitalize="none" spellcheck="false"></label>
-              <label>Nomor punggung<input type="number" inputmode="numeric" required name="number" min="1" max="99" placeholder="1–99"></label>
-              <label>OVR pemain<input type="number" inputmode="numeric" required name="ovr" min="1" max="99" placeholder="1–99"></label>
-              <label id="benchPosition" hidden>Posisi<select name="pos"></select></label>
-              <label class="squad-wide">Cara main<input name="style" maxlength="80" required list="playStyles" placeholder="Pilih atau tulis gaya bermain"></label>
+              <label class="squad-wide" for="liveHandle">Username TikTok pemain LIVE
+                <input required id="liveHandle" name="tiktok" maxlength="25" placeholder="@username" autocapitalize="none"
+                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="liveSuggestions"
+                  aria-describedby="lookupHint" spellcheck="false" autocomplete="off">
+              </label>
             </div>
-            <datalist id="playStyles">
-              <option value="Kiper penyapu"></option><option value="Jago menepis"></option>
-              <option value="Bek tangguh"></option><option value="Overlap"></option>
-              <option value="Pengatur serangan"></option><option value="Umpan terobosan"></option>
-              <option value="Dribel cepat"></option><option value="Target man"></option><option value="Finisher"></option>
-            </datalist>
+            <div id="liveSuggestions" role="listbox" aria-label="Pemain LIVE" hidden></div>
+            <p id="lookupHint" role="status"></p>
+            <div id="liveCard" hidden>
+              <div class="live-identity">
+                <b id="liveShirt"></b>
+                <div><strong id="liveName"></strong><span id="liveUsername"></span></div>
+                <div><strong id="liveOvr"></strong><small>OVR</small></div>
+              </div>
+              <div class="live-style"><span id="liveRole"></span><span id="liveStyle"></span></div>
+            </div>
             <p class="squad-warning" id="playerError" role="alert"></p>
             <div class="squad-row">
-              <button type="submit" class="squad-primary" id="savePlayer">Tambah pemain</button>
+              <button type="submit" class="squad-primary" id="savePlayer" disabled>Tambah pemain</button>
+              <button type="button" id="cancelLookup" hidden>Batal</button>
               <button type="button" id="removePlayer" hidden>Hapus</button>
             </div>
           </form>
-          <p class="squad-note" id="draftNote">Draf tersimpan di perangkat ini. Pilih kaus untuk mengedit pemain. Posisi mengikuti formasi.</p>
+          <p class="squad-note" id="draftNote">Draf tersimpan di perangkat ini. Pilih kaus untuk mengganti pemain. Data kartu mengikuti LIVE.</p>
         </div>
       </div>
+      <p id="liveNotice" role="status"></p>
       <div id="teamReview"></div>
     </div>
     <footer>
@@ -776,6 +781,6 @@
   <script src="characterSvg.js?v=20261210a"></script>
   <script src="app.js?v=s2-1"></script>
   <script src="admin.js?v=s2-1"></script>
-  <script src="season2.js?v=1"></script>
+  <script src="season2.js?v=2"></script>
 </body>
 </html>
