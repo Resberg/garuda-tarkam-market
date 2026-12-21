@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219a" />
-  <link rel="stylesheet" href="season2.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=20261221b" />
+  <link rel="stylesheet" href="season2.css?v=5" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -130,10 +130,10 @@
 
         <div class="squad-invite">
           <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
+          <a href="#pengajuan-s2" class="s2-queue-link">Lihat pengajuan</a>
           <a href="#admin-s2" class="s2-queue-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Pengajuan tim · Admin</a>
           <p>Cari @TikTok pemain yang sudah terdaftar di LIVE. Susun 11 pemain inti dan cadangan. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
         </div>
-        <div id="approvedTeams" hidden></div>
 
         <div class="s2-features-grid">
           <div class="s2-feature-card">
@@ -153,37 +153,21 @@
           </div>
         </div>
 
-        <div class="s2-expansion-box">
+        <section class="s2-expansion-box" id="pengajuan-s2" aria-labelledby="boardTitle">
           <div class="s2-expansion-head">
             <div>
-              <h3 class="s2-expansion-title">🧩 Slot Klub &amp; Skuad Season 2</h3>
-              <p class="s2-expansion-sub">Daftar klub, formasi, dan pemain Season 2 akan langsung muncul di sini begitu musim resmi dibuka.</p>
+              <h3 class="s2-expansion-title" id="boardTitle">Pengajuan Tim Season 2</h3>
+              <p class="s2-expansion-sub">Pilih tim untuk melihat formasi, pemain inti, dan cadangan.</p>
             </div>
-            <span class="s2-expansion-pill">8+ KLUB · EKSPANSI</span>
+            <button id="boardRefresh" type="button">↻ Muat ulang</button>
           </div>
-          <div class="s2-mystery-grid">
-            <div class="s2-mystery-card unlocked-preview">
-              <span class="s2-mystery-num">S1 → S2</span>
-              <strong>8 Klub Musim Perdana</strong>
-              <small>Skuad &amp; bursa diperbarui</small>
-            </div>
-            <div class="s2-mystery-card">
-              <span class="s2-mystery-num">NEW #1</span>
-              <strong>??? · Tim Baru</strong>
-              <small>🔒 Segera diumumkan</small>
-            </div>
-            <div class="s2-mystery-card">
-              <span class="s2-mystery-num">NEW #2</span>
-              <strong>??? · Tim Baru</strong>
-              <small>🔒 Segera diumumkan</small>
-            </div>
-            <div class="s2-mystery-card">
-              <span class="s2-mystery-num">NEW #3+</span>
-              <strong>??? · Ekspansi Liga</strong>
-              <small>🔒 Slot tim &amp; pemain baru</small>
-            </div>
+          <div class="board-tools">
+            <div id="boardFilters" role="group" aria-label="Status pengajuan"></div>
+            <input type="search" id="boardSearch" aria-label="Cari tim atau pemain" placeholder="Cari tim, pemain, atau @TikTok">
           </div>
-        </div>
+          <p id="boardMessage" role="status">Memuat pengajuan…</p>
+          <div id="boardTeams"></div>
+        </section>
 
         <div class="s2-hero-actions">
           <button type="button" class="s2-back-btn" id="s2BackToS1Btn">
@@ -765,7 +749,7 @@
               <button type="button" id="removePlayer" hidden>Hapus</button>
             </div>
           </form>
-          <p class="squad-note" id="draftNote">Draf tersimpan di perangkat ini. Pilih kaus untuk mengganti pemain. Pemain yang sudah diterima di tim lain tidak bisa didaftarkan lagi.</p>
+          <p class="squad-note" id="draftNote">Draf tersimpan di perangkat ini. Setelah diajukan, nama tim, formasi, pemain, dan status tampil untuk umum. Pilih kaus untuk mengganti pemain. Pemain yang sudah diterima di tim lain tidak bisa didaftarkan lagi.</p>
         </div>
       </div>
       <p id="liveNotice" role="status"></p>
@@ -780,8 +764,8 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=s2-2"></script>
+  <script src="app.js?v=s2-3"></script>
   <script src="admin.js?v=s2-2"></script>
-  <script src="season2.js?v=5"></script>
+  <script src="season2.js?v=6"></script>
 </body>
 </html>

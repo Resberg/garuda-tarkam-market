@@ -62,13 +62,15 @@
   }
 
   const takenMessage = p => '@'+p.tiktok+' sudah masuk tim '+p.team+'. Pilih pemain lain.';
-  function sheet(team, actions='', summary='') {
-    const rows = team.players.map((p,i) => !p ? '' : `<li>
+  function playerRows(list) {
+    return list.map((p,i) => !p ? '' : `<li>
       <b>#${escapeHtml(p.number)} · ${escapeHtml(p.pos)}</b>
       <span>${escapeHtml(p.name)}${i>=11?' (cadangan)':''}<small>@${escapeHtml(p.tiktok)} · ${p.role?escapeHtml(liveRole(p.role))+' (LIVE) · ':''}${escapeHtml(p.style)}</small>${p.team ? `<small class="taken-player">Sudah masuk ${escapeHtml(p.team)}</small>` : ''}</span>
       <strong>${escapeHtml(p.ovr)}</strong></li>`).join('');
+  }
+  function sheet(team, actions='', summary='') {
     return `<details class="team-sheet"><summary>${summary || `${escapeHtml(team.name || 'Skuad saya')} · ${escapeHtml(team.formation)} · ${team.players.filter(Boolean).length} pemain <b>OVR ${average(team.players.filter(Boolean))}</b>`}</summary>
-      <ul>${rows}</ul>${actions}</details>`;
+      <ul>${playerRows(team.players)}</ul>${actions}</details>`;
   }
 
   function persist() {
@@ -316,6 +318,9 @@
       }
       const team = {name:name(),formation:formation(),players};
       await request('season2_teams',{method:'POST',data:team});
+      boardFilter='all';
+      boardSearch.value='';
+      showTeams();
       submitted = team.name+' sudah diajukan. Menunggu keputusan admin.';
       $('liveNotice').textContent='';
       players = Array(11).fill(null);
@@ -336,26 +341,108 @@
   };
   select(firstOpen());
 
-  let publicVersion = 0;
+  const statusLabel = {pending:'Menunggu',approved:'Diterima',rejected:'Ditolak'};
+  let publicVersion = 0, teams = [], boardFilter = 'all';
+  const board = $('boardTeams');
+  const boardMessage = $('boardMessage');
+  const boardFilters = $('boardFilters');
+  const boardSearch = $('boardSearch');
+
+  function publicLineup(team) {
+    const pitch = seasonPitch[team.formation];
+    const starters = team.players.slice(0,11);
+    const bench = team.players.slice(11);
+    const field = starters.map((p,i)=>{
+      const {x,y} = pitch[i];
+      return `<span class="squad-slot filled" style="left:${x}%;top:${y}%" title="${escapeHtml(p.name)} · ${escapeHtml(p.pos)}">
+        <strong>${escapeHtml(p.number)}</strong><span>${escapeHtml(p.name)}</span></span>`;
+    }).join('');
+    return `<div class="board-lineup">
+      <div class="board-pitch" aria-hidden="true">${field}</div>
+      <div class="board-players">
+        <h4>Pemain inti · 11 <span>OVR</span></h4><ul>${playerRows(starters)}</ul>
+        ${bench.length?`<h4>Cadangan · ${bench.length}</h4><ul>${playerRows(bench)}</ul>`:''}
+      </div></div>`;
+  }
+
+  function filterBoard() {
+    const query=boardSearch.value.trim().toLowerCase().replace(/^@/,'');
+    let count=0;
+    teams.forEach((team,i)=>{
+      const match=(!query || team.name.toLowerCase().includes(query) ||
+        team.players.some(p=>p.name.toLowerCase().includes(query) || normalize(p.tiktok).includes(query)));
+      const show=match && (boardFilter==='all' || team.status===boardFilter);
+      board.children[i].hidden=!show;
+      if (show) count++;
+    });
+    for (const btn of boardFilters.children) btn.setAttribute('aria-pressed',String(btn.dataset.status===boardFilter));
+    boardMessage.textContent=count ? '' : !teams.length ? 'Belum ada tim yang mengajukan.' :
+      query ? 'Tidak ada tim atau pemain yang cocok di daftar ini.' : 'Belum ada tim yang '+statusLabel[boardFilter].toLowerCase()+'.';
+  }
+
+  function renderBoard(rows) {
+    const open = new Set([...board.querySelectorAll('details[open]')].map(el=>el.dataset.id));
+    teams=rows;
+    boardFilters.innerHTML=Object.entries({all:'Semua',...statusLabel}).map(([key,label])=>{
+      const n=key==='all'?teams.length:teams.filter(t=>t.status===key).length;
+      return `<button type="button" data-status="${key}">${label} <b>${n}</b></button>`;
+    }).join('');
+    board.innerHTML=teams.map(team=>`<details class="team-sheet" data-id="${escapeHtml(team.id)}" ${open.has(team.id)?'open':''}>
+      <summary>
+        <span class="board-name">${escapeHtml(team.name)}</span>
+        <span class="board-stats">${escapeHtml(team.formation)} · ${team.players.length} pemain · <b>OVR ${average(team.players)}</b></span>
+        <span class="board-badge ${escapeHtml(team.status)}">${statusLabel[team.status]}</span>
+      </summary></details>`).join('');
+    teams.forEach((team,i)=>{
+      const row=board.children[i];
+      row.ontoggle=()=>{
+        if (row.open && !row.querySelector('.board-lineup')) row.insertAdjacentHTML('beforeend',publicLineup(team));
+      };
+      if (row.open) row.ontoggle();
+    });
+    filterBoard();
+  }
+
   async function showTeams() {
-    const version = ++publicVersion;
-    const target = $('approvedTeams');
+    const version=++publicVersion;
+    $('boardRefresh').disabled=true;
+    boardMessage.textContent='Memuat pengajuan…';
     try {
-      const teams = await request('season2_teams?status=eq.approved&select=name,formation,players&order=created_at.asc');
-      if (version!==publicVersion) return;
-      target.hidden = !teams.length;
-      target.innerHTML = '<h3>Tim yang lolos seleksi</h3>'+teams.map(t=>sheet(t)).join('');
+      const rows=[];
+      const size=100;
+      for (;;) {
+        const page=await request(`season2_teams?select=id,name,formation,status,players&order=created_at.desc,id.desc&limit=${size}&offset=${rows.length}`);
+        if (version!==publicVersion) return;
+        rows.push(...page);
+        if (page.length<size) break;
+      }
+      if (teams.length && teams.length===rows.length &&
+          rows.every((team,i)=>team.id===teams[i].id && team.status===teams[i].status)) {
+        // Submitted rosters are immutable. Keep scroll and focus when nothing changed.
+        filterBoard();
+      } else {
+        renderBoard(rows);
+      }
     } catch {
-      if (version!==publicVersion) return;
-      target.hidden = false;
-      target.innerHTML = '<p>Daftar tim yang lolos belum bisa dimuat. <button type="button" class="s2-back-btn">Coba lagi</button></p>';
-      target.querySelector('button').onclick = showTeams;
+      if (version===publicVersion) boardMessage.textContent='Gagal memuat data terbaru. Tekan Muat ulang untuk mencoba lagi.';
+    } finally {
+      if (version===publicVersion) $('boardRefresh').disabled=false;
     }
   }
+  boardFilters.onclick=e=>{
+    const button=e.target.closest('button[data-status]');
+    if (!button) return;
+    boardFilter=button.dataset.status;
+    filterBoard();
+  };
+  boardSearch.oninput=filterBoard;
+  $('boardRefresh').onclick=showTeams;
+  document.addEventListener('visibilitychange',()=>{
+    if (!document.hidden && $('view-season2').classList.contains('active')) showTeams();
+  });
   // This code is kept in memory only. The GitHub token never goes to Supabase.
   let adminCode = '', filter = 'pending', offset = 0;
   const limit = 20;
-  const statusLabel = {pending:'Menunggu',approved:'Diterima',rejected:'Ditolak'};
   const submittedAt = new Intl.DateTimeFormat('id-ID', {
     day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'
   });
@@ -412,20 +499,18 @@
     $('s2Refresh').onclick=()=>review(root);
     $('s2Lock').onclick=()=>{ window.season2.lock(); review(root); root.querySelector('input').focus(); };
     try {
-      const {rows,total}=await request(`season2_teams?status=eq.${filter}&order=created_at.asc,id.asc&offset=${offset}&limit=${limit+1}`,{code:adminCode,count:true});
+      const [access,{rows,total}]=await Promise.all([
+        request('season2_access?select=singleton',{code:adminCode}),
+        request(`season2_teams?status=eq.${filter}&order=created_at.asc,id.asc&offset=${offset}&limit=${limit+1}`,{code:adminCode,count:true})
+      ]);
       if (!box.isConnected) return;
-      if (!rows.length) {
-        // RLS also returns [] for an expired code. Don't present that as an empty queue.
-        const access=await request('season2_access?select=singleton',{code:adminCode});
-        if (!box.isConnected) return;
-        if (!access.length) {
-          window.season2.lock();
-          review(root);
-          root.querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
-          return;
-        }
-        if (offset) { offset-=limit; review(root,notice); return; }
+      if (!access.length) {
+        window.season2.lock();
+        review(root);
+        root.querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
+        return;
       }
+      if (!rows.length && offset) { offset-=limit; review(root,notice); return; }
       if (filter==='pending' && rows.length) {
         const approved=await request('season2_teams?status=eq.approved&select=name,players');
         if (!box.isConnected) return;

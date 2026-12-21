@@ -5349,58 +5349,6 @@ body {
   margin-top: 3px;
 }
 
-.s2-expansion-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 800;
-  color: #0b0f1d;
-  background: var(--gold);
-  border: 2px solid var(--ink-outline);
-  border-radius: 999px;
-  padding: 4px 12px;
-  white-space: nowrap;
-}
-
-.s2-mystery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 10px;
-}
-
-.s2-mystery-card {
-  background: rgba(26, 34, 66, 0.72);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.s2-mystery-card.unlocked-preview {
-  border-color: rgba(245, 196, 67, 0.55);
-  background: rgba(245, 196, 67, 0.09);
-}
-
-.s2-mystery-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-}
-
-.s2-mystery-card strong {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.96rem;
-  color: #ffffff;
-}
-
-.s2-mystery-card small {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
 .s2-hero-actions {
   position: relative;
   z-index: 2;

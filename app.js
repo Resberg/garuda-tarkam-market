@@ -38,9 +38,9 @@ function init() {
   renderFrameStage();
 
   const openSeasonRoute = () => {
-    if (['#season2','#admin-s2'].includes(location.hash)) {
+    if (['#season2','#admin-s2','#pengajuan-s2'].includes(location.hash)) {
       if (state.activeSeason !== 's2') switchSeason('s2');
-      document.getElementById('view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
+      document.getElementById(location.hash === '#pengajuan-s2' ? 'pengajuan-s2' : 'view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   };
   window.addEventListener('hashchange', openSeasonRoute);
@@ -4229,10 +4229,10 @@ function bindSupportModal() {
   });
 
   // Tampilkan otomatis 1x secara sopan (cooldown 24 jam setelah ditutup), kecuali saat buka mode #admin
-  const isAdminUrl = ['#admin','#admin-s2'].includes(location.hash) || new URLSearchParams(location.search).get('admin') === '1';
+  const skipSupport = ['#admin','#admin-s2','#pengajuan-s2'].includes(location.hash) || new URLSearchParams(location.search).get('admin') === '1';
   let lastSeen = 0;
   try { lastSeen = parseInt(localStorage.getItem(SUPPORT_SEEN_KEY) || '0', 10) || 0; } catch (e) { lastSeen = 0; }
-  if (!isAdminUrl && Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
+  if (!skipSupport && Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
     setTimeout(() => {
       const playerModal = document.getElementById('playerModal');
       const adminModal = document.getElementById('adminModal');
