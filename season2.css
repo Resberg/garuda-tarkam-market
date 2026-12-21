@@ -147,3 +147,36 @@ body:has(#teamBuilder[open]) { overflow:hidden }
 }
 #teamPitch .taken :is(strong,span), #teamBuilder #bench .taken { background:#9b263d; color:white }
 #submissionStatus, #playerError { overflow-wrap:anywhere }
+
+/* Season 2 review queue */
+.s2-queue-link {
+  display:inline-flex; align-items:center; gap:7px; min-height:44px; font-weight:800;
+  color:var(--gold-bright); text-decoration:underline; text-underline-offset:4px;
+}
+.s2-queue-link:hover { color:white }
+.admin-login-box .s2-queue-link { display:flex; width:fit-content; margin-bottom:12px }
+.squad-admin .s2-queue-tools { justify-content:flex-start; gap:8px }
+.s2-filters { display:flex; gap:6px; margin-right:auto }
+.s2-queue-tools button { padding:8px 12px; font-size:13px }
+.squad-admin .s2-notice:not(:empty) { color:#8cf5bd; font-weight:800; margin-bottom:8px; overflow-wrap:anywhere }
+.squad-admin [role=alert] { margin-top:10px; color:#ffadad }
+.s2-application {
+  position:relative; margin-top:12px; border:1px solid #37416a; border-radius:12px;
+  background:#0c1022; --action-width:112px;
+}
+.s2-application .team-sheet { margin:0; border:0 }
+.s2-application summary { margin-right:calc(var(--action-width) + 14px); min-height:76px; justify-content:space-between; line-height:1.55 }
+.s2-application summary:hover strong, .s2-application summary::after { color:var(--gold-bright) }
+.s2-application summary:focus-visible { outline-offset:-3px; border-radius:10px }
+.s2-application summary small { font-weight:500 }
+.s2-application > button { position:absolute; top:20px; right:12px; width:var(--action-width); padding-inline:5px }
+@media(max-width:600px) {
+  #adminModal { padding:8px }
+  #adminModal .admin-modal-dialog:has(.squad-admin) { width:100%; padding:14px !important }
+  .s2-queue-tools button, .s2-application > button { font-size:12px; padding:7px 9px }
+  .s2-filters { width:100% }
+  .s2-filters button { flex:1; padding-inline:3px }
+  .s2-application { --action-width:68px }
+  .s2-application summary { gap:5px; padding:10px }
+  .s2-application > button { top:14px; right:8px; padding-inline:4px }
+}

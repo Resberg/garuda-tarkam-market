@@ -309,14 +309,16 @@ function updateOwnerFloatingPill() {
   }
 }
 
-function openAdminModal() {
+function openAdminModal(section) {
   const modal = document.getElementById('adminModal');
   if (!modal) return;
+  if (section === 'season2') adminState.tab = 'season2';
   adminState.connectedUser = getStoredUser() || (getStoredToken() ? ADMIN_CFG.owner : null);
   adminState.statusMsg = null;
   renderAdminModalBody();
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
+  modal.querySelector('.squad-admin input')?.focus();
 }
 
 function closeAdminModal() {
@@ -324,7 +326,10 @@ function closeAdminModal() {
   if (!modal) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
-  if (location.hash === '#admin') {
+  window.season2?.lock();
+  document.getElementById('adminModalBody').replaceChildren();
+  if (adminState.tab === 'season2') adminState.tab = 'add';
+  if (['#admin','#admin-s2'].includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
   }
 }
@@ -365,8 +370,13 @@ function initAdminPanel() {
 
   // Open automatically when visiting #admin or ?admin=1
   const checkAdminRoute = () => {
-    if (location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1') {
+    if (location.hash === '#admin-s2') {
+      openAdminModal('season2');
+    } else if (location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1') {
+      if (!getStoredToken()) adminState.tab = 'add';
       openAdminModal();
+    } else if (modal.classList.contains('open')) {
+      closeAdminModal();
     }
   };
   window.addEventListener('hashchange', checkAdminRoute);
@@ -394,6 +404,10 @@ function renderAdminModalBody() {
   if (!root) return;
 
   const token = getStoredToken();
+  if (!token && adminState.tab === 'season2') {
+    window.season2.review(root);
+    return;
+  }
   if (!token) {
     root.innerHTML = renderLoginView();
     bindLoginEvents(root);
@@ -426,7 +440,7 @@ function renderAdminModalBody() {
     ${renderStatusBanner()}
 
     <div class="admin-tabs">
-      <button type="button" class="admin-tab ${adminState.tab === 'season2' ? 'active' : ''}" data-atab="season2">🏆 Tim Season 2</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'season2' ? 'active' : ''}" data-atab="season2">🏆 Pengajuan Tim S2</button>
       <button type="button" class="admin-tab ${adminState.tab === 'add' ? 'active' : ''}" data-atab="add">➕ Tambah</button>
       <button type="button" class="admin-tab ${adminState.tab === 'transfer' ? 'active' : ''}" data-atab="transfer">🔄 Transfer</button>
       <button type="button" class="admin-tab ${adminState.tab === 'edit' ? 'active' : ''}" data-atab="edit">✏️ Edit &amp; Kas</button>
@@ -452,6 +466,8 @@ function renderAdminModalBody() {
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
       window.season2?.lock();
+      adminState.tab = 'add';
+      if (location.hash === '#admin-s2') history.replaceState(null, '', '#admin');
       setStoredToken('', '');
       adminState.connectedUser = null;
       adminState.statusMsg = { type: 'info', text: 'Token sudah dihapus dari browser ini.' };
@@ -507,6 +523,7 @@ function renderAdminModalBody() {
 function renderLoginView() {
   return `
     <div class="admin-login-box">
+      <a class="s2-queue-link" href="#admin-s2">Pengajuan tim Season 2 →</a>
       <div class="admin-badge">🔐 KHUSUS OWNER (@${ADMIN_CFG.owner})</div>
       <h2 class="admin-title" style="margin-top:6px;">Login Panel Admin</h2>
       <p class="admin-sub">

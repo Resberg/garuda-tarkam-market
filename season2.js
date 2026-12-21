@@ -37,8 +37,9 @@
   const sum = list => list.reduce((s,p) => s + Number(p.ovr),0);
   const average = list => list.length ? (sum(list)/list.length).toLocaleString('id-ID',{maximumFractionDigits:2}) : '–';
 
-  async function request(path, { method='GET', data, code, signal }={}) {
+  async function request(path, { method='GET', data, code, signal, count=false }={}) {
     const headers = {apikey};
+    if (count) headers.Prefer = 'count=exact';
     if (code) headers['x-s2-admin'] = code;
     if (data) headers['Content-Type'] = 'application/json';
     if (method === 'PATCH') headers.Prefer = 'return=representation';
@@ -53,16 +54,20 @@
       const err = await res.json().catch(() => ({}));
       throw Error(err.code === 'P0001' ? err.message : 'Gagal mengakses pendaftaran. Coba lagi nanti.');
     }
+    if (count) {
+      const total = res.headers.get('Content-Range')?.split('/')[1];
+      return { rows: await res.json(), total: total && total !== '*' ? Number(total) : null };
+    }
     return method === 'POST' && !path.startsWith('rpc/') ? null : res.json();
   }
 
   const takenMessage = p => '@'+p.tiktok+' sudah masuk tim '+p.team+'. Pilih pemain lain.';
-  function sheet(team, actions='') {
+  function sheet(team, actions='', summary='') {
     const rows = team.players.map((p,i) => !p ? '' : `<li>
       <b>#${escapeHtml(p.number)} · ${escapeHtml(p.pos)}</b>
       <span>${escapeHtml(p.name)}${i>=11?' (cadangan)':''}<small>@${escapeHtml(p.tiktok)} · ${p.role?escapeHtml(liveRole(p.role))+' (LIVE) · ':''}${escapeHtml(p.style)}</small>${p.team ? `<small class="taken-player">Sudah masuk ${escapeHtml(p.team)}</small>` : ''}</span>
       <strong>${escapeHtml(p.ovr)}</strong></li>`).join('');
-    return `<details class="team-sheet"><summary>${escapeHtml(team.name || 'Skuad saya')} · ${escapeHtml(team.formation)} · ${team.players.filter(Boolean).length} pemain <b>OVR ${average(team.players.filter(Boolean))}</b></summary>
+    return `<details class="team-sheet"><summary>${summary || `${escapeHtml(team.name || 'Skuad saya')} · ${escapeHtml(team.formation)} · ${team.players.filter(Boolean).length} pemain <b>OVR ${average(team.players.filter(Boolean))}</b>`}</summary>
       <ul>${rows}</ul>${actions}</details>`;
   }
 
@@ -351,14 +356,34 @@
   let adminCode = '', filter = 'pending', offset = 0;
   const limit = 20;
   const statusLabel = {pending:'Menunggu',approved:'Diterima',rejected:'Ditolak'};
-  async function review(root) {
+  const submittedAt = new Intl.DateTimeFormat('id-ID', {
+    day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'
+  });
+  function application(team, i) {
+    const pending = filter === 'pending';
+    const conflicts = pending ? team.players.filter(p=>p.team) : [];
+    const summary = `<span><strong>${escapeHtml(team.name)}</strong>
+      <small>${escapeHtml(team.formation)} · ${team.players.length} pemain · <b>OVR ${average(team.players)}</b></small>
+      <small>${submittedAt.format(new Date(team.created_at))} WIB</small>
+      ${conflicts.length ? `<small class="taken-player">@${escapeHtml(conflicts[0].tiktok)} sudah masuk ${escapeHtml(conflicts[0].team)}${conflicts.length>1?' (+'+(conflicts.length-1)+' lainnya)':''}</small>` : ''}
+      </span>`;
+    const reject = pending ? `<div class="squad-row"><button data-index="${i}" data-to="rejected">Tolak tim</button></div>` : '';
+    return `<article class="s2-application">
+      ${sheet(team,reject,summary)}
+      <button type="button" class="${pending?'squad-primary':''}" data-index="${i}"
+        data-to="${pending?'approved':'pending'}" ${conflicts.length?'disabled':''}
+        aria-label="${pending?'Terima':'Tinjau ulang'} ${escapeHtml(team.name)}">${pending?'Terima':'Tinjau ulang'}</button>
+    </article>`;
+  }
+  async function review(root, notice='') {
     root.innerHTML = '<section class="squad-admin"><p role="status">Memuat pengajuan…</p></section>';
     const box = root.firstElementChild;
+    const title = '<div class="admin-topbar"><div><div class="admin-badge">ADMIN · SEASON 2</div><h2 class="admin-title">Pengajuan tim</h2></div></div>';
     if (!adminCode) {
-      box.innerHTML = `<form>
+      box.innerHTML = title+`<form>
         <label>Kode admin Season 2<input type="password" required autocomplete="off" placeholder="Kode dari Supabase"></label>
         <p>Buka <a href="${dashboard}" target="_blank" rel="noopener">Table Editor Supabase</a>, pilih season2_access, lalu salin admin_code. Simpan kode ini untuk admin saja.</p>
-        <div class="squad-row"><button type="submit" class="squad-primary">Buka antrean</button></div>
+        <div class="squad-row"><button type="submit" class="squad-primary">Buka daftar pengajuan</button></div>
         <p role="alert"></p></form>`;
       const input = box.querySelector('input');
       box.querySelector('form').onsubmit = async e=>{
@@ -375,32 +400,45 @@
       };
       return;
     }
-    box.innerHTML = `<div class="squad-row">${Object.entries(statusLabel).map(([value,label])=>
-      `<button type="button" class="${filter===value?'squad-primary':''}" data-filter="${value}">${label}</button>`).join('')}
+    box.innerHTML = title+`<div class="squad-row s2-queue-tools"><div class="s2-filters">${Object.entries(statusLabel).map(([value,label])=>
+      `<button type="button" class="${filter===value?'squad-primary':''}" data-filter="${value}" aria-pressed="${filter===value}">${label}</button>`).join('')}</div>
       <button type="button" id="s2Refresh">Muat ulang</button><button type="button" id="s2Lock">Kunci</button></div>
-      <p role="status">Memuat pengajuan…</p><div class="squad-list"></div>`;
-    const message = box.querySelector('[role=status]');
+      <p class="s2-notice" role="status"></p><p role="status" class="s2-count">Memuat pengajuan…</p><div class="squad-list"></div>`;
+    box.querySelector('.s2-notice').textContent = notice;
+    const message = box.querySelector('.s2-count');
     box.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{
       filter=btn.dataset.filter; offset=0; review(root);
     });
     $('s2Refresh').onclick=()=>review(root);
-    $('s2Lock').onclick=()=>{ adminCode=''; review(root); };
+    $('s2Lock').onclick=()=>{ window.season2.lock(); review(root); root.querySelector('input').focus(); };
     try {
-      const rows=await request(`season2_teams?status=eq.${filter}&order=created_at.asc,id.asc&offset=${offset}&limit=${limit+1}`,{code:adminCode});
+      const {rows,total}=await request(`season2_teams?status=eq.${filter}&order=created_at.asc,id.asc&offset=${offset}&limit=${limit+1}`,{code:adminCode,count:true});
       if (!box.isConnected) return;
-      if (!rows.length && offset) { offset-=limit; review(root); return; }
+      if (!rows.length) {
+        // RLS also returns [] for an expired code. Don't present that as an empty queue.
+        const access=await request('season2_access?select=singleton',{code:adminCode});
+        if (!box.isConnected) return;
+        if (!access.length) {
+          window.season2.lock();
+          review(root);
+          root.querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
+          return;
+        }
+        if (offset) { offset-=limit; review(root,notice); return; }
+      }
       if (filter==='pending' && rows.length) {
         const approved=await request('season2_teams?status=eq.approved&select=name,players');
         if (!box.isConnected) return;
         const owners=new Map(approved.flatMap(t=>t.players.map(p=>[normalize(p.tiktok),t.name])));
         rows.forEach(t=>t.players.forEach(p=>{p.team=owners.get(normalize(p.tiktok));}));
       }
-      message.textContent=rows.length ? 'Buka nama tim untuk memeriksa skuad dan mengambil keputusan.' : 'Belum ada tim di daftar ini.';
-      box.querySelector('.squad-list').innerHTML=rows.slice(0,limit).map((team,i)=>sheet(team,
-        `<div class="squad-row"><p>${new Date(team.created_at).toLocaleString('id-ID')}</p>
-         ${filter==='pending' ? `<button class="squad-primary" data-index="${i}" data-to="approved" ${team.players.some(p=>p.team)?'disabled':''}>Terima tim</button>
-          <button data-index="${i}" data-to="rejected">Tolak</button>` :
-          `<button data-index="${i}" data-to="pending">Tinjau ulang</button>`}</div>`)).join('')+
+      const visible = rows.slice(0,limit);
+      const range = offset || rows.length>limit ? `${offset+1}–${offset+visible.length} dari ` : '';
+      const number = total===null ? '' : range+total+' ';
+      message.textContent = rows.length
+        ? number+'tim '+statusLabel[filter].toLowerCase()+'. Pilih nama tim untuk melihat skuad.'
+        : 'Belum ada tim yang '+statusLabel[filter].toLowerCase()+'.';
+      box.querySelector('.squad-list').innerHTML=visible.map(application).join('')+
         `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${rows.length>limit?'<button data-page="1">Berikutnya</button>':''}</div>`;
       box.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{offset+=limit*Number(b.dataset.page);review(root);});
       box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
@@ -412,7 +450,7 @@
             {method:'PATCH',code:adminCode,data:{status:b.dataset.to}});
           if (updated.length!==1) throw Error('Status sudah berubah atau akses berakhir. Muat ulang antrean.');
           showTeams();
-          if (box.isConnected) review(root);
+          if (box.isConnected) review(root,team.name+' '+({approved:'diterima.',rejected:'ditolak.',pending:'kembali ke daftar menunggu.'})[b.dataset.to]);
         } catch(err) { box.inert=false; message.textContent=err.message; message.scrollIntoView({block:'nearest'}); }
       });
     } catch(err) { message.textContent=err.message; }

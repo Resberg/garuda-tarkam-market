@@ -37,10 +37,14 @@ function init() {
   bindRumorFilters();
   renderFrameStage();
 
-  if (window.location.hash === '#season2') {
-    switchSeason('s2');
-    document.getElementById('view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
-  }
+  const openSeasonRoute = () => {
+    if (['#season2','#admin-s2'].includes(location.hash)) {
+      if (state.activeSeason !== 's2') switchSeason('s2');
+      document.getElementById('view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  };
+  window.addEventListener('hashchange', openSeasonRoute);
+  openSeasonRoute();
 }
 
 // ==================== HEADER KPIS ====================
@@ -4225,7 +4229,7 @@ function bindSupportModal() {
   });
 
   // Tampilkan otomatis 1x secara sopan (cooldown 24 jam setelah ditutup), kecuali saat buka mode #admin
-  const isAdminUrl = location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1';
+  const isAdminUrl = ['#admin','#admin-s2'].includes(location.hash) || new URLSearchParams(location.search).get('admin') === '1';
   let lastSeen = 0;
   try { lastSeen = parseInt(localStorage.getItem(SUPPORT_SEEN_KEY) || '0', 10) || 0; } catch (e) { lastSeen = 0; }
   if (!isAdminUrl && Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
