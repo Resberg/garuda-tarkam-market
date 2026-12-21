@@ -491,13 +491,41 @@
       <small>${submittedAt.format(new Date(team.created_at))} WIB</small>
       ${conflicts.length ? `<small class="taken-player">@${escapeHtml(conflicts[0].tiktok)} sudah masuk ${escapeHtml(conflicts[0].team)}${conflicts.length>1?' (+'+(conflicts.length-1)+' lainnya)':''}</small>` : ''}
       </span>`;
-    const reject = pending ? `<div class="squad-row"><button data-index="${i}" data-to="rejected">Tolak tim</button></div>` : '';
+    const reject = `<div class="squad-row"><button type="button" data-edit="${i}">Edit pemain</button>${pending ? `<button data-index="${i}" data-to="rejected">Tolak tim</button>` : ''}</div>`;
     return `<article class="s2-application">
       ${sheet(team,reject,summary)}
       <button type="button" class="${pending?'squad-primary':''}" data-index="${i}"
         data-to="${pending?'approved':'pending'}" ${conflicts.length?'disabled':''}
         aria-label="${pending?'Terima':'Tinjau ulang'} ${escapeHtml(team.name)}">${pending?'Terima':'Tinjau ulang'}</button>
     </article>`;
+  }
+  const POSITIONS = ['GK','RB','CB','LB','LWB','RWB','CDM','CM','CAM','LM','RM','LW','RW','ST'];
+  // Admin fixes name, shirt number, OVR and position. Accounts and order stay as submitted.
+  function editor(team) {
+    const rows = team.players.map((p,i)=>`<tr>
+      <td>${i<11?i+1:'C'}</td>
+      <td><input name="name" value="${escapeHtml(p.name)}" maxlength="32" required aria-label="Nama pemain ${i+1}"><small>@${escapeHtml(p.tiktok)}</small></td>
+      <td><input name="number" type="number" min="1" max="99" value="${escapeHtml(p.number)}" required aria-label="Nomor ${i+1}"></td>
+      <td><input name="ovr" type="number" min="1" max="99" value="${escapeHtml(p.ovr)}" required aria-label="OVR ${i+1}"></td>
+      <td><select name="pos" aria-label="Posisi ${i+1}">${POSITIONS.map(x=>`<option ${x===p.pos?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('');
+    return `<form class="s2-edit"><h3>Edit pemain · ${escapeHtml(team.name)}</h3>
+      <div class="s2-edit-scroll"><table><thead><tr><th></th><th>Nama</th><th>No</th><th>OVR</th><th>Posisi</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="s2-edit-avg" role="status"></p>
+      <div class="squad-row"><button type="button" data-cancel>Batal</button><button type="submit" class="squad-primary">Simpan</button></div></form>`;
+  }
+  function editedPlayers(form, team) {
+    return [...form.querySelectorAll('tbody tr')].map((tr,i)=>({...team.players[i],
+      name: tr.querySelector('[name=name]').value.trim(),
+      number: String(Number(tr.querySelector('[name=number]').value)),
+      ovr: Number(tr.querySelector('[name=ovr]').value),
+      pos: tr.querySelector('[name=pos]').value}));
+  }
+  function editProblem(list) {
+    const nums = list.map(p=>p.number);
+    const dup = nums.find((n,i)=>nums.indexOf(n)!==i);
+    if (dup) return 'Nomor punggung '+dup+' dipakai dua kali.';
+    if (sum(list) > 88*list.length) return 'Rata-rata OVR '+average(list)+'. Maksimal 88.';
+    return '';
   }
   async function review(root, notice='') {
     root.innerHTML = '<section class="squad-admin"><p role="status">Memuat pengajuan…</p></section>';
@@ -563,6 +591,27 @@
       box.querySelector('.squad-list').innerHTML=visible.map(application).join('')+
         `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${rows.length>limit?'<button data-page="1">Berikutnya</button>':''}</div>`;
       box.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{offset+=limit*Number(b.dataset.page);review(root);});
+      box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
+        const team=rows[b.dataset.edit], card=b.closest('.s2-application');
+        card.innerHTML=editor(team);
+        const form=card.querySelector('form'), status=form.querySelector('.s2-edit-avg');
+        const check=()=>{ const list=editedPlayers(form,team), bad=editProblem(list);
+          status.textContent=bad || 'Rata-rata OVR '+average(list)+' · aman'; status.classList.toggle('error',!!bad); return bad; };
+        form.oninput=check; check();
+        form.querySelector('[data-cancel]').onclick=()=>review(root);
+        form.onsubmit=async e=>{
+          e.preventDefault();
+          if (check()) return;
+          form.inert=true;
+          try {
+            const updated=await request(`season2_teams?id=eq.${team.id}&status=eq.${team.status}&select=id`,
+              {method:'PATCH',code:adminCode,data:{players:editedPlayers(form,team)}});
+            if (updated.length!==1) throw Error('Status tim sudah berubah atau akses berakhir. Muat ulang antrean.');
+            showTeams();
+            if (box.isConnected) review(root,'Pemain '+team.name+' diperbarui.');
+          } catch(err) { form.inert=false; status.textContent=err.message; status.classList.add('error'); }
+        };
+      });
       box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
         const team=rows[b.dataset.index];
         if (!confirm(b.textContent+' · '+team.name+'?')) return;

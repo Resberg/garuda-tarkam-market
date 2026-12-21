@@ -251,3 +251,17 @@ body:has(#teamBuilder[open]) { overflow:hidden }
 #boardDirectory small { display:block; font-size:12px }
 #boardDirectory li > small { color:#95efd0; grid-column:1/-1 }
 #boardDirectory b { color:var(--gold-bright); font-family:Outfit,system-ui; font-size:15px }
+
+/* Admin: edit players of a submitted squad */
+.s2-edit { padding:12px }
+.s2-edit h3 { margin:0 0 8px; font-size:15px }
+.s2-edit-scroll { max-height:420px; overflow:auto }
+.s2-edit table { width:100%; border-collapse:collapse; font-size:13px }
+.s2-edit th { text-align:left; color:#aab3d6; font-weight:700; padding:4px }
+.s2-edit td { padding:3px 4px; vertical-align:top }
+.s2-edit td small { display:block; color:#8790b8; font-size:11px; margin-top:2px }
+.s2-edit input, .s2-edit select { width:100%; box-sizing:border-box; padding:5px 6px; font:inherit; color:inherit; background:#151a33; border:1px solid #37416a; border-radius:6px }
+.s2-edit input[type=number] { width:58px }
+.s2-edit select { width:76px }
+.s2-edit-avg { margin:8px 0; color:#8cf5bd; font-weight:700 }
+.s2-edit-avg.error { color:#ffadad }
