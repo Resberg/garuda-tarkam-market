@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=5" />
+  <link rel="stylesheet" href="season2.css?v=6" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -159,7 +159,7 @@
           <div class="s2-expansion-head">
             <div>
               <h3 class="s2-expansion-title" id="boardTitle">Pengajuan Tim Season 2</h3>
-              <p class="s2-expansion-sub">Pilih tim untuk melihat formasi, pemain inti, dan cadangan.</p>
+              <p class="s2-expansion-sub">Cari pemain LIVE meski belum punya tim, atau pilih tim untuk melihat skuad.</p>
             </div>
             <button id="boardRefresh" type="button">↻ Muat ulang</button>
           </div>
@@ -167,6 +167,7 @@
             <div id="boardFilters" role="group" aria-label="Status pengajuan"></div>
             <input type="search" id="boardSearch" aria-label="Cari tim atau pemain" placeholder="Cari tim, pemain, atau @TikTok">
           </div>
+          <div id="boardDirectory" aria-live="polite"></div>
           <p id="boardMessage" role="status">Memuat pengajuan…</p>
           <div id="boardTeams"></div>
         </section>
@@ -728,8 +729,8 @@
           <form id="playerEditor" autocomplete="off">
             <h3 id="slotTitle"></h3>
             <div class="squad-fields">
-              <label class="squad-wide" for="liveHandle">Username TikTok pemain LIVE
-                <input required id="liveHandle" name="tiktok" maxlength="25" placeholder="@username" autocapitalize="none"
+              <label class="squad-wide" for="liveHandle">Nama atau @TikTok pemain LIVE
+                <input required id="liveHandle" name="tiktok" maxlength="100" placeholder="Nama pemain atau @username" autocapitalize="none"
                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="liveSuggestions"
                   aria-describedby="lookupHint" spellcheck="false" autocomplete="off">
               </label>
@@ -768,6 +769,6 @@
   <script src="characterSvg.js?v=20261210a"></script>
   <script src="app.js?v=s2-3"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=6"></script>
+  <script src="season2.js?v=7"></script>
 </body>
 </html>

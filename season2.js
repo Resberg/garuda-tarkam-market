@@ -124,6 +124,13 @@
   const hint = $('lookupHint');
   let candidate = null, results = [], active = -1, timer, pending;
   const normalize = s => String(s||'').trim().toLowerCase().replace(/^@/,'');
+  const linkHint = 'Akun belum terhubung. Ketik !profil di LIVE @garudafc.id dari akun pemain.';
+  const lookupTerm = value => {
+    const text=value.trim().replace(/[\u200B-\u200D\uFEFF]/g,'');
+    const link=/^(?:https?:\/\/)?(?:www\.|m\.)?tiktok\.com\/@([a-z0-9_.]+)/i.exec(text);
+    return link?'@'+link[1]:text.replace(/^@+\s*/,'@').trim();
+  };
+  const lookupPlayers = (prefix,signal) => request('rpc/s2_lookup_players',{method:'POST',data:{prefix},signal});
   const liveRole = role => role === 'BACK' ? 'Bek' : role;
 
   function hideResults() {
@@ -161,6 +168,7 @@
   }
   function choose(p,complete=true) {
     hideResults();
+    if (!p.tiktok) { profile(null); hint.textContent=linkHint; return; }
     if (complete || normalize(handle.value)===p.tiktok) handle.value = '@'+p.tiktok;
     hint.textContent = 'Profil dari LIVE @garudafc.id';
     profile(p);
@@ -170,27 +178,26 @@
     submitted = '';
     dirty = !!players[selected] || !!handle.value.trim();
     profile(null);
-    const prefix = normalize(handle.value);
-    if (!prefix) { hint.textContent='Ketik minimal 2 karakter setelah @.'; return; }
-    if (!/^[a-z0-9_.]{1,24}$/.test(prefix)) { hint.textContent='Masukkan username TikTok tanpa spasi.'; return; }
-    if (prefix.length<2) { hint.textContent='Ketik satu karakter lagi.'; return; }
+    const term = lookupTerm(handle.value);
+    const prefix = normalize(term);
+    if (!prefix) { hint.textContent='Ketik nama pemain atau @username TikTok.'; return; }
     hint.textContent = 'Mencari pemain LIVE…';
     const controller = pending = new AbortController();
     timer = setTimeout(async()=>{
       try {
-        const rows = await request('rpc/s2_search_live',{method:'POST',data:{prefix},signal:controller.signal});
+        const rows = await lookupPlayers(term,controller.signal);
         if (controller.signal.aborted) return;
-        if (!rows.length) { hint.textContent='Pemain tidak ditemukan. Cek ejaan atau daftar dulu di LIVE @garudafc.id.'; return; }
-        if (rows.length===1) { choose(rows[0],false); return; }
+        if (!rows.length) { hint.textContent='Belum ditemukan. Coba nama tampilan, @username lengkap, atau ketik !profil di LIVE @garudafc.id.'; return; }
+        if (rows.length===1 && rows[0].tiktok?.startsWith(prefix)) { choose(rows[0],false); return; }
         if (rows[0].tiktok===prefix) profile(rows[0]);
         results=rows;
         suggestions.innerHTML = results.map((p,i)=>`<div role="option" aria-selected="false" id="match-${i}" data-result="${i}">
-          <b>@${escapeHtml(p.tiktok)}</b><small>${escapeHtml(p.name)} · #${escapeHtml(p.number)} · ${escapeHtml(liveRole(p.role))}${p.team?`<span class="taken-player">Sudah masuk ${escapeHtml(p.team)}</span>`:''}</small>
+          <b>${p.tiktok?'@'+escapeHtml(p.tiktok):'Akun belum terhubung'}</b><small>${escapeHtml(p.name)} · #${escapeHtml(p.number)} · ${escapeHtml(liveRole(p.role))}${p.team?`<span class="taken-player">Sudah masuk ${escapeHtml(p.team)}</span>`:''}</small>
           <strong>${escapeHtml(p.ovr)} OVR</strong></div>`).join('');
         suggestions.hidden=false;
         suggestions.scrollTop=0;
         handle.setAttribute('aria-expanded','true');
-        hint.textContent='Pilih pemain atau lanjutkan mengetik.';
+        hint.textContent=rows.every(p=>!p.tiktok)?linkHint:'Pilih pemain atau lanjutkan mengetik.';
       } catch(err) {
         if (!controller.signal.aborted) hint.textContent=err.message;
       }
@@ -225,7 +232,7 @@
     $('slotTitle').textContent = i<11 ? 'Pemain inti · '+slots()[i] : 'Pemain cadangan';
     $('savePlayer').textContent = p ? 'Ganti pemain' : 'Tambah pemain';
     $('removePlayer').hidden = !p;
-    hint.textContent = p ? 'Profil dari LIVE @garudafc.id' : 'Ketik minimal 2 karakter setelah @.';
+    hint.textContent = p ? 'Profil dari LIVE @garudafc.id' : 'Ketik nama pemain atau @username TikTok.';
     profile(p);
     draw();
   }
@@ -366,7 +373,7 @@
   }
 
   function filterBoard() {
-    const query=boardSearch.value.trim().toLowerCase().replace(/^@/,'');
+    const query=normalize(lookupTerm(boardSearch.value));
     let count=0;
     teams.forEach((team,i)=>{
       const match=(!query || team.name.toLowerCase().includes(query) ||
@@ -377,7 +384,7 @@
     });
     for (const btn of boardFilters.children) btn.setAttribute('aria-pressed',String(btn.dataset.status===boardFilter));
     boardMessage.textContent=count ? '' : !teams.length ? 'Belum ada tim yang mengajukan.' :
-      query ? 'Tidak ada tim atau pemain yang cocok di daftar ini.' : 'Belum ada tim yang '+statusLabel[boardFilter].toLowerCase()+'.';
+      query ? 'Tidak ada pengajuan tim yang cocok dengan pencarian dan filter ini.' : 'Belum ada tim yang '+statusLabel[boardFilter].toLowerCase()+'.';
   }
 
   function renderBoard(rows) {
@@ -405,6 +412,7 @@
 
   async function showTeams() {
     const version=++publicVersion;
+    searchDirectory();
     $('boardRefresh').disabled=true;
     boardMessage.textContent='Memuat pengajuan…';
     try {
@@ -435,7 +443,36 @@
     boardFilter=button.dataset.status;
     filterBoard();
   };
-  boardSearch.oninput=filterBoard;
+  const directory=$('boardDirectory');
+  let lookupTimer, lookupPending;
+  function searchDirectory() {
+    clearTimeout(lookupTimer);
+    lookupPending?.abort();
+    directory.replaceChildren();
+    const term=lookupTerm(boardSearch.value);
+    if (!normalize(term)) return;
+    const controller=lookupPending=new AbortController();
+    directory.textContent='Mencari di direktori LIVE…';
+    lookupTimer=setTimeout(async()=>{
+      try {
+        const matches=await lookupPlayers(term,controller.signal);
+        if (controller.signal.aborted) return;
+        if (!matches.length) {
+          directory.textContent='Pemain LIVE belum ditemukan. Coba nama tampilan atau @username lengkap.';
+          return;
+        }
+        directory.innerHTML=`<h4>Pemain LIVE</h4><ul>${matches.map(p=>`<li>
+          <div><strong>${escapeHtml(p.name)}</strong> ${p.tiktok?`<span>@${escapeHtml(p.tiktok)}</span>`:''}
+          <small>#${escapeHtml(p.number)} · ${escapeHtml(liveRole(p.role))} · ${escapeHtml(p.style)}</small></div>
+          <b>${escapeHtml(p.ovr)} OVR</b>
+          <small>${!p.tiktok?linkHint:p.team?'Diterima di '+escapeHtml(p.team):'Belum masuk tim yang diterima'}</small>
+        </li>`).join('')}</ul>${matches.length===8?'<p>Ketik lebih lengkap untuk mempersempit hasil.</p>':''}`;
+      } catch(err) {
+        if (!controller.signal.aborted) directory.textContent=err.message;
+      }
+    },220);
+  }
+  boardSearch.oninput=()=>{filterBoard();searchDirectory();};
   $('boardRefresh').onclick=showTeams;
   document.addEventListener('visibilitychange',()=>{
     if (!document.hidden && $('view-season2').classList.contains('active')) showTeams();

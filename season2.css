@@ -242,3 +242,12 @@ body:has(#teamBuilder[open]) { overflow:hidden }
   .board-stats { font-size:12px }
   .board-lineup { padding:7px }
 }
+
+#boardDirectory:not(:empty) { padding:12px; margin:12px 0 16px; border-radius:12px; background:#16223c; color:#c3d0ea; font-size:13px }
+#boardDirectory h4 { font:800 17px Outfit,system-ui; color:var(--gold-bright) }
+#boardDirectory li { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; padding:10px 0; gap:4px 12px; border-top:1px solid #384661; overflow-wrap:anywhere }
+#boardDirectory ul { padding:0; margin:8px 0 0 }
+#boardDirectory strong { color:white; font-size:15px; margin-right:5px }
+#boardDirectory small { display:block; font-size:12px }
+#boardDirectory li > small { color:#95efd0; grid-column:1/-1 }
+#boardDirectory b { color:var(--gold-bright); font-family:Outfit,system-ui; font-size:15px }
