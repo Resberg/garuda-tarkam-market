@@ -39,6 +39,7 @@ function init() {
 
   if (window.location.hash === '#season2') {
     switchSeason('s2');
+    document.getElementById('view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 }
 
@@ -145,8 +146,9 @@ function switchSeason(seasonId) {
   const s2Section = document.getElementById('view-season2');
 
   if (targetSeason === 's2') {
+    window.season2?.showTeams();
     if (hintEl) {
-      hintEl.innerHTML = 'Menampilkan <strong>Season 2 (Incoming)</strong> · Tim Baru, Pemain Baru &amp; Klasemen Baru';
+      hintEl.innerHTML = '<strong>Season 2</strong> · Pendaftaran tim dibuka';
     }
     if (mainNav) mainNav.classList.add('season-hidden');
     if (bannerBtn) bannerBtn.textContent = '← Kembali ke Season 1';
@@ -158,7 +160,7 @@ function switchSeason(seasonId) {
       hintEl.innerHTML = `Menampilkan <strong>Season 1</strong> · ${CLUBS.length} Klub &amp; Skuad Musim Perdana`;
     }
     if (mainNav) mainNav.classList.remove('season-hidden');
-    if (bannerBtn) bannerBtn.textContent = 'Buka Season 2 →';
+    if (bannerBtn) bannerBtn.textContent = 'Bikin Tim Season 2 →';
     if (s2Section) s2Section.classList.remove('active');
     switchView(state.activeView || 'clubs');
   }
@@ -4230,7 +4232,7 @@ function bindSupportModal() {
     setTimeout(() => {
       const playerModal = document.getElementById('playerModal');
       const adminModal = document.getElementById('adminModal');
-      if ((!playerModal || !playerModal.classList.contains('open')) && (!adminModal || !adminModal.classList.contains('open'))) {
+      if (state.activeSeason !== 's2' && (!playerModal || !playerModal.classList.contains('open')) && (!adminModal || !adminModal.classList.contains('open'))) {
         openSupportModal();
       }
     }, 800);

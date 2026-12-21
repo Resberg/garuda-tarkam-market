@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261219a" />
+  <link rel="stylesheet" href="season2.css?v=1" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -26,7 +27,7 @@
           </div>
         </div>
         <button type="button" class="season2-tag season2-banner-cta" id="bannerGoSeason2">
-          Buka Season 2 →
+          Bikin Tim Season 2 →
         </button>
       </div>
     </div>
@@ -73,7 +74,7 @@
         <button type="button" class="season-btn" data-season="s2" role="tab" aria-selected="false">
           <span class="season-btn-icon">🔥</span>
           <span class="season-btn-label">Season 2</span>
-          <span class="season-btn-badge incoming">INCOMING</span>
+          <span class="season-btn-badge incoming">DAFTAR TIM</span>
         </button>
       </div>
       <div class="season-switcher-hint" id="seasonSwitcherHint">
@@ -117,7 +118,7 @@
             <span class="season2-dot" aria-hidden="true"></span>
             LIGA TARKAM NUSANTARA · MUSIM BARU
           </span>
-          <span class="s2-hero-status">🔒 SEGERA DIBUKA</span>
+          <span class="s2-hero-status">PENDAFTARAN TIM DIBUKA</span>
         </div>
 
         <h2 class="s2-hero-title">
@@ -126,6 +127,12 @@
         <p class="s2-hero-desc">
           Musim baru bakal tampil beda total dari Season 1! Jumlah klub diperbanyak, pemain baru terus bertambah dari komentar &amp; Free Agent, dan semua klasemen serta bursa transfer dimulai ulang dari nol.
         </p>
+
+        <div class="squad-invite">
+          <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
+          <p>Susun 11 pemain inti dan tambahkan cadangan jika perlu. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
+        </div>
+        <div id="approvedTeams" hidden></div>
 
         <div class="s2-features-grid">
           <div class="s2-feature-card">
@@ -710,10 +717,65 @@
 
   <div id="rumorToast" class="rumor-toast" role="status" aria-live="polite"></div>
 
+  <dialog id="teamBuilder" aria-labelledby="builderTitle">
+    <header class="squad-row">
+      <h2 id="builderTitle">Bikin Tim · Season 2</h2>
+      <button type="button" id="closeBuilder" aria-label="Tutup formulir">✕</button>
+    </header>
+    <div class="squad-scroll">
+      <div class="squad-fields">
+        <label>Nama tim<input id="teamName" maxlength="40" placeholder="Mis. Rajawali FC" required></label>
+        <label>Formasi<select id="teamFormation"></select></label>
+      </div>
+      <div class="squad-layout">
+        <div>
+          <div id="teamPitch" aria-label="Susunan pemain"></div>
+          <div id="bench"></div>
+        </div>
+        <div>
+          <div class="squad-row squad-totals">
+            <strong id="playerCount"></strong>
+            <span>OVR <b id="teamAverage">–</b> / 88</span>
+          </div>
+          <p id="ovrWarning" class="squad-warning" role="status"></p>
+          <form id="playerEditor" autocomplete="off">
+            <h3 id="slotTitle"></h3>
+            <div class="squad-fields">
+              <label>Nama pemain<input required name="player" maxlength="32" placeholder="Mis. Raka"></label>
+              <label>TikTok<input required name="tiktok" maxlength="25" placeholder="@raka.fc" autocapitalize="none" spellcheck="false"></label>
+              <label>Nomor punggung<input type="number" inputmode="numeric" required name="number" min="1" max="99" placeholder="1–99"></label>
+              <label>OVR pemain<input type="number" inputmode="numeric" required name="ovr" min="1" max="99" placeholder="1–99"></label>
+              <label id="benchPosition" hidden>Posisi<select name="pos"></select></label>
+              <label class="squad-wide">Cara main<input name="style" maxlength="80" required list="playStyles" placeholder="Pilih atau tulis gaya bermain"></label>
+            </div>
+            <datalist id="playStyles">
+              <option value="Kiper penyapu"></option><option value="Jago menepis"></option>
+              <option value="Bek tangguh"></option><option value="Overlap"></option>
+              <option value="Pengatur serangan"></option><option value="Umpan terobosan"></option>
+              <option value="Dribel cepat"></option><option value="Target man"></option><option value="Finisher"></option>
+            </datalist>
+            <p class="squad-warning" id="playerError" role="alert"></p>
+            <div class="squad-row">
+              <button type="submit" class="squad-primary" id="savePlayer">Tambah pemain</button>
+              <button type="button" id="removePlayer" hidden>Hapus</button>
+            </div>
+          </form>
+          <p class="squad-note" id="draftNote">Draf tersimpan di perangkat ini. Pilih kaus untuk mengedit pemain. Posisi mengikuti formasi.</p>
+        </div>
+      </div>
+      <div id="teamReview"></div>
+    </div>
+    <footer>
+      <p id="submissionStatus" role="status"></p>
+      <button type="button" class="squad-primary" id="submitTeam">Ajukan tim</button>
+    </footer>
+  </dialog>
+
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=20261219a"></script>
-  <script src="admin.js?v=20261210a"></script>
+  <script src="app.js?v=s2-1"></script>
+  <script src="admin.js?v=s2-1"></script>
+  <script src="season2.js?v=1"></script>
 </body>
 </html>

@@ -426,6 +426,7 @@ function renderAdminModalBody() {
     ${renderStatusBanner()}
 
     <div class="admin-tabs">
+      <button type="button" class="admin-tab ${adminState.tab === 'season2' ? 'active' : ''}" data-atab="season2">🏆 Tim Season 2</button>
       <button type="button" class="admin-tab ${adminState.tab === 'add' ? 'active' : ''}" data-atab="add">➕ Tambah</button>
       <button type="button" class="admin-tab ${adminState.tab === 'transfer' ? 'active' : ''}" data-atab="transfer">🔄 Transfer</button>
       <button type="button" class="admin-tab ${adminState.tab === 'edit' ? 'active' : ''}" data-atab="edit">✏️ Edit &amp; Kas</button>
@@ -450,6 +451,7 @@ function renderAdminModalBody() {
   const logoutBtn = root.querySelector('#adminLogoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
+      window.season2?.lock();
       setStoredToken('', '');
       adminState.connectedUser = null;
       adminState.statusMsg = { type: 'info', text: 'Token sudah dihapus dari browser ini.' };
@@ -480,7 +482,9 @@ function renderAdminModalBody() {
   }
 
   const content = root.querySelector('#adminPanelContent');
-  if (adminState.tab === 'add') {
+  if (adminState.tab === 'season2') {
+    window.season2.review(content);
+  } else if (adminState.tab === 'add') {
     renderAddPlayerTab(content);
   } else if (adminState.tab === 'transfer') {
     renderTransferTab(content);

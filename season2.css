@@ -1,0 +1,108 @@
+.s2-hero-status { color:#bbf7d0; background:#123c39; border-color:#287855 }
+.squad-invite, .squad-row, #teamBuilder footer, .team-sheet summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.squad-invite {
+  position:relative; justify-content:flex-start; flex-wrap:wrap; gap:12px 20px;
+  margin:0 0 25px; color:#dbe4f3; font-size:.92rem;
+}
+.squad-invite p { max-width:490px }
+.squad-invite strong, #teamAverage, .team-sheet summary b { color:var(--gold-bright) }
+.squad-primary, #teamBuilder button:not(.squad-slot), .squad-admin button {
+  cursor:pointer; border-radius:12px; min-height:44px; padding:10px 16px;
+  font:800 15px 'Plus Jakarta Sans',system-ui,sans-serif; border:2px solid var(--ink-outline);
+  box-shadow:var(--shadow-cartoon-sm); color:var(--text-main); background:#303b64;
+}
+button.squad-primary, #teamBuilder button.squad-primary, .squad-admin button.squad-primary {
+  background:var(--gold); color:var(--ink-outline);
+}
+.squad-invite button.squad-primary { font:800 20px Outfit,system-ui; padding:12px 26px }
+:is(.squad-primary,#teamBuilder button,.squad-admin button):enabled:hover { filter:brightness(1.1) }
+:is(#teamBuilder,.squad-admin) button:disabled { opacity:.55; cursor:default }
+#teamBuilder {
+  margin:auto; width:min(900px,96vw); max-width:none; max-height:94dvh; padding:0;
+  background:var(--bg-surface); color:var(--text-main); border:2px solid #35446b;
+  border-radius:22px; box-shadow:0 22px 70px #0009; font-size:14px;
+}
+#teamBuilder[open] { display:flex; flex-direction:column }
+#teamBuilder::backdrop { background:#050818df }
+body:has(#teamBuilder[open]) { overflow:hidden }
+#teamBuilder header, #teamBuilder footer {
+  padding:12px 22px; background:var(--bg-night); flex:none;
+}
+#teamBuilder h2, #teamBuilder h3, #approvedTeams h3 { font:800 22px Outfit,system-ui }
+#teamBuilder h3 { font-size:18px; margin:12px 0 }
+.squad-scroll { padding:18px 22px; overflow:auto; overscroll-behavior:contain }
+.squad-fields, .squad-layout { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.squad-layout { margin-top:18px; gap:22px; grid-template-columns:46% 1fr }
+.squad-layout > *, .squad-fields > * { min-width:0 }
+.squad-fields label, .squad-admin label { font-weight:700; font-size:13px; color:#cfdaee }
+.squad-wide { grid-column:1/-1 }
+.squad-fields :is(input,select), .squad-admin input {
+  display:block; width:100%; padding:11px; font:500 16px 'Plus Jakarta Sans',system-ui;
+  color:white; background:#0d1328; border-radius:9px; border:1px solid #485781; margin-top:5px;
+}
+.squad-fields input::placeholder { color:#93a3c5 }
+:is(#teamBuilder,.squad-admin) :focus-visible { outline:3px solid var(--gold); outline-offset:2px }
+#teamPitch {
+  position:relative; aspect-ratio:1/1.05; border:2px solid #87b991; border-radius:14px;
+  background:linear-gradient(transparent 49.7%,#c8fcdc7d 49.7% 50.3%,transparent 50.3%),
+    radial-gradient(circle,transparent 15%,#c8fcdc7d 15% 15.6%,transparent 15.6%),
+    repeating-linear-gradient(#276343 0 10%,#22573c 10% 20%);
+}
+#teamPitch::before, #teamPitch::after {
+  content:""; position:absolute; left:27%; width:46%; height:15%;
+  border:2px solid #c8fcdc7d; border-top:0;
+}
+#teamPitch::after { bottom:0; transform:rotate(180deg) }
+.squad-slot {
+  position:absolute; transform:translate(-50%,-50%); width:21%; z-index:1;
+  display:grid; justify-items:center; gap:2px; cursor:pointer;
+  color:white; background:none; border:0; font:800 12px Outfit,system-ui;
+}
+.squad-slot strong {
+  display:grid; place-items:center; background:#132344; color:white; width:42px; height:35px;
+  clip-path:polygon(26% 0,38% 0,44% 10%,56% 10%,62% 0,74% 0,100% 25%,85% 48%,76% 41%,76% 100%,24% 100%,24% 41%,15% 48%,0 25%);
+  font:800 16px Outfit,system-ui;
+}
+.squad-slot span { background:#081329ed; padding:2px 6px; border-radius:6px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.squad-slot.filled strong { background:#f0f4ff; color:#141a33 }
+.squad-slot[aria-pressed=true] :is(strong,span) { background:var(--gold); color:#13182b }
+#bench { display:flex; gap:7px; flex-wrap:wrap; margin-top:10px }
+#bench button[aria-pressed=true] { color:var(--gold-bright); border-color:var(--gold) }
+.squad-totals { padding-bottom:10px; border-bottom:1px solid #35446b }
+#teamAverage { font:800 24px Outfit,system-ui }
+#teamAverage.over, .squad-warning, #submissionStatus.error { color:#ffabab }
+.squad-warning:not(:empty) { margin:10px 0; font-weight:700 }
+#playerEditor .squad-row, .squad-note, #teamReview:not(:empty), .squad-admin .squad-row { margin-top:14px }
+.squad-note, #submissionStatus, .squad-admin p { color:#c7d2e7; font-size:13px }
+#submitTeam { flex:none }
+#teamBuilder #removePlayer { color:#ffbaba }
+.team-sheet { margin:10px 0; background:#0c1022; border:1px solid #37416a; border-radius:12px; overflow:hidden }
+.team-sheet summary { cursor:pointer; padding:14px; font-weight:800; overflow-wrap:anywhere }
+.team-sheet summary::after { content:'＋'; font-size:18px }
+.team-sheet[open] summary::after { content:'−' }
+.team-sheet summary b { margin-left:auto; flex:none }
+.team-sheet li { list-style:none; display:grid; grid-template-columns:68px 1fr max-content; gap:10px; align-items:center; padding:10px 14px; border-top:1px solid #303b5d; overflow-wrap:anywhere }
+.team-sheet small { display:block; color:#b4c4df; font-size:12px }
+.team-sheet li b { font-family:Outfit,system-ui; color:var(--gold-bright) }
+#approvedTeams { position:relative; margin-bottom:24px }
+.squad-admin .squad-row { flex-wrap:wrap; margin-bottom:12px }
+.squad-admin a { color:var(--gold-bright) }
+.squad-admin input { margin-bottom:10px }
+.squad-admin .team-sheet .squad-row { padding:0 14px 14px; justify-content:flex-start }
+@media(max-width:740px) {
+  #teamBuilder { width:100vw; height:100dvh; max-height:100dvh; border:none; border-radius:0 }
+  #teamBuilder header, #teamBuilder footer, .squad-scroll { padding:12px 14px }
+  #teamBuilder h2 { font-size:19px }
+  #teamBuilder footer { padding-bottom:max(12px,env(safe-area-inset-bottom)) }
+  #submissionStatus { font-size:12px }
+  .squad-layout { grid-template-columns:1fr; gap:12px }
+  #teamPitch { width:min(100%,390px); margin:auto; aspect-ratio:1.03 }
+  .squad-fields { gap:10px }
+  .squad-scroll > .squad-fields { grid-template-columns:1fr 110px }
+  .squad-slot strong { width:36px; height:30px; font-size:14px }
+  .squad-slot span { font-size:11px }
+  .team-sheet li { padding:10px; grid-template-columns:55px 1fr max-content; font-size:13px }
+  .team-sheet summary { font-size:13px }
+}
