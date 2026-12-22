@@ -612,6 +612,7 @@
     const ranked=(cups?champions:statCards).filter(p=>p[metric]>0&&(!average||p.games>0))
       .map(p=>({...p,value:average?Math.round(p.passes*100/p.games)/100:p[metric]}))
       .sort((a,b)=>b.value-a.value);
+    hallRows=ranked;
     const total=ranked.reduce((sum,p)=>sum+p[metric],0);
     const sumLabel=average?'Total operan':metric==='seconds'?'Total waktu':'Total '+unit;
     const display=n=>metric==='seconds'?duration(n):formatStat(n);
@@ -623,7 +624,7 @@
       const icons=cups?`<span class="hall-cups" aria-hidden="true">${'<svg viewBox="0 0 80 94"><use href="#hallCup"/></svg>'.repeat(Math.min(12,value))}</span>`:'';
       return `<li class="${rank===1?'hall-first':''}">
         <span class="hall-rank">#${rank}</span>
-        <div><strong>${escapeHtml(name)}</strong>${tiktok?`<small>@${escapeHtml(tiktok)}</small>`:''}</div>
+        <div><button type="button" class="hall-player" data-profile="${i}" aria-haspopup="dialog"><strong>${escapeHtml(name)}</strong></button>${tiktok?`<small>@${escapeHtml(tiktok)}</small>`:''}</div>
         <b>${icons}${display(value)} ${unit}${average?`<small>${passes} operan · ${games} laga</small>`:''}</b></li>`;
     }).join('');
     list.innerHTML=rows;list.scrollTop=scroll;
@@ -639,9 +640,78 @@
     if(!hallErrors[1])statCards=results[1].value;
     $('hallRefresh').disabled=false;
     renderHall(true);
+    renderProfile();
   }
   $('hallSearch').oninput=()=>renderHall();
   $('hallRefresh').onclick=loadHall;
+  const hallDialog=$('hallProfile');
+  let hallRows=[],selectedPlayer=null;
+  $('hallWinners').addEventListener('click',event=>{
+    const btn=event.target.closest('[data-profile]');
+    if(!btn)return;
+    selectedPlayer=hallRows[Number(btn.dataset.profile)];
+    renderProfile();
+    hallDialog.showModal();
+    hallDialog.scrollTop=0;
+  });
+  $('hallClose').onclick=()=>hallDialog.close();
+  hallDialog.addEventListener('close',()=>{selectedPlayer=null;});
+  hallDialog.onclick=e=>{
+    if(e.target===hallDialog){
+      const r=hallDialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hallDialog.close();
+    }
+  };
+  function renderProfile(){
+    if(!selectedPlayer)return;
+    const {name,tiktok}=selectedPlayer,handle=normalize(tiktok);
+    // A display name alone cannot establish membership. Only join unnamed accounts
+    // to a unique unlinked card, never to a TikTok account with a similar name.
+    function unique(rows){
+      const found=rows.filter(p=>handle?normalize(p.tiktok)===handle:!p.tiktok&&p.name===name);
+      return found.length===1?found[0]:null;
+    }
+    const card=unique(liveCards),stats=unique(statCards)||('games' in selectedPlayer?selectedPlayer:null);
+    const titles=unique(champions)?.titles??(hallErrors[0]?null:0);
+    const team=handle&&teams.find(t=>t.status==='approved'&&t.players.some(p=>normalize(p.tiktok)===handle));
+    const slot=team?team.players.findIndex(p=>normalize(p.tiktok)===handle):-1;
+    const member=team?.players[slot];
+    const club=CLUBS.find(c=>card?.club===c.name);
+    const art=card?renderPlayerSVG({name:safe(card.name),number:safe(card.number),pos:card.role,
+      look:CLUBS[0].starters[Number(card.number)%11]?.look},
+      club?.colors||{primary:'#137873',secondary:'#101d3d',accent:'#ffd666',gk:'#b53333',pattern:'sash'},{size:68}):'';
+    const meta=card?['#'+card.number,liveRole(card.role),card.tier,card.club].filter(Boolean).join(' · '):
+      $('rosterRefresh').disabled?'Memuat kartu LIVE…':'Kartu LIVE belum tersedia';
+    const teamName=team?.name||(!boardTime&&card?.team)||'';
+    const status=!handle?'Akun TikTok belum terhubung':teamName||
+      (boardTime?'Belum masuk tim yang diterima':$('boardRefresh').disabled?'Memuat tim…':'Status tim belum tersedia');
+    const role=slot<11?seasonSlots[team?.formation]?.[slot]:member?.pos;
+    const detail=team?[team.formation,slot<11?'Inti':'Cadangan',role,member.number?'#'+member.number:''].filter(Boolean).join(' · '):'';
+    const stat=(key)=>{
+      const value=key==='titles'?titles:stats?.[key];
+      if(value==null)return '—';
+      if(key==='seconds')return duration(value);
+      if(key==='passes')return stats.games?formatStat(Math.round(value*100/stats.games)/100):'—';
+      return formatStat(value);
+    };
+    const tiles=[...Object.keys(categories).filter(k=>k!=='passes'),'passes'].map(key=>{
+      const label=key==='coins'?'Gift (koin)':categories[key][0];
+      const context=key==='passes'&&stats?`<small>${formatStat(stats.passes)} operan · ${formatStat(stats.games)} laga</small>`:'';
+      return `<div data-stat="${key}"><dt>${label}</dt><dd>${stat(key)}${context}</dd></div>`;
+    }).join('');
+    $('hallProfileBody').innerHTML=`<div class="hp-identity">${art}<div>
+      <h2 id="hpName">${safe(card?.name||name)}</h2>
+      ${handle?'<span>@'+safe(handle)+'</span>':''}<p>${safe(meta)}</p></div>
+      ${card?'<b><small>OVR</small>'+safe(card.ovr)+'</b>':''}</div>
+      ${card?.style?'<p class="hp-style">'+safe(card.style)+'</p>':''}
+      <div class="hp-team"><div><small>Tim Season 2</small><strong>${safe(status)}</strong>
+      ${detail?'<span>'+safe(detail)+'</span>':''}</div>
+      ${team?'<a href="#klub-s2">Lihat skuad →</a>':''}</div>
+      <dl>${tiles}</dl>
+      <p class="hp-note">${hallErrors.some(Boolean)?'Sebagian data belum bisa diperbarui. ':''}Tekel, operan, komentar, like dan estimasi waktu tonton tercatat sejak 22 Desember 2026.</p>`;
+    const link=hallDialog.querySelector('.hp-team a');
+    if(link)link.onclick=()=>{hallDialog.close();drawClubs(false,'s2-'+team.id);};
+  }
   const snapshots=new WeakMap();
   const safe=v=>escapeHtml(String(v??''));
   let rosterTime='',boardTime='';
@@ -753,6 +823,7 @@
   };
   $('archiveClubs').ontoggle=()=>{if($('archiveClubs').open)drawClubs(true);};
   function updateBook(){
+    renderProfile();
     $('bookTime').textContent=rosterTime&&boardTime?'Kartu LIVE diperiksa pukul '+rosterTime+' · Pembaruan otomatis tiap 30 detik.':'Menunggu data LIVE dan tim yang diterima…';
     if(!rosterBusy&&!$('boardRefresh').disabled&&(!rosterTime||!boardTime))
       $('bookTime').textContent='Sebagian data belum bisa diperbarui. Coba muat ulang.';

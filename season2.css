@@ -493,3 +493,38 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
  #hallWinners b,#hallWinners strong,.hall-rank {font-size:13px}
  #hallTotals b {font-size:19px}
 }
+
+#hallWinners li {position:relative}
+.hall-player {border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:left;max-width:100%}
+.hall-player::after {content:"";position:absolute;inset:0}
+#hallWinners li:hover .hall-player strong,.hall-player:focus-visible strong {color:#ffdf86;text-decoration:underline;text-underline-offset:3px}
+#hallProfile {margin:auto;width:min(580px,94vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:2px solid #927039;border-radius:20px;color:#fff;background:radial-gradient(ellipse at 10% 0,#59442d66,transparent 48%),#101529;box-shadow:0 25px 75px #0009;text-align:left}
+#hallProfile::backdrop {background:#040617db}
+#hallProfile header {position:sticky;top:0;z-index:2;background:#161a30;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:1px solid #ffffff16}
+#hallClose {width:34px;height:34px;font-size:24px;border-radius:10px;background:#252c47;color:white;cursor:pointer;border:1px solid #49516e}
+#hallProfile :focus-visible {outline:2px solid var(--gold)}
+#hallProfileBody {padding:16px 20px;overflow-wrap:anywhere}
+.hp-identity,.hp-team {display:flex;align-items:center;gap:12px}
+.hp-identity svg {flex:none}
+#hpName {font:900 26px/1.1 Outfit,system-ui;margin:0 0 4px}
+.hp-identity span,.hp-identity p,.hp-team span,.hp-style,.hp-note {font-size:13px;color:#bbc8e1;margin:4px 0}
+.hp-identity b {margin-left:auto;font:900 32px Outfit,system-ui;color:#ffdc76;text-align:center}
+#hallProfile small {display:block;font:700 12px Outfit,system-ui;color:#bcc9df}
+.hp-style {margin:8px 0;color:#ffe19b}
+.hp-team {justify-content:space-between;flex-wrap:wrap;margin:14px 0;padding:12px 14px;background:#162b34;border:1px solid #397362;border-radius:12px}
+.hp-team strong {display:block;font:800 18px Outfit,system-ui;margin-top:3px}
+.hp-team a {color:#94f3c7;font:700 14px Outfit,system-ui}
+#hallProfile dl {margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#hallProfile dl>div {background:#1c233e;border-radius:10px;padding:10px}
+#hallProfile [data-stat=passes] {grid-column:span 2}
+#hallProfile dt {color:#c8d3eb;font-size:12px}
+#hallProfile dd {margin:3px 0 0;font:800 20px Outfit,system-ui;color:#ffdf88}
+.hp-note {margin-top:12px;font-size:12px;line-height:1.5}
+@media(max-width:520px){
+ #hallProfileBody {padding:12px}
+ #hpName {font-size:21px}
+ .hp-identity svg {width:48px;height:auto}
+ .hp-identity {gap:7px}
+ #hallProfile dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #hallProfile dl>div {padding:8px}
+}
