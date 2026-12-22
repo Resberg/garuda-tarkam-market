@@ -897,7 +897,7 @@
     if (!document.hidden && $('view-season2').classList.contains('active')) showTeams();
   });
   // This code is kept in memory only. The GitHub token never goes to Supabase.
-  let adminCode = '', filter = 'pending', offset = 0;
+  let adminSearch = '', adminCode = '', filter = 'pending', offset = 0;
   const limit = 20;
   const submittedAt = new Intl.DateTimeFormat('id-ID', {
     day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'
@@ -947,6 +947,14 @@
     if (sum(list) > 88*list.length) return 'Rata-rata OVR '+average(list)+'. Maksimal 88.';
     return '';
   }
+  async function queueTeams(status,code){
+    const rows=[];
+    for(;;){
+      const page=await request(`season2_teams?status=eq.${status}&order=created_at.asc,id.asc&offset=${rows.length}&limit=100`,{code});
+      rows.push(...page);
+      if(page.length<100)return rows;
+    }
+  }
   async function review(root, notice='') {
     root.innerHTML = '<section class="squad-admin"><p role="status">Memuat pengajuan…</p></section>';
     const box = root.firstElementChild;
@@ -975,18 +983,24 @@
     box.innerHTML = title+`<div class="squad-row s2-queue-tools"><div class="s2-filters">${Object.entries(statusLabel).map(([value,label])=>
       `<button type="button" class="${filter===value?'squad-primary':''}" data-filter="${value}" aria-pressed="${filter===value}">${label}</button>`).join('')}</div>
       <button type="button" id="s2Refresh">Muat ulang</button><button type="button" id="s2Lock">Kunci</button></div>
+      <label>Cari di semua halaman
+        <input type="search" id="s2AdminSearch" placeholder="Nama tim, pemain, atau @TikTok" autocomplete="off" spellcheck="false">
+      </label>
       <p class="s2-notice" role="status"></p><p role="status" class="s2-count">Memuat pengajuan…</p><div class="squad-list"></div>`;
     box.querySelector('.s2-notice').textContent = notice;
     const message = box.querySelector('.s2-count');
+    const search = box.querySelector('#s2AdminSearch');
+    search.value=adminSearch;
+    search.oninput=()=>{adminSearch=search.value;offset=0;};
     box.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{
       filter=btn.dataset.filter; offset=0; review(root);
     });
     $('s2Refresh').onclick=()=>review(root);
     $('s2Lock').onclick=()=>{ window.season2.lock(); review(root); root.querySelector('input').focus(); };
     try {
-      const [access,{rows,total}]=await Promise.all([
+      const [access,allTeams]=await Promise.all([
         request('season2_access?select=singleton',{code:adminCode}),
-        request(`season2_teams?status=eq.${filter}&order=created_at.asc,id.asc&offset=${offset}&limit=${limit+1}`,{code:adminCode,count:true})
+        queueTeams(filter,adminCode)
       ]);
       if (!box.isConnected) return;
       if (!access.length) {
@@ -995,75 +1009,85 @@
         root.querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
         return;
       }
-      if (!rows.length && offset) { offset-=limit; review(root,notice); return; }
-      if (filter==='pending' && rows.length) {
+      if (filter==='pending' && allTeams.length) {
         const [approved,issued]=await Promise.all([
-          request('season2_teams?status=eq.approved&select=name,players'),
-          request('rpc/s2_key_status',{method:'POST',code:adminCode,data:{targets:rows.map(t=>t.id)}}).catch(()=>null)
+          queueTeams('approved',adminCode),
+          request('rpc/s2_key_status',{method:'POST',code:adminCode,data:{targets:allTeams.map(t=>t.id)}}).catch(()=>null)
         ]);
-        if(Array.isArray(issued)) for(const t of rows) t.hasCode=issued.some(k=>k.team_id===t.id);
+        if(Array.isArray(issued)) for(const t of allTeams) t.hasCode=issued.some(k=>k.team_id===t.id);
         if (!box.isConnected) return;
-        markConflicts(rows,approved);
+        markConflicts(allTeams,approved);
       }
-      const visible = rows.slice(0,limit);
-      const range = offset || rows.length>limit ? `${offset+1}–${offset+visible.length} dari ` : '';
-      const number = total===null ? '' : range+total+' ';
-      message.textContent = rows.length
-        ? number+'tim '+statusLabel[filter].toLowerCase()+'. Pilih nama tim untuk melihat skuad.'
-        : 'Belum ada tim yang '+statusLabel[filter].toLowerCase()+'.';
-      box.querySelector('.squad-list').innerHTML=visible.map(application).join('')+
-        `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${rows.length>limit?'<button data-page="1">Berikutnya</button>':''}</div>`;
-      box.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{offset+=limit*Number(b.dataset.page);review(root);});
-      box.querySelectorAll('[data-issue]').forEach(b=>b.onclick=async()=>{
-        const team=rows[b.dataset.issue];
-        const warning=team.hasCode?'Kode sudah pernah terbit. Jika diganti, kode sebelumnya langsung tidak berlaku.':'Identitas pengaju tidak tercatat.';
-        if(!confirm(team.name+' · '+warning+'\n\nCocokkan bukti dari akun pengaju, misalnya DM asli saat pendaftaran. Nama tim, waktu, dan susunan pemain bisa dilihat semua orang. Jika ragu, batalkan.\n\nSudah memverifikasi pengaju dan ingin menerbitkan kode pribadi?'))return;
-        box.inert=true;
-        try {
-          const code=await request('rpc/s2_issue_edit_code',{method:'POST',code:adminCode,data:{target:team.id}});
-          if(box.isConnected){
-            team.hasCode=true;
-            b.textContent='Ganti kode edit';
-            b.closest('.s2-application').querySelector('.key-status').textContent='Kode sudah terbit · Identitas pengaju tidak tercatat';
-            showCode(team,code,true);
-          }
-        } catch(err){message.textContent=err.message;message.scrollIntoView({block:'nearest'});}
-        finally{box.inert=false;}
-      });
-      box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
-        const team=rows[b.dataset.edit], card=b.closest('.s2-application');
-        card.innerHTML=editor(team);
-        const form=card.querySelector('form'), status=form.querySelector('.s2-edit-avg');
-        const check=()=>{ const list=editedPlayers(form,team), bad=editProblem(list);
-          status.textContent=bad || 'Rata-rata OVR '+average(list)+' · aman'; status.classList.toggle('error',!!bad); return bad; };
-        form.oninput=check; check();
-        form.querySelector('[data-cancel]').onclick=()=>review(root);
-        form.onsubmit=async e=>{
-          e.preventDefault();
-          if (check()) return;
-          form.inert=true;
+      search.oninput=()=>{adminSearch=search.value;offset=0;renderQueue();};
+      renderQueue();
+      function renderQueue(){
+        const query=normalize(lookupTerm(adminSearch));
+        const matches=query?allTeams.filter(t=>normalize(t.name).includes(query)||
+          t.players.some(p=>normalize(p.name).includes(query)||normalize(p.tiktok).includes(query))):allTeams;
+        const total=matches.length;
+        offset=Math.min(offset,Math.max(0,Math.floor((total-1)/limit)*limit));
+        const rows=matches.slice(offset,offset+limit);
+        const range=total>limit?`${offset+1}–${offset+rows.length} dari `:'';
+        const status=statusLabel[filter].toLowerCase();
+        message.textContent=total
+          ? range+total+' tim '+status+(query?' cocok dengan pencarian':'')+'. Pilih nama tim untuk melihat skuad.'
+          : query?'Tidak ada tim yang cocok di tab '+statusLabel[filter]+'.':'Belum ada tim yang '+status+'.';
+        box.querySelector('.squad-list').innerHTML=rows.map(application).join('')+
+          `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${offset+limit<total?'<button data-page="1">Berikutnya</button>':''}</div>`;
+        box.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
+          offset+=limit*Number(b.dataset.page);renderQueue();search.scrollIntoView({block:'nearest'});
+        });
+        box.querySelectorAll('[data-issue]').forEach(b=>b.onclick=async()=>{
+          const team=rows[b.dataset.issue];
+          const warning=team.hasCode?'Kode sudah pernah terbit. Jika diganti, kode sebelumnya langsung tidak berlaku.':'Identitas pengaju tidak tercatat.';
+          if(!confirm(team.name+' · '+warning+'\n\nCocokkan bukti dari akun pengaju, misalnya DM asli saat pendaftaran. Nama tim, waktu, dan susunan pemain bisa dilihat semua orang. Jika ragu, batalkan.\n\nSudah memverifikasi pengaju dan ingin menerbitkan kode pribadi?'))return;
+          box.inert=true;
+          try {
+            const code=await request('rpc/s2_issue_edit_code',{method:'POST',code:adminCode,data:{target:team.id}});
+            if(box.isConnected){
+              team.hasCode=true;
+              b.textContent='Ganti kode edit';
+              b.closest('.s2-application').querySelector('.key-status').textContent='Kode sudah terbit · Identitas pengaju tidak tercatat';
+              showCode(team,code,true);
+            }
+          } catch(err){message.textContent=err.message;message.scrollIntoView({block:'nearest'});}
+          finally{box.inert=false;}
+        });
+        box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
+          const team=rows[b.dataset.edit], card=b.closest('.s2-application');
+          card.innerHTML=editor(team);
+          const form=card.querySelector('form'), status=form.querySelector('.s2-edit-avg');
+          const check=()=>{ const list=editedPlayers(form,team), bad=editProblem(list);
+            status.textContent=bad || 'Rata-rata OVR '+average(list)+' · aman'; status.classList.toggle('error',!!bad); return bad; };
+          form.oninput=check; check();
+          form.querySelector('[data-cancel]').onclick=()=>review(root);
+          form.onsubmit=async e=>{
+            e.preventDefault();
+            if (check()) return;
+            form.inert=true;
+            try {
+              const updated=await request(`season2_teams?id=eq.${team.id}&status=eq.${team.status}&select=id`,
+                {method:'PATCH',code:adminCode,data:{players:editedPlayers(form,team)}});
+              if (updated.length!==1) throw Error('Status tim sudah berubah atau akses berakhir. Muat ulang antrean.');
+              showTeams();
+              if (box.isConnected) review(root,'Pemain '+team.name+' diperbarui.');
+            } catch(err) { form.inert=false; status.textContent=err.message; status.classList.add('error'); }
+          };
+        });
+        box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
+          const team=rows[b.dataset.index];
+          if (!confirm(b.textContent+' · '+team.name+'?')) return;
+          box.inert=true;
           try {
             const updated=await request(`season2_teams?id=eq.${team.id}&status=eq.${team.status}&select=id`,
-              {method:'PATCH',code:adminCode,data:{players:editedPlayers(form,team)}});
-            if (updated.length!==1) throw Error('Status tim sudah berubah atau akses berakhir. Muat ulang antrean.');
+              {method:'PATCH',code:adminCode,data:{status:b.dataset.to}});
+            if (updated.length!==1) throw Error('Status sudah berubah atau akses berakhir. Muat ulang antrean.');
             showTeams();
-            if (box.isConnected) review(root,'Pemain '+team.name+' diperbarui.');
-          } catch(err) { form.inert=false; status.textContent=err.message; status.classList.add('error'); }
-        };
-      });
-      box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
-        const team=rows[b.dataset.index];
-        if (!confirm(b.textContent+' · '+team.name+'?')) return;
-        box.inert=true;
-        try {
-          const updated=await request(`season2_teams?id=eq.${team.id}&status=eq.${team.status}&select=id`,
-            {method:'PATCH',code:adminCode,data:{status:b.dataset.to}});
-          if (updated.length!==1) throw Error('Status sudah berubah atau akses berakhir. Muat ulang antrean.');
-          showTeams();
-          if (box.isConnected) review(root,team.name+' '+({approved:'diterima.',rejected:'ditolak.',pending:'kembali ke daftar menunggu.'})[b.dataset.to]);
-        } catch(err) { box.inert=false; message.textContent=err.message; message.scrollIntoView({block:'nearest'}); }
-      });
+            if (box.isConnected) review(root,team.name+' '+({approved:'diterima.',rejected:'ditolak.',pending:'kembali ke daftar menunggu.'})[b.dataset.to]);
+          } catch(err) { box.inert=false; message.textContent=err.message; message.scrollIntoView({block:'nearest'}); }
+        });
+      }
     } catch(err) { message.textContent=err.message; }
   }
-  window.season2 = { review, showTeams, lock(){ adminCode=''; offset=0; filter='pending'; } };
+  window.season2 = { review, showTeams, lock(){ adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
 })();
