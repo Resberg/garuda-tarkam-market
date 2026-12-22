@@ -1,15 +1,4 @@
-// TARKAMMARKT · Owner Admin Panel (GitHub Contents API -> admin-updates.json)
-// Token disimpan HANYA di localStorage browser owner, tidak pernah ditulis ke kode repo.
-
-const ADMIN_CFG = {
-  owner: 'Resberg',
-  repo: 'garuda-tarkam-market',
-  branch: 'main',
-  path: 'admin-updates.json',
-  tokenKey: 'tarkam-admin-gh-token',
-  userKey: 'tarkam-admin-gh-user',
-};
-
+// Season 2 only. Season 1 is a public archive.
 const ADMIN_HAIRS = ['fade', 'spiky', 'undercut', 'curly', 'sidepart', 'short', 'buzz', 'messy'];
 const ADMIN_HCOLS = [
   { label: 'Hitam Pekat', val: '#14110F' },
@@ -37,76 +26,6 @@ const FORMATION_SLOTS = {
   '5-3-2':   ['GK', 'CB', 'CB', 'CB', 'LWB', 'RWB', 'CM', 'CM', 'CM', 'ST', 'ST'],
   '4-3-1-2': ['GK', 'RB', 'CB', 'CB', 'LB', 'CM', 'CM', 'CM', 'CAM', 'ST', 'ST'],
 };
-
-const adminState = {
-  tab: 'add',
-  connectedUser: null,
-  busy: false,
-  selectedTransferPlayerId: null,
-  selectedEditPlayerId: null,
-  selectedDisciplinePlayerId: null,
-  selectedRumorPlayerId: null,
-  disciplineClubFilter: 'all',
-  matchDraft: null,
-  lineupDraft: null,
-  lineupSwapPick: null,
-  statusMsg: null, // { type: 'ok' | 'err' | 'info', text: string }
-};
-
-let verifiedOwnerToken = '';
-function getStoredToken() {
-  try { return (localStorage.getItem(ADMIN_CFG.tokenKey) || '').trim(); } catch (e) { return ''; }
-}
-function setStoredToken(tok, userLogin) {
-  try {
-    if (tok) {
-      localStorage.setItem(ADMIN_CFG.tokenKey, tok.trim());
-      if (userLogin) localStorage.setItem(ADMIN_CFG.userKey, userLogin);
-    } else {
-      localStorage.removeItem(ADMIN_CFG.tokenKey);
-      localStorage.removeItem(ADMIN_CFG.userKey);
-    }
-  } catch (e) { /* ignore */ }
-}
-function getStoredUser() {
-  try { return (localStorage.getItem(ADMIN_CFG.userKey) || '').trim(); } catch (e) { return ''; }
-}
-function isAdminOwner() {
-  return Boolean(verifiedOwnerToken) && verifiedOwnerToken === getStoredToken();
-}
-function openAdminEditPlayer(playerId) {
-  adminState.tab = 'edit';
-  adminState.selectedEditPlayerId = playerId;
-  openAdminModal();
-}
-function openAdminTransferPlayer(playerId) {
-  adminState.tab = 'transfer';
-  adminState.selectedTransferPlayerId = playerId;
-  openAdminModal();
-}
-function openAdminRumorPlayer(playerId) {
-  adminState.tab = 'rumor';
-  adminState.selectedRumorPlayerId = playerId;
-  openAdminModal();
-}
-window.isAdminOwner = isAdminOwner;
-window.openAdminEditPlayer = openAdminEditPlayer;
-window.openAdminTransferPlayer = openAdminTransferPlayer;
-window.openAdminRumorPlayer = openAdminRumorPlayer;
-
-// UTF-8 safe base64 encode/decode
-function utf8ToBase64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  bytes.forEach((b) => { bin += String.fromCharCode(b); });
-  return btoa(bin);
-}
-function base64ToUtf8(b64) {
-  const bin = atob(b64.replace(/\s/g, ''));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
 
 function suggestValueForOvr(ovr, isFreeAgent) {
   const n = Number(ovr) || 72;
@@ -158,170 +77,10 @@ function buildStatsForPos(pos, ovr) {
   };
 }
 
-// ==================== GITHUB API HELPERS ====================
-async function ghVerifyToken(token) {
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-  };
-  const options = { headers, cache: 'no-store', signal: AbortSignal.timeout(10000) };
-  const [repoRes, userRes] = await Promise.all([
-    fetch(`https://api.github.com/repos/${ADMIN_CFG.owner}/${ADMIN_CFG.repo}`, options),
-    fetch('https://api.github.com/user', options),
-  ]);
-  if (!repoRes.ok) {
-    const err = await repoRes.json().catch(() => ({}));
-    throw new Error(err.message || `Gagal akses repo (HTTP ${repoRes.status})`);
-  }
-  const repo = await repoRes.json();
-  if (!repo.permissions || !repo.permissions.push) {
-    throw new Error('Token tidak punya izin tulis (Contents: Read and write) ke repo garuda-tarkam-market.');
-  }
-  let login = ADMIN_CFG.owner;
-  if (userRes.ok) {
-    const u = await userRes.json();
-    if (u && u.login) login = u.login;
-  }
-  return login;
-}
-
-async function ghFetchUpdatesFile(token) {
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-  };
-  const url = `https://api.github.com/repos/${ADMIN_CFG.owner}/${ADMIN_CFG.repo}/contents/${ADMIN_CFG.path}?ref=${ADMIN_CFG.branch}&t=${Date.now()}`;
-  const res = await fetch(url, { headers, cache: 'no-store' });
-  if (res.status === 404) {
-    return {
-      sha: null,
-      data: {
-        version: 1,
-        updatedAt: null,
-        addedPlayers: [],
-        transfers: [],
-        playerEdits: {},
-        clubCashOverrides: {},
-        addedMatches: [],
-        playerDiscipline: {},
-        clubLineupOverrides: {},
-        customRumors: {},
-      },
-    };
-  }
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || `Gagal membaca ${ADMIN_CFG.path} (HTTP ${res.status})`);
-  }
-  const file = await res.json();
-  const parsed = JSON.parse(base64ToUtf8(file.content || ''));
-  return {
-    sha: file.sha,
-    data: {
-      version: 1,
-      updatedAt: parsed.updatedAt || null,
-      addedPlayers: Array.isArray(parsed.addedPlayers) ? parsed.addedPlayers : [],
-      transfers: Array.isArray(parsed.transfers) ? parsed.transfers : [],
-      playerEdits: (parsed.playerEdits && typeof parsed.playerEdits === 'object') ? parsed.playerEdits : {},
-      clubCashOverrides: (parsed.clubCashOverrides && typeof parsed.clubCashOverrides === 'object') ? parsed.clubCashOverrides : {},
-      addedMatches: Array.isArray(parsed.addedMatches) ? parsed.addedMatches : [],
-      playerDiscipline: (parsed.playerDiscipline && typeof parsed.playerDiscipline === 'object') ? parsed.playerDiscipline : {},
-      clubLineupOverrides: (parsed.clubLineupOverrides && typeof parsed.clubLineupOverrides === 'object') ? parsed.clubLineupOverrides : {},
-      customRumors: (parsed.customRumors && typeof parsed.customRumors === 'object') ? parsed.customRumors : {},
-    },
-  };
-}
-
-async function commitAdminUpdates(mutatorFn, commitMessage) {
-  const token = getStoredToken();
-  if (adminState.tab==='season2') throw new Error('Penyimpanan GitHub tidak tersedia di Season 2.');
-  if (!isAdminOwner()) throw new Error('Belum login token GitHub.');
-  adminState.busy = true;
-  setAdminStatus('info', '⏳ Menyimpan & publish ke GitHub...');
-  renderAdminModalBody();
-
-  try {
-    const { sha, data } = await ghFetchUpdatesFile(token);
-    mutatorFn(data);
-    data.updatedAt = new Date().toISOString();
-
-    const body = {
-      message: commitMessage,
-      content: utf8ToBase64(JSON.stringify(data, null, 2) + '\n'),
-      branch: ADMIN_CFG.branch,
-    };
-    if (sha) body.sha = sha;
-
-    const putRes = await fetch(
-      `https://api.github.com/repos/${ADMIN_CFG.owner}/${ADMIN_CFG.repo}/contents/${ADMIN_CFG.path}`,
-      {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-      }
-    );
-    if (!putRes.ok) {
-      const err = await putRes.json().catch(() => ({}));
-      const msg = err.message || `Gagal commit ke GitHub (HTTP ${putRes.status})`;
-      if (putRes.status === 403 || /not accessible by personal access token/i.test(msg)) {
-        throw new Error(
-          'Token GitHub belum punya izin tulis! Buka github.com/settings/personal-access-tokens -> edit token -> Repository access pilih "Only select repositories" (garuda-tarkam-market) & ubah Permissions -> Contents menjadi "Read and write", lalu Save.'
-        );
-      }
-      throw new Error(msg);
-    }
-
-    // Apply immediately in current browser & refresh every tab
-    applyAdminUpdates(data);
-    rerenderAllViews();
-    setAdminStatus('ok', '✅ Berhasil disimpan & di-push ke GitHub! Sudah tampil di layarmu, dan otomatis live ke semua pengunjung dalam ~30–60 detik.');
-    return true;
-  } catch (err) {
-    setAdminStatus('err', `❌ ${err.message || 'Gagal menyimpan perubahan.'}`);
-    return false;
-  } finally {
-    adminState.busy = false;
-    renderAdminModalBody();
-  }
-}
-
-function setAdminStatus(type, text) {
-  adminState.statusMsg = { type, text };
-}
-
-// ==================== SECRET ENTRY & OWNER PILL ====================
-function updateOwnerShortcuts() {
-  let pill = document.getElementById('ownerAdminPill');
-  const template = document.getElementById('s2AdminShortcut');
-  const shortcut = document.querySelector('.squad-invite a[href="#admin-s2"]');
-  if (!isAdminOwner()) {
-    pill?.remove();
-    shortcut?.remove();
-    return;
-  }
-  if (template && !shortcut) template.after(template.content.cloneNode(true));
-  if (!pill) {
-    pill = document.createElement('button');
-    pill.id = 'ownerAdminPill';
-    pill.type = 'button';
-    pill.className = 'owner-admin-pill';
-    pill.innerHTML = '<span>🔐</span><span>Admin Owner</span>';
-    pill.addEventListener('click', openAdminModal);
-    document.body.appendChild(pill);
-  }
-}
-
-function openAdminModal(section) {
+function openAdminModal() {
   const modal = document.getElementById('adminModal');
   if (!modal) return;
-  if (section === 'season2' || (section !== 'season1' && state.activeSeason === 's2')) adminState.tab = 'season2';
-  else if(adminState.tab==='season2')adminState.tab='add';
-  adminState.statusMsg = null;
-  renderAdminModalBody();
+  window.season2.panel(document.getElementById('adminModalBody'));
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   modal.querySelector('.squad-admin input')?.focus();
@@ -334,7 +93,6 @@ function closeAdminModal() {
   modal.setAttribute('aria-hidden', 'true');
   window.season2?.lock();
   document.getElementById('adminModalBody').replaceChildren();
-  if (adminState.tab === 'season2') adminState.tab = 'add';
   if (['#admin','#admin-s2'].includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
   }
@@ -376,42 +134,16 @@ function initAdminPanel() {
 
   // Open automatically when visiting #admin or ?admin=1
   const checkAdminRoute = () => {
-    if (location.hash === '#admin-s2') {
-      openAdminModal('season2');
-    } else if (location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1') {
-      if (!isAdminOwner()) adminState.tab = 'add';
+    if (['#admin-s2','#admin'].includes(location.hash) || new URLSearchParams(location.search).get('admin')==='1') {
       openAdminModal();
     } else if (modal.classList.contains('open')) {
       closeAdminModal();
     }
   };
   window.addEventListener('hashchange', checkAdminRoute);
-  // A saved credential can expire. Keep both entry points out of the page until verified.
-  async function restoreOwner() {
-    const token = getStoredToken();
-    verifiedOwnerToken = '';
-    adminState.connectedUser = null;
-    updateOwnerShortcuts();
-    if (!token) return;
-    try {
-      const login = await ghVerifyToken(token);
-      if (token !== getStoredToken()) return;
-      verifiedOwnerToken = token;
-      adminState.connectedUser = login;
-      updateOwnerShortcuts();
-    } catch {
-      // Leave the saved credential intact on network errors. Manual login stays available.
-    }
-  }
-  window.addEventListener('storage', event => {
-    if (event.key !== ADMIN_CFG.tokenKey && event.key !== null) return;
-    if (modal.classList.contains('open')) closeAdminModal();
-    restoreOwner();
-  });
-  restoreOwner().then(checkAdminRoute);
+  checkAdminRoute();
 }
 
-// ==================== MODAL RENDERING ====================
 function escapeHtml(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -420,205 +152,12 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-function renderStatusBanner() {
-  if (!adminState.statusMsg) return '';
-  return `<div class="admin-status ${adminState.statusMsg.type}">${escapeHtml(adminState.statusMsg.text)}</div>`;
-}
-
-function renderAdminModalBody() {
-  const root = document.getElementById('adminModalBody');
-  if (!root) return;
-
-  const owner = isAdminOwner();
-  if (adminState.tab === 'season2') {
-    window.season2.panel(root,()=>{window.season2.lock();openAdminModal('season1');});
-    return;
-  }
-  if (!owner) {
-    root.innerHTML = renderLoginView();
-    bindLoginEvents(root);
-    return;
-  }
-
-  const user = adminState.connectedUser || getStoredUser() || ADMIN_CFG.owner;
-  const uCount =
-    (window.__ADMIN_UPDATES__.addedPlayers || []).length +
-    (window.__ADMIN_UPDATES__.transfers || []).length +
-    Object.keys(window.__ADMIN_UPDATES__.playerEdits || {}).length +
-    Object.keys(window.__ADMIN_UPDATES__.clubCashOverrides || {}).length +
-    (window.__ADMIN_UPDATES__.addedMatches || []).length +
-    Object.keys(window.__ADMIN_UPDATES__.playerDiscipline || {}).length +
-    Object.keys(window.__ADMIN_UPDATES__.clubLineupOverrides || {}).length +
-    Object.keys(window.__ADMIN_UPDATES__.customRumors || {}).length;
-
-  root.innerHTML = `
-    <div class="admin-topbar">
-      <div>
-        <div class="admin-badge">🔐 SEASON 1 · @${escapeHtml(user)}</div>
-        <h2 class="admin-title">Panel Admin TARKAMMARKT</h2>
-      </div>
-      <div class="admin-topbar-actions">
-        <button type="button" class="admin-ghost-btn" id="adminSyncBtn" ${adminState.busy ? 'disabled' : ''} title="Tarik data terbaru dari GitHub">↻ Sync</button>
-        <button type="button" class="admin-danger-btn" id="adminLogoutBtn" ${adminState.busy ? 'disabled' : ''}>🚪 Keluar</button>
-      </div>
-    </div>
-
-    ${renderStatusBanner()}
-
-    <div class="admin-tabs">
-      <button type="button" class="admin-tab ${adminState.tab === 'season2' ? 'active' : ''}" data-atab="season2">🏆 Admin Season 2</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'add' ? 'active' : ''}" data-atab="add">➕ Tambah</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'transfer' ? 'active' : ''}" data-atab="transfer">🔄 Transfer</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'edit' ? 'active' : ''}" data-atab="edit">✏️ Edit &amp; Kas</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'match' ? 'active' : ''}" data-atab="match">⚽ Pertandingan</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'discipline' ? 'active' : ''}" data-atab="discipline">🩹 Kartu &amp; Cedera</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'lineup' ? 'active' : ''}" data-atab="lineup">📋 Starting XI</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'rumor' ? 'active' : ''}" data-atab="rumor">🗞️ Rumor</button>
-      <button type="button" class="admin-tab ${adminState.tab === 'history' ? 'active' : ''}" data-atab="history">🕘 Riwayat (${uCount})</button>
-    </div>
-
-    <div class="admin-panel-content" id="adminPanelContent"></div>
-  `;
-
-  root.querySelectorAll('.admin-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      adminState.tab = btn.dataset.atab;
-      adminState.statusMsg = null;
-      renderAdminModalBody();
-    });
-  });
-
-  const logoutBtn = root.querySelector('#adminLogoutBtn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      window.season2?.lock();
-      adminState.tab = 'add';
-      if (location.hash === '#admin-s2') history.replaceState(null, '', '#admin');
-      verifiedOwnerToken = '';
-      setStoredToken('', '');
-      adminState.connectedUser = null;
-      adminState.statusMsg = { type: 'info', text: 'Token sudah dihapus dari browser ini.' };
-      updateOwnerShortcuts();
-      if (typeof rerenderAllViews === 'function') rerenderAllViews();
-      renderAdminModalBody();
-    });
-  }
-
-  const syncBtn = root.querySelector('#adminSyncBtn');
-  if (syncBtn) {
-    syncBtn.addEventListener('click', async () => {
-      adminState.busy = true;
-      setAdminStatus('info', '⏳ Mengambil data terbaru dari GitHub...');
-      renderAdminModalBody();
-      try {
-        const { data } = await ghFetchUpdatesFile(getStoredToken());
-        applyAdminUpdates(data);
-        rerenderAllViews();
-        setAdminStatus('ok', '✅ Data berhasil disinkronkan dari GitHub.');
-      } catch (e) {
-        setAdminStatus('err', `❌ ${e.message}`);
-      } finally {
-        adminState.busy = false;
-        renderAdminModalBody();
-      }
-    });
-  }
-
-  const content = root.querySelector('#adminPanelContent');
-  renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,BASE_SNAPSHOT,FORMATIONS,FORMATION_SLOTS,
-    adminState,commitAdminUpdates,renderAdminModalBody,setAdminStatus,rumorInfo,updates:window.__ADMIN_UPDATES__});
-}
-
-// ==================== LOGIN VIEW ====================
-function renderLoginView() {
-  return `
-    <div class="admin-login-box">
-      <a class="s2-queue-link" href="#admin-s2">Pengajuan tim Season 2 →</a>
-      <div class="admin-badge">🔐 KHUSUS OWNER (@${ADMIN_CFG.owner})</div>
-      <h2 class="admin-title" style="margin-top:6px;">Login Panel Admin</h2>
-      <p class="admin-sub">
-        Masukkan <strong>GitHub Personal Access Token</strong> milikmu sekali saja. Token hanya tersimpan di browser HP/laptop ini dan <strong>tidak pernah</strong> masuk ke kode website — orang lain tidak bisa mengakses atau mengubah data.
-      </p>
-
-      ${renderStatusBanner()}
-
-      <form id="adminLoginForm" class="admin-form">
-        <label class="admin-field">
-          <span>GitHub Personal Access Token</span>
-          <div class="admin-token-row">
-            <input type="password" id="adminTokenInput" placeholder="github_pat_... atau ghp_..." autocomplete="off" required />
-            <button type="button" class="admin-ghost-btn" id="toggleTokenVis">👁️</button>
-          </div>
-        </label>
-        <button type="submit" class="admin-primary-btn" id="adminLoginSubmit" ${adminState.busy ? 'disabled' : ''}>
-          ${adminState.busy ? '⏳ Memverifikasi...' : '🔑 Verifikasi & Masuk Owner Mode'}
-        </button>
-      </form>
-
-      <details class="admin-guide">
-        <summary>📖 Cara buat GitHub Token khusus repo ini (30 detik)</summary>
-        <ol>
-          <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
-          <li><strong>Token name:</strong> isi bebas, misal <code>Tarkammarkt Admin</code></li>
-          <li><strong>Expiration:</strong> pilih 90 days atau 1 year</li>
-          <li><strong>Repository access:</strong> wajib pilih <em>Only select repositories</em> (JANGAN <em>Public Repositories (read-only)</em>) → centang <code>${ADMIN_CFG.owner}/${ADMIN_CFG.repo}</code></li>
-          <li><strong>Permissions → Repository permissions → Contents:</strong> wajib ubah ke <strong>Read and write</strong></li>
-          <li>Klik <strong>Generate token</strong>, salin tokennya, lalu tempel di kotak atas!</li>
-        </ol>
-      </details>
-    </div>
-  `;
-}
-
-function bindLoginEvents(root) {
-  const toggleBtn = root.querySelector('#toggleTokenVis');
-  const inp = root.querySelector('#adminTokenInput');
-  if (toggleBtn && inp) {
-    toggleBtn.addEventListener('click', () => {
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-    });
-  }
-  const form = root.querySelector('#adminLoginForm');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const token = (inp.value || '').trim();
-      if (!token) return;
-      adminState.busy = true;
-      setAdminStatus('info', '⏳ Mengecek izin repo GitHub...');
-      renderAdminModalBody();
-      try {
-        const login = await ghVerifyToken(token);
-        setStoredToken(token, login);
-        verifiedOwnerToken = token;
-        adminState.connectedUser = login;
-        // Also pull latest admin-updates.json directly from GitHub
-        try {
-          const { data } = await ghFetchUpdatesFile(token);
-          applyAdminUpdates(data);
-          rerenderAllViews();
-        } catch (syncErr) { /* non-fatal */ }
-        updateOwnerShortcuts();
-        if (typeof rerenderAllViews === 'function') rerenderAllViews();
-        setAdminStatus('ok', `✅ Terhubung sebagai @${login}! Tombol ✏️ Edit Pemain juga sudah aktif di seluruh halaman.`);
-      } catch (err) {
-        setAdminStatus('err', `❌ ${err.message}`);
-      } finally {
-        adminState.busy = false;
-        renderAdminModalBody();
-      }
-    });
-  }
-}
-
-// ==================== TAB 1: ADD NEW PLAYER ====================
-// Scope every form and its event handlers to the league they were opened in.
-function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,BASE_SNAPSHOT,FORMATIONS,FORMATION_SLOTS,
-    adminState,commitAdminUpdates,renderAdminModalBody,setAdminStatus,rumorInfo,updates,s2=false}) {
+function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,FORMATIONS,FORMATION_SLOTS,
+    adminState,commitAdminUpdates,renderAdminModalBody,setAdminStatus,updates}) {
   const tabs={add:renderAddPlayerTab,transfer:renderTransferTab,edit:renderEditTab,match:renderMatchTab,
     discipline:renderDisciplineTab,lineup:renderLineupTab,rumor:renderRumorAdminTab,history:renderHistoryTab};
   tabs[adminState.tab](content);
-  if(s2){
+  {
     const tt=content.querySelector('#edTiktok');
     if(tt && tt.value)tt.readOnly=true;
     const tr=content.querySelector('#trNewOvr');
@@ -716,7 +255,7 @@ function renderAddPlayerTab(container) {
         <div class="admin-grid-2" style="margin-top:8px;">
           <label class="admin-field">
             <span>Periode</span>
-            <input type="text" id="addPeriod" value="Pekan ${s2?1:2}" />
+            <input type="text" id="addPeriod" value="Pekan 1" />
           </label>
           <label class="admin-field">
             <span>Catatan Transfer (opsional)</span>
@@ -786,7 +325,7 @@ function renderAddPlayerTab(container) {
     const isFA = targetClubId === 'free-agent';
     const pos = el('addPos').value;
     const number = el('addNumber').value.trim() || '–';
-    const ovr = Math.max(s2?1:50, Math.min(s2?99:95, Number(el('addOvr').value) || 74));
+    const ovr = Math.max(1, Math.min(99, Number(el('addOvr').value) || 74));
     const value = Math.max(1, Number(el('addValue').value) || 1);
     const tiktok = el('addTiktok').value.trim().replace(/^@+/, '');
     const asal = el('addAsal').value.trim();
@@ -913,7 +452,7 @@ function renderTransferTab(container) {
           <div class="admin-grid-2">
             <label class="admin-field">
               <span>Periode</span>
-              <input type="text" id="trPeriod" value="Pekan ${s2?1:2}" />
+              <input type="text" id="trPeriod" value="Pekan 1" />
             </label>
             <label class="admin-field">
               <span>Catatan Log Bursa Transfer</span>
@@ -981,7 +520,7 @@ function renderTransferTab(container) {
       const fee = Math.max(0, Number(container.querySelector('#trFee').value) || 0);
       const newPos = container.querySelector('#trNewPos').value;
       const newNumber = container.querySelector('#trNewNum').value.trim() || '–';
-      const newOvr = Math.max(s2?1:50, Math.min(s2?99:95, Number(container.querySelector('#trNewOvr').value) || selected.ovr));
+      const newOvr = Math.max(1, Math.min(99, Number(container.querySelector('#trNewOvr').value) || selected.ovr));
       const newValue = Math.max(1, Number(container.querySelector('#trNewVal').value) || selected.value);
       const period = container.querySelector('#trPeriod').value.trim() || 'Pekan 2';
       const note = container.querySelector('#trNote').value.trim() || `Pindah ke ${toClub ? toClub.name : toId}`;
@@ -1255,7 +794,7 @@ function renderEditTab(container) {
       e.preventDefault();
       const name = q('edName').value.trim() || selected.name;
       const pos = q('edPos').value;
-      const ovr = Math.max(s2?1:50, Math.min(s2?99:95, Number(q('edOvr').value) || selected.ovr));
+      const ovr = Math.max(1, Math.min(99, Number(q('edOvr').value) || selected.ovr));
       const value = Math.max(1, Number(q('edVal').value) || selected.value);
       const trend = q('edTrend').value.trim() || selected.trend || '+1';
       const number = q('edNum').value.trim() || '–';
@@ -1315,12 +854,12 @@ function renderEditTab(container) {
     container.querySelectorAll('input[data-cash-club]').forEach((inp) => {
       const cid = inp.dataset.cashClub;
       const val = Math.max(0, Number(inp.value) || 0);
-      const baseCash = s2 ? CLUBS.find(c=>c.id===cid).cash : BASE_SNAPSHOT && BASE_SNAPSHOT.clubCash ? BASE_SNAPSHOT.clubCash[cid] : null;
+      const baseCash = CLUBS.find(c=>c.id===cid).cash;
       if (val !== baseCash) overrides[cid] = val;
     });
     await commitAdminUpdates(
       (data) => {
-        data.clubCashOverrides = s2 ? {...data.clubCashOverrides,...overrides} : overrides;
+        data.clubCashOverrides = {...data.clubCashOverrides,...overrides};
       },
       'Admin: Update uang kas klub'
     );
@@ -1332,7 +871,7 @@ function ensureMatchDraft() {
   if (adminState.matchDraft) return adminState.matchDraft;
   const maxRound = (typeof MATCHES !== 'undefined' && MATCHES.length)
     ? Math.max(...MATCHES.map((m) => Number(m.round) || 1))
-    : s2 ? 0 : 1;
+    : 0;
   const home = CLUBS[0].id;
   const away = CLUBS[1].id;
   const homeClub = CLUBS.find((c) => c.id === home);
@@ -1790,7 +1329,7 @@ function findDuplicateJerseyNumbers(club, numbersMap) {
   const buckets = new Map();
   club.players.forEach((p) => {
     let raw = String(numbersMap[p.id] ?? p.number ?? '').trim();
-    if(s2 && /^\d+$/.test(raw)) raw = String(Number(raw));
+    if(/^\d+$/.test(raw)) raw = String(Number(raw));
     if (!raw || raw === '–' || raw === '-') return;
     if (!buckets.has(raw)) buckets.set(raw, []);
     buckets.get(raw).push(p);
@@ -1803,7 +1342,7 @@ function findDuplicateJerseyNumbers(club, numbersMap) {
 }
 
 function renderLineupTab(container) {
-  if (!adminState.lineupDraft) initLineupDraftForClub(s2 ? adminState.preferredClubId || CLUBS[0].id : state.activeClubId || CLUBS[0].id);
+  if (!adminState.lineupDraft) initLineupDraftForClub(adminState.preferredClubId || CLUBS[0].id);
   const d = adminState.lineupDraft;
   const club = CLUBS.find((c) => c.id === d.clubId) || CLUBS[0];
   const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
@@ -1834,7 +1373,7 @@ function renderLineupTab(container) {
     if (!p) return '';
     const absent = isPlayerUnavailable(p);
     const numVal = String(d.numbers[pid] ?? p.number ?? '–').trim();
-    const isDup = dupNums.has(s2 && /^\d+$/.test(numVal) ? String(Number(numVal)) : numVal);
+    const isDup = dupNums.has(/^\d+$/.test(numVal) ? String(Number(numVal)) : numVal);
     const isPicked = adminState.lineupSwapPick && adminState.lineupSwapPick.slot === slot && adminState.lineupSwapPick.index === idx;
     const slotTag = slot === 'xi' ? `<span class="xi-slot-pill">${idx + 1}. ${slotLabels[idx] || p.pos}</span>` : `<span class="xi-slot-pill sub">SUB</span>`;
 
@@ -1876,7 +1415,7 @@ function renderLineupTab(container) {
       </div>
 
       ${dupBanner}
-      ${s2&&dups.length?'<button type="button" id="suggestShirts" class="admin-ghost-btn">Usulkan nomor yang kosong</button><p>Nomor baru hanya diterapkan setelah kamu menyimpan Starting XI.</p>':''}
+      ${dups.length?'<button type="button" id="suggestShirts" class="admin-ghost-btn">Usulkan nomor yang kosong</button><p>Nomor baru hanya diterapkan setelah kamu menyimpan Starting XI.</p>':''}
 
       <div class="admin-rule-note" style="margin-top:0;">
         💡 <strong>Seret (drag &amp; drop)</strong> pemain untuk tukar posisi, atau di HP klik tombol <strong>⇄</strong> lalu klik slot tujuan. Nomor punggung bisa langsung diedit di kolom kanan.
@@ -2037,10 +1576,7 @@ function renderLineupTab(container) {
       },
       `Admin: Update Starting XI & formasi ${club.name} (${d.formation})`
     );
-    if (!s2 && ok && typeof resetLineup === 'function') {
-      resetLineup(club);
-      renderActiveClub();
-    }
+
   });
 }
 
@@ -2051,7 +1587,7 @@ function renderRumorAdminTab(container) {
     ? MARKET_PLAYERS.find((p) => p.id === adminState.selectedRumorPlayerId)
     : null;
   const curCustom = selected ? customMap[selected.id] : null;
-  const curAuto = selected && typeof rumorInfo === 'function' ? rumorInfo(selected) : null;
+  const curAuto = null;
 
   const targetClubId = (curCustom && curCustom.targetClubId) || (curAuto && curAuto.rival && curAuto.rival.id) || (CLUBS.find((c) => !selected || c.id !== selected.clubId)?.id || '');
   const rivalClubId = (curCustom && Array.isArray(curCustom.rivals) && curCustom.rivals[0]) || (curAuto && curAuto.rivals && curAuto.rivals[0] && curAuto.rivals[0].id) || '';
@@ -2414,7 +1950,7 @@ function renderHistoryTab(container) {
 
   container.innerHTML = rows.length
     ? `<div class="admin-hist-list">${rows.join('')}</div>`
-    : `<div class="admin-empty-hint">Belum ada perubahan tersimpan di ${s2?'Season 2':'<code>admin-updates.json</code>'}. Semua yang kamu tambah/edit dari Panel Admin akan muncul di sini dan bisa di-undo kapan saja.</div>`;
+    : `<div class="admin-empty-hint">Belum ada perubahan tersimpan di Season 2. Semua yang kamu tambah/edit dari Panel Admin akan muncul di sini dan bisa di-undo kapan saja.</div>`;
 
   container.querySelectorAll('[data-undo-type]').forEach((btn) => {
     btn.addEventListener('click', async () => {

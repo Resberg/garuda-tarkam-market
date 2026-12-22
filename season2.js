@@ -1174,7 +1174,7 @@
           if (!code || !(await request('season2_access?select=singleton',{code})).length) throw Error('Kode tidak cocok.');
           if (!box.isConnected) return;
           adminCode = code;
-          league.open(root,backToOne);
+          league.open(root);
         } catch(err) { box.querySelector('[role=alert]').textContent=err.message; go.disabled=false; }
       };
       return;
@@ -1204,7 +1204,7 @@
       if (!box.isConnected) return;
       if (!access.length) {
         window.season2.lock();
-        window.season2.panel($('adminModalBody'),backToOne);
+        window.season2.panel($('adminModalBody'));
         $('adminModalBody').querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
         return;
       }
@@ -1299,12 +1299,8 @@
       }
     } catch(err) { message.textContent=err.message; }
   }
-  let backToOne;
-  window.season2 = { review, showTeams, panel(root,back){
-    backToOne=back;
-    if(adminCode)return league.open(root,back);
+  window.season2 = { review, showTeams, panel(root){
+    if(adminCode)return league.open(root);
     review(root);
-    const go=document.createElement('button');
-    go.className='admin-ghost-btn';go.textContent='← Admin Season 1';go.onclick=back;root.append(go);
   }, lock(){ league.lock();adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
 })();

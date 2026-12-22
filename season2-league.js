@@ -194,30 +194,29 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     const tools={season2:'🏆 Pengajuan Tim S2',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'🔄 Transfer',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
     root.innerHTML=`<div class="admin-topbar"><div><div class="admin-badge">SEASON 2 · SUPABASE</div>
       <h2 class="admin-title">Panel Admin TARKAMMARKT</h2></div>
-      <div class="admin-topbar-actions"><button class="admin-ghost-btn" data-one>Season 1</button>
+      <div class="admin-topbar-actions">
       <button class="admin-ghost-btn" data-sync>↻ Sync</button><button class="admin-danger-btn" data-lock>Kunci</button></div></div>
       <div class="admin-tabs">${Object.entries(tools).map(([id,name])=>`<button class="admin-tab ${st.tab===id?'active':''}" data-atab="${id}">${name}</button>`).join('')}</div>
       <p class="s2-msg" role="status">${esc(st.statusMsg?.text||'')}</p><div class="admin-panel-content" id="adminPanelContent"></div>`;
-    root.querySelector('[data-one]').onclick=ctx.back;
-    root.querySelector('[data-lock]').onclick=()=>{window.season2.lock();window.season2.panel(root,ctx.back);};
-    root.querySelector('[data-sync]').onclick=()=>open(root,ctx.back,st.tab);
+    root.querySelector('[data-lock]').onclick=()=>{window.season2.lock();window.season2.panel(root);};
+    root.querySelector('[data-sync]').onclick=()=>open(root,st.tab);
     for(const btn of root.querySelectorAll('[data-atab]'))btn.onclick=()=>{
       if(st.busy)return;
-      if(st.tab==='season2'&&btn.dataset.atab!=='season2')return open(root,ctx.back,btn.dataset.atab);
+      if(st.tab==='season2'&&btn.dataset.atab!=='season2')return open(root,btn.dataset.atab);
       st.tab=btn.dataset.atab;st.statusMsg=null;paint(ctx);
     };
     const content=root.querySelector('#adminPanelContent');
     if(st.tab==='season2')return window.season2.review(content);
     if(st.tab==='academy')return promote(content,ctx);
-    renderLeagueTool(content,{...m,s2:true,adminState:st,renderAdminModalBody:()=>paint(ctx),
+    renderLeagueTool(content,{...m,adminState:st,renderAdminModalBody:()=>paint(ctx),
       setAdminStatus:(type,text)=>st.statusMsg={type,text},commitAdminUpdates:fn=>commit(ctx,fn)});
     if(st.tab==='edit'){
       const empty=content.querySelector('.admin-empty-hint');
       if(empty)empty.textContent='Cari pemain inti, cadangan, atau Free Agent. Untuk pemain akademi, buka Promosi.';
     }
   }
-  async function open(root,back,tab='season2'){
-    const ctx=session={root,back,state:{tab,disciplineClubFilter:'all'}};
+  async function open(root,tab='season2'){
+    const ctx=session={root,state:{tab,disciplineClubFilter:'all'}};
     if(tab!=='season2'){
       root.innerHTML='<p role="status">Memuat data Season 2…</p>';
       try{await refresh(true);if(!league)throw Error('Belum ada data liga.');}
