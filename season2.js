@@ -1165,7 +1165,7 @@
       box.innerHTML = title+`<form>
         <label>Kode admin Season 2<input type="password" required autocomplete="off" placeholder="Kode dari Supabase"></label>
         <p>Buka <a href="${dashboard}" target="_blank" rel="noopener">Table Editor Supabase</a>, pilih season2_access, lalu salin admin_code. Simpan kode ini untuk admin saja.</p>
-        <div class="squad-row"><button type="submit" class="squad-primary">Buka admin Season 2</button></div><p>Menutup panel tetap membuatmu masuk di halaman ini. Pilih Kunci saat selesai.</p>
+        <div class="squad-row"><button type="submit" class="squad-primary">Buka admin Season 2</button></div><p>Browser ini akan tetap masuk setelah dimuat ulang atau ditutup. Gunakan perangkat pribadi. Klik Kunci untuk keluar.</p>
         <p role="alert"></p></form>`;
       const input = box.querySelector('input');
       box.querySelector('form').onsubmit = async e=>{
@@ -1174,13 +1174,14 @@
         const go = box.querySelector('button');
         go.disabled = true;
         try {
-          if (!code || !(await request('season2_access?select=singleton',{code})).length) throw Error('Kode tidak cocok.');
-          if (!box.isConnected) return;
-          adminCode = code;
-          const shortcut=document.createElement('button');
-          shortcut.id='s2Return';shortcut.className='owner-admin-pill';
-          shortcut.textContent='Admin S2';shortcut.onclick=()=>openAdminModal();
-          document.body.append(shortcut);
+          const ticket=code && await deviceRequest(code,false);
+          if(!ticket)throw Error('Kode tidak cocok.');
+          if(!box.isConnected){deviceRequest(ticket,true).catch(()=>{});return;}
+          adminCode=ticket;
+          input.value='';
+          try{localStorage.setItem(deviceKey,ticket);}
+          catch{alert('Browser memblokir penyimpanan. Sesi ini hanya berlaku sampai halaman dimuat ulang.');}
+          shortcut();
           league.open(root);
         } catch(err) { box.querySelector('[role=alert]').textContent=err.message; go.disabled=false; }
       };
@@ -1210,7 +1211,7 @@
       ]);
       if (!box.isConnected) return;
       if (!access.length) {
-        window.season2.lock();
+        forgetDevice(adminCode);
         window.season2.panel($('adminModalBody'));
         $('adminModalBody').querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
         return;
@@ -1315,8 +1316,71 @@
       }
     } catch(err) { message.textContent=err.message; }
   }
-  window.season2 = { review, showTeams, panel(root){
+  const deviceKey='tarkam.s2.device.v1';
+  function savedDevice(){
+    try {
+      const key=localStorage.getItem(deviceKey);
+      return /^s2\.[a-f0-9-]{72}$/.test(key||'')?key:'';
+    }catch{return '';}
+  }
+  function shortcut(){
+    if($('s2Return'))return;
+    const button=document.createElement('button');
+    button.id='s2Return';button.className='owner-admin-pill';
+    button.textContent='Admin S2';button.onclick=()=>openAdminModal();
+    document.body.append(button);
+  }
+  function clearPanel(){
+    $('s2Return')?.remove();league.lock();adminSearch='';adminCode='';offset=0;filter='pending';
+  }
+  function forgetDevice(code){
+    if(savedDevice()===code){
+      try{localStorage.removeItem(deviceKey);}catch{}
+    }
+    clearPanel();
+  }
+  const deviceRequest=(code,forget)=>request('rpc/s2_admin_device',{method:'POST',code,data:{forget}});
+  let restoring;
+  function restoreDevice(){
+    const code=savedDevice();
+    if(!code)return;
+    const pending=request('season2_access?select=singleton',{code}).then(access=>{
+      if(savedDevice()!==code)return;
+      if(!access.length){forgetDevice(code);return;}
+      adminCode=code;
+      shortcut();
+    }).catch(()=>{
+      // Keep the saved session through transient connection failures.
+      if(savedDevice()===code)shortcut();
+    }).finally(()=>{if(restoring===pending)restoring=null;});
+    restoring=pending;
+    return pending;
+  }
+  window.season2 = { review, showTeams, async panel(root){
+    if(!adminCode && savedDevice()){
+      const wait=document.createElement('p');
+      wait.textContent='Memeriksa sesi admin…';root.replaceChildren(wait);
+      await (restoring||restoreDevice());
+      if(!wait.isConnected)return;
+      if(!adminCode && savedDevice()){
+        wait.textContent='Belum bisa memeriksa sesi. Periksa koneksi lalu ';
+        const retry=document.createElement('button');
+        retry.textContent='Coba lagi';retry.onclick=()=>this.panel(root);wait.append(retry);
+        return;
+      }
+    }
     if(adminCode)return league.resume(root);
     review(root);
-  }, dismiss(){league.dismiss();}, lock(){ $('s2Return')?.remove();league.lock();adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
+  }, dismiss(){league.dismiss();}, lock(){
+    const code=adminCode;
+    forgetDevice(code);
+    if(code)deviceRequest(code,true).catch(()=>alert('Perangkat sudah keluar secara lokal. Server gagal mengonfirmasi pencabutan sesi.'));
+  }};
+  window.addEventListener('storage',event=>{
+    if(event.key!==deviceKey && event.key!==null)return;
+    clearPanel();
+    restoreDevice();
+    if($('adminModal').classList.contains('open'))window.season2.panel($('adminModalBody'));
+  });
+  restoreDevice();
 })();
