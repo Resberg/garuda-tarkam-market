@@ -591,3 +591,13 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 .cup-tree.single section>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
 .cup-tree.single .cup-node::before,.cup-tree.single .cup-node::after{display:none}
 .cup-tree.single .cup-node{padding:0}
+
+#ownerBody .owner-editor select {min-height:42px;min-width:0;padding:8px;border:1px solid #54638c;background:#090f21;color:white;border-radius:10px;font-size:16px}
+.owner-editor legend {color:var(--gold);font-weight:800}
+.owner-player {display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center;overflow-wrap:anywhere}
+.owner-player small {display:block;color:#bac7e6;margin-top:4px}
+.owner-actions {display:flex;gap:6px}
+.owner-actions select {flex:1;width:0}
+.owner-editor .swap-footer {position:sticky;bottom:-18px;z-index:1;padding:10px 0 15px;margin-top:12px}
+.owner-editor [role=status] {margin-bottom:8px;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.owner-editor .swap-results button {display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin:6px 0}
