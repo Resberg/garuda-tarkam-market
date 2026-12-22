@@ -234,6 +234,7 @@ async function ghFetchUpdatesFile(token) {
 
 async function commitAdminUpdates(mutatorFn, commitMessage) {
   const token = getStoredToken();
+  if (adminState.tab==='season2') throw new Error('Penyimpanan GitHub tidak tersedia di Season 2.');
   if (!isAdminOwner()) throw new Error('Belum login token GitHub.');
   adminState.busy = true;
   setAdminStatus('info', '⏳ Menyimpan & publish ke GitHub...');
@@ -1788,7 +1789,8 @@ function initLineupDraftForClub(clubId) {
 function findDuplicateJerseyNumbers(club, numbersMap) {
   const buckets = new Map();
   club.players.forEach((p) => {
-    const raw = String(numbersMap[p.id] ?? p.number ?? '').trim();
+    let raw = String(numbersMap[p.id] ?? p.number ?? '').trim();
+    if(s2 && /^\d+$/.test(raw)) raw = String(Number(raw));
     if (!raw || raw === '–' || raw === '-') return;
     if (!buckets.has(raw)) buckets.set(raw, []);
     buckets.get(raw).push(p);
@@ -1801,7 +1803,7 @@ function findDuplicateJerseyNumbers(club, numbersMap) {
 }
 
 function renderLineupTab(container) {
-  if (!adminState.lineupDraft) initLineupDraftForClub(s2 ? CLUBS[0].id : state.activeClubId || CLUBS[0].id);
+  if (!adminState.lineupDraft) initLineupDraftForClub(s2 ? adminState.preferredClubId || CLUBS[0].id : state.activeClubId || CLUBS[0].id);
   const d = adminState.lineupDraft;
   const club = CLUBS.find((c) => c.id === d.clubId) || CLUBS[0];
   const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
@@ -1832,7 +1834,7 @@ function renderLineupTab(container) {
     if (!p) return '';
     const absent = isPlayerUnavailable(p);
     const numVal = String(d.numbers[pid] ?? p.number ?? '–').trim();
-    const isDup = dupNums.has(numVal);
+    const isDup = dupNums.has(s2 && /^\d+$/.test(numVal) ? String(Number(numVal)) : numVal);
     const isPicked = adminState.lineupSwapPick && adminState.lineupSwapPick.slot === slot && adminState.lineupSwapPick.index === idx;
     const slotTag = slot === 'xi' ? `<span class="xi-slot-pill">${idx + 1}. ${slotLabels[idx] || p.pos}</span>` : `<span class="xi-slot-pill sub">SUB</span>`;
 
@@ -1874,6 +1876,7 @@ function renderLineupTab(container) {
       </div>
 
       ${dupBanner}
+      ${s2&&dups.length?'<button type="button" id="suggestShirts" class="admin-ghost-btn">Usulkan nomor yang kosong</button><p>Nomor baru hanya diterapkan setelah kamu menyimpan Starting XI.</p>':''}
 
       <div class="admin-rule-note" style="margin-top:0;">
         💡 <strong>Seret (drag &amp; drop)</strong> pemain untuk tukar posisi, atau di HP klik tombol <strong>⇄</strong> lalu klik slot tujuan. Nomor punggung bisa langsung diedit di kolom kanan.
@@ -1926,6 +1929,18 @@ function renderLineupTab(container) {
     d.formation = e.target.value;
     renderAdminModalBody();
   });
+
+  const suggest=container.querySelector('#suggestShirts');
+  if(suggest)suggest.onclick=()=>{
+    const used=new Set(Object.values(d.numbers).map(Number));
+    const available=Array.from({length:99},(_,i)=>i+1).filter(n=>!used.has(n));
+    for(const {players} of dups){
+      const ordered=[...players].sort((a,b)=>Number(d.starters.includes(b.id))-Number(d.starters.includes(a.id)));
+      for(const p of ordered.slice(1))if(available.length)d.numbers[p.id]=String(available.shift());
+    }
+    setAdminStatus('info','Periksa nomor usulan sebelum menyimpan. Data publik belum berubah.');
+    renderAdminModalBody();
+  };
 
   // Live jersey number editing + duplicate re-check
   container.querySelectorAll('[data-xi-num]').forEach((inp) => {

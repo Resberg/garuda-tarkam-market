@@ -57,8 +57,8 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     if($('s2Results').innerHTML!==html)$('s2Results').innerHTML=html;
     $('leagueNotice').textContent='';
   }
-  async function sync(){
-    const [base,state]=await Promise.all([seed,request('rpc/s2_league_read',{method:'POST',data:{}})]);
+  async function sync(state){
+    const base=await seed;
     const {teams,cards,ready}=source();
     if(!base||!ready||!state)throw Error('Data belum lengkap. Coba muat ulang.');
     if(state.revision<revision)return;
@@ -87,6 +87,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     if(saveBusy||ctx!==session||!adminKey())return false;
     const st=ctx.state;
     st.busy=saveBusy=true;
+    ctx.root.inert=true;
     const status=(type,text)=>st.statusMsg={type,text};
     try{
       if(ctx.version!==revision)throw Error('Ada pembaruan. Klik Sync lalu ulangi.');
@@ -139,12 +140,14 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
         data:{expected:ctx.version,patch,assignments:moves,approved_ids:before.approved.map(t=>t.id)}});
       next.moves=moves;ctx.model=next;ctx.version=nextVersion;
       publish(next,nextVersion);
+      const selectedClub=st.lineupDraft?.clubId;
       st.lineupDraft=st.matchDraft=null;
+      if(selectedClub)st.preferredClubId=selectedClub;
       status('ok','Tersimpan di Season 2 · Supabase');
       refresh().catch(()=>status('err','Tersimpan. Klik Sync untuk memperbarui tampilan.'));
       return true;
     }catch(e){status('err',e.message);return false;}
-    finally{st.busy=saveBusy=false;if(session===ctx)paint(ctx);}
+    finally{st.busy=saveBusy=false;ctx.root.inert=false;if(session===ctx)paint(ctx);}
   }
   function promote(root,ctx){
     const m=ctx.model;

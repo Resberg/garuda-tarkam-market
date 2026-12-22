@@ -399,10 +399,9 @@
     };
   }
 
-  function markConflicts(rows,approved) {
+  function markConflicts(rows,approved,moves=league.current?.moves) {
     const owners=new Map(approved.flatMap(t=>t.players.map(p=>[normalize(p.tiktok),t.name])));
-    for(const p of liveCards)if(p.tiktok&&p.team)owners.set(normalize(p.tiktok),p.team);
-    for(const [h,team] of Object.entries(league.current?.moves||{})){
+    for(const [h,team] of Object.entries(moves||{})){
       if(team)owners.set(h,team);else owners.delete(h);
     }
     for (const t of rows) if(t.status==='pending') {
@@ -596,9 +595,9 @@
   }
   boardSort.onclick=()=>{ovrAscending=!ovrAscending;sortBoard();};
 
-  function renderBoard(rows) {
+  function renderBoard(rows,moves) {
     const open = new Set(boardRows.filter(row=>!row.rows[1].hidden).map(row=>row.dataset.id));
-    markConflicts(rows,rows.filter(t=>t.status==='approved'));
+    markConflicts(rows,rows.filter(t=>t.status==='approved'),moves);
     teams=rows;
     boardFilters.innerHTML=Object.entries({all:'Semua',...statusLabel}).map(([key,label])=>{
       const n=key==='all'?teams.length:teams.filter(t=>t.status===key).length;
@@ -626,7 +625,7 @@
         if (detail.hidden || sheet.childElementCount) return;
         sheet.innerHTML=publicLineup(team);
         if(team.status==='approved'){
-          sheet.insertAdjacentHTML('beforeend','<a class="s2-queue-link" data-view-club href="#klub-s2">Lihat klub &amp; formasi</a>');
+          sheet.insertAdjacentHTML('afterbegin','<p class="book-note">Ini skuad saat pendaftaran. Perubahan transfer dan Starting XI ada di skuad aktif.</p><a class="s2-queue-link" data-view-club href="#klub-s2">Lihat skuad aktif →</a>');
           sheet.querySelector('[data-view-club]').onclick=()=>{drawClubs('s2-'+team.id);};
         }
         const swap=sheet.querySelector('[data-swap]');
@@ -817,7 +816,7 @@
       const {x,y}=coords[i];
       return `<button type="button" class="pitch-token" data-slot-index="${i}" style="left:${x}%;top:${y}%" title="${safe(p.name)}">
         ${avatar(p,54)}<span class="token-plate"><span class="token-name">${safe(p.name)}</span>
-        <span class="token-price">${safe(p.pos)} · ${safe(p.ovr)}</span></span></button>`;
+        <span class="token-price">${safe(seasonSlots[formation]?.[i]||p.pos)} · ${safe(p.ovr)}</span></span></button>`;
     }).join('');
     const groups={inti:roster.slice(0,club.starters),cadangan:roster.slice(club.starters),akademi:academy};
     const labels={inti:'Inti',cadangan:'Cadangan',akademi:'Akademi'};
@@ -964,8 +963,12 @@
   }
   $('rosterPrev').onclick=()=>turnPage(-1);
   $('rosterNext').onclick=()=>turnPage(1);
-  async function loadRoster(quiet=false){
-    if(rosterBusy)return;
+  let rosterTask;
+  function loadRoster(quiet=false){
+    if(!rosterBusy)rosterTask=fetchRoster(quiet);
+    return rosterTask;
+  }
+  async function fetchRoster(quiet){
     rosterBusy=$('rosterRefresh').disabled=true;
     if(!liveCards.length)$('rosterWarning').textContent='Memuat pemain LIVE…';
     try{
@@ -996,8 +999,9 @@
   $('leagueRefresh').onclick=()=>showTeams();
   async function showTeams(quiet=false) {
     const version=++publicVersion;
+    let leagueData;
     if(!quiet||!$('hall-of-fame').hidden)void loadHall();
-    if(!quiet)searchDirectory();
+    if(!quiet||boardSearch.value.trim())searchDirectory();
     const rosterPending=loadRoster(quiet);
     $('boardRefresh').disabled=true;
     if(!quiet)boardMessage.textContent='Memuat pengajuan…';
@@ -1012,13 +1016,16 @@
       }
       await rosterPending;
       if(version!==publicVersion)return;
-      const snapshot=JSON.stringify([rows,liveCards.filter(p=>p.team).map(p=>[p.tiktok,p.team])]);
+      const latest=await request('rpc/s2_league_read',{method:'POST',data:{}}).catch(()=>null);
+      if(version!==publicVersion)return;
+      const snapshot=JSON.stringify([rows,latest?.moves]);
       if (snapshot===boardSnapshot) filterBoard();
       else {
-        renderBoard(rows);
+        renderBoard(rows,latest?.moves);
         boardSnapshot=snapshot;
       }
       boardTime=timeLabel();
+      leagueData=latest;
     } catch {
       if(version===publicVersion)boardTime='';
       if (version===publicVersion) boardMessage.textContent='Gagal memuat data terbaru. Tekan Muat ulang untuk mencoba lagi.';
@@ -1026,7 +1033,8 @@
       await rosterPending;
       if(version===publicVersion){
         try{
-          await league.sync();
+          if(!leagueData)throw Error('league');
+          await league.sync(leagueData);
           if(!quiet||!$('rosterRows').querySelector('details[open]'))renderRoster(true);
         }
         catch{$('leagueNotice').textContent='Data liga belum bisa diperbarui. Coba muat ulang.';}
@@ -1207,13 +1215,14 @@
         for(const team of allTeams)team.reason=reasons.get(team.id);
       }
       if (filter==='pending' && allTeams.length) {
-        const [approved,issued]=await Promise.all([
+        const [latest,approved,issued]=await Promise.all([
+          request('rpc/s2_league_read',{method:'POST',data:{}}),
           queueTeams('approved',adminCode),
           request('rpc/s2_key_status',{method:'POST',code:adminCode,data:{targets:allTeams.map(t=>t.id)}}).catch(()=>null)
         ]);
         if(Array.isArray(issued)) for(const t of allTeams) t.hasCode=issued.some(k=>k.team_id===t.id);
         if (!box.isConnected) return;
-        markConflicts(allTeams,approved);
+        markConflicts(allTeams,approved,latest.moves);
       }
       search.oninput=()=>{adminSearch=search.value;offset=0;renderQueue();};
       renderQueue();
