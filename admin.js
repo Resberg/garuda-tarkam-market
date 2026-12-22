@@ -317,7 +317,8 @@ function updateOwnerShortcuts() {
 function openAdminModal(section) {
   const modal = document.getElementById('adminModal');
   if (!modal) return;
-  if (section === 'season2') adminState.tab = 'season2';
+  if (section === 'season2' || (section !== 'season1' && state.activeSeason === 's2')) adminState.tab = 'season2';
+  else if(adminState.tab==='season2')adminState.tab='add';
   adminState.statusMsg = null;
   renderAdminModalBody();
   modal.classList.add('open');
@@ -428,8 +429,8 @@ function renderAdminModalBody() {
   if (!root) return;
 
   const owner = isAdminOwner();
-  if (!owner && adminState.tab === 'season2') {
-    window.season2.review(root);
+  if (adminState.tab === 'season2') {
+    window.season2.panel(root,()=>{window.season2.lock();openAdminModal('season1');});
     return;
   }
   if (!owner) {
@@ -452,7 +453,7 @@ function renderAdminModalBody() {
   root.innerHTML = `
     <div class="admin-topbar">
       <div>
-        <div class="admin-badge">🔐 OWNER MODE · @${escapeHtml(user)}</div>
+        <div class="admin-badge">🔐 SEASON 1 · @${escapeHtml(user)}</div>
         <h2 class="admin-title">Panel Admin TARKAMMARKT</h2>
       </div>
       <div class="admin-topbar-actions">
@@ -464,7 +465,7 @@ function renderAdminModalBody() {
     ${renderStatusBanner()}
 
     <div class="admin-tabs">
-      <button type="button" class="admin-tab ${adminState.tab === 'season2' ? 'active' : ''}" data-atab="season2">🏆 Pengajuan Tim S2</button>
+      <button type="button" class="admin-tab ${adminState.tab === 'season2' ? 'active' : ''}" data-atab="season2">🏆 Admin Season 2</button>
       <button type="button" class="admin-tab ${adminState.tab === 'add' ? 'active' : ''}" data-atab="add">➕ Tambah</button>
       <button type="button" class="admin-tab ${adminState.tab === 'transfer' ? 'active' : ''}" data-atab="transfer">🔄 Transfer</button>
       <button type="button" class="admin-tab ${adminState.tab === 'edit' ? 'active' : ''}" data-atab="edit">✏️ Edit &amp; Kas</button>
@@ -523,25 +524,8 @@ function renderAdminModalBody() {
   }
 
   const content = root.querySelector('#adminPanelContent');
-  if (adminState.tab === 'season2') {
-    window.season2.review(content);
-  } else if (adminState.tab === 'add') {
-    renderAddPlayerTab(content);
-  } else if (adminState.tab === 'transfer') {
-    renderTransferTab(content);
-  } else if (adminState.tab === 'edit') {
-    renderEditTab(content);
-  } else if (adminState.tab === 'match') {
-    renderMatchTab(content);
-  } else if (adminState.tab === 'discipline') {
-    renderDisciplineTab(content);
-  } else if (adminState.tab === 'lineup') {
-    renderLineupTab(content);
-  } else if (adminState.tab === 'rumor') {
-    renderRumorAdminTab(content);
-  } else {
-    renderHistoryTab(content);
-  }
+  renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,BASE_SNAPSHOT,FORMATIONS,FORMATION_SLOTS,
+    adminState,commitAdminUpdates,renderAdminModalBody,setAdminStatus,rumorInfo,updates:window.__ADMIN_UPDATES__});
 }
 
 // ==================== LOGIN VIEW ====================
@@ -627,6 +611,19 @@ function bindLoginEvents(root) {
 }
 
 // ==================== TAB 1: ADD NEW PLAYER ====================
+// Scope every form and its event handlers to the league they were opened in.
+function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,BASE_SNAPSHOT,FORMATIONS,FORMATION_SLOTS,
+    adminState,commitAdminUpdates,renderAdminModalBody,setAdminStatus,rumorInfo,updates,s2=false}) {
+  const tabs={add:renderAddPlayerTab,transfer:renderTransferTab,edit:renderEditTab,match:renderMatchTab,
+    discipline:renderDisciplineTab,lineup:renderLineupTab,rumor:renderRumorAdminTab,history:renderHistoryTab};
+  tabs[adminState.tab](content);
+  if(s2){
+    const tt=content.querySelector('#edTiktok');
+    if(tt && tt.value)tt.readOnly=true;
+    const tr=content.querySelector('#trNewOvr');
+    if(tr)tr.value=MARKET_PLAYERS.find(p=>p.id===adminState.selectedTransferPlayerId).ovr;
+    for(const input of content.querySelectorAll('#trNewOvr,#edOvr,#addOvr')){input.min=1;input.max=99;}
+  }
 function renderAddPlayerTab(container) {
   const clubOptions = CLUBS.map(
     (c) => `<option value="${c.id}">${c.emoji} ${escapeHtml(c.name)}</option>`
@@ -718,7 +715,7 @@ function renderAddPlayerTab(container) {
         <div class="admin-grid-2" style="margin-top:8px;">
           <label class="admin-field">
             <span>Periode</span>
-            <input type="text" id="addPeriod" value="Pekan 2" />
+            <input type="text" id="addPeriod" value="Pekan ${s2?1:2}" />
           </label>
           <label class="admin-field">
             <span>Catatan Transfer (opsional)</span>
@@ -788,7 +785,7 @@ function renderAddPlayerTab(container) {
     const isFA = targetClubId === 'free-agent';
     const pos = el('addPos').value;
     const number = el('addNumber').value.trim() || '–';
-    const ovr = Math.max(50, Math.min(95, Number(el('addOvr').value) || 74));
+    const ovr = Math.max(s2?1:50, Math.min(s2?99:95, Number(el('addOvr').value) || 74));
     const value = Math.max(1, Number(el('addValue').value) || 1);
     const tiktok = el('addTiktok').value.trim().replace(/^@+/, '');
     const asal = el('addAsal').value.trim();
@@ -915,11 +912,11 @@ function renderTransferTab(container) {
           <div class="admin-grid-2">
             <label class="admin-field">
               <span>Periode</span>
-              <input type="text" id="trPeriod" value="Pekan 2" />
+              <input type="text" id="trPeriod" value="Pekan ${s2?1:2}" />
             </label>
             <label class="admin-field">
               <span>Catatan Log Bursa Transfer</span>
-              <input type="text" id="trNote" placeholder="mis. Promosi dari Free Agent / transfer resmi" value="${selected.role === 'free' ? `Promosi dari Free Agent${selected.tiktok ? ` (@${selected.tiktok})` : ''}` : ''}" />
+              <input type="text" id="trNote" placeholder="mis. Promosi dari Free Agent / transfer resmi" value="${selected.role === 'free' ? `Promosi dari Free Agent${selected.tiktok ? ` (@${escapeHtml(selected.tiktok)})` : ''}` : ''}" />
             </label>
           </div>
 
@@ -940,7 +937,7 @@ function renderTransferTab(container) {
   const resultsEl = container.querySelector('#trSearchResults');
 
   const renderHits = (q) => {
-    const term = q.trim().toLowerCase();
+    const term = q.trim().toLowerCase().replace(/^@/, '');
     if (!term) {
       resultsEl.innerHTML = '';
       return;
@@ -983,7 +980,7 @@ function renderTransferTab(container) {
       const fee = Math.max(0, Number(container.querySelector('#trFee').value) || 0);
       const newPos = container.querySelector('#trNewPos').value;
       const newNumber = container.querySelector('#trNewNum').value.trim() || '–';
-      const newOvr = Math.max(50, Math.min(95, Number(container.querySelector('#trNewOvr').value) || selected.ovr));
+      const newOvr = Math.max(s2?1:50, Math.min(s2?99:95, Number(container.querySelector('#trNewOvr').value) || selected.ovr));
       const newValue = Math.max(1, Number(container.querySelector('#trNewVal').value) || selected.value);
       const period = container.querySelector('#trPeriod').value.trim() || 'Pekan 2';
       const note = container.querySelector('#trNote').value.trim() || `Pindah ke ${toClub ? toClub.name : toId}`;
@@ -1173,7 +1170,7 @@ function renderEditTab(container) {
   const searchInput = container.querySelector('#edSearchInput');
   const resultsEl = container.querySelector('#edSearchResults');
   searchInput.addEventListener('input', () => {
-    const term = searchInput.value.trim().toLowerCase();
+    const term = searchInput.value.trim().toLowerCase().replace(/^@/, '');
     if (!term) { resultsEl.innerHTML = ''; return; }
     const hits = MARKET_PLAYERS.filter(
       (p) =>
@@ -1257,7 +1254,7 @@ function renderEditTab(container) {
       e.preventDefault();
       const name = q('edName').value.trim() || selected.name;
       const pos = q('edPos').value;
-      const ovr = Math.max(50, Math.min(95, Number(q('edOvr').value) || selected.ovr));
+      const ovr = Math.max(s2?1:50, Math.min(s2?99:95, Number(q('edOvr').value) || selected.ovr));
       const value = Math.max(1, Number(q('edVal').value) || selected.value);
       const trend = q('edTrend').value.trim() || selected.trend || '+1';
       const number = q('edNum').value.trim() || '–';
@@ -1317,12 +1314,12 @@ function renderEditTab(container) {
     container.querySelectorAll('input[data-cash-club]').forEach((inp) => {
       const cid = inp.dataset.cashClub;
       const val = Math.max(0, Number(inp.value) || 0);
-      const baseCash = BASE_SNAPSHOT && BASE_SNAPSHOT.clubCash ? BASE_SNAPSHOT.clubCash[cid] : null;
+      const baseCash = s2 ? CLUBS.find(c=>c.id===cid).cash : BASE_SNAPSHOT && BASE_SNAPSHOT.clubCash ? BASE_SNAPSHOT.clubCash[cid] : null;
       if (val !== baseCash) overrides[cid] = val;
     });
     await commitAdminUpdates(
       (data) => {
-        data.clubCashOverrides = overrides;
+        data.clubCashOverrides = s2 ? {...data.clubCashOverrides,...overrides} : overrides;
       },
       'Admin: Update uang kas klub'
     );
@@ -1334,7 +1331,7 @@ function ensureMatchDraft() {
   if (adminState.matchDraft) return adminState.matchDraft;
   const maxRound = (typeof MATCHES !== 'undefined' && MATCHES.length)
     ? Math.max(...MATCHES.map((m) => Number(m.round) || 1))
-    : 1;
+    : s2 ? 0 : 1;
   const home = CLUBS[0].id;
   const away = CLUBS[1].id;
   const homeClub = CLUBS.find((c) => c.id === home);
@@ -1702,12 +1699,12 @@ function renderDisciplineTab(container) {
 
   const renderDiscHits = () => {
     const cid = clubSel.value;
-    const term = searchInp.value.trim().toLowerCase();
+    const term = searchInp.value.trim().toLowerCase().replace(/^@/, '');
     if (!term && cid === 'all') { resEl.innerHTML = ''; return; }
     const hits = ALL_PLAYERS.filter((p) => {
       if (cid !== 'all' && p.clubId !== cid) return false;
       if (!term) return true;
-      return p.name.toLowerCase().includes(term) || p.clubName.toLowerCase().includes(term);
+      return p.name.toLowerCase().includes(term) || p.clubName.toLowerCase().includes(term) || (p.tiktok||"").toLowerCase().includes(term);
     }).slice(0, 12);
     resEl.innerHTML = hits.length
       ? hits.map((p) => `
@@ -1804,7 +1801,7 @@ function findDuplicateJerseyNumbers(club, numbersMap) {
 }
 
 function renderLineupTab(container) {
-  if (!adminState.lineupDraft) initLineupDraftForClub(state.activeClubId || CLUBS[0].id);
+  if (!adminState.lineupDraft) initLineupDraftForClub(s2 ? CLUBS[0].id : state.activeClubId || CLUBS[0].id);
   const d = adminState.lineupDraft;
   const club = CLUBS.find((c) => c.id === d.clubId) || CLUBS[0];
   const byId = Object.fromEntries(club.players.map((p) => [p.id, p]));
@@ -2025,7 +2022,7 @@ function renderLineupTab(container) {
       },
       `Admin: Update Starting XI & formasi ${club.name} (${d.formation})`
     );
-    if (ok && typeof resetLineup === 'function') {
+    if (!s2 && ok && typeof resetLineup === 'function') {
       resetLineup(club);
       renderActiveClub();
     }
@@ -2034,7 +2031,7 @@ function renderLineupTab(container) {
 
 // ==================== TAB: CUSTOM RUMOR & SAGA OWNER ====================
 function renderRumorAdminTab(container) {
-  const customMap = (window.__ADMIN_UPDATES__ && window.__ADMIN_UPDATES__.customRumors) || {};
+  const customMap = (updates && updates.customRumors) || {};
   const selected = adminState.selectedRumorPlayerId
     ? MARKET_PLAYERS.find((p) => p.id === adminState.selectedRumorPlayerId)
     : null;
@@ -2145,7 +2142,7 @@ function renderRumorAdminTab(container) {
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
             <button type="submit" class="admin-primary-btn" style="flex:1;" ${adminState.busy ? 'disabled' : ''}>
-              💾 Publish Rumor ke GitHub
+              💾 Publikasikan Rumor
             </button>
             ${curCustom ? `
               <button type="button" class="admin-danger-btn" id="rmDeleteBtn" ${adminState.busy ? 'disabled' : ''}>
@@ -2181,7 +2178,7 @@ function renderRumorAdminTab(container) {
   const searchInput = container.querySelector('#rmSearchInput');
   const resultsEl = container.querySelector('#rmSearchResults');
   searchInput.addEventListener('input', () => {
-    const term = searchInput.value.trim().toLowerCase();
+    const term = searchInput.value.trim().toLowerCase().replace(/^@/, '');
     if (!term) { resultsEl.innerHTML = ''; return; }
     const hits = MARKET_PLAYERS.filter(
       (p) =>
@@ -2275,7 +2272,7 @@ function renderRumorAdminTab(container) {
 
 // ==================== TAB 7: HISTORY & UNDO ====================
 function renderHistoryTab(container) {
-  const u = window.__ADMIN_UPDATES__ || {};
+  const u = updates || {};
   const added = u.addedPlayers || [];
   const transfers = u.transfers || [];
   const edits = Object.entries(u.playerEdits || {});
@@ -2402,7 +2399,7 @@ function renderHistoryTab(container) {
 
   container.innerHTML = rows.length
     ? `<div class="admin-hist-list">${rows.join('')}</div>`
-    : `<div class="admin-empty-hint">Belum ada perubahan tersimpan di <code>admin-updates.json</code>. Semua yang kamu tambah/edit dari Panel Admin akan muncul di sini dan bisa di-undo kapan saja.</div>`;
+    : `<div class="admin-empty-hint">Belum ada perubahan tersimpan di ${s2?'Season 2':'<code>admin-updates.json</code>'}. Semua yang kamu tambah/edit dari Panel Admin akan muncul di sini dan bisa di-undo kapan saja.</div>`;
 
   container.querySelectorAll('[data-undo-type]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -2423,4 +2420,6 @@ function renderHistoryTab(container) {
       );
     });
   });
+}
+
 }

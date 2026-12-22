@@ -401,6 +401,10 @@
 
   function markConflicts(rows,approved) {
     const owners=new Map(approved.flatMap(t=>t.players.map(p=>[normalize(p.tiktok),t.name])));
+    for(const p of liveCards)if(p.tiktok&&p.team)owners.set(normalize(p.tiktok),p.team);
+    for(const [h,team] of Object.entries(league.current?.moves||{})){
+      if(team)owners.set(h,team);else owners.delete(h);
+    }
     for (const t of rows) if(t.status==='pending') {
       for(const p of t.players) p.team=owners.get(normalize(p.tiktok));
     }
@@ -732,7 +736,10 @@
     }
     const card=unique(liveCards),stats=unique(statCards)||('games' in selectedPlayer?selectedPlayer:null);
     const titles=unique(champions)?.titles??(hallErrors[0]?null:0);
-    const team=handle&&teams.find(t=>t.status==='approved'&&t.players.some(p=>normalize(p.tiktok)===handle));
+    const current=league.current;
+    const picked=current?.members.get(handle);
+    const owner=picked&&current.CLUBS.find(c=>c.id===picked.clubId);
+    const team=current?(owner&&{...owner,players:[...owner.starters,...owner.subs]}):handle&&teams.find(t=>t.status==='approved'&&t.players.some(p=>normalize(p.tiktok)===handle));
     const slot=team?team.players.findIndex(p=>normalize(p.tiktok)===handle):-1;
     const member=team?.players[slot];
     const club=CLUBS.find(c=>card?.club===c.name);
@@ -744,8 +751,8 @@
     const teamName=team?.name||(!boardTime&&card?.team)||'';
     const status=!handle?'Akun TikTok belum terhubung':teamName||
       (boardTime?'Belum masuk tim yang diterima':$('boardRefresh').disabled?'Memuat tim…':'Status tim belum tersedia');
-    const role=slot<11?seasonSlots[team?.formation]?.[slot]:member?.pos;
-    const detail=team?[team.formation,slot<11?'Inti':'Cadangan',role,member.number?'#'+member.number:''].filter(Boolean).join(' · '):'';
+    const role=slot<(team?.starters?.length??11)?seasonSlots[team?.formation]?.[slot]:member?.pos;
+    const detail=team?[team.formation,slot<(team?.starters?.length??11)?'Inti':'Cadangan',role,member.number?'#'+member.number:''].filter(Boolean).join(' · '):'';
     const stat=(key)=>{
       const value=key==='titles'?titles:stats?.[key];
       if(value==null)return '—';
@@ -769,7 +776,7 @@
       <dl>${tiles}</dl>
       <p class="hp-note">${hallErrors.some(Boolean)?'Sebagian data belum bisa diperbarui. ':''}Tekel, operan, komentar, like dan estimasi waktu tonton tercatat sejak 22 Desember 2026.</p>`;
     const link=hallDialog.querySelector('.hp-team a');
-    if(link)link.onclick=()=>{hallDialog.close();drawClubs('s2-'+team.id);};
+    if(link)link.onclick=()=>{hallDialog.close();drawClubs(current?(team.id.startsWith('s2-')?team.id:'old-'+team.id):'s2-'+team.id);};
   }
   const snapshots=new WeakMap();
   const safe=v=>escapeHtml(String(v??''));
@@ -778,25 +785,14 @@
   function drawClubs(selected=''){
     const book=$('bookClub');
     const clubKey=selected||book.dataset.key;
-    const byClub=new Map();
-    for(const p of liveCards){
-      const key=normalize(p.club);
-      if(!key)continue;
-      if(!byClub.has(key))byClub.set(key,[]);
-      byClub.get(key).push(p);
-    }
-    const handles=new Map(liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p]));
-    const approved=teams.filter(t=>t.status==='approved');
-    const options=approved.map(t=>({
-      key:'s2-'+t.id,name:t.name,formation:t.formation,official:true,
-      badge:CLUBS.find(c=>normalize(c.name)===normalize(t.name)),
-      roster:t.players.map((p,i)=>{
-        const card=handles.get(normalize(p.tiktok));
-        return {...p,style:card?.style||p.style,ovr:card?.ovr??p.ovr,
-          pos:i<11?seasonSlots[t.formation][i]:p.pos||liveRole(p.role),registered:p.ovr};
-      })
-    }));
-    const legacy=CLUBS.map(c=>({key:'old-'+c.id,name:c.name,formation:c.formation,badge:c,roster:[...c.starters,...c.subs]}));
+    const current=league.current;
+    if(!current)return;
+    const groupsByClub=current.CLUBS.map(c=>{
+      const official=c.id.startsWith('s2-');
+      return {key:official?c.id:'old-'+c.id,name:c.name,formation:c.formation,official,badge:c,
+        roster:[...c.starters,...c.subs],starters:c.starters.length};
+    });
+    const options=groupsByClub.filter(c=>c.official),legacy=groupsByClub.filter(c=>!c.official);
     const club=options.find(o=>o.key===clubKey)||legacy.find(o=>o.key===clubKey)||legacy[0]||options[0];
     if(!club)return;
     $('acceptedTitle').textContent='Tim diterima admin'+(boardTime?' · '+options.length:'');
@@ -806,10 +802,8 @@
       for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.club===club.key));
     }
     const {roster,formation,badge,official}=club;
-    const members=new Set(roster.map(p=>normalize(p.tiktok)).filter(Boolean));
-    const academy=(byClub.get(normalize(club.name))||[]).filter(p=>!members.has(normalize(p.tiktok)))
-      .map(p=>({...p,pos:liveRole(p.role)}));
-    const stamp=JSON.stringify([club.key,roster,formation,academy,club.name]);
+    const academy=current.academy(badge).map(p=>({...p,pos:liveRole(p.role),team:current.members.get(normalize(p.tiktok))?.clubName||p.team}));
+    const stamp=JSON.stringify([club.key,roster,formation,academy,club.name,badge.cash]);
     if(stamp===snapshots.get(book))return;
     const same=book.dataset.key===club.key;
     const scroll=same?book.querySelector('.book-list')?.scrollTop:0;
@@ -819,24 +813,24 @@
       colors:{primary:'#137873',secondary:'#101d3d',accent:'#ffd666',gk:'#b53333',pattern:'sash'}};
     const avatar=(p,size)=>renderPlayerSVG({name:safe(p.name),number:safe(p.number),pos:p.pos,look:p.look||CLUBS[0].starters[(Number(p.number)||0)%11]?.look},kit.colors,{size});
     const coords=seasonPitch[formation];
-    const field=roster.slice(0,11).map((p,i)=>{
+    const field=roster.slice(0,club.starters).map((p,i)=>{
       const {x,y}=coords[i];
       return `<button type="button" class="pitch-token" data-slot-index="${i}" style="left:${x}%;top:${y}%" title="${safe(p.name)}">
         ${avatar(p,54)}<span class="token-plate"><span class="token-name">${safe(p.name)}</span>
         <span class="token-price">${safe(p.pos)} · ${safe(p.ovr)}</span></span></button>`;
     }).join('');
-    const groups={inti:roster.slice(0,11),cadangan:roster.slice(11),akademi:academy};
+    const groups={inti:roster.slice(0,club.starters),cadangan:roster.slice(club.starters),akademi:academy};
     const labels={inti:'Inti',cadangan:'Cadangan',akademi:'Akademi'};
     const average=Math.round(roster.reduce((a,p)=>a+Number(p.ovr),0)/roster.length);
     book.innerHTML=`<div class="club-hero" style="--club-primary:${kit.colors.primary}">
       <div class="club-hero-left">${renderClubCrestSVG(kit,60)}<div>
       <div class="club-hero-title-row"><h4 class="club-hero-title">${safe(club.name)}</h4>
-      <span class="tagline-badge">${official?'✓ Diterima · Season 2':'Klub lama · Skuad S1'}</span>
+      <span class="tagline-badge">${official?'✓ Diterima · Season 2':'Klub lama · Season 2'}</span>
       <span class="formation-pill">${safe(formation)}</span></div>
-      <p class="club-hero-desc">${official?'Susunan sesuai persetujuan admin. OVR mengikuti kartu LIVE jika tersedia.':safe(badge.playstyle)}</p>
+      <p class="club-hero-desc">${'Skuad Season 2 · '+safe(badge.stadium)}</p>
       </div></div>
       <div class="club-hero-metrics">
-      ${[['Rata-rata OVR',average],['Total skuad',roster.length],['Akademi',academy.length]].map(([k,v])=>`<div class="hero-stat-box"><small>${k}</small><strong>${v}</strong></div>`).join('')}
+      ${[['Kas klub',formatRupiah(badge.cash)],['Nilai skuad',formatRupiah(badge.totalValue)],['Rata-rata OVR',average],['Total skuad',roster.length],['Akademi',academy.length]].map(([k,v])=>`<div class="hero-stat-box"><small>${k}</small><strong>${v}</strong></div>`).join('')}
       </div></div>
       <div class="club-stage-grid">
        <div class="pitch-card"><div class="pitch-topbar"><span class="stadium-sign">${safe(badge?.tagline||club.name)}</span>
@@ -852,7 +846,7 @@
       book.querySelector('.book-note').textContent=key==='akademi'?'Akademi '+club.name+' · Pemain LIVE dari klub ini tidak dihitung sebagai cadangan atau dalam rata-rata OVR skuad.':'Pilih pemain di lapangan atau dalam daftar untuk melihat detail.';
       list.innerHTML=groups[key].map((p,i)=>{
         const id=p.tiktok||p.id||p.name+'-'+i;
-        const meta=[p.tiktok?'@'+p.tiktok:'',key==='akademi'?p.tier:'',p.team?'Season 2 · '+p.team:'',p.registered!=null&&p.registered!==p.ovr?'OVR saat didaftarkan '+p.registered:''].filter(Boolean);
+        const meta=[p.injury?'Cedera · '+p.injury:'',p.redCard?'Kartu merah · '+p.redCard:'',p.yellowCards?'Kartu kuning × '+p.yellowCards:'',p.tiktok?'@'+p.tiktok:'',key==='akademi'?p.tier:'',p.team?'Season 2 · '+p.team:'',p.stats?Object.entries(p.stats).map(([k,v])=>k.toUpperCase()+' '+v).join(' · '):'',p.registered!=null&&p.registered!==p.ovr?'OVR saat didaftarkan '+p.registered:''].filter(Boolean);
         return `<details data-person="${safe(id)}"><summary>
          <span class="pos-badge pos-${posGroup(p.pos||'')}">${safe(p.pos)}</span>${avatar(p,36)}
          <span><strong>${safe(p.name)} <em>${Number(p.number)?'#'+safe(p.number):''}</em></strong><small>${safe(meta[0]||p.ciri||p.style||'')}</small></span>
@@ -895,7 +889,7 @@
     if(!document.hidden&&$('view-season2').classList.contains('active')&&!$('boardRefresh').disabled)showTeams(true);
   },30000);
 
-  const rosterGroups=['Semua','Tim Kota','Akademi','Timnas','Season 1','Free Agent'];
+  const rosterGroups=['Semua','Season 2','Tim Kota','Akademi','Timnas','Season 1','Free Agent'];
   let liveCards=[], rosterGroup='Semua', rosterPage=0, rosterBusy=false;
   const pageSize=8;
   const byName=(a,b)=>a.localeCompare(b,'id',{numeric:true,sensitivity:'base'});
@@ -907,7 +901,9 @@
   }
   function renderRoster(reset=false){
     const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
-    const cards=[...liveCards,...archive(ALL_PLAYERS,'Season 1'),...archive(FREE_AGENTS,'Free Agent')];
+    const current=league.current;
+    const active=(current?.ALL_PLAYERS||[]).map(p=>({...p,tier:'Season 2',club:p.clubName,role:p.pos,style:[p.role==='starter'?'Inti':'Cadangan',p.ciri].filter(Boolean).join(' · ')}));
+    const cards=[...liveCards,...active,...archive(ALL_PLAYERS,'Season 1'),...archive(current?.FREE_AGENTS||FREE_AGENTS,'Free Agent')];
     const group=rosterGroup==='Semua'?cards:cards.filter(p=>p.tier===rosterGroup);
     const pos=p=>liveRole(p.role)||'—';
     if(reset){
@@ -985,19 +981,24 @@
       updateBook();
     }
   }
-  $('rosterRefresh').onclick=()=>loadRoster();
+  $('rosterRefresh').onclick=()=>showTeams();
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
       document.body.classList.toggle('roster-visible',entry.isIntersecting);
     }).observe($('daftar-pemain'));
   }
-  renderRoster(true);
+
   let boardSnapshot;
+  const league=createSeasonLeague({request,slots:seasonSlots,pitch:seasonPitch,normalize,
+    source:()=>({teams,cards:liveCards,ready:!!(boardTime&&rosterTime)}),adminKey:()=>adminCode,
+    refresh:async(strict=false)=>{await showTeams(true);if(strict&&(!boardTime||!rosterTime||$('leagueNotice').textContent))throw Error('Sinkronisasi gagal. Coba Sync lagi.');}});
+  renderRoster(true);
+  $('leagueRefresh').onclick=()=>showTeams();
   async function showTeams(quiet=false) {
     const version=++publicVersion;
     if(!quiet||!$('hall-of-fame').hidden)void loadHall();
     if(!quiet)searchDirectory();
-    void loadRoster(quiet);
+    const rosterPending=loadRoster(quiet);
     $('boardRefresh').disabled=true;
     if(!quiet)boardMessage.textContent='Memuat pengajuan…';
     try {
@@ -1009,7 +1010,9 @@
         rows.push(...page);
         if (page.length<size) break;
       }
-      const snapshot=JSON.stringify(rows);
+      await rosterPending;
+      if(version!==publicVersion)return;
+      const snapshot=JSON.stringify([rows,liveCards.filter(p=>p.team).map(p=>[p.tiktok,p.team])]);
       if (snapshot===boardSnapshot) filterBoard();
       else {
         renderBoard(rows);
@@ -1020,7 +1023,16 @@
       if(version===publicVersion)boardTime='';
       if (version===publicVersion) boardMessage.textContent='Gagal memuat data terbaru. Tekan Muat ulang untuk mencoba lagi.';
     } finally {
-      if(version===publicVersion){$('boardRefresh').disabled=false;updateBook();}
+      await rosterPending;
+      if(version===publicVersion){
+        try{
+          await league.sync();
+          if(!quiet||!$('rosterRows').querySelector('details[open]'))renderRoster(true);
+        }
+        catch{$('leagueNotice').textContent='Data liga belum bisa diperbarui. Coba muat ulang.';}
+        $('boardRefresh').disabled=false;updateBook();
+        if($('leagueNotice').textContent)$('bookTime').textContent=$('leagueNotice').textContent;
+      }
     }
   }
   boardFilters.onclick=e=>{
@@ -1154,7 +1166,7 @@
           if (!code || !(await request('season2_access?select=singleton',{code})).length) throw Error('Kode tidak cocok.');
           if (!box.isConnected) return;
           adminCode = code;
-          review(root);
+          league.open(root,backToOne);
         } catch(err) { box.querySelector('[role=alert]').textContent=err.message; go.disabled=false; }
       };
       return;
@@ -1175,7 +1187,7 @@
       filter=btn.dataset.filter; offset=0; review(root);
     });
     $('s2Refresh').onclick=()=>review(root);
-    $('s2Lock').onclick=()=>{ window.season2.lock(); review(root); root.querySelector('input').focus(); };
+    $('s2Lock').remove();
     try {
       const [access,allTeams]=await Promise.all([
         request('season2_access?select=singleton',{code:adminCode}),
@@ -1184,8 +1196,8 @@
       if (!box.isConnected) return;
       if (!access.length) {
         window.season2.lock();
-        review(root);
-        root.querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
+        window.season2.panel($('adminModalBody'),backToOne);
+        $('adminModalBody').querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
         return;
       }
       if(filter==='rejected'&&allTeams.length){
@@ -1278,5 +1290,12 @@
       }
     } catch(err) { message.textContent=err.message; }
   }
-  window.season2 = { review, showTeams, lock(){ adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
+  let backToOne;
+  window.season2 = { review, showTeams, panel(root,back){
+    backToOne=back;
+    if(adminCode)return league.open(root,back);
+    review(root);
+    const go=document.createElement('button');
+    go.className='admin-ghost-btn';go.textContent='← Admin Season 1';go.onclick=back;root.append(go);
+  }, lock(){ league.lock();adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
 })();

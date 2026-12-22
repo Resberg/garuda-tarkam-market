@@ -543,3 +543,16 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 #rejectTeam textarea {display:block;border-radius:10px;background:#101529;color:white;resize:vertical;padding:12px;width:100%;font:inherit;margin:8px 0;border:1px solid #606994}
 #rejectTeam [type=submit] {background:#a73540}
 .squad-admin .reject-note {white-space:pre-wrap;overflow-wrap:anywhere;color:#ffb9a6}
+
+#s2Results h4 {color:var(--gold);margin:22px 0 10px;font:900 1.25rem Outfit,sans-serif}
+#s2Results article,.s2-table {background:#12172d;border:2px solid #303955;border-radius:14px;margin:8px 0;overflow:auto}
+#s2Results article {padding:14px;overflow-wrap:anywhere}
+#s2Results table {width:100%;border-collapse:collapse;white-space:nowrap}
+#s2Results :is(td,th) {text-align:center;padding:12px 10px;border-bottom:1px solid #303955}
+#s2Results :is(td,th):nth-child(2) {text-align:left;font-weight:800}
+#s2Results th,#s2Results td:last-child,.s2-msg {color:var(--gold);font-weight:800}
+.s2-promote {display:grid;gap:14px}
+.s2-promote label {display:grid;gap:5px;min-width:0}
+.s2-promote :is(select,input){background:#101327;border:1px solid #46506b;color:white;border-radius:10px;font:inherit;padding:12px;width:100%}
+#leagueNotice:empty,.s2-msg:empty {display:none}
+@media(max-width:760px){#s2Nav a:last-child {grid-column:1/-1}}

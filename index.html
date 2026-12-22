@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=18" />
+  <link rel="stylesheet" href="season2.css?v=19" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -111,6 +111,7 @@
       <a class="nav-tab" href="#hall-of-fame"><span>🏆</span> Hall of Fame</a>
       <a class="nav-tab" href="#pengajuan-s2"><span>📋</span> Pengajuan Tim S2</a>
       <a class="nav-tab" href="#klub-s2"><span>🏟️</span> Klub &amp; Akademi</a>
+      <a class="nav-tab" href="#liga-s2"><span>📊</span> Klasemen &amp; Bursa</a>
     </nav>
   </header>
 
@@ -124,7 +125,7 @@
               <h3 id="rosterTitle">Daftar pemain</h3></div>
             <button type="button" id="rosterRefresh">↻ Muat ulang</button>
           </div>
-          <p>Kartu LIVE mengikuti perkembangan pemain. Kartu Season 1 dan Free Agent memakai data musim lalu.</p>
+          <p>Pilih Season 2 untuk skuad aktif. Kartu LIVE mengikuti perkembangan pemain, sedangkan Season 1 menyimpan arsip musim lalu.</p>
           <div id="rosterTabs" role="group" aria-label="Asal pemain"></div>
           <div class="roster-tools">
             <input type="search" id="rosterFind" placeholder="Nama, @TikTok, klub, atau #nomor" aria-label="Cari pemain atau klub">
@@ -174,7 +175,7 @@
         <div class="squad-invite">
           <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
           <template id="s2AdminShortcut">
-            <a href="#admin-s2" class="s2-queue-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Pengajuan tim · Admin</a>
+            <a href="#admin-s2" class="s2-queue-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Admin Season 2</a>
           </template>
           <p>Cari @TikTok pemain yang sudah terdaftar di LIVE. Susun 11 pemain inti dan cadangan. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
         </div>
@@ -204,6 +205,12 @@
           </table>
         </section>
 
+        <section id="liga-s2" class="club-browser" hidden>
+          <div class="book-heading"><div><span class="hall-kicker">SEASON 2 · LIGA TARKAM</span>
+          <h3 class="admin-title">Klasemen &amp; Bursa</h3></div>
+          <button type="button" id="leagueRefresh" class="admin-ghost-btn">↻ Muat ulang</button></div>
+          <p id="leagueNotice" role="status">Memuat liga…</p><div id="s2Results"></div>
+        </section>
         <section class="club-browser" id="klub-s2" aria-labelledby="clubBookTitle">
           <div class="book-heading">
             <div><span class="hall-kicker">SEASON 2 · NUSA BINTANG</span>
@@ -835,8 +842,9 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=s2-7"></script>
-  <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=20"></script>
+  <script src="app.js?v=s2-8"></script>
+  <script src="admin.js?v=s2-4"></script>
+  <script src="season2-league.js?v=1"></script>
+  <script src="season2.js?v=21"></script>
 </body>
 </html>

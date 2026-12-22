@@ -1,0 +1,226 @@
+// Standalone Season 2 projections. Registration records and LIVE cards are read-only inputs.
+function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminKey}) {
+  const seed=fetch('season2-base.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null);
+  const handle=p=>normalize(p?.tiktok);
+  const $=id=>document.getElementById(id);
+  const esc=v=>escapeHtml(String(v??''));
+  let league,revision=-1,session=null,saveBusy=false;
+  const build=(base,approved,cards,changes)=>{
+    const byUser=new Map(cards.filter(handle).map(p=>[handle(p),p]));
+    const clubs=structuredClone(base.clubs);
+    const registered=new Set(approved.flatMap(t=>t.players.map(handle)));
+    const added=new Set((changes.addedPlayers||[]).map(a=>handle(a.player)).filter(Boolean));
+    const player=(p,pos,number,role='sub')=>{
+      const ovr=Number(p.ovr),tiktok=handle(p);
+      return {id:'live-'+tiktok,tiktok,name:p.name,pos,number:String(number),role,ovr,
+        value:suggestValueForOvr(ovr,false),trend:'0',ciri:p.style||pos,stats:buildStatsForPos(pos,ovr),
+        look:base.clubs[0].players[(Number(number)||0)%11].look};
+    };
+    for(const c of clubs){
+      c.starterOrder=c.players.slice(0,11).map(p=>p.id);
+      c.players=c.players.filter(p=>!registered.has(handle(p)));
+    }
+    for(const t of approved){
+      const players=t.players.map((p,i)=>{
+        const card=byUser.get(handle(p));
+        const pos=i<11?slots[t.formation][i]:p.pos;
+        return player({...p,style:card?.style||p.style,ovr:card?.ovr??p.ovr},pos,p.number,i<11?'starter':'sub');
+      });
+      clubs.push({id:'s2-'+t.id,name:t.name,formation:t.formation,stadium:'Stadion '+t.name,
+        shortName:t.name.replace(/[^a-zA-Z0-9]/g,'').slice(0,3).toUpperCase()||'S2',emoji:'⚽',
+        colors:{primary:'#137873',secondary:'#101d3d',accent:'#ffd666',gk:'#b53333',pattern:'sash'},
+        cash:0,players,starterOrder:players.slice(0,11).map(p=>p.id)});
+    }
+    const freeAgents=base.freeAgents.filter(p=>!registered.has(handle(p))&&!added.has(handle(p)));
+    const snapshot={clubs,freeAgents,matches:[],transfers:[],clubCash:Object.fromEntries(clubs.map(c=>[c.id,c.cash]))};
+    const model={CLUBS:[],FREE_AGENTS:[],MARKET_PLAYERS:[],ALL_PLAYERS:[],MATCHES:[],TRANSFERS:[],CLUB_CASH:{},
+      BASE_SNAPSHOT:snapshot,FORMATIONS:pitch,FORMATION_SLOTS:slots,base,approved,cards,player};
+    applyLeagueChanges(changes,model,model);
+    model.updates=model.__ADMIN_UPDATES__;
+    model.members=new Map(model.ALL_PLAYERS.filter(handle).map(p=>[handle(p),p]));
+    model.academy=c=>cards.filter(p=>normalize(p.club)===normalize(c.name)&&model.members.get(handle(p))?.clubId!==c.id);
+    return model;
+  };
+  function publish(model,version){
+    league=model;revision=version;
+    const name=id=>model.CLUBS.find(c=>c.id===id)?.name||'Free Agent';
+    const results=model.MATCHES.slice().reverse().map(m=>[name(m.home)+' '+m.hs+' – '+m.as+' '+name(m.away),
+      ['Pekan '+m.round,m.venue,m.note,m.motm?'⭐ '+m.motm.player:''].filter(Boolean).join(' · ')]);
+    const transfers=model.TRANSFERS.map(t=>[model.MARKET_PLAYERS.find(p=>p.id===t.playerId)?.name||t.playerId,
+      name(t.from)+' → '+name(t.to)+' · '+formatRupiah(t.fee)+' · '+(t.note||t.period)]);
+    const rumors=Object.values(model.updates.customRumors).map(r=>[r.headline||r.playerName,
+      r.playerName+' → '+name(r.targetClubId)+' · '+r.prob+'% · '+r.story+' · '+r.source]);
+    const rows=computeStandings(model).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.club.name)}</td>${[r.p,r.w,r.d,r.l,r.gf,r.ga,r.gd,r.pts].map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('');
+    const html=`<div class="s2-table"><table><thead><tr><th>#</th><th>Klub</th><th>Main</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>${rows}</tbody></table></div>`+
+      [['Hasil pertandingan',results],['Transfer',transfers],['Rumor',rumors]].map(([title,list])=>
+        '<h4>'+title+'</h4>'+(list.map(([a,b])=>'<article><strong>'+esc(a)+'</strong><p>'+esc(b)+'</p></article>').join('')||'<p>Belum ada data.</p>')).join('');
+    if($('s2Results').innerHTML!==html)$('s2Results').innerHTML=html;
+    $('leagueNotice').textContent='';
+  }
+  async function sync(){
+    const [base,state]=await Promise.all([seed,request('rpc/s2_league_read',{method:'POST',data:{}})]);
+    const {teams,cards,ready}=source();
+    if(!base||!ready||!state)throw Error('Data belum lengkap. Coba muat ulang.');
+    if(state.revision<revision)return;
+    const next=build(base,teams.filter(t=>t.status==='approved'),cards,state.changes);
+    next.moves=state.moves;
+    publish(next,state.revision);
+  }
+  function assignments(model){
+    const managed=new Set([...model.updates.addedPlayers.map(a=>a.player.id),...model.updates.transfers.map(t=>t.playerId)]);
+    const initial=[...model.BASE_SNAPSHOT.clubs.flatMap(c=>c.players),...model.BASE_SNAPSHOT.freeAgents];
+    for(const [id,edit] of Object.entries(model.updates.playerEdits)){
+      if(edit.tiktok&&!handle(initial.find(p=>p.id===id)))managed.add(id);
+    }
+    const moves=Object.create(null),seen=new Set();
+    for(const p of model.MARKET_PLAYERS){
+      const h=handle(p);
+      if(!h)continue;
+      if(managed.has(p.id)&&!/^[-a-z0-9._]{1,64}$/.test(h))throw Error('Periksa username TikTok pemain.');
+      if(seen.has(h))throw Error('@'+h+' sudah tercatat. Gunakan Transfer atau Promosi.');
+      seen.add(h);
+      if(managed.has(p.id))moves[h]=p.role==='free'?null:p.clubName;
+    }
+    return moves;
+  }
+  async function commit(ctx,mutate){
+    if(saveBusy||ctx!==session||!adminKey())return false;
+    const st=ctx.state;
+    st.busy=saveBusy=true;
+    const status=(type,text)=>st.statusMsg={type,text};
+    try{
+      if(ctx.version!==revision)throw Error('Ada pembaruan. Klik Sync lalu ulangi.');
+      const before=ctx.model,patch=structuredClone(before.updates);
+      if(before.approved.map(t=>t.id).join()!==league.approved.map(t=>t.id).join())throw Error('Daftar tim berubah. Klik Sync.');
+      mutate(patch);
+      patch.updatedAt=new Date().toISOString();
+      if(patch.transfers.length<before.updates.transfers.length){
+        const old=before.updates.transfers.find(t=>!patch.transfers.some(x=>JSON.stringify(x)===JSON.stringify(t)));
+        if(old){
+          if(patch.transfers.some((x,i)=>x.playerId===old.playerId&&i>=before.updates.transfers.indexOf(old)))throw Error('Batalkan transfer terbaru pemain ini dahulu.');
+          for(const [cid,delta] of Object.entries(old.cashDelta||{})){
+            if(Object.hasOwn(patch.clubCashOverrides,cid))patch.clubCashOverrides[cid]-=delta;
+          }
+          if(old.previousEdit&&patch.playerEdits[old.playerId])Object.assign(patch.playerEdits[old.playerId],old.previousEdit);
+        }
+      }
+      if(patch.addedPlayers.length<before.updates.addedPlayers.length){
+        const removed=before.updates.addedPlayers.find(a=>!patch.addedPlayers.some(x=>x.player.id===a.player.id));
+        if(removed&&patch.transfers.some(t=>t.playerId===removed.player.id))throw Error('Batalkan transfer pemain ini dahulu.');
+      }
+      if(patch.transfers.length>before.updates.transfers.length){
+        const t=patch.transfers.at(-1);
+        const src=before.CLUBS.find(c=>c.id===t.from),dst=before.CLUBS.find(c=>c.id===t.to);
+        if(src&&src.players.length<=11)throw Error('Klub asal harus memiliki minimal 11 pemain.');
+        if(t.updateCash&&dst&&t.fee>0){
+          if(dst.cash<t.fee)throw Error('Kas klub tujuan tidak cukup.');
+          for(const [c,amount] of [[src,t.fee],[dst,-t.fee]])if(c&&Object.hasOwn(patch.clubCashOverrides,c.id)){
+            (t.cashDelta??={})[c.id]=amount;
+            patch.clubCashOverrides[c.id]+=amount;
+          }
+        }
+        if(patch.playerEdits[t.playerId]){
+          const p=before.MARKET_PLAYERS.find(x=>x.id===t.playerId);
+          t.previousEdit={number:p.number,pos:p.pos,ovr:p.ovr,value:p.value};
+        }
+        if(patch.playerEdits[t.playerId])Object.assign(patch.playerEdits[t.playerId],{number:t.newNumber,pos:t.newPos,ovr:t.newOvr,value:t.newValue});
+      }
+      const next=build(before.base,before.approved,before.cards,patch);
+      for(const c of next.CLUBS){
+        const prior=before.CLUBS.find(x=>x.id===c.id);
+        const duplicates=(players,num)=>players.filter(p=>Number(p.number)===num).length;
+        for(const p of c.players){
+          const num=Number(p.number);
+          if(num&&duplicates(c.players,num)>Math.max(1,duplicates(prior.players,num)))throw Error('Nomor #'+num+' sudah dipakai di '+c.name+'.');
+        }
+      }
+      const moves=assignments(next);
+      const nextVersion=await request('rpc/s2_league_save',{method:'POST',code:adminKey(),
+        data:{expected:ctx.version,patch,assignments:moves,approved_ids:before.approved.map(t=>t.id)}});
+      next.moves=moves;ctx.model=next;ctx.version=nextVersion;
+      publish(next,nextVersion);
+      st.lineupDraft=st.matchDraft=null;
+      status('ok','Tersimpan di Season 2 · Supabase');
+      refresh().catch(()=>status('err','Tersimpan. Klik Sync untuk memperbarui tampilan.'));
+      return true;
+    }catch(e){status('err',e.message);return false;}
+    finally{st.busy=saveBusy=false;if(session===ctx)paint(ctx);}
+  }
+  function promote(root,ctx){
+    const m=ctx.model;
+    root.innerHTML=`<div class="admin-section"><h3 class="admin-section-title">Promosi akademi ke cadangan</h3>
+    <form class="s2-promote"><label>Klub asal<select name="club">${m.CLUBS.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')}</select></label>
+    <label>Pemain LIVE<select name="person"></select></label>
+    <label>Posisi<select name="pos">${[...new Set([...ADMIN_POSITIONS,'LM','RM'])].map(p=>'<option>'+p+'</option>').join('')}</select></label>
+    <label>Nomor punggung<input type="number" name="number" min="1" max="99" required></label>
+    <p role="status"></p><button class="admin-primary-btn">Promosikan ke cadangan</button></form></div>`;
+    const f=root.querySelector('form'),{club,person,pos,number}=f.elements;
+    const selected=()=>m.CLUBS.find(c=>c.id===club.value);
+    const rows=()=>m.academy(selected()).filter(p=>handle(p)&&!m.members.has(handle(p)));
+    function change(){
+      const p=rows()[person.value];
+      f.querySelector('button').disabled=!p;
+      f.querySelector('p').textContent=p?'Pemain akan masuk ke cadangan '+selected().name+'.':'Tidak ada pemain LIVE dengan akun TikTok yang tersedia.';
+      if(!p)return;
+      pos.value=({BACK:'CB',MF:'CM',FW:'ST',MID:'CM',DEF:'CB',ATT:'ST'})[p.role]||p.role;
+      if(!pos.value)pos.value='CM';
+      number.value=Array.from({length:99},(_,i)=>(i+Number(p.number||1)-1)%99+1).find(n=>!selected().players.some(x=>Number(x.number)===n))||'';
+    }
+    club.onchange=()=>{
+      person.innerHTML=rows().map((p,i)=>`<option value="${i}">${esc(p.name)} · @${esc(p.tiktok)} · OVR ${esc(p.ovr)}</option>`).join('');
+      change();
+    };
+    person.onchange=change;club.onchange();
+    f.onsubmit=e=>{
+      e.preventDefault();
+      const c=selected(),p=rows()[person.value];
+      if(!p)return;
+      if(c.players.some(x=>Number(x.number)===Number(number.value))){
+        f.querySelector('p').textContent='Nomor ini sudah dipakai. Pilih nomor lain.';return;
+      }
+      const fa=m.FREE_AGENTS.find(x=>handle(x)===handle(p));
+      commit(ctx,u=>{
+        if(fa)u.transfers.push({playerId:fa.id,from:'free-agent',to:c.id,newNumber:number.value,newOvr:p.ovr,newPos:pos.value,fee:0,period:'Season 2',note:'Promosi akademi'});
+        else u.addedPlayers.push({targetClubId:c.id,player:m.player(p,pos.value,number.value),logTransfer:{period:'Season 2',note:'Promosi akademi',fee:0}});
+      });
+    };
+  }
+  function paint(ctx){
+    if(ctx!==session||!ctx.root.isConnected)return;
+    const {root,state:st,model:m}=ctx;
+    const tools={season2:'🏆 Pengajuan Tim S2',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'🔄 Transfer',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
+    root.innerHTML=`<div class="admin-topbar"><div><div class="admin-badge">SEASON 2 · SUPABASE</div>
+      <h2 class="admin-title">Panel Admin TARKAMMARKT</h2></div>
+      <div class="admin-topbar-actions"><button class="admin-ghost-btn" data-one>Season 1</button>
+      <button class="admin-ghost-btn" data-sync>↻ Sync</button><button class="admin-danger-btn" data-lock>Kunci</button></div></div>
+      <div class="admin-tabs">${Object.entries(tools).map(([id,name])=>`<button class="admin-tab ${st.tab===id?'active':''}" data-atab="${id}">${name}</button>`).join('')}</div>
+      <p class="s2-msg" role="status">${esc(st.statusMsg?.text||'')}</p><div class="admin-panel-content" id="adminPanelContent"></div>`;
+    root.querySelector('[data-one]').onclick=ctx.back;
+    root.querySelector('[data-lock]').onclick=()=>{window.season2.lock();window.season2.panel(root,ctx.back);};
+    root.querySelector('[data-sync]').onclick=()=>open(root,ctx.back,st.tab);
+    for(const btn of root.querySelectorAll('[data-atab]'))btn.onclick=()=>{
+      if(st.busy)return;
+      if(st.tab==='season2'&&btn.dataset.atab!=='season2')return open(root,ctx.back,btn.dataset.atab);
+      st.tab=btn.dataset.atab;st.statusMsg=null;paint(ctx);
+    };
+    const content=root.querySelector('#adminPanelContent');
+    if(st.tab==='season2')return window.season2.review(content);
+    if(st.tab==='academy')return promote(content,ctx);
+    renderLeagueTool(content,{...m,s2:true,adminState:st,renderAdminModalBody:()=>paint(ctx),
+      setAdminStatus:(type,text)=>st.statusMsg={type,text},commitAdminUpdates:fn=>commit(ctx,fn)});
+    if(st.tab==='edit'){
+      const empty=content.querySelector('.admin-empty-hint');
+      if(empty)empty.textContent='Cari pemain inti, cadangan, atau Free Agent. Untuk pemain akademi, buka Promosi.';
+    }
+  }
+  async function open(root,back,tab='season2'){
+    const ctx=session={root,back,state:{tab,disciplineClubFilter:'all'}};
+    if(tab!=='season2'){
+      root.innerHTML='<p role="status">Memuat data Season 2…</p>';
+      try{await refresh(true);if(!league)throw Error('Belum ada data liga.');}
+      catch(e){if(session===ctx){ctx.state.statusMsg={text:e.message};ctx.state.tab='season2';}}
+    }
+    ctx.model=league;ctx.version=revision;paint(ctx);
+  }
+  return {open,sync,get current(){return league;},lock(){session=null;}};
+}

@@ -38,7 +38,7 @@ function init() {
   renderFrameStage();
 
   const openSeasonRoute = () => {
-    if (['#season2','#admin-s2','#pengajuan-s2','#hall-of-fame','#daftar-pemain','#klub-s2'].includes(location.hash)) {
+    if (['#season2','#admin-s2','#pengajuan-s2','#hall-of-fame','#daftar-pemain','#klub-s2','#liga-s2'].includes(location.hash)) {
       if (state.activeSeason !== 's2') switchSeason('s2');
       selectSeasonPanel();
       document.getElementById('s2Nav').scrollIntoView({block:'start',behavior:'instant'});
@@ -878,9 +878,9 @@ function renderClubRanking() {
 }
 
 // ==================== VIEW: STANDINGS ====================
-function computeStandings() {
-  const t = Object.fromEntries(CLUBS.map((c) => [c.id, {club: c, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0}]));
-  MATCHES.forEach((m) => {
+function computeStandings({CLUBS: clubs, MATCHES: matches} = {CLUBS, MATCHES}) {
+  const t = Object.fromEntries(clubs.map((c) => [c.id, {club: c, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0}]));
+  matches.forEach((m) => {
     const h = t[m.home], a = t[m.away];
     h.p++; a.p++; h.gf += m.hs; h.ga += m.as; a.gf += m.as; a.ga += m.hs;
     if (m.hs > m.as) { h.w++; a.l++; } else if (m.hs < m.as) { a.w++; h.l++; } else { h.d++; a.d++; }
@@ -4318,6 +4318,11 @@ function normalizeFAPlayer(p) {
 
 function applyAdminUpdates(rawUpdates) {
   captureBaseSnapshot();
+  applyLeagueChanges(rawUpdates,{CLUBS,FREE_AGENTS,TRANSFERS,MATCHES,CLUB_CASH,ALL_PLAYERS,MARKET_PLAYERS,BASE_SNAPSHOT,FORMATIONS},window);
+}
+
+// The S2 caller supplies its own arrays, base snapshot and update store.
+function applyLeagueChanges(rawUpdates,{CLUBS,FREE_AGENTS,TRANSFERS,MATCHES,CLUB_CASH,ALL_PLAYERS,MARKET_PLAYERS,BASE_SNAPSHOT,FORMATIONS},store){
   const u = {
     ...ADMIN_UPDATES_EMPTY,
     ...(rawUpdates || {}),
@@ -4330,7 +4335,7 @@ function applyAdminUpdates(rawUpdates) {
     clubLineupOverrides: (rawUpdates && rawUpdates.clubLineupOverrides && typeof rawUpdates.clubLineupOverrides === 'object') ? rawUpdates.clubLineupOverrides : {},
     customRumors: (rawUpdates && rawUpdates.customRumors && typeof rawUpdates.customRumors === 'object') ? rawUpdates.customRumors : {},
   };
-  window.__ADMIN_UPDATES__ = JSON.parse(JSON.stringify(u));
+  store.__ADMIN_UPDATES__ = JSON.parse(JSON.stringify(u));
 
   // Restore base state in-place
   const nextClubs = JSON.parse(JSON.stringify(BASE_SNAPSHOT.clubs));
@@ -4541,6 +4546,7 @@ function applyAdminUpdates(rawUpdates) {
   // 6. Apply addedMatches (standings, crosstable, results, & automatic player match highlights)
   u.addedMatches.forEach((m) => {
     if (!m || !m.home || !m.away) return;
+    if(store!==window && ![m.home,m.away].every(id=>nextClubs.some(c=>c.id===id)))return;
     nextMatches.push(JSON.parse(JSON.stringify(m)));
     if (m.autoTagCiri !== false) {
       const hClub = nextClubs.find((c) => c.id === m.home);
@@ -4642,6 +4648,7 @@ function applyAdminUpdates(rawUpdates) {
       if (!starters[i] || isPlayerUnavailable(starters[i])) {
         const expectedGroup = slotSpecs[i] ? slotSpecs[i].group : (i === 0 ? 'GK' : null);
         const replacement = pickReplacement(expectedGroup, i === 0);
+        if(!replacement && store!==window)starters[i]=null;
         if (replacement) {
           starters[i] = replacement;
           usedIds.add(replacement.id);
@@ -4689,7 +4696,7 @@ function applyAdminUpdates(rawUpdates) {
       clubEmoji: club.emoji,
       clubColors: club.colors,
       posGroup: posGroup(p.pos),
-      rumor: clubRumor(p, club),
+      rumor: store===window ? clubRumor(p, club) : '',
     }))
   );
   ALL_PLAYERS.splice(0, ALL_PLAYERS.length, ...rebuiltAll);
