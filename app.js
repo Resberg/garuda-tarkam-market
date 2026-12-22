@@ -38,9 +38,9 @@ function init() {
   renderFrameStage();
 
   const openSeasonRoute = () => {
-    if (['#season2','#admin-s2','#pengajuan-s2','#hall-of-fame','#daftar-pemain'].includes(location.hash)) {
+    if (['#season2','#admin-s2','#pengajuan-s2','#hall-of-fame','#daftar-pemain','#klub-s2'].includes(location.hash)) {
       if (state.activeSeason !== 's2') switchSeason('s2');
-      document.getElementById(['#hall-of-fame','#pengajuan-s2','#daftar-pemain'].includes(location.hash) ? location.hash.slice(1) : 'view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
+      document.getElementById(['#hall-of-fame','#pengajuan-s2','#daftar-pemain','#klub-s2'].includes(location.hash) ? location.hash.slice(1) : 'view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   };
   window.addEventListener('hashchange', openSeasonRoute);

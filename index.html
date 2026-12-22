@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=10" />
+  <link rel="stylesheet" href="season2.css?v=11" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -130,6 +130,7 @@
 
         <div class="squad-invite">
           <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
+          <a href="#klub-s2" class="s2-queue-link">Klub &amp; formasi</a>
           <a href="#daftar-pemain" class="s2-queue-link">Daftar pemain</a>
           <a href="#pengajuan-s2" class="s2-queue-link">Lihat pengajuan</a>
           <a href="#hall-of-fame" class="s2-queue-link">Hall of Fame</a>
@@ -224,6 +225,17 @@
           <div id="boardDirectory" aria-live="polite"></div>
           <p id="boardMessage" role="status">Memuat pengajuan…</p>
           <div id="boardTeams"></div>
+        </section>
+
+        <section id="klub-s2" aria-labelledby="clubBookTitle">
+          <div class="book-heading">
+            <div><span class="hall-kicker">SEASON 2 · NUSA BINTANG</span>
+            <h3 id="clubBookTitle">Klub &amp; formasi</h3></div>
+            <button type="button" id="bookRefresh">↻ Muat ulang</button>
+          </div>
+          <p id="bookTime" role="status">Memuat klub…</p>
+          <div id="bookChoices" role="group" aria-label="Pilih klub"></div>
+          <div id="bookClub"></div>
         </section>
 
         <div class="s2-hero-actions">
@@ -828,8 +840,8 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=s2-5"></script>
+  <script src="app.js?v=s2-6"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=11"></script>
+  <script src="season2.js?v=12"></script>
 </body>
 </html>
