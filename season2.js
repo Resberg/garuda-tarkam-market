@@ -576,37 +576,71 @@
     filterBoard();
   }
 
-  let champions=[], hallVersion=0;
-  function renderHall() {
+  const categories={
+    titles:['Ballon d’Or','gelar','Total gelar dari gala LIVE.'],
+    goals:['Gol','gol','Total gol di profil pemain, termasuk hasil seleksi.'],
+    assists:['Assist','assist','Total assist di profil pemain, termasuk hasil seleksi.'],
+    tackles:['Tekel','tekel','Tekel dari laga 11vs11 yang tercatat sejak 22 Desember 2026.'],
+    saves:['Saves Kiper','save','Penyelamatan saat bermain sebagai kiper di 11vs11.'],
+    passes:['Operan per Laga','operan/laga','Total operan dibagi jumlah laga 11vs11 yang tercatat sejak 22 Desember 2026.'],
+    motm:['Man of the Match','MOTM','Total penghargaan pemain terbaik di profil.'],
+    coins:['Gift','koin','Total koin gift yang tercatat untuk pemain terdaftar.'],
+    comments:['Komentar','komentar','Komentar pemain terdaftar yang tercatat sejak 22 Desember 2026.'],
+    seconds:['Watch Time','','Perkiraan waktu tonton dari aktivitas LIVE sejak 22 Desember 2026.'],
+    likes:['Like','like','Total like pemain terdaftar yang tercatat sejak 22 Desember 2026.']
+  };
+  const formatStat=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2});
+  const duration=n=>[Math.floor(n/3600)+'j',Math.floor(n/60)%60+'m',n%60+'dtk'].filter(v=>!v.startsWith('0')).join(' ')||'0dtk';
+  let champions=[],statCards=[],hallVersion=0,metric='titles',hallErrors=[];
+  const groups=$('hallCategories');
+  for(const [key,[title]] of Object.entries(categories)){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=title;button.dataset.metric=key;
+    button.setAttribute('aria-pressed',String(key===metric));
+    button.onclick=()=>{metric=key;renderHall();};
+    groups.append(button);
+  }
+  function renderHall(keepScroll=false){
+    const list=$('hallWinners'),scroll=keepScroll?list.scrollTop:0;
     const query=normalize(lookupTerm($('hallSearch').value));
+    const [title,unit,note]=categories[metric];
+    const cups=metric==='titles',average=metric==='passes';
+    for(const b of groups.children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
+    $('hallTitle').textContent=title;
+    $('hallNote').textContent=note;
+    list.setAttribute('aria-label','Peringkat '+title);
+    const ranked=(cups?champions:statCards).filter(p=>p[metric]>0&&(!average||p.games>0))
+      .map(p=>({...p,value:average?Math.round(p.passes*100/p.games)/100:p[metric]}))
+      .sort((a,b)=>b.value-a.value);
+    const total=ranked.reduce((sum,p)=>sum+p[metric],0);
+    const sumLabel=average?'Total operan':metric==='seconds'?'Total waktu':'Total '+unit;
+    const display=n=>metric==='seconds'?duration(n):formatStat(n);
+    $('hallTotals').innerHTML=`<span><b>${display(total)}</b>${sumLabel}</span><span><b>${ranked.length}</b>${cups?'Pemenang':'Pemain'}</span>`;
     let rank=0;
-    const rows=champions.map(({name,tiktok,titles},i)=>{
-      if (!i || champions[i-1].titles!==titles) rank=i+1;
-      if (query && !name.toLowerCase().includes(query) && !normalize(tiktok).includes(query)) return '';
+    const rows=ranked.map(({name,tiktok,value,games,passes},i)=>{
+      if(!i||ranked[i-1].value!==value)rank=i+1;
+      if(query&&!normalize(name).includes(query)&&!normalize(tiktok).includes(query))return '';
+      const icons=cups?`<span class="hall-cups" aria-hidden="true">${'<svg viewBox="0 0 80 94"><use href="#hallCup"/></svg>'.repeat(Math.min(12,value))}</span>`:'';
       return `<li class="${rank===1?'hall-first':''}">
         <span class="hall-rank">#${rank}</span>
         <div><strong>${escapeHtml(name)}</strong>${tiktok?`<small>@${escapeHtml(tiktok)}</small>`:''}</div>
-        <b><span class="hall-cups" aria-hidden="true">${'<svg viewBox="0 0 80 94"><use href="#hallCup"/></svg>'.repeat(Math.min(12,titles))}</span>${titles} gelar</b></li>`;
+        <b>${icons}${display(value)} ${unit}${average?`<small>${passes} operan · ${games} laga</small>`:''}</b></li>`;
     }).join('');
-    $('hallWinners').innerHTML=rows;
-    $('hallMessage').textContent=rows?'':champions.length?'Pemenang tidak ditemukan.':'Belum ada pemenang gala.';
+    list.innerHTML=rows;list.scrollTop=scroll;
+    $('hallMessage').textContent=hallErrors[cups?0:1]?'Pembaruan gagal. Coba muat ulang.':rows?'':ranked.length?'Pemain tidak ditemukan.':'Belum ada catatan untuk kategori ini.';
   }
-  async function loadHall() {
+  async function loadHall(){
     const version=++hallVersion;
     $('hallRefresh').disabled=true;
-    try {
-      const rows=await request('rpc/s2_ballon_hall',{method:'POST',data:{}});
-      if (version!==hallVersion) return;
-      champions=rows;
-      $('hallTotals').innerHTML=`<span><b>${rows.reduce((sum,p)=>sum+p.titles,0)}</b>Total gelar</span><span><b>${rows.length}</b>Pemenang</span>`;
-      renderHall();
-    } catch {
-      if(version===hallVersion) $('hallMessage').textContent='Data gelar terbaru belum bisa dimuat. Coba muat ulang.';
-    } finally {
-      if(version===hallVersion) $('hallRefresh').disabled=false;
-    }
+    const results=await Promise.allSettled(['s2_ballon_hall','s2_hall_stats'].map(path=>request('rpc/'+path,{method:'POST',data:{}})));
+    if(version!==hallVersion)return;
+    hallErrors=results.map(r=>!Array.isArray(r.value));
+    if(!hallErrors[0])champions=results[0].value;
+    if(!hallErrors[1])statCards=results[1].value;
+    $('hallRefresh').disabled=false;
+    renderHall(true);
   }
-  $('hallSearch').oninput=renderHall;
+  $('hallSearch').oninput=()=>renderHall();
   $('hallRefresh').onclick=loadHall;
   const snapshots=new WeakMap();
   const safe=v=>escapeHtml(String(v??''));
@@ -833,7 +867,8 @@
   let boardSnapshot;
   async function showTeams(quiet=false) {
     const version=++publicVersion;
-    if(!quiet){void loadHall();searchDirectory();}
+    if(!quiet||!$('hall-of-fame').hidden)void loadHall();
+    if(!quiet)searchDirectory();
     void loadRoster(quiet);
     $('boardRefresh').disabled=true;
     if(!quiet)boardMessage.textContent='Memuat pengajuan…';

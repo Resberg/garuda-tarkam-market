@@ -477,3 +477,19 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
   #s2Nav a {justify-content:center;padding:10px 2px;gap:4px;font-size:clamp(11px,3.2vw,14px);border-radius:10px;border-bottom:2px solid var(--ink-outline)}
   #s2Nav {padding-bottom:8px}
 }
+
+#hallCategories {display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+#hallCategories button {padding:9px 13px;border:1px solid #49516e;border-radius:10px;background:#1d243e;color:#e3eaff;font:700 14px Outfit,system-ui;cursor:pointer}
+#hallCategories button:hover {border-color:#efc75a}
+#hallCategories button[aria-pressed=true] {background:#efc75a;color:#10152a;border-color:#efc75a}
+#hallWinners b small {font:500 12px Outfit,system-ui}
+#hallTotals b {font-size:clamp(22px,2.5vw,32px)}
+#hallTotals {flex-wrap:wrap}
+#hallWinners li {grid-template-columns:40px minmax(0,1fr) fit-content(43%)}
+@media(max-width:540px){
+ #hallCategories {gap:5px}
+ #hallCategories button {padding:8px;font-size:12px}
+ #hallWinners li {padding:7px 4px;grid-template-columns:33px minmax(0,1fr) fit-content(40%)}
+ #hallWinners b,#hallWinners strong,.hall-rank {font-size:13px}
+ #hallTotals b {font-size:19px}
+}
