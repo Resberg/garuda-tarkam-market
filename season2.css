@@ -478,10 +478,7 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 #view-season2 [hidden] {display:none!important}
 #view-season2 .s2-hero-card {padding:0;border:0;background:none;box-shadow:none;overflow:visible}
 #view-season2 :is(#daftar-pemain,#hall-of-fame,#klub-s2,#pengajuan-s2) {margin:0}
-#archiveClubs {margin:12px 0 16px}
-#archiveClubs summary {cursor:pointer;color:var(--gold);font-weight:800;padding:8px 0}
-#archiveChoices {margin-top:12px}
-#archiveBook {margin-bottom:24px}
+.club-browser .club-group {font:800 1rem Outfit,sans-serif;color:var(--gold);margin:12px 0 8px}
 #view-season2 .squad-invite {margin-bottom:14px}
 @media(max-width:760px){
   #s2Nav:not(.season-hidden) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}

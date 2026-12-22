@@ -623,7 +623,7 @@
         sheet.innerHTML=publicLineup(team);
         if(team.status==='approved'){
           sheet.insertAdjacentHTML('beforeend','<a class="s2-queue-link" data-view-club href="#klub-s2">Lihat klub &amp; formasi</a>');
-          sheet.querySelector('[data-view-club]').onclick=()=>{drawClubs(false,'s2-'+team.id);};
+          sheet.querySelector('[data-view-club]').onclick=()=>{drawClubs('s2-'+team.id);};
         }
         const swap=sheet.querySelector('[data-swap]');
         if (swap) swap.onclick=()=>unlockSwaps(team);
@@ -769,18 +769,24 @@
       <dl>${tiles}</dl>
       <p class="hp-note">${hallErrors.some(Boolean)?'Sebagian data belum bisa diperbarui. ':''}Tekel, operan, komentar, like dan estimasi waktu tonton tercatat sejak 22 Desember 2026.</p>`;
     const link=hallDialog.querySelector('.hp-team a');
-    if(link)link.onclick=()=>{hallDialog.close();drawClubs(false,'s2-'+team.id);};
+    if(link)link.onclick=()=>{hallDialog.close();drawClubs('s2-'+team.id);};
   }
   const snapshots=new WeakMap();
   const safe=v=>escapeHtml(String(v??''));
   let rosterTime='',boardTime='';
   const timeLabel=()=>new Date().toLocaleTimeString('id-ID',{hour12:false});
-  function drawClubs(archive=false,selected=''){
-    const book=$(archive?'archiveBook':'bookClub'), choices=$(archive?'archiveChoices':'bookChoices');
+  function drawClubs(selected=''){
+    const book=$('bookClub');
     const clubKey=selected||book.dataset.key;
-    const city=liveCards.filter(p=>p.tier==='Tim Kota');
+    const byClub=new Map();
+    for(const p of liveCards){
+      const key=normalize(p.club);
+      if(!key)continue;
+      if(!byClub.has(key))byClub.set(key,[]);
+      byClub.get(key).push(p);
+    }
     const handles=new Map(liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p]));
-    const approved=archive?[]:teams.filter(t=>t.status==='approved');
+    const approved=teams.filter(t=>t.status==='approved');
     const options=approved.map(t=>({
       key:'s2-'+t.id,name:t.name,formation:t.formation,official:true,
       badge:CLUBS.find(c=>normalize(c.name)===normalize(t.name)),
@@ -790,26 +796,20 @@
           pos:i<11?seasonSlots[t.formation][i]:p.pos||liveRole(p.role),registered:p.ovr};
       })
     }));
-    if(archive)for(const c of CLUBS){
-      options.push({key:'old-'+c.id,name:c.name,formation:c.formation,badge:c,roster:[...c.starters,...c.subs]});
+    const legacy=CLUBS.map(c=>({key:'old-'+c.id,name:c.name,formation:c.formation,badge:c,roster:[...c.starters,...c.subs]}));
+    const club=options.find(o=>o.key===clubKey)||legacy.find(o=>o.key===clubKey)||legacy[0]||options[0];
+    if(!club)return;
+    $('acceptedTitle').textContent='Tim diterima admin'+(boardTime?' · '+options.length:'');
+    for(const [choices,group] of [[$('archiveChoices'),legacy],[$('bookChoices'),options]]){
+      const buttons=group.map(o=>`<button type="button" data-club="${safe(o.key)}">${o.official?'✓ ':''}${safe(o.name)}</button>`).join('');
+      if(choices.dataset.state!==buttons){choices.innerHTML=buttons;choices.dataset.state=buttons;}
+      for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.club===club.key));
     }
-    const club=options.find(o=>o.key===clubKey)||options[0];
-    if(!club){
-      choices.replaceChildren();
-      delete choices.dataset.state;
-      delete book.dataset.key;
-      snapshots.delete(book);
-      book.textContent=boardTime?'Belum ada tim yang diterima admin.':'';
-      return;
-    }
-    const buttons=options.map(o=>`<button type="button" data-club="${safe(o.key)}">${o.official?'✓ ':''}${safe(o.name)}</button>`).join('');
-    if(choices.dataset.state!==buttons){choices.innerHTML=buttons;choices.dataset.state=buttons;}
-    for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.club===club.key));
     const {roster,formation,badge,official}=club;
-    const members=new Set(official?roster.map(p=>normalize(p.tiktok)).filter(Boolean):[]);
-    const office=city.filter(p=>normalize(p.club)===normalize(club.name)&&!members.has(normalize(p.tiktok)))
+    const members=new Set(roster.map(p=>normalize(p.tiktok)).filter(Boolean));
+    const academy=(byClub.get(normalize(club.name))||[]).filter(p=>!members.has(normalize(p.tiktok)))
       .map(p=>({...p,pos:liveRole(p.role)}));
-    const stamp=JSON.stringify([club.key,roster,formation,office,club.name]);
+    const stamp=JSON.stringify([club.key,roster,formation,academy,club.name]);
     if(stamp===snapshots.get(book))return;
     const same=book.dataset.key===club.key;
     const scroll=same?book.querySelector('.book-list')?.scrollTop:0;
@@ -825,18 +825,18 @@
         ${avatar(p,54)}<span class="token-plate"><span class="token-name">${safe(p.name)}</span>
         <span class="token-price">${safe(p.pos)} · ${safe(p.ovr)}</span></span></button>`;
     }).join('');
-    const groups={inti:roster.slice(0,11),cadangan:roster.slice(11),kantor:office};
-    const labels={inti:'Inti',cadangan:'Cadangan',kantor:'Kantor Klub'};
+    const groups={inti:roster.slice(0,11),cadangan:roster.slice(11),akademi:academy};
+    const labels={inti:'Inti',cadangan:'Cadangan',akademi:'Akademi'};
     const average=Math.round(roster.reduce((a,p)=>a+Number(p.ovr),0)/roster.length);
     book.innerHTML=`<div class="club-hero" style="--club-primary:${kit.colors.primary}">
       <div class="club-hero-left">${renderClubCrestSVG(kit,60)}<div>
       <div class="club-hero-title-row"><h4 class="club-hero-title">${safe(club.name)}</h4>
-      <span class="tagline-badge">${official?'✓ Diterima · Season 2':'Arsip · Season 1'}</span>
+      <span class="tagline-badge">${official?'✓ Diterima · Season 2':'Klub lama · Skuad S1'}</span>
       <span class="formation-pill">${safe(formation)}</span></div>
       <p class="club-hero-desc">${official?'Susunan sesuai persetujuan admin. OVR mengikuti kartu LIVE jika tersedia.':safe(badge.playstyle)}</p>
       </div></div>
       <div class="club-hero-metrics">
-      ${[['Rata-rata OVR',average],['Total skuad',roster.length],['Kantor Klub',office.length]].map(([k,v])=>`<div class="hero-stat-box"><small>${k}</small><strong>${v}</strong></div>`).join('')}
+      ${[['Rata-rata OVR',average],['Total skuad',roster.length],['Akademi',academy.length]].map(([k,v])=>`<div class="hero-stat-box"><small>${k}</small><strong>${v}</strong></div>`).join('')}
       </div></div>
       <div class="club-stage-grid">
        <div class="pitch-card"><div class="pitch-topbar"><span class="stadium-sign">${safe(badge?.tagline||club.name)}</span>
@@ -849,10 +849,10 @@
     const list=book.querySelector('.book-list');
     function switchTab(key){
       for(const b of book.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(key===b.dataset.tab));
-      book.querySelector('.book-note').textContent=key==='kantor'?'Pemain Tim Kota dari LIVE. Mereka tidak mengisi slot cadangan atau memengaruhi rata-rata OVR skuad.':'Pilih pemain di lapangan atau dalam daftar untuk melihat detail.';
+      book.querySelector('.book-note').textContent=key==='akademi'?'Akademi '+club.name+' · Pemain LIVE dari klub ini tidak dihitung sebagai cadangan atau dalam rata-rata OVR skuad.':'Pilih pemain di lapangan atau dalam daftar untuk melihat detail.';
       list.innerHTML=groups[key].map((p,i)=>{
         const id=p.tiktok||p.id||p.name+'-'+i;
-        const meta=[p.tiktok?'@'+p.tiktok:'',p.team?'Season 2 · '+p.team:'',p.registered!=null&&p.registered!==p.ovr?'OVR saat didaftarkan '+p.registered:''].filter(Boolean);
+        const meta=[p.tiktok?'@'+p.tiktok:'',key==='akademi'?p.tier:'',p.team?'Season 2 · '+p.team:'',p.registered!=null&&p.registered!==p.ovr?'OVR saat didaftarkan '+p.registered:''].filter(Boolean);
         return `<details data-person="${safe(id)}"><summary>
          <span class="pos-badge pos-${posGroup(p.pos||'')}">${safe(p.pos)}</span>${avatar(p,36)}
          <span><strong>${safe(p.name)} <em>${Number(p.number)?'#'+safe(p.number):''}</em></strong><small>${safe(meta[0]||p.ciri||p.style||'')}</small></span>
@@ -878,16 +878,14 @@
   }
   for(const choices of [$('bookChoices'),$('archiveChoices')])choices.onclick=e=>{
     const button=e.target.closest('button[data-club]');
-    if(button)drawClubs(choices.id==='archiveChoices',button.dataset.club);
+    if(button)drawClubs(button.dataset.club);
   };
-  $('archiveClubs').ontoggle=()=>{if($('archiveClubs').open)drawClubs(true);};
   function updateBook(){
     renderProfile();
     $('bookTime').textContent=rosterTime&&boardTime?'Kartu LIVE diperiksa pukul '+rosterTime+' · Pembaruan otomatis tiap 30 detik.':'Menunggu data LIVE dan tim yang diterima…';
     if(!rosterBusy&&!$('boardRefresh').disabled&&(!rosterTime||!boardTime))
       $('bookTime').textContent='Sebagian data belum bisa diperbarui. Coba muat ulang.';
     drawClubs();
-    if($('archiveClubs').open)drawClubs(true);
   }
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
     document.body.classList.toggle('book-visible',entry.isIntersecting);

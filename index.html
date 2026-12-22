@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=17" />
+  <link rel="stylesheet" href="season2.css?v=18" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -110,7 +110,7 @@
       <a class="nav-tab" href="#daftar-pemain"><span>⚽</span> Daftar Pemain</a>
       <a class="nav-tab" href="#hall-of-fame"><span>🏆</span> Hall of Fame</a>
       <a class="nav-tab" href="#pengajuan-s2"><span>📋</span> Pengajuan Tim S2</a>
-      <a class="nav-tab" href="#klub-s2"><span>🏟️</span> Tim Diterima</a>
+      <a class="nav-tab" href="#klub-s2"><span>🏟️</span> Klub &amp; Akademi</a>
     </nav>
   </header>
 
@@ -125,11 +125,6 @@
             <button type="button" id="rosterRefresh">↻ Muat ulang</button>
           </div>
           <p>Kartu LIVE mengikuti perkembangan pemain. Kartu Season 1 dan Free Agent memakai data musim lalu.</p>
-          <details id="archiveClubs" class="club-browser">
-            <summary>Kantor Klub &amp; arsip formasi Season 1</summary>
-            <div id="archiveChoices" role="group" aria-label="Pilih klub Season 1"></div>
-            <div id="archiveBook"></div>
-          </details>
           <div id="rosterTabs" role="group" aria-label="Asal pemain"></div>
           <div class="roster-tools">
             <input type="search" id="rosterFind" placeholder="Nama, @TikTok, klub, atau #nomor" aria-label="Cari pemain atau klub">
@@ -212,11 +207,14 @@
         <section class="club-browser" id="klub-s2" aria-labelledby="clubBookTitle">
           <div class="book-heading">
             <div><span class="hall-kicker">SEASON 2 · NUSA BINTANG</span>
-            <h3 id="clubBookTitle">Tim yang diterima</h3></div>
+            <h3 id="clubBookTitle">Klub &amp; Akademi</h3></div>
             <button type="button" id="bookRefresh">↻ Muat ulang</button>
           </div>
           <p id="bookTime" role="status">Memuat klub…</p>
-          <div id="bookChoices" role="group" aria-label="Pilih klub"></div>
+          <h4 class="club-group">Klub lama · 8 klub</h4>
+          <div id="archiveChoices" role="group" aria-label="Klub lama"></div>
+          <h4 class="club-group" id="acceptedTitle">Tim diterima admin</h4>
+          <div id="bookChoices" role="group" aria-labelledby="acceptedTitle"></div>
           <div id="bookClub"></div>
         </section>
 
@@ -839,6 +837,6 @@
   <script src="characterSvg.js?v=20261210a"></script>
   <script src="app.js?v=s2-7"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=19"></script>
+  <script src="season2.js?v=20"></script>
 </body>
 </html>
