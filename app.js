@@ -40,7 +40,8 @@ function init() {
   const openSeasonRoute = () => {
     if (['#season2','#admin-s2','#pengajuan-s2','#hall-of-fame','#daftar-pemain','#klub-s2'].includes(location.hash)) {
       if (state.activeSeason !== 's2') switchSeason('s2');
-      document.getElementById(['#hall-of-fame','#pengajuan-s2','#daftar-pemain','#klub-s2'].includes(location.hash) ? location.hash.slice(1) : 'view-season2').scrollIntoView({ block: 'start', behavior: 'instant' });
+      selectSeasonPanel();
+      document.getElementById('s2Nav').scrollIntoView({block:'start',behavior:'instant'});
     }
   };
   window.addEventListener('hashchange', openSeasonRoute);
@@ -106,7 +107,27 @@ function populateFilterDropdowns() {
 }
 
 // ==================== SEASON SWITCHER (S1 / S2) ====================
+function selectSeasonPanel() {
+  const tabs = [...document.querySelectorAll('#s2Nav a')];
+  const selected = tabs.find(a=>a.hash===location.hash) || tabs.find(a=>a.hash==='#pengajuan-s2');
+  for(const tab of tabs){
+    const active = tab===selected;
+    tab.classList.toggle('active',active);
+    if(active)tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+    document.getElementById(tab.hash.slice(1)).hidden=!active;
+  }
+  document.querySelector('.squad-invite').hidden=selected.hash!=='#pengajuan-s2';
+}
+
 function bindSeasonSwitcher() {
+  document.getElementById('s2Nav').addEventListener('click',event=>{
+    const tab=event.target.closest('a');
+    if(!tab||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash!==tab.hash)history.pushState(null,'',tab.hash);
+    selectSeasonPanel();
+  });
   document.querySelectorAll('.season-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       switchSeason(btn.dataset.season);
@@ -119,7 +140,7 @@ function bindSeasonSwitcher() {
       const next = state.activeSeason === 's2' ? 's1' : 's2';
       switchSeason(next);
       if (next === 's2') {
-        const s2El = document.getElementById('view-season2');
+        const s2El = document.getElementById('s2Nav');
         if (s2El) s2El.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
@@ -137,6 +158,14 @@ function bindSeasonSwitcher() {
 function switchSeason(seasonId) {
   const targetSeason = seasonId === 's2' ? 's2' : 's1';
   state.activeSeason = targetSeason;
+  document.getElementById('s2Nav').classList.toggle('season-hidden',targetSeason!=='s2');
+  const hasPanel = [...document.querySelectorAll('#s2Nav a')].some(tab=>tab.hash===location.hash);
+  if(targetSeason==='s2'){
+    if(!hasPanel && location.hash!=='#admin-s2')history.replaceState(null,'','#pengajuan-s2');
+    selectSeasonPanel();
+  } else if(hasPanel || location.hash==='#season2'){
+    history.replaceState(null,'',location.pathname+location.search);
+  }
 
   document.querySelectorAll('.season-btn').forEach((btn) => {
     const isActive = btn.dataset.season === targetSeason;
@@ -172,7 +201,7 @@ function switchSeason(seasonId) {
 
 // ==================== NAVIGATION ====================
 function bindNavigation() {
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
+  document.querySelectorAll('#mainNav .nav-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.view;
       switchView(target);
@@ -186,7 +215,7 @@ function switchView(viewName) {
     state.marketClub = FREE_AGENT_CLUB.id;
     document.getElementById('marketClubFilter').value = FREE_AGENT_CLUB.id;
     renderMarketTable();
-    document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === 'free-agent'));
+    document.querySelectorAll('#mainNav .nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === 'free-agent'));
     document.querySelectorAll('.view-section').forEach((sec) => sec.classList.toggle('active', sec.id === 'view-market'));
     state.activeView = 'free-agent';
     return;
@@ -197,7 +226,7 @@ function switchView(viewName) {
     renderMarketTable();
   }
   state.activeView = viewName;
-  document.querySelectorAll('.nav-tab').forEach((btn) => {
+  document.querySelectorAll('#mainNav .nav-tab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
   document.querySelectorAll('.view-section').forEach((sec) => {

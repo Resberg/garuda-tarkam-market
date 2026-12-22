@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=11" />
+  <link rel="stylesheet" href="season2.css?v=12" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -106,58 +106,18 @@
         <span>🎬</span> Frame Semua Pemain
       </button>
     </nav>
+    <nav class="main-nav container season-hidden" id="s2Nav" aria-label="Navigasi Season 2">
+      <a class="nav-tab" href="#daftar-pemain"><span>⚽</span> Daftar Pemain</a>
+      <a class="nav-tab" href="#hall-of-fame"><span>🏆</span> Hall of Fame</a>
+      <a class="nav-tab" href="#pengajuan-s2"><span>📋</span> Pengajuan Tim S2</a>
+      <a class="nav-tab" href="#klub-s2"><span>🏟️</span> Tim Diterima</a>
+    </nav>
   </header>
 
   <main class="container main-content">
-    <!-- VIEW SEASON 2: INCOMING HUB -->
+    <!-- SEASON 2 -->
     <section id="view-season2" class="view-section season2-view" aria-label="Liga Tarkam Season 2 Incoming">
       <div class="s2-hero-card">
-        <div class="s2-hero-glow" aria-hidden="true"></div>
-        <div class="s2-hero-top">
-          <span class="s2-hero-badge">
-            <span class="season2-dot" aria-hidden="true"></span>
-            LIGA TARKAM NUSANTARA · MUSIM BARU
-          </span>
-          <span class="s2-hero-status">PENDAFTARAN TIM DIBUKA</span>
-        </div>
-
-        <h2 class="s2-hero-title">
-          SEASON 2 <span class="gold-text">INCOMING</span> 🔥
-        </h2>
-        <p class="s2-hero-desc">
-          Musim baru bakal tampil beda total dari Season 1! Jumlah klub diperbanyak, pemain baru terus bertambah dari komentar &amp; Free Agent, dan semua klasemen serta bursa transfer dimulai ulang dari nol.
-        </p>
-
-        <div class="squad-invite">
-          <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
-          <a href="#klub-s2" class="s2-queue-link">Klub &amp; formasi</a>
-          <a href="#daftar-pemain" class="s2-queue-link">Daftar pemain</a>
-          <a href="#pengajuan-s2" class="s2-queue-link">Lihat pengajuan</a>
-          <a href="#hall-of-fame" class="s2-queue-link">Hall of Fame</a>
-          <template id="s2AdminShortcut">
-            <a href="#admin-s2" class="s2-queue-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Pengajuan tim · Admin</a>
-          </template>
-          <p>Cari @TikTok pemain yang sudah terdaftar di LIVE. Susun 11 pemain inti dan cadangan. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
-        </div>
-
-        <div class="s2-features-grid">
-          <div class="s2-feature-card">
-            <div class="s2-feature-icon">🏟️</div>
-            <h3>Tim Ditambah Lagi</h3>
-            <p>Ekspansi liga! Selain klub-klub Season 1, bakal ada tim-tim penantang baru dengan stadion, jersey, dan formasi baru.</p>
-          </div>
-          <div class="s2-feature-card">
-            <div class="s2-feature-icon">⚽</div>
-            <h3>Pemain Ditambah Lagi</h3>
-            <p>Skuad makin rame dan kompetitif — pemain baru hasil komentar TikTok, rekrutan Free Agent, dan rating OVR terbaru.</p>
-          </div>
-          <div class="s2-feature-card">
-            <div class="s2-feature-icon">🔄</div>
-            <h3>Semua Serba Baru</h3>
-            <p>Klasemen reset dari 0 poin, bursa harga pemain diperbarui, peta transfer berubah, dan drama rumor Season 2 dimulai.</p>
-          </div>
-        </div>
-
         <section id="daftar-pemain" aria-labelledby="rosterTitle">
           <div class="roster-head">
             <div><span class="hall-kicker">LIGA TARKAM NUSANTARA</span>
@@ -165,6 +125,11 @@
             <button type="button" id="rosterRefresh">↻ Muat ulang</button>
           </div>
           <p>Kartu LIVE mengikuti perkembangan pemain. Kartu Season 1 dan Free Agent memakai data musim lalu.</p>
+          <details id="archiveClubs" class="club-browser">
+            <summary>Kantor Klub &amp; arsip formasi Season 1</summary>
+            <div id="archiveChoices" role="group" aria-label="Pilih klub Season 1"></div>
+            <div id="archiveBook"></div>
+          </details>
           <div id="rosterTabs" role="group" aria-label="Asal pemain"></div>
           <div class="roster-tools">
             <input type="search" id="rosterFind" placeholder="Nama, @TikTok, klub, atau #nomor" aria-label="Cari pemain atau klub">
@@ -210,6 +175,14 @@
           <ol id="hallWinners" aria-label="Peringkat berdasarkan jumlah gelar"></ol>
         </section>
 
+        <div class="squad-invite">
+          <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
+          <template id="s2AdminShortcut">
+            <a href="#admin-s2" class="s2-queue-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Pengajuan tim · Admin</a>
+          </template>
+          <p>Cari @TikTok pemain yang sudah terdaftar di LIVE. Susun 11 pemain inti dan cadangan. Rata-rata OVR seluruh skuad maksimal <strong>88</strong>. Admin memilih tim yang akan bertanding.</p>
+        </div>
+
         <section class="s2-expansion-box" id="pengajuan-s2" aria-labelledby="boardTitle">
           <div class="s2-expansion-head">
             <div>
@@ -227,10 +200,10 @@
           <div id="boardTeams"></div>
         </section>
 
-        <section id="klub-s2" aria-labelledby="clubBookTitle">
+        <section class="club-browser" id="klub-s2" aria-labelledby="clubBookTitle">
           <div class="book-heading">
             <div><span class="hall-kicker">SEASON 2 · NUSA BINTANG</span>
-            <h3 id="clubBookTitle">Klub &amp; formasi</h3></div>
+            <h3 id="clubBookTitle">Tim yang diterima</h3></div>
             <button type="button" id="bookRefresh">↻ Muat ulang</button>
           </div>
           <p id="bookTime" role="status">Memuat klub…</p>
@@ -840,8 +813,8 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=s2-6"></script>
+  <script src="app.js?v=s2-7"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=13"></script>
+  <script src="season2.js?v=14"></script>
 </body>
 </html>

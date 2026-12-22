@@ -565,7 +565,7 @@
           row.insertAdjacentHTML('beforeend',publicLineup(team));
           if(team.status==='approved'){
             row.insertAdjacentHTML('beforeend','<a class="s2-queue-link" data-view-club href="#klub-s2">Lihat klub &amp; formasi</a>');
-            row.querySelector('[data-view-club]').onclick=()=>{clubKey='s2-'+team.id;drawClubs();};
+            row.querySelector('[data-view-club]').onclick=()=>{drawClubs(false,'s2-'+team.id);};
           }
           const swap=row.querySelector('[data-swap]');
           if (swap) swap.onclick=()=>unlockSwaps(team);
@@ -608,14 +608,16 @@
   }
   $('hallSearch').oninput=renderHall;
   $('hallRefresh').onclick=loadHall;
-  const book=$('bookClub'),choices=$('bookChoices');
+  const snapshots=new WeakMap();
   const safe=v=>escapeHtml(String(v??''));
-  let clubKey='',bookSnapshot='',rosterTime='',boardTime='';
+  let rosterTime='',boardTime='';
   const timeLabel=()=>new Date().toLocaleTimeString('id-ID',{hour12:false});
-  function drawClubs(){
+  function drawClubs(archive=false,selected=''){
+    const book=$(archive?'archiveBook':'bookClub'), choices=$(archive?'archiveChoices':'bookChoices');
+    const clubKey=selected||book.dataset.key;
     const city=liveCards.filter(p=>p.tier==='Tim Kota');
     const handles=new Map(liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p]));
-    const approved=teams.filter(t=>t.status==='approved');
+    const approved=archive?[]:teams.filter(t=>t.status==='approved');
     const options=approved.map(t=>({
       key:'s2-'+t.id,name:t.name,formation:t.formation,official:true,
       badge:CLUBS.find(c=>normalize(c.name)===normalize(t.name)),
@@ -625,13 +627,18 @@
           pos:i<11?seasonSlots[t.formation][i]:p.pos||liveRole(p.role),registered:p.ovr};
       })
     }));
-    for(const c of CLUBS){
-      if(options.some(o=>o.badge===c))continue;
+    if(archive)for(const c of CLUBS){
       options.push({key:'old-'+c.id,name:c.name,formation:c.formation,badge:c,roster:[...c.starters,...c.subs]});
     }
     const club=options.find(o=>o.key===clubKey)||options[0];
-    if(!club)return;
-    if(approved.length||boardTime)clubKey=club.key;
+    if(!club){
+      choices.replaceChildren();
+      delete choices.dataset.state;
+      delete book.dataset.key;
+      snapshots.delete(book);
+      book.textContent=boardTime?'Belum ada tim yang diterima admin.':'';
+      return;
+    }
     const buttons=options.map(o=>`<button type="button" data-club="${safe(o.key)}">${o.official?'✓ ':''}${safe(o.name)}</button>`).join('');
     if(choices.dataset.state!==buttons){choices.innerHTML=buttons;choices.dataset.state=buttons;}
     for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.club===club.key));
@@ -640,7 +647,7 @@
     const office=city.filter(p=>normalize(p.club)===normalize(club.name)&&!members.has(normalize(p.tiktok)))
       .map(p=>({...p,pos:liveRole(p.role)}));
     const stamp=JSON.stringify([club.key,roster,formation,office,club.name]);
-    if(stamp===bookSnapshot)return;
+    if(stamp===snapshots.get(book))return;
     const same=book.dataset.key===club.key;
     const scroll=same?book.querySelector('.book-list')?.scrollTop:0;
     const tab=same?book.querySelector('[data-tab][aria-pressed=true]')?.dataset.tab:null;
@@ -704,22 +711,19 @@
     switchTab(tab||'inti');
     if(open)for(const d of list.querySelectorAll('details'))d.open=d.dataset.person===open;
     list.scrollTop=scroll||0;
-    book.dataset.key=club.key;bookSnapshot=stamp;
+    book.dataset.key=club.key;snapshots.set(book,stamp);
   }
-  choices.onclick=e=>{
+  for(const choices of [$('bookChoices'),$('archiveChoices')])choices.onclick=e=>{
     const button=e.target.closest('button[data-club]');
-    if(button){clubKey=button.dataset.club;drawClubs();}
+    if(button)drawClubs(choices.id==='archiveChoices',button.dataset.club);
   };
-  let bookLinked=false;
+  $('archiveClubs').ontoggle=()=>{if($('archiveClubs').open)drawClubs(true);};
   function updateBook(){
     $('bookTime').textContent=rosterTime&&boardTime?'Kartu LIVE diperiksa pukul '+rosterTime+' · Pembaruan otomatis tiap 30 detik.':'Menunggu data LIVE dan tim yang diterima…';
     if(!rosterBusy&&!$('boardRefresh').disabled&&(!rosterTime||!boardTime))
       $('bookTime').textContent='Sebagian data belum bisa diperbarui. Coba muat ulang.';
     drawClubs();
-    if(!bookLinked&&boardTime&&rosterTime){
-      bookLinked=true;
-      if(location.hash==='#klub-s2')$('klub-s2').scrollIntoView({behavior:'instant'});
-    }
+    if($('archiveClubs').open)drawClubs(true);
   }
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
     document.body.classList.toggle('book-visible',entry.isIntersecting);
@@ -815,7 +819,7 @@
       $('rosterWarning').textContent='Data LIVE belum bisa diperbarui. Klik Muat ulang untuk mencoba lagi.';
     }finally{
       rosterBusy=$('rosterRefresh').disabled=false;
-      if(!quiet||!$('daftar-pemain').querySelector('details[open],:focus'))renderRoster(true);
+      if(!quiet||!$('daftar-pemain').querySelector('#rosterRows details[open],:focus'))renderRoster(true);
       updateBook();
     }
   }

@@ -418,26 +418,26 @@ body.roster-visible #floatingSupportBtn {visibility:hidden}
 
 /* Club profiles share the original pitch and shirt artwork. */
 body.book-visible #floatingSupportBtn {visibility:hidden}
-#klub-s2 {margin:36px 0;scroll-margin-top:84px;overflow-wrap:anywhere}
-.book-heading,#bookChoices,.book-tabs {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.club-browser {margin:36px 0;scroll-margin-top:84px;overflow-wrap:anywhere}
+.book-heading,:is(#bookChoices,#archiveChoices),.book-tabs {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .book-heading {justify-content:space-between}
 #clubBookTitle {font:900 1.8rem Outfit,sans-serif;margin:3px 0}
 #bookTime,.book-note,.book-list p {font-size:.88rem;color:#b9c7de;margin:10px 0 16px}
-#bookChoices {margin-bottom:18px}
-#bookChoices button,.book-tabs button,#bookRefresh {cursor:pointer;color:#e3eaff;border:1px solid #46506b;border-radius:10px;padding:10px 12px;background:#1d243e;font:700 .86rem Outfit,sans-serif}
-#klub-s2 button[aria-pressed=true] {background:var(--gold);color:#10152a;border-color:var(--gold)}
-#klub-s2 button:hover {border-color:var(--gold)}
-#klub-s2 .club-hero {margin-bottom:20px}
-#klub-s2 .club-hero-title {margin:0}
-#klub-s2 .club-hero-left,#klub-s2 .club-hero-left>div {min-width:0}
-#klub-s2 .club-hero-left>svg {flex:none}
-#klub-s2 .tarkam-pitch {container-type:inline-size}
-#klub-s2 .pitch-token {width:21cqw}
-#klub-s2 .pitch-token .char-svg {width:10cqw;height:12cqw}
-#klub-s2 .token-plate {display:block;min-width:0;max-width:none;width:100%;padding:1px;margin-top:-1cqw}
-#klub-s2 .token-name,#klub-s2 .token-price {display:block;font-size:clamp(8px,2.6cqw,13px);line-height:1.25}
-#klub-s2 .token-price {font-size:clamp(7px,2.3cqw,11px)}
-#klub-s2 .roster-card h4 {font:900 1.35rem Outfit,sans-serif;margin:0 0 12px}
+:is(#bookChoices,#archiveChoices) {margin-bottom:18px}
+:is(#bookChoices,#archiveChoices) button,.book-tabs button,#bookRefresh {cursor:pointer;color:#e3eaff;border:1px solid #46506b;border-radius:10px;padding:10px 12px;background:#1d243e;font:700 .86rem Outfit,sans-serif}
+#view-season2 .club-browser button[aria-pressed=true] {background:var(--gold);color:#10152a;border-color:var(--gold)}
+.club-browser button:hover {border-color:var(--gold)}
+.club-browser .club-hero {margin-bottom:20px}
+.club-browser .club-hero-title {margin:0}
+.club-browser .club-hero-left,.club-browser .club-hero-left>div {min-width:0}
+.club-browser .club-hero-left>svg {flex:none}
+.club-browser .tarkam-pitch {container-type:inline-size}
+.club-browser .pitch-token {width:21cqw}
+.club-browser .pitch-token .char-svg {width:10cqw;height:12cqw}
+.club-browser .token-plate {display:block;min-width:0;max-width:none;width:100%;padding:1px;margin-top:-1cqw}
+.club-browser .token-name,.club-browser .token-price {display:block;font-size:clamp(8px,2.6cqw,13px);line-height:1.25}
+.club-browser .token-price {font-size:clamp(7px,2.3cqw,11px)}
+.club-browser .roster-card h4 {font:900 1.35rem Outfit,sans-serif;margin:0 0 12px}
 .book-list {max-height:clamp(330px,45vw,610px);overflow:auto;scrollbar-color:#57617d transparent}
 .book-list details {background:#101529;border:2px solid #090c19;border-radius:12px;margin-bottom:8px}
 .book-list details[open] {border-color:var(--gold)}
@@ -451,14 +451,29 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 .book-list details p {margin:0 12px 12px}
 .book-list .pos-badge {padding:5px 2px;min-width:0;font-size:.72rem;text-align:center}
 @media(max-width:850px){
- #klub-s2 .club-stage-grid {grid-template-columns:minmax(0,1fr)}
- #klub-s2 .club-hero,#klub-s2 .roster-card {padding:10px}
- #klub-s2 .club-hero-left {gap:6px}
- #klub-s2 .club-hero-title {font-size:1.4rem}
- #klub-s2 .club-hero-metrics {width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
- #klub-s2 .hero-stat-box {min-width:0;padding:6px 1px}
- #klub-s2 .hero-stat-box small {font-size:.62rem}
+ .club-browser .club-stage-grid {grid-template-columns:minmax(0,1fr)}
+ .club-browser .club-hero,.club-browser .roster-card {padding:10px}
+ .club-browser .club-hero-left {gap:6px}
+ .club-browser .club-hero-title {font-size:1.4rem}
+ .club-browser .club-hero-metrics {width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ .club-browser .hero-stat-box {min-width:0;padding:6px 1px}
+ .club-browser .hero-stat-box small {font-size:.62rem}
  .book-list summary {gap:4px;padding:6px;grid-template-columns:34px 26px minmax(0,1fr) auto;font-size:.86rem}
  .book-list .char-svg {width:26px}
- #bookChoices button,.book-tabs button {padding:8px;font-size:.78rem}
+ :is(#bookChoices,#archiveChoices) button,.book-tabs button {padding:8px;font-size:.78rem}
+}
+
+#s2Nav a {text-decoration:none}
+#view-season2 [hidden] {display:none!important}
+#view-season2 .s2-hero-card {padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+#view-season2 :is(#daftar-pemain,#hall-of-fame,#klub-s2,#pengajuan-s2) {margin:0}
+#archiveClubs {margin:12px 0 16px}
+#archiveClubs summary {cursor:pointer;color:var(--gold);font-weight:800;padding:8px 0}
+#archiveChoices {margin-top:12px}
+#archiveBook {margin-bottom:24px}
+#view-season2 .squad-invite {margin-bottom:14px}
+@media(max-width:760px){
+  #s2Nav:not(.season-hidden) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #s2Nav a {justify-content:center;padding:10px 2px;gap:4px;font-size:clamp(11px,3.2vw,14px);border-radius:10px;border-bottom:2px solid var(--ink-outline)}
+  #s2Nav {padding-bottom:8px}
 }
