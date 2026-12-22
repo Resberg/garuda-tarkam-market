@@ -141,7 +141,8 @@ function initAdminPanel() {
     }
   };
   window.addEventListener('hashchange', checkAdminRoute);
-  checkAdminRoute();
+  // A remembered S2 session can open the panel before bootstrap finishes.
+  if (!modal.classList.contains('open')) checkAdminRoute();
 }
 
 function escapeHtml(s) {
