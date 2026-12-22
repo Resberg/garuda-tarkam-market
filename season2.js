@@ -628,7 +628,7 @@
         if (detail.hidden || sheet.childElementCount) return;
         sheet.innerHTML=publicLineup(team);
         if(team.status==='approved'){
-          sheet.insertAdjacentHTML('afterbegin','<p class="book-note">Ini skuad saat pendaftaran. Perubahan transfer dan Starting XI ada di skuad aktif.</p><a class="s2-queue-link" data-view-club href="#klub-s2">Lihat skuad aktif →</a>');
+          sheet.insertAdjacentHTML('afterbegin','<p class="book-note">Susunan saat pendaftaran · OVR mengikuti LIVE. Perubahan transfer dan Starting XI ada di skuad aktif.</p><a class="s2-queue-link" data-view-club href="#klub-s2">Lihat skuad aktif →</a>');
           sheet.querySelector('[data-view-club]').onclick=()=>{drawClubs('s2-'+team.id);};
         }
         const swap=sheet.querySelector('[data-swap]');
@@ -878,7 +878,7 @@
   };
   function updateBook(){
     renderProfile();
-    $('bookTime').textContent=rosterTime&&boardTime?'Kartu LIVE diperiksa pukul '+rosterTime+' · Pembaruan otomatis tiap 30 detik.':'Menunggu data LIVE dan tim yang diterima…';
+    $('bookTime').textContent=rosterTime&&boardTime?'Kartu LIVE diperiksa pukul '+rosterTime+' · OVR mengikuti LIVE · Cek ulang tiap 30 detik.':'Menunggu data LIVE dan tim yang diterima…';
     if(!rosterBusy&&!$('boardRefresh').disabled&&(!rosterTime||!boardTime))
       $('bookTime').textContent='Sebagian data belum bisa diperbarui. Coba muat ulang.';
     drawClubs();
@@ -888,8 +888,62 @@
   }).observe($('klub-s2'));
   $('bookRefresh').onclick=()=>showTeams();
   setInterval(()=>{
-    if(!document.hidden&&$('view-season2').classList.contains('active')&&!$('boardRefresh').disabled)showTeams(true);
+    if(activeS2()&&!$('boardRefresh').disabled)showTeams(true);
   },30000);
+
+  // Notifications carry no ratings. Always read authoritative cards over REST.
+  const activeS2=()=>!document.hidden && ($('view-season2').classList.contains('active') || $('adminModal').classList.contains('open'));
+  let socket,heartbeat,retry,refreshHint,lastHint=0;
+  function changedRoster(){
+    if(refreshHint||!activeS2())return;
+    refreshHint=setTimeout(()=>{
+      refreshHint=null;
+      if(!activeS2())return;
+      if($('boardRefresh').disabled){refreshHint=setTimeout(()=>{refreshHint=null;changedRoster();},800);return;}
+      lastHint=Date.now();
+      showTeams(true);
+    },Math.max(200,5000-(Date.now()-lastHint)));
+  }
+  function liveChannel(){
+    if(!activeS2()){
+      clearTimeout(retry);clearInterval(heartbeat);
+      socket?.close();socket=null;
+      return;
+    }
+    if(socket||!window.WebSocket)return;
+    const endpoint=new URL('/realtime/v1/websocket',api);
+    endpoint.protocol='wss:';
+    endpoint.search=new URLSearchParams({apikey,vsn:'1.0.0'});
+    const ws=socket=new WebSocket(endpoint);
+    let ref=0,lastReply=Date.now();
+    const send=(topic,event,payload)=>ws.send(JSON.stringify({topic,event,payload,ref:String(++ref)}));
+    ws.onopen=()=>{
+      if(socket!==ws)return ws.close();
+      send('realtime:s2-roster','phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[],private:false}});
+      heartbeat=setInterval(()=>{
+        if(Date.now()-lastReply>55000)return ws.close();
+        if(ws.readyState===1)send('phoenix','heartbeat',{});
+      },25000);
+    };
+    ws.onmessage=({data})=>{
+      if(socket!==ws)return;
+      let message;
+      try{message=JSON.parse(data);}catch{return;}
+      if(message.event==='phx_reply')lastReply=Date.now();
+      if(message.event==='phx_error'||message.payload?.status==='error')ws.close();
+      if(message.topic==='realtime:s2-roster'&&message.event==='broadcast'&&message.payload?.event==='updated')changedRoster();
+    };
+    ws.onclose=()=>{
+      if(socket!==ws)return;
+      clearInterval(heartbeat);socket=null;
+      if(activeS2())retry=setTimeout(liveChannel,15000);
+    };
+  }
+  new MutationObserver(liveChannel).observe($('view-season2'),{attributes:true,attributeFilter:['class']});
+  new MutationObserver(liveChannel).observe($('adminModal'),{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',liveChannel);
+  window.addEventListener('pageshow',liveChannel);
+  liveChannel();
 
   const rosterGroups=['Semua','Season 2','Tim Kota','Akademi','Timnas','Season 1','Free Agent'];
   let liveCards=[], rosterGroup='Semua', rosterPage=0, rosterBusy=false;
@@ -929,11 +983,13 @@
     rosterPage=Math.min(rosterPage,pages-1);
     const from=rosterPage*pageSize;
     const esc=v=>escapeHtml(String(v??''));
+    const expanded=new Set([...$('rosterRows').querySelectorAll('details[open]')].map(d=>d.dataset.key));
     $('rosterRows').innerHTML=rows.slice(from,from+pageSize).map(p=>{
       const origin=p.club||p.tier||'LIVE';
       const tag=p.club?p.tier:'';
       const details=[p.style,p.team&&'Diterima di Season 2 · '+p.team].filter(Boolean).join(' • ');
-      return `<details><summary class="roster-line">
+      const key=JSON.stringify([p.tier,p.tiktok,p.name,p.number]);
+      return `<details data-key="${esc(key)}" ${expanded.has(key)?"open":""}><summary class="roster-line">
         <span class="roster-no">${no(p)===1000?'—':'#'+esc(p.number)}</span>
         <span><strong>${esc(p.name)}</strong>${p.tiktok?`<small>@${esc(p.tiktok)}</small>`:''}</span>
         <span class="roster-origin">${esc(origin)}${tag?`<small>${esc(tag)}</small>`:''}</span>
@@ -977,13 +1033,14 @@
     try{
       const data=await request('rpc/s2_rosters',{method:'POST',data:{}});
       liveCards=data;rosterTime=timeLabel();
+      refreshQueueRatings();
       $('rosterWarning').textContent='';
     }catch{
       rosterTime='';
       $('rosterWarning').textContent='Data LIVE belum bisa diperbarui. Klik Muat ulang untuk mencoba lagi.';
     }finally{
       rosterBusy=$('rosterRefresh').disabled=false;
-      if(!quiet||!$('daftar-pemain').querySelector('#rosterRows details[open],:focus'))renderRoster(true);
+      if(!quiet)renderRoster(true);
       updateBook();
     }
   }
@@ -1021,6 +1078,9 @@
       if(version!==publicVersion)return;
       const latest=await request('rpc/s2_league_read',{method:'POST',data:{}}).catch(()=>null);
       if(version!==publicVersion)return;
+      // Project LIVE ratings without writing over registration data or jersey numbers.
+      const ratings=new Map(liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p.ovr]));
+      for(const t of rows)for(const p of t.players)p.ovr=ratings.get(normalize(p.tiktok))??p.ovr;
       const snapshot=JSON.stringify([rows,latest?.moves]);
       if (snapshot===boardSnapshot) filterBoard();
       else {
@@ -1038,7 +1098,7 @@
         try{
           if(!leagueData)throw Error('league');
           await league.sync(leagueData);
-          if(!quiet||!$('rosterRows').querySelector('details[open]'))renderRoster(true);
+          renderRoster(true);
         }
         catch{$('leagueNotice').textContent='Data liga belum bisa diperbarui. Coba muat ulang.';}
         $('boardRefresh').disabled=false;updateBook();
@@ -1103,11 +1163,23 @@
       modal.showModal();
     });
   }
+  // Refresh displayed ratings only. Never overwrite a form an admin is editing.
+  function refreshQueueRatings(){
+    const list=document.querySelector('.squad-admin .squad-list');
+    if(!list?.queueRows||!rosterTime)return;
+    const ratings=new Map(liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p.ovr]));
+    list.querySelectorAll('.s2-application').forEach((row,i)=>{
+      const roster=list.queueRows[i].players.map(p=>({ovr:ratings.get(normalize(p.tiktok))??p.ovr}));
+      const avg=row.querySelector('[data-rating]');
+      if(avg)avg.textContent='OVR LIVE '+average(roster);
+      row.querySelectorAll('.team-sheet li > strong').forEach((el,k)=>{el.textContent=roster[k].ovr;});
+    });
+  }
   function application(team, i) {
     const pending = filter === 'pending';
     const conflicts = pending ? team.players.filter(p=>p.team) : [];
     const summary = `<span><strong>${escapeHtml(team.name)}</strong>
-      <small>${escapeHtml(team.formation)} · ${team.players.length} pemain · <b>OVR ${average(team.players)}</b></small>
+      <small>${escapeHtml(team.formation)} · ${team.players.length} pemain · <b data-rating>OVR terdaftar ${average(team.players)}</b></small>
       <small>${submittedAt.format(new Date(team.created_at))} WIB</small>
       ${pending ? '<small class="key-status">'+(team.hasCode===true?'Kode sudah terbit':team.hasCode===false?'Belum ada kode':'Status kode belum tersedia')+' · Identitas pengaju tidak tercatat</small>' : ''}
       ${filter==='rejected'?'<small class="reject-note">Alasan: '+escapeHtml(team.reason||'Belum tercatat')+'</small>':''}
@@ -1248,6 +1320,8 @@
           : query?'Tidak ada tim yang cocok di tab '+statusLabel[filter]+'.':'Belum ada tim yang '+status+'.';
         box.querySelector('.squad-list').innerHTML=rows.map(application).join('')+
           `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${offset+limit<total?'<button data-page="1">Berikutnya</button>':''}</div>`;
+        box.querySelector('.squad-list').queueRows=rows;
+        refreshQueueRatings();
         box.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
           offset+=limit*Number(b.dataset.page);renderQueue();search.scrollIntoView({block:'nearest'});
         });
