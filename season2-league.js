@@ -41,20 +41,27 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     model.academy=c=>cards.filter(p=>normalize(p.club)===normalize(c.name)&&model.members.get(handle(p))?.clubId!==c.id);
     return model;
   };
+  let lastResults='';
   function publish(model,version){
     league=model;revision=version;
     const name=id=>model.CLUBS.find(c=>c.id===id)?.name||'Free Agent';
     const results=model.MATCHES.slice().reverse().map(m=>[name(m.home)+' '+m.hs+' – '+m.as+' '+name(m.away),
-      ['Pekan '+m.round,m.venue,m.note,m.motm?'⭐ '+m.motm.player:''].filter(Boolean).join(' · ')]);
+      [m.stage||'Pertandingan sebelumnya',m.penHome!=null?'Penalti '+m.penHome+'–'+m.penAway:'',m.venue,m.note,m.motm?'⭐ '+m.motm.player:''].filter(Boolean).join(' · ')]);
     const transfers=model.TRANSFERS.map(t=>[model.MARKET_PLAYERS.find(p=>p.id===t.playerId)?.name||t.playerId,
       name(t.from)+' → '+name(t.to)+' · '+formatRupiah(t.fee)+' · '+(t.note||t.period)]);
     const rumors=Object.values(model.updates.customRumors).map(r=>[r.headline||r.playerName,
       r.playerName+' → '+name(r.targetClubId)+' · '+r.prob+'% · '+r.story+' · '+r.source]);
-    const rows=computeStandings(model).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.club.name)}</td>${[r.p,r.w,r.d,r.l,r.gf,r.ga,r.gd,r.pts].map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('');
-    const html=`<div class="s2-table"><table><thead><tr><th>#</th><th>Klub</th><th>Main</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>${rows}</tbody></table></div>`+
+    const html=S2Cup.view(model)+
       [['Hasil pertandingan',results],['Transfer',transfers],['Rumor',rumors]].map(([title,list])=>
         '<h4>'+title+'</h4>'+(list.map(([a,b])=>'<article><strong>'+esc(a)+'</strong><p>'+esc(b)+'</p></article>').join('')||'<p>Belum ada data.</p>')).join('');
-    if($('s2Results').innerHTML!==html)$('s2Results').innerHTML=html;
+    const box=$('s2Results');
+    if(lastResults!==html){
+      const selected=box.querySelector('.cup-rounds [aria-pressed=true]')?.dataset.round;
+      lastResults=html;
+      box.innerHTML=html;
+      S2Cup.bind(box);
+      if(selected)box.querySelector('[data-round="'+selected+'"]')?.click();
+    }
     $('leagueNotice').textContent='';
   }
   async function sync(state){
@@ -94,6 +101,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
       const before=ctx.model,patch=structuredClone(before.updates);
       if(before.approved.map(t=>t.id).join()!==league.approved.map(t=>t.id).join())throw Error('Daftar tim berubah. Klik Sync.');
       mutate(patch);
+      S2Cup.validate(patch);
       patch.updatedAt=new Date().toISOString();
       if(patch.transfers.length<before.updates.transfers.length){
         const old=before.updates.transfers.find(t=>!patch.transfers.some(x=>JSON.stringify(x)===JSON.stringify(t)));
@@ -208,7 +216,14 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     const content=root.querySelector('#adminPanelContent');
     if(st.tab==='season2')return window.season2.review(content);
     if(st.tab==='academy')return promote(content,ctx);
-    renderLeagueTool(content,{...m,adminState:st,renderAdminModalBody:()=>paint(ctx),
+    let panel=content,fixtures=[];
+    if(st.tab==='match'){
+      fixtures=S2Cup.admin(content,m,st,fn=>commit(ctx,fn),()=>paint(ctx));
+      if(!fixtures.length)return;
+      panel=document.createElement('div');
+      content.append(panel);
+    }
+    renderLeagueTool(panel,{...m,fixtures,adminState:st,renderAdminModalBody:()=>paint(ctx),
       setAdminStatus:(type,text)=>st.statusMsg={type,text},commitAdminUpdates:fn=>commit(ctx,fn)});
     if(st.tab==='edit'){
       const empty=content.querySelector('.admin-empty-hint');
@@ -224,5 +239,10 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     }
     ctx.model=league;ctx.version=revision;paint(ctx);
   }
-  return {open,sync,get current(){return league;},lock(){session=null;}};
+  let lastTab='season2';
+  return {open,sync,get current(){return league;},
+    dismiss(){lastTab=session?.state.tab||lastTab;session=null;},
+    resume(root){return open(root,lastTab);},
+    lock(){session=null;lastTab='season2';}};
+
 }

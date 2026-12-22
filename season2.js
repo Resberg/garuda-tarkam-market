@@ -1162,7 +1162,7 @@
       box.innerHTML = title+`<form>
         <label>Kode admin Season 2<input type="password" required autocomplete="off" placeholder="Kode dari Supabase"></label>
         <p>Buka <a href="${dashboard}" target="_blank" rel="noopener">Table Editor Supabase</a>, pilih season2_access, lalu salin admin_code. Simpan kode ini untuk admin saja.</p>
-        <div class="squad-row"><button type="submit" class="squad-primary">Buka daftar pengajuan</button></div>
+        <div class="squad-row"><button type="submit" class="squad-primary">Buka admin Season 2</button></div><p>Menutup panel tetap membuatmu masuk di halaman ini. Pilih Kunci saat selesai.</p>
         <p role="alert"></p></form>`;
       const input = box.querySelector('input');
       box.querySelector('form').onsubmit = async e=>{
@@ -1174,6 +1174,10 @@
           if (!code || !(await request('season2_access?select=singleton',{code})).length) throw Error('Kode tidak cocok.');
           if (!box.isConnected) return;
           adminCode = code;
+          const shortcut=document.createElement('button');
+          shortcut.id='s2Return';shortcut.className='owner-admin-pill';
+          shortcut.textContent='Admin S2';shortcut.onclick=()=>openAdminModal();
+          document.body.append(shortcut);
           league.open(root);
         } catch(err) { box.querySelector('[role=alert]').textContent=err.message; go.disabled=false; }
       };
@@ -1283,6 +1287,15 @@
         box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
           const team=rows[b.dataset.index];
           const reject=b.dataset.to==='rejected';
+          if(!reject){
+            try{
+              const state=await request('rpc/s2_league_read',{method:'POST',data:{}});
+              if(state.changes.knockout){
+                message.textContent='Peserta sudah dikunci. Buka kembali undian di Pertandingan sebelum hasil pertama disimpan.';
+                message.scrollIntoView({block:'nearest'});return;
+              }
+            }catch(err){message.textContent=err.message;return;}
+          }
           const reason=reject?await askRejection(team):'';
           if(!box.isConnected || (reject?!reason:!confirm(b.textContent+' · '+team.name+'?')))return;
           box.inert=true;
@@ -1300,7 +1313,7 @@
     } catch(err) { message.textContent=err.message; }
   }
   window.season2 = { review, showTeams, panel(root){
-    if(adminCode)return league.open(root);
+    if(adminCode)return league.resume(root);
     review(root);
-  }, lock(){ league.lock();adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
+  }, dismiss(){league.dismiss();}, lock(){ $('s2Return')?.remove();league.lock();adminSearch=''; adminCode=''; offset=0; filter='pending'; } };
 })();

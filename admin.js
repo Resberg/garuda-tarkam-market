@@ -91,7 +91,7 @@ function closeAdminModal() {
   if (!modal) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
-  window.season2?.lock();
+  window.season2?.dismiss();
   document.getElementById('adminModalBody').replaceChildren();
   if (['#admin','#admin-s2'].includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -152,7 +152,7 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,FORMATIONS,FORMATION_SLOTS,
+function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,FORMATIONS,FORMATION_SLOTS,fixtures,
     adminState,commitAdminUpdates,renderAdminModalBody,setAdminStatus,updates}) {
   const tabs={add:renderAddPlayerTab,transfer:renderTransferTab,edit:renderEditTab,match:renderMatchTab,
     discipline:renderDisciplineTab,lineup:renderLineupTab,rumor:renderRumorAdminTab,history:renderHistoryTab};
@@ -868,15 +868,12 @@ function renderEditTab(container) {
 
 // ==================== TAB 4: INPUT HASIL PERTANDINGAN ====================
 function ensureMatchDraft() {
-  if (adminState.matchDraft) return adminState.matchDraft;
-  const maxRound = (typeof MATCHES !== 'undefined' && MATCHES.length)
-    ? Math.max(...MATCHES.map((m) => Number(m.round) || 1))
-    : 0;
-  const home = CLUBS[0].id;
-  const away = CLUBS[1].id;
+  const game=fixtures.find(g=>g.id===adminState.fixtureId)||fixtures[0];
+  if(adminState.matchDraft?.tie===game.id)return adminState.matchDraft;
+  const home=game.home.id,away=game.away.id;
   const homeClub = CLUBS.find((c) => c.id === home);
   adminState.matchDraft = {
-    round: maxRound + 1,
+    round: game.round, tie:game.id, stage:game.label, penHome:'',penAway:'',
     home,
     away,
     venue: homeClub ? homeClub.stadium.replace(/\s*\(.*?\)\s*$/, '') : '',
@@ -895,9 +892,6 @@ function renderMatchTab(container) {
   const d = ensureMatchDraft();
   const homeClub = CLUBS.find((c) => c.id === d.home) || CLUBS[0];
   const awayClub = CLUBS.find((c) => c.id === d.away) || CLUBS[1];
-
-  const clubOpts = (selId, disableId) =>
-    CLUBS.map((c) => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''} ${c.id === disableId ? 'disabled' : ''}>${c.emoji} ${escapeHtml(c.name)}</option>`).join('');
 
   const playerOpts = (clubObj, selName, includeEmpty) =>
     (includeEmpty ? '<option value="">— Tanpa Assist —</option>' : '') +
@@ -941,21 +935,9 @@ function renderMatchTab(container) {
     <form id="adminMatchForm" class="admin-form">
       <div class="admin-section-card">
         <h3 class="admin-section-title">⚽ Input Hasil Pertandingan Baru</h3>
-        <div class="admin-grid-3">
-          <label class="admin-field">
-            <span>Pekan</span>
-            <input type="number" id="mRound" min="1" max="50" value="${d.round}" required />
-          </label>
-          <label class="admin-field">
-            <span>Tuan Rumah</span>
-            <select id="mHome">${clubOpts(d.home, d.away)}</select>
-          </label>
-          <label class="admin-field">
-            <span>Tim Tamu</span>
-            <select id="mAway">${clubOpts(d.away, d.home)}</select>
-          </label>
-        </div>
-
+        <label class="admin-field"><span>Laga yang siap dimainkan</span>
+          <select id="cupFixture">${fixtures.map(g=>`<option value="${g.id}" ${g.id===d.tie?'selected':''}>${escapeHtml(g.label+' · '+g.home.name+' vs '+g.away.name)}</option>`).join('')}</select>
+        </label>
         <div class="admin-grid-3" style="margin-top:10px;">
           <label class="admin-field">
             <span>Stadion</span>
@@ -973,6 +955,13 @@ function renderMatchTab(container) {
       </div>
 
       <div class="admin-section-card">
+        <div id="cupPens">
+          <p>Skor seri. Masukkan hasil adu penalti untuk menentukan pemenang.</p>
+          <div class="admin-grid-2">
+            <label class="admin-field">Penalti ${escapeHtml(homeClub.name)}<input type="number" min="0" id="penHome" value="${d.penHome}"></label>
+            <label class="admin-field">Penalti ${escapeHtml(awayClub.name)}<input type="number" min="0" id="penAway" value="${d.penAway}"></label>
+          </div>
+        </div>
         <div class="admin-goal-head">
           <strong>⚽ Gol &amp; Assist · ${homeClub.emoji} ${escapeHtml(homeClub.name)}</strong>
           <button type="button" class="admin-ghost-btn" id="mAddHomeGoal">+ Tambah Gol</button>
@@ -1004,36 +993,32 @@ function renderMatchTab(container) {
       </div>
 
       <button type="submit" class="admin-primary-btn" ${adminState.busy ? 'disabled' : ''}>
-        💾 Simpan Hasil Pertandingan &amp; Update Klasemen
+        💾 Simpan hasil &amp; lanjutkan pemenang
       </button>
     </form>
   `;
 
   const q = (id) => container.querySelector('#' + id);
-  q('mRound').addEventListener('input', () => { d.round = Math.max(1, Number(q('mRound').value) || 1); });
+  q('cupFixture').onchange=()=>{
+    adminState.fixtureId=q('cupFixture').value;
+    adminState.matchDraft=null;renderAdminModalBody();
+  };
+  const updatePens=()=>{
+    const tied=Number(q('mHs').value)===Number(q('mAs').value);
+    q('cupPens').hidden=!tied;
+    for(const id of ['penHome','penAway']){
+      q(id).disabled=!tied;q(id).required=tied;
+      q(id).oninput=()=>{d[id]=q(id).value;};
+    }
+  };
+  updatePens();
+  for(const id of ['mHs','mAs'])q(id).addEventListener('input',updatePens);
   q('mVenue').addEventListener('input', () => { d.venue = q('mVenue').value; });
   q('mHs').addEventListener('input', () => { d.hs = Math.max(0, Number(q('mHs').value) || 0); });
   q('mAs').addEventListener('input', () => { d.as = Math.max(0, Number(q('mAs').value) || 0); });
   q('mMotm').addEventListener('change', () => { d.motmKey = q('mMotm').value; });
   q('mNote').addEventListener('input', () => { d.note = q('mNote').value; });
   q('mAutoTag').addEventListener('change', () => { d.autoTagCiri = q('mAutoTag').checked; });
-
-  q('mHome').addEventListener('change', () => {
-    d.home = q('mHome').value;
-    const hc = CLUBS.find((c) => c.id === d.home);
-    if (hc) d.venue = hc.stadium.replace(/\s*\(.*?\)\s*$/, '');
-    d.homeGoals = [];
-    d.hs = 0;
-    d.motmKey = '';
-    renderAdminModalBody();
-  });
-  q('mAway').addEventListener('change', () => {
-    d.away = q('mAway').value;
-    d.awayGoals = [];
-    d.as = 0;
-    d.motmKey = '';
-    renderAdminModalBody();
-  });
 
   q('mAddHomeGoal').addEventListener('click', () => {
     const defP = homeClub.players[0] ? homeClub.players[0].name : '';
@@ -1112,16 +1097,23 @@ function renderMatchTab(container) {
         home: normGoals(d.homeGoals),
         away: normGoals(d.awayGoals),
       },
-      note: d.note.trim() || `${homeClub.name} ${d.hs}-${d.as} ${awayClub.name} (Pekan ${d.round}).`,
+      note: d.note.trim() || `${homeClub.name} ${d.hs}-${d.as} ${awayClub.name} (${d.stage}).`,
       autoTagCiri: d.autoTagCiri,
     };
+    matchObj.tie=d.tie;matchObj.stage=d.stage;
+    if(d.hs===d.as){
+      if(!d.penHome||!d.penAway||Number(d.penHome)===Number(d.penAway)){
+        setAdminStatus('err','Skor adu penalti harus berbeda.');renderAdminModalBody();return;
+      }
+      matchObj.penHome=Number(d.penHome);matchObj.penAway=Number(d.penAway);
+    }
     if (motm) matchObj.motm = motm;
 
     const ok = await commitAdminUpdates(
       (data) => {
         data.addedMatches.push(matchObj);
       },
-      `Admin: Pekan ${matchObj.round} ${homeClub.name} ${matchObj.hs}-${matchObj.as} ${awayClub.name}`
+      `Admin: ${d.stage} ${homeClub.name} ${matchObj.hs}-${matchObj.as} ${awayClub.name}`
     );
     if (ok) {
       adminState.matchDraft = null;
@@ -1840,7 +1832,7 @@ function renderHistoryTab(container) {
     rows.push(`
       <div class="admin-hist-row">
         <div>
-          <strong>⚽ Pekan ${m.round}: ${escapeHtml(hName)} ${m.hs}–${m.as} ${escapeHtml(aName)}</strong>
+          <strong>⚽ ${escapeHtml(m.stage||"Laga sebelumnya")} · ${escapeHtml(hName)} ${m.hs}–${m.as} ${escapeHtml(aName)}</strong>
           <small>${escapeHtml(m.venue || '')}${m.motm ? ` · ⭐ MOTM: ${escapeHtml(m.motm.player)}` : ''}</small>
         </div>
         <button type="button" class="admin-danger-btn" data-undo-type="match" data-undo-key="${idx}" ${adminState.busy ? 'disabled' : ''}>🗑️ Hapus</button>
