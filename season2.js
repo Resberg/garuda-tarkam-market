@@ -1148,6 +1148,7 @@
   });
   // This code is kept in memory only. The GitHub token never goes to Supabase.
   let adminSearch = '', adminCode = '', filter = 'pending', offset = 0;
+  let tableView = true, ovrAsc = false;
   const limit = 20;
   const submittedAt = new Intl.DateTimeFormat('id-ID', {
     day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'
@@ -1166,6 +1167,7 @@
   // Refresh displayed ratings only. Never overwrite a form an admin is editing.
   function refreshQueueRatings(){
     const list=document.querySelector('.squad-admin .squad-list');
+    if(list?.retable)return list.retable();
     if(!list?.queueRows||!rosterTime)return;
     const ratings=new Map(liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p.ovr]));
     list.querySelectorAll('.s2-application').forEach((row,i)=>{
@@ -1174,6 +1176,22 @@
       if(avg)avg.textContent='OVR LIVE '+average(roster);
       row.querySelectorAll('.team-sheet li > strong').forEach((el,k)=>{el.textContent=roster[k].ovr;});
     });
+  }
+  const taken = team => filter==='pending'&&team.players.some(p=>p.team);
+  function queueTable(teams){
+    const live=new Map(rosterTime?liveCards.filter(p=>p.tiktok).map(p=>[normalize(p.tiktok),p.ovr]):[]);
+    const rows=teams.map(team=>{
+      const roster=team.players.map(p=>({ovr:live.get(normalize(p.tiktok))??p.ovr}));
+      return {team,index:teams.indexOf(team),roster,ovr:roster.length?sum(roster)/roster.length:0};
+    }).sort((a,b)=>ovrAsc?a.ovr-b.ovr:b.ovr-a.ovr);
+    return `<div class="s2-table s2-ovr-table"><table><thead><tr><th>#</th><th>Tim</th>
+      <th aria-sort="${ovrAsc?'ascending':'descending'}"><button type="button" data-sort>OVR ${ovrAsc?'▲':'▼'}</button></th>
+      <th>Aksi</th><th>Pemain</th><th>Formasi</th><th>Diajukan</th></tr></thead><tbody>${rows.map(({team,roster,index},i)=>`<tr>
+      <td>${i+1}</td><td><button type="button" data-open="${escapeHtml(team.name)}">${escapeHtml(team.name)}</button>${taken(team)?`<small class="taken-player">${team.players.filter(p=>p.team).length} pemain sudah masuk tim lain</small>`:''}</td>
+      <td><b>${average(roster)}</b></td>
+      <td><button type="button" class="${filter==='pending'?'squad-primary':''}" data-index="${index}" data-to="${filter==='pending'?'approved':'pending'}" ${taken(team)?'disabled':''} aria-label="${filter==='pending'?'Terima':'Tinjau ulang'} ${escapeHtml(team.name)}">${filter==='pending'?'Terima':'Tinjau ulang'}</button></td>
+      <td>${team.players.length}</td><td>${escapeHtml(team.formation)}</td>
+      <td>${submittedAt.format(new Date(team.created_at))}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function application(team, i) {
     const pending = filter === 'pending';
@@ -1261,7 +1279,7 @@
     }
     box.innerHTML = title+`<div class="squad-row s2-queue-tools"><div class="s2-filters">${Object.entries(statusLabel).map(([value,label])=>
       `<button type="button" class="${filter===value?'squad-primary':''}" data-filter="${value}" aria-pressed="${filter===value}">${label}</button>`).join('')}</div>
-      <button type="button" id="s2Refresh">Muat ulang</button><button type="button" id="s2Lock">Kunci</button></div>
+      <button type="button" id="s2View" aria-pressed="${tableView}">${tableView?'Tampilan kartu':'Tabel OVR'}</button><button type="button" id="s2Refresh">Muat ulang</button><button type="button" id="s2Lock">Kunci</button></div>
       <label>Cari di semua halaman
         <input type="search" id="s2AdminSearch" placeholder="Nama tim, pemain, atau @TikTok" autocomplete="off" spellcheck="false">
       </label>
@@ -1276,6 +1294,7 @@
     });
     $('s2Refresh').onclick=()=>review(root);
     $('s2Lock').remove();
+    $('s2View').onclick=()=>{tableView=!tableView;if(tableView)adminSearch='';offset=0;review(root);};
     try {
       const [access,allTeams]=await Promise.all([
         request('season2_access?select=singleton',{code:adminCode}),
@@ -1318,6 +1337,18 @@
         message.textContent=total
           ? range+total+' tim '+status+(query?' cocok dengan pencarian':'')+'. Pilih nama tim untuk melihat skuad.'
           : query?'Tidak ada tim yang cocok di tab '+statusLabel[filter]+'.':'Belum ada tim yang '+status+'.';
+        const list=box.querySelector('.squad-list');
+        list.retable=null;
+        if(tableView&&total){
+          message.textContent=total+' tim '+status+(query?' cocok dengan pencarian':'')+'. Klik OVR untuk membalik urutan, atau nama tim untuk membukanya.';
+          list.queueRows=null;
+          list.retable=()=>{list.innerHTML=queueTable(matches);
+            list.querySelector('[data-sort]').onclick=()=>{ovrAsc=!ovrAsc;list.retable();};
+            list.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{adminSearch=b.dataset.open;tableView=false;offset=0;review(root);});
+            list.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>decide(b,matches));
+          };
+          list.retable();return;
+        }
         box.querySelector('.squad-list').innerHTML=rows.map(application).join('')+
           `<div class="squad-row">${offset?'<button data-page="-1">Sebelumnya</button>':''}${offset+limit<total?'<button data-page="1">Berikutnya</button>':''}</div>`;
         box.querySelector('.squad-list').queueRows=rows;
@@ -1362,8 +1393,9 @@
             } catch(err) { form.inert=false; status.textContent=err.message; status.classList.add('error'); }
           };
         });
-        box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
-          const team=rows[b.dataset.index];
+        box.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>decide(b,rows));
+        async function decide(b,teams){
+          const team=teams[b.dataset.index];
           const reject=b.dataset.to==='rejected';
           if(!reject){
             try{
@@ -1386,7 +1418,7 @@
             showTeams();
             if (box.isConnected) review(root,team.name+' '+({approved:'diterima.',rejected:'ditolak.',pending:'kembali ke daftar menunggu.'})[b.dataset.to]);
           } catch(err) { box.inert=false; message.textContent=err.message; message.scrollIntoView({block:'nearest'}); }
-        });
+        }
       }
     } catch(err) { message.textContent=err.message; }
   }

@@ -547,7 +547,10 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 #s2Results h4 {color:var(--gold);margin:22px 0 10px;font:900 1.25rem Outfit,sans-serif}
 #s2Results article,.s2-table {background:#12172d;border:2px solid #303955;border-radius:14px;margin:8px 0;overflow:auto}
 #s2Results article {padding:14px;overflow-wrap:anywhere}
-#s2Results table {width:100%;border-collapse:collapse;white-space:nowrap}
+#s2Results table,.s2-ovr-table table {width:100%;border-collapse:collapse;white-space:nowrap}
+.s2-ovr-table th,.s2-ovr-table td {padding:8px 10px;text-align:left;border-bottom:1px solid #303955;font-size:13px}
+.s2-ovr-table button {padding:8px 10px;font-size:13px}
+.s2-ovr-table small {display:block;margin-top:3px}
 #s2Results :is(td,th) {text-align:center;padding:12px 10px;border-bottom:1px solid #303955}
 #s2Results :is(td,th):nth-child(2) {text-align:left;font-weight:800}
 #s2Results th,#s2Results td:last-child,.s2-msg {color:var(--gold);font-weight:800}
