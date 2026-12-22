@@ -604,10 +604,106 @@
   }
   $('hallSearch').oninput=renderHall;
   $('hallRefresh').onclick=loadHall;
+  const rosterGroups=['Semua','Tim Kota','Akademi','Timnas','Season 1','Free Agent'];
+  let liveCards=[], rosterGroup='Semua', rosterPage=0, rosterBusy=false;
+  const pageSize=8;
+  const byName=(a,b)=>a.localeCompare(b,'id',{numeric:true,sensitivity:'base'});
+  function rosterSelect(id,values,label){
+    const box=$(id), prev=box.value;
+    const list=[...new Set(values.filter(Boolean))].sort(byName);
+    box.replaceChildren(new Option(label,''),...list.map(v=>new Option(v,v)));
+    if(list.includes(prev))box.value=prev;
+  }
+  function renderRoster(reset=false){
+    const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
+    const cards=[...liveCards,...archive(ALL_PLAYERS,'Season 1'),...archive(FREE_AGENTS,'Free Agent')];
+    const group=rosterGroup==='Semua'?cards:cards.filter(p=>p.tier===rosterGroup);
+    const pos=p=>liveRole(p.role)||'—';
+    if(reset){
+      rosterSelect('rosterClub',group.map(p=>p.club),'Semua klub');
+      rosterSelect('rosterRole',group.map(pos),'Semua posisi');
+      for(const btn of $('rosterTabs').children){
+        const key=btn.dataset.group;
+        btn.setAttribute('aria-pressed',String(key===rosterGroup));
+        btn.lastChild.textContent=key==='Semua'?cards.length:cards.filter(p=>p.tier===key).length;
+      }
+    }
+    const term=$('rosterFind').value.toLowerCase().trim(), order=$('rosterOrder').value;
+    const club=$('rosterClub').value,role=$('rosterRole').value;
+    const rows=group.filter(p=>(!club||club===p.club)&&(!role||role===pos(p))&&
+      (/^#?\d+$/.test(term)?Number(p.number)===Number(term.replace('#',''))||
+        (!term.startsWith('#')&&[p.name,p.tiktok].some(v=>v?.includes(term))):
+        [p.name,p.tiktok&&'@'+p.tiktok,p.club,p.team].some(v=>String(v||'').toLowerCase().includes(term))));
+    const no=p=>Number(p.number)||1000;
+    rows.sort((a,b)=>(order==='number'?no(a)-no(b):order==='name'?0:order==='low'?a.ovr-b.ovr:b.ovr-a.ovr)||byName(a.name,b.name));
+    const pages=Math.max(1,Math.ceil(rows.length/pageSize));
+    rosterPage=Math.min(rosterPage,pages-1);
+    const from=rosterPage*pageSize;
+    const esc=v=>escapeHtml(String(v??''));
+    $('rosterRows').innerHTML=rows.slice(from,from+pageSize).map(p=>{
+      const origin=p.club||p.tier||'LIVE';
+      const tag=p.club?p.tier:'';
+      const details=[p.style,p.team&&'Diterima di Season 2 · '+p.team].filter(Boolean).join(' • ');
+      return `<details><summary class="roster-line">
+        <span class="roster-no">${no(p)===1000?'—':'#'+esc(p.number)}</span>
+        <span><strong>${esc(p.name)}</strong>${p.tiktok?`<small>@${esc(p.tiktok)}</small>`:''}</span>
+        <span class="roster-origin">${esc(origin)}${tag?`<small>${esc(tag)}</small>`:''}</span>
+        <span class="roster-pos">${esc(pos(p))}</span>
+        <b>${esc(p.ovr??'—')}</b>
+      </summary><p>${esc(details||'Gaya bermain belum tercatat.')}</p></details>`;
+    }).join('')||'<p class="roster-empty">Tidak ada hasil. Coba nama lain atau ubah filter.</p>';
+    $('rosterTotal').textContent=rows.length?`${from+1}–${Math.min(from+pageSize,rows.length)} dari ${rows.length} kartu`:'0 kartu';
+    $('rosterPage').textContent=(rosterPage+1)+' / '+pages;
+    $('rosterPrev').disabled=!rosterPage;
+    $('rosterNext').disabled=rosterPage+1===pages;
+  }
+  for(const name of rosterGroups){
+    const button=document.createElement('button');
+    button.type='button';button.dataset.group=name;
+    button.append(name+' ',document.createElement('span'));
+    button.onclick=()=>{
+      rosterGroup=name;rosterPage=0;
+      $('rosterClub').value=$('rosterRole').value='';
+      renderRoster(true);
+    };
+    $('rosterTabs').append(button);
+  }
+  for(const id of ['rosterFind','rosterRole','rosterClub','rosterOrder']){
+    $(id).oninput=()=>{rosterPage=0;renderRoster();};
+  }
+  function turnPage(step){
+    rosterPage+=step;renderRoster();
+    if($('rosterTabs').getBoundingClientRect().top<0)$('rosterTabs').scrollIntoView({block:'start'});
+  }
+  $('rosterPrev').onclick=()=>turnPage(-1);
+  $('rosterNext').onclick=()=>turnPage(1);
+  async function loadRoster(){
+    if(rosterBusy)return;
+    rosterBusy=$('rosterRefresh').disabled=true;
+    if(!liveCards.length)$('rosterWarning').textContent='Memuat pemain LIVE…';
+    try{
+      const data=await request('rpc/s2_rosters',{method:'POST',data:{}});
+      liveCards=data;
+      $('rosterWarning').textContent='';
+    }catch{
+      $('rosterWarning').textContent='Data LIVE belum bisa diperbarui. Klik Muat ulang untuk mencoba lagi.';
+    }finally{
+      rosterBusy=$('rosterRefresh').disabled=false;
+      renderRoster(true);
+    }
+  }
+  $('rosterRefresh').onclick=loadRoster;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      document.body.classList.toggle('roster-visible',entry.isIntersecting);
+    }).observe($('daftar-pemain'));
+  }
+  renderRoster(true);
   let boardSnapshot;
   async function showTeams() {
     const version=++publicVersion;
     void loadHall();
+    void loadRoster();
     searchDirectory();
     $('boardRefresh').disabled=true;
     boardMessage.textContent='Memuat pengajuan…';

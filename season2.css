@@ -354,3 +354,64 @@ body:has(#ownerDialog[open]) { overflow:hidden }
   .hall-tools input { font-size:16px; padding-inline:8px }
   .hall-tools button { padding-inline:8px; font-size:12px }
 }
+
+#daftar-pemain {
+  scroll-margin-top:90px; margin:24px 0; padding:clamp(12px,2.6vw,28px);
+  background:#10162b; border:1px solid #38435f; border-radius:20px; color:#edf1ff;
+}
+.roster-head,.roster-foot,.roster-foot>div,#rosterTabs {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.roster-head,.roster-foot {justify-content:space-between}
+#rosterTitle {font:900 clamp(24px,3vw,34px) Outfit,system-ui;letter-spacing:-.03em}
+#daftar-pemain p,.roster-foot {font-size:13px;line-height:1.6;color:#bfcce7}
+#daftar-pemain button,.roster-tools>* {
+  font:700 14px Outfit,system-ui; color:#e9f0ff; background:#1c2541;
+  border:1px solid #394563; border-radius:10px; padding:10px 14px; min-width:0; min-height:42px;
+}
+#daftar-pemain button {cursor:pointer}
+#daftar-pemain button:disabled {opacity:.45;cursor:default}
+#daftar-pemain button:hover:not(:disabled),#daftar-pemain :focus-visible {outline:2px solid #efc75a}
+#rosterTabs {margin:18px 0 12px; scroll-margin-top:95px}
+#rosterTabs span {font-variant-numeric:tabular-nums;opacity:.8;margin-left:5px}
+#rosterTabs [aria-pressed=true] {background:#f1cb61;color:#151729;border-color:#f1cb61}
+.roster-tools {display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin-bottom:16px}
+.roster-tools>* {background:#0c1020;width:100%;font-weight:500}
+.roster-tools input::placeholder {color:#a7b6d2}
+.roster-line {
+  display:grid;grid-template-columns:60px minmax(0,1.5fr) minmax(0,1fr) 75px 62px;
+  align-items:center;gap:10px;padding:11px 12px; font-size:14px;overflow-wrap:anywhere;
+}
+.roster-label {background:#202a46;border-radius:8px;text-transform:uppercase;letter-spacing:.09em;font:700 11px Outfit,system-ui;color:#bfcae2}
+.roster-label span:last-child,.roster-label span:nth-child(4),.roster-pos {text-align:center}
+.roster-no,.roster-pos {font:700 14px Outfit,system-ui;color:#b3c7ef}
+.roster-line strong {font:700 16px Outfit,system-ui}
+.roster-line small {display:block;font-size:12px;color:#aebedf;margin-top:2px}
+.roster-line b {justify-self:center;font:900 18px Outfit,system-ui;color:#ffdb70}
+.roster-line b::after {content:'⌄';display:inline-block;font-size:14px;margin-left:7px;color:#adbcde}
+#rosterRows summary {cursor:pointer;list-style:none}
+#rosterRows summary::-webkit-details-marker {display:none}
+#rosterRows details {border-bottom:1px solid #2b3552}
+#rosterRows details[open],#rosterRows summary:hover {background:#19233e}
+#rosterRows details[open] b::after {transform:rotate(180deg)}
+#rosterRows p {padding:8px 14px 14px;overflow-wrap:anywhere}
+.roster-foot {margin-top:14px}
+@media(max-width:760px){
+  .roster-tools {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roster-tools input {grid-column:1/-1}
+  #rosterOrder {grid-column:1/-1}
+  #rosterTabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #daftar-pemain button,.roster-tools>* {padding:8px;font-size:13px}
+  #rosterTabs button {display:flex;justify-content:space-between;align-items:center}
+  .roster-line {grid-template-columns:34px minmax(0,1fr) 46px 44px;gap:4px;padding:11px 2px}
+  .roster-line strong {font-size:14px}
+  .roster-origin {grid-area:2/2/3/5;font-size:12px;color:#b6c8ea}
+  .roster-origin small {display:inline}
+  .roster-origin small::before {content:' · '}
+  .roster-label {letter-spacing:0;font-size:10px}
+  .roster-label span:nth-child(3){display:none}
+  .roster-foot,.roster-foot>div {gap:6px;font-size:12px}
+  .roster-foot button {min-width:35px}
+  .roster-pos,.roster-no {font-size:12px}
+}
+
+body.roster-visible #floatingSupportBtn {visibility:hidden}
+#rosterWarning:not(:empty) {margin-bottom:10px;color:#ffd978}

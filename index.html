@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221b" />
-  <link rel="stylesheet" href="season2.css?v=9" />
+  <link rel="stylesheet" href="season2.css?v=10" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -130,6 +130,7 @@
 
         <div class="squad-invite">
           <button type="button" id="buildTeam" class="squad-primary">＋ Bikin Tim</button>
+          <a href="#daftar-pemain" class="s2-queue-link">Daftar pemain</a>
           <a href="#pengajuan-s2" class="s2-queue-link">Lihat pengajuan</a>
           <a href="#hall-of-fame" class="s2-queue-link">Hall of Fame</a>
           <template id="s2AdminShortcut">
@@ -155,6 +156,30 @@
             <p>Klasemen reset dari 0 poin, bursa harga pemain diperbarui, peta transfer berubah, dan drama rumor Season 2 dimulai.</p>
           </div>
         </div>
+
+        <section id="daftar-pemain" aria-labelledby="rosterTitle">
+          <div class="roster-head">
+            <div><span class="hall-kicker">LIGA TARKAM NUSANTARA</span>
+              <h3 id="rosterTitle">Daftar pemain</h3></div>
+            <button type="button" id="rosterRefresh">↻ Muat ulang</button>
+          </div>
+          <p>Kartu LIVE mengikuti perkembangan pemain. Kartu Season 1 dan Free Agent memakai data musim lalu.</p>
+          <div id="rosterTabs" role="group" aria-label="Asal pemain"></div>
+          <div class="roster-tools">
+            <input type="search" id="rosterFind" placeholder="Nama, @TikTok, klub, atau #nomor" aria-label="Cari pemain atau klub">
+            <select id="rosterClub" aria-label="Klub"></select>
+            <select id="rosterRole" aria-label="Posisi"></select>
+            <select id="rosterOrder" aria-label="Urutan"><option value="high">OVR tertinggi</option><option value="low">OVR terendah</option><option value="name">Nama A–Z</option><option value="number">Nomor punggung</option></select>
+          </div>
+          <p id="rosterWarning" role="status"></p>
+          <div class="roster-line roster-label"><span>No.</span><span>Pemain</span><span>Asal / Klub</span><span>Posisi</span><span>OVR</span></div>
+          <div id="rosterRows"></div>
+          <div class="roster-foot"><span id="rosterTotal" role="status"></span>
+            <div><button type="button" id="rosterPrev" aria-label="Halaman sebelumnya">←</button>
+              <span id="rosterPage"></span>
+              <button type="button" id="rosterNext" aria-label="Halaman berikutnya">→</button></div>
+          </div>
+        </section>
 
         <section id="hall-of-fame" class="s2-hall" aria-labelledby="hallTitle">
           <div class="hall-head">
@@ -803,8 +828,8 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261210a"></script>
-  <script src="app.js?v=s2-4"></script>
+  <script src="app.js?v=s2-5"></script>
   <script src="admin.js?v=s2-3"></script>
-  <script src="season2.js?v=10"></script>
+  <script src="season2.js?v=11"></script>
 </body>
 </html>
