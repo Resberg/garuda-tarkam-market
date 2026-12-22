@@ -356,6 +356,8 @@
   const statusLabel = {pending:'Menunggu',approved:'Diterima',rejected:'Ditolak'};
   let publicVersion = 0, teams = [], boardFilter = 'all';
   const board = $('boardTeams');
+  const boardSort = $('boardSort');
+  let boardRows = [], ovrAscending = false;
   const boardMessage = $('boardMessage');
   const boardFilters = $('boardFilters');
   const boardSearch = $('boardSearch');
@@ -536,43 +538,66 @@
       const match=(!query || team.name.toLowerCase().includes(query) ||
         team.players.some(p=>p.name.toLowerCase().includes(query) || normalize(p.tiktok).includes(query)));
       const show=match && (boardFilter==='all' || team.status===boardFilter);
-      board.children[i].hidden=!show;
+      boardRows[i].hidden=!show;
       if (show) count++;
     });
+    board.hidden=!count;
     for (const btn of boardFilters.children) btn.setAttribute('aria-pressed',String(btn.dataset.status===boardFilter));
     boardMessage.textContent=count ? '' : !teams.length ? 'Belum ada tim yang mengajukan.' :
       query ? 'Tidak ada pengajuan tim yang cocok dengan pencarian dan filter ini.' : 'Belum ada tim yang '+statusLabel[boardFilter].toLowerCase()+'.';
   }
 
+  // Moves the rows only, so open lineups stay open. Equal OVR keeps the newest first.
+  function sortBoard() {
+    const ovr=team=>team.players.length?sum(team.players)/team.players.length:0;
+    const order=teams.map((team,i)=>({row:boardRows[i],ovr:ovr(team)}));
+    order.sort((a,b)=>ovrAscending?a.ovr-b.ovr:b.ovr-a.ovr);
+    board.append(...order.map(o=>o.row));
+    boardSort.closest('th').ariaSort=ovrAscending?'ascending':'descending';
+    boardSort.querySelector('span').textContent=ovrAscending?'▲':'▼';
+  }
+  boardSort.onclick=()=>{ovrAscending=!ovrAscending;sortBoard();};
+
   function renderBoard(rows) {
-    const open = new Set([...board.querySelectorAll('details[open]')].map(el=>el.dataset.id));
+    const open = new Set(boardRows.filter(row=>!row.rows[1].hidden).map(row=>row.dataset.id));
     markConflicts(rows,rows.filter(t=>t.status==='approved'));
     teams=rows;
     boardFilters.innerHTML=Object.entries({all:'Semua',...statusLabel}).map(([key,label])=>{
       const n=key==='all'?teams.length:teams.filter(t=>t.status===key).length;
       return `<button type="button" data-status="${key}">${label} <b>${n}</b></button>`;
     }).join('');
-    board.innerHTML=teams.map(team=>`<details class="team-sheet" data-id="${escapeHtml(team.id)}" ${open.has(team.id)?'open':''}>
-      <summary>
-        <span class="board-name">${escapeHtml(team.name)}${team.players.some(p=>p.team)?'<small class="swap-warning">'+team.players.filter(p=>p.team).length+' pemain perlu diganti</small>':''}</span>
-        <span class="board-stats">${escapeHtml(team.formation)} · ${team.players.length} pemain · <b>OVR ${average(team.players)}</b></span>
-        <span class="board-badge ${escapeHtml(team.status)}">${statusLabel[team.status]}</span>
-      </summary></details>`).join('');
-    teams.forEach((team,i)=>{
-      const row=board.children[i];
-      row.ontoggle=()=>{
-        if (row.open && !row.querySelector('.board-lineup')) {
-          row.insertAdjacentHTML('beforeend',publicLineup(team));
-          if(team.status==='approved'){
-            row.insertAdjacentHTML('beforeend','<a class="s2-queue-link" data-view-club href="#klub-s2">Lihat klub &amp; formasi</a>');
-            row.querySelector('[data-view-club]').onclick=()=>{drawClubs(false,'s2-'+team.id);};
-          }
-          const swap=row.querySelector('[data-swap]');
-          if (swap) swap.onclick=()=>unlockSwaps(team);
+    for (const row of boardRows) row.remove();
+    boardRows=teams.map(team=>{
+      const row=document.createElement('tbody');
+      const swaps=team.players.filter(p=>p.team).length;
+      row.dataset.id=team.id;
+      row.innerHTML=`<tr>
+        <th scope="row"><button type="button" class="board-name" aria-expanded="false">${escapeHtml(team.name)}</button>
+          <small class="board-mini">${escapeHtml(team.formation)} · ${team.players.length} pemain</small>
+          ${swaps?`<small class="swap-warning">${swaps} pemain perlu diganti</small>`:''}</th>
+        <td class="board-wide">${escapeHtml(team.formation)}</td>
+        <td class="board-wide">${team.players.length}</td>
+        <td class="board-ovr">${average(team.players)}</td>
+        <td><span class="board-badge ${escapeHtml(team.status)}">${statusLabel[team.status]}</span></td>
+      </tr><tr hidden><td colspan="5"><div class="team-sheet"></div></td></tr>`;
+      const [head,detail]=row.rows;
+      const sheet=detail.querySelector('.team-sheet');
+      head.onclick=()=>{
+        detail.hidden=!detail.hidden;
+        head.querySelector('button').ariaExpanded=String(!detail.hidden);
+        if (detail.hidden || sheet.childElementCount) return;
+        sheet.innerHTML=publicLineup(team);
+        if(team.status==='approved'){
+          sheet.insertAdjacentHTML('beforeend','<a class="s2-queue-link" data-view-club href="#klub-s2">Lihat klub &amp; formasi</a>');
+          sheet.querySelector('[data-view-club]').onclick=()=>{drawClubs(false,'s2-'+team.id);};
         }
+        const swap=sheet.querySelector('[data-swap]');
+        if (swap) swap.onclick=()=>unlockSwaps(team);
       };
-      if (row.open) row.ontoggle();
+      if (open.has(String(team.id))) head.click();
+      return row;
     });
+    sortBoard();
     filterBoard();
   }
 
