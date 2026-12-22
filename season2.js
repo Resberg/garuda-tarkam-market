@@ -376,7 +376,7 @@
   }
   function showCode(team,code,issued=false) {
     openOwner('Kode edit pribadi',`<p><strong>${escapeHtml(team.name)}</strong> · Menunggu</p>
-      <p>${issued?'Berikan kode ini lewat pesan pribadi hanya kepada pengaju yang sudah kamu verifikasi. Kode sebelumnya tidak berlaku lagi.':'Pengajuan berhasil. Simpan kode ini untuk mengganti pemain yang diterima tim lain. Jangan bagikan kode ini.'}</p>
+      <p>${issued?'Berikan kode ini lewat pesan pribadi hanya kepada pengaju yang sudah kamu verifikasi. Kode sebelumnya tidak berlaku lagi.':'Pengajuan berhasil. Simpan kode ini untuk mengganti pemain yang diterima tim lain atau menambah cadangan. Jangan bagikan kode ini.'}</p>
       <input aria-label="Kode edit pribadi" readonly type="password" autocomplete="off">
       <div class="squad-row"><button type="button" data-view>Tampilkan</button>
       <button type="button" data-copy class="squad-primary">Salin kode</button></div>
@@ -407,11 +407,21 @@
   }
 
   function unlockSwaps(team) {
-    openOwner('Ganti pemain',`<form><strong>${escapeHtml(team.name)}</strong>
+    openOwner('Ganti / tambah pemain',`<form><strong>${escapeHtml(team.name)}</strong>
       <label>Kode edit pribadi<input type="password" required maxlength="50" autocomplete="off" placeholder="Tempel kode tim ini"></label>
-      <p>Belum punya kode atau kode hilang? Hubungi admin untuk verifikasi pemilik tim.</p>
-      <p role="alert"></p><button type="submit" class="squad-primary">Buka penggantian</button></form>`);
+      <p role="alert"></p><div class="squad-row"><button type="submit" class="squad-primary">Buka skuad</button>
+      <a class="code-request" href="https://www.tiktok.com/@garudafc.id" target="_blank" rel="noopener">Minta kode lewat DM</a></div>
+      <p role="status">Kode hilang? Tekan Minta kode. Pesan ini disalin, lalu tempel di DM @garudafc.id:<br><strong class="code-message"></strong></p></form>`);
     const form=editBody.querySelector('form');
+    const message='Butuh Kode ('+team.name+') ingin ganti pemain';
+    form.querySelector('.code-message').textContent=message;
+    // TikTok links cannot prefill a DM, so the text goes to the clipboard while the profile opens.
+    form.querySelector('.code-request').onclick=()=>{
+      const note=form.querySelector('[role=alert]');
+      navigator.clipboard.writeText(message).then(
+        ()=>{note.className='ok';note.textContent='Pesan disalin. Buka Pesan di profil @garudafc.id, lalu tempel.';},
+        ()=>{note.textContent='Pesan belum tersalin. Salin teks di bawah secara manual.';});
+    };
     form.onsubmit=async e=>{
       e.preventDefault();
       const editCode=form.querySelector('input').value.trim().toLowerCase();
@@ -422,6 +432,7 @@
         if (form.isConnected) swapForm(team,editCode);
       } catch(err) {
         form.inert=false;
+        form.querySelector('[role=alert]').className='';
         form.querySelector('[role=alert]').textContent=err.message;
       }
     };
@@ -429,9 +440,10 @@
 
   function swapForm(team,editCode) {
     const picks=new Map();
-    const conflicts=team.players.flatMap((p,i)=>p.team?[i]:[]);
-    openOwner('Ganti pemain · '+team.name,`<form>
-      <p>Pilih pengganti untuk semua pemain di bawah. Posisi inti tetap sama. Tim masih menunggu keputusan admin setelah disimpan.</p>
+    const slots=team.players.map((p,i)=>i);
+    const conflicts=slots.filter(i=>team.players[i].team);
+    openOwner('Ubah skuad · '+team.name,`<form>
+      <p>${conflicts.length?'Pilih pengganti untuk semua pemain di bawah. Posisi inti tetap sama. ':''}Kamu bisa menambah pemain cadangan. Tim masih menunggu keputusan admin setelah disimpan.</p>
       ${conflicts.map(i=>{
         const p=team.players[i];
         return `<fieldset data-slot-index="${i}"><legend>${i<11?'Inti':'Cadangan'} · ${escapeHtml(p.pos)}</legend>
@@ -439,23 +451,26 @@
           <label>Cari pengganti<input type="search" maxlength="100" placeholder="Nama atau @TikTok" autocomplete="off"></label>
           <div class="swap-results" aria-live="polite"></div></fieldset>`;
       }).join('')}
+      <button type="button" data-add>＋ Tambah cadangan</button>
       <div class="swap-footer"><p role="status"></p>
-        <button type="submit" class="squad-primary" disabled>Simpan pengganti</button></div></form>`);
+        <button type="submit" class="squad-primary" disabled>Simpan perubahan</button></div></form>`);
     const form=editBody.querySelector('form');
     const status=form.querySelector('[role=status]');
     const save=form.querySelector('[type=submit]');
-    const lineup=()=>team.players.map((p,i)=>picks.get(i)||p);
+    const entry=i=>picks.get(i)||team.players[i];
+    const lineup=()=>slots.map(entry).filter(Boolean);
     function check() {
       const rows=lineup();
       const unavailable=rows.filter(p=>p.team).length;
       const duplicates=new Set(rows.map(p=>p.tiktok)).size!==rows.length;
       const problem=duplicates?'Pemain yang sama tidak bisa dipilih dua kali.':
-        unavailable?unavailable+' pengganti belum dipilih.':editProblem(rows);
-      status.textContent=problem||'Rata-rata OVR '+average(rows)+' / 88';
-      save.disabled=Boolean(problem);
+        unavailable?unavailable+' pengganti belum dipilih.':
+        rows.length<slots.length?'Pilih pemain cadangan baru atau tekan Batal.':editProblem(rows);
+      status.textContent=problem||rows.length+' pemain · Rata-rata OVR '+average(rows)+' / 88';
+      save.disabled=Boolean(problem)||!picks.size;
     }
     check();
-    for(const field of form.querySelectorAll('fieldset')) {
+    function searchSlot(field) {
       const index=Number(field.dataset.slotIndex);
       const input=field.querySelector('input'), results=field.querySelector('.swap-results');
       let timer,controller;
@@ -476,7 +491,7 @@
             results.replaceChildren();
             if(!rows.length) results.textContent='Pemain tidak ditemukan.';
             for(const p of rows) {
-              const other=lineup().filter((v,i)=>i!==index&&!v.team);
+              const other=slots.filter(i=>i!==index).map(entry).filter(v=>v&&!v.team);
               const reason=!p.tiktok?'Akun belum terhubung':p.team?'Sudah masuk '+p.team:
                 other.some(v=>v.tiktok===p.tiktok)?'Sudah ada di skuad':
                 other.some(v=>Number(v.number)===Number(p.number))?'Nomor sudah dipakai':'';
@@ -497,17 +512,36 @@
         },240);
       };
     }
+    form.querySelectorAll('fieldset').forEach(searchSlot);
+    let nextSlot=slots.length;
+    form.querySelector('[data-add]').onclick=e=>{
+      const index=nextSlot++;
+      slots.push(index);
+      e.currentTarget.insertAdjacentHTML('beforebegin',`<fieldset data-slot-index="${index}"><legend>Cadangan baru</legend>
+        <label>Cari pemain<input type="search" maxlength="100" placeholder="Nama atau @TikTok" autocomplete="off"></label>
+        <div class="swap-results" aria-live="polite"></div><button type="button" data-cancel>Batal</button></fieldset>`);
+      const field=e.currentTarget.previousElementSibling;
+      searchSlot(field);
+      field.querySelector('[data-cancel]').onclick=()=>{
+        slots.splice(slots.indexOf(index),1);
+        picks.delete(index);
+        field.remove();
+        check();
+      };
+      check();
+      field.querySelector('input').focus();
+    };
     form.onsubmit=async e=>{
       e.preventDefault();
       check();
-      if(save.disabled || !confirm('Simpan pengganti untuk '+team.name+'?'))return;
+      if(save.disabled || !confirm('Simpan perubahan skuad '+team.name+'?'))return;
       form.inert=true;
       try {
-        const players=lineup().map((p,i)=>({previous:team.players[i].tiktok,tiktok:p.tiktok,number:p.number,ovr:p.ovr}));
+        const players=lineup().map((p,i)=>({previous:team.players[i]?.tiktok,tiktok:p.tiktok,number:p.number,ovr:p.ovr}));
         const updated=await request(`season2_teams?id=eq.${team.id}&status=eq.pending&select=id`,
           {method:'PATCH',editCode,data:{players}});
         if(updated.length!==1)throw Error('Kode atau status tim berubah. Muat ulang daftar.');
-        if(form.isConnected)openOwner('Pengganti disimpan','<p>Skuad '+escapeHtml(team.name)+' diperbarui. Status tetap menunggu keputusan admin.</p>');
+        if(form.isConnected)openOwner('Skuad disimpan','<p>Skuad '+escapeHtml(team.name)+' diperbarui. Status tetap menunggu keputusan admin.</p>');
         showTeams();
       }catch(err){form.inert=false;status.textContent=err.message;}
     };
@@ -523,7 +557,7 @@
         <strong>${escapeHtml(p.number)}</strong><span>${escapeHtml(p.name)}</span></span>`;
     }).join('');
     const conflicts=team.players.filter(p=>p.team);
-    return `${conflicts.length?`<div class="swap-banner"><span>Hanya pemilik tim dengan kode edit yang bisa mengganti pemain.</span><button type="button" data-swap>Ganti pemain</button></div>`:''}<div class="board-lineup">
+    return `${team.status==='pending'?`<div class="swap-banner${conflicts.length?'':' calm'}"><span>Hanya pemilik tim dengan kode edit yang bisa mengubah skuad.</span><button type="button" data-swap>${conflicts.length?'Ganti / tambah pemain':'Tambah cadangan'}</button></div>`:''}<div class="board-lineup">
       <div class="board-pitch" aria-hidden="true">${field}</div>
       <div class="board-players">
         <h4>Pemain inti · 11 <span>OVR</span></h4><ul>${playerRows(starters)}</ul>

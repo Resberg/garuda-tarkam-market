@@ -276,6 +276,10 @@ body:has(#teamBuilder[open]) { overflow:hidden }
 .board-pitch .squad-slot.taken :is(strong,span) { color:white; background:#a62142 }
 #boardTeams .swap-warning, #ownerBody .swap-warning { display:block; color:#ffb3bc; font:700 13px/1.5 'Plus Jakarta Sans',sans-serif; margin-top:4px }
 .swap-banner { display:flex; align-items:center; flex-wrap:wrap; gap:10px; justify-content:space-between; padding:12px 16px; background:#452235; color:#ffdbe1; font-size:13px }
+.swap-banner.calm { background:#1d2747; color:#cfdaf2 }
+#ownerDialog .code-request { display:inline-flex; align-items:center; min-height:42px; padding:8px 12px; border:1px solid #485580; border-radius:10px; color:white; background:#293559; font-weight:800; text-decoration:none }
+#ownerDialog .code-request:hover { filter:brightness(1.2) }
+#ownerBody .squad-row { flex-wrap:wrap; gap:8px; justify-content:flex-start }
 #pengajuan-s2 .swap-banner button { background:#ffdb75; color:#15192b; font-weight:800 }
 #ownerDialog { margin:auto; padding:18px; border-radius:18px; background:#141b34; border:1px solid #52608b; color:#f0f5ff; width:min(510px,94vw); max-height:88dvh; overflow:auto; overscroll-behavior:contain; box-shadow:0 18px 50px #02041399 }
 #ownerDialog::backdrop { background:#040818da }
@@ -287,6 +291,7 @@ body:has(#ownerDialog[open]) { overflow:hidden }
 #ownerBody label { display:block; margin-top:12px; font-weight:700 }
 #ownerBody input { display:block; color:white; width:100%; font-size:16px; border-radius:10px; border:1px solid #54638c; background:#090f21; padding:11px; margin:6px 0 10px }
 #ownerBody [role=alert] { color:#ffacb6 }
+#ownerBody .ok[role=alert] { color:#95efd0 }
 #ownerDialog button { min-height:42px; border:1px solid #485580; border-radius:10px; padding:8px 12px; cursor:pointer; color:white; background:#293559; font-weight:800 }
 #ownerDialog button:enabled:hover { filter:brightness(1.2) }
 #ownerDialog button:disabled { opacity:.6; cursor:not-allowed }
