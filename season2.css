@@ -528,3 +528,10 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
  #hallProfile dl {grid-template-columns:repeat(2,minmax(0,1fr))}
  #hallProfile dl>div {padding:8px}
 }
+
+#rejectTeam {width:min(440px,92vw);margin:auto;background:#171b32;color:white;padding:22px;border:2px solid #49516e;border-radius:18px}
+#rejectTeam::backdrop {background:#050818dc}
+#rejectTitle {margin:0 0 15px;overflow-wrap:anywhere}
+#rejectTeam textarea {display:block;border-radius:10px;background:#101529;color:white;resize:vertical;padding:12px;width:100%;font:inherit;margin:8px 0;border:1px solid #606994}
+#rejectTeam [type=submit] {background:#a73540}
+.squad-admin .reject-note {white-space:pre-wrap;overflow-wrap:anywhere;color:#ffb9a6}

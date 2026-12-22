@@ -1012,6 +1012,17 @@
   const submittedAt = new Intl.DateTimeFormat('id-ID', {
     day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta'
   });
+  function askRejection(team){
+    const modal=$('rejectTeam'), field=modal.querySelector('textarea'), submit=modal.querySelector('[type=submit]');
+    $('rejectTitle').textContent='Tolak '+team.name+'?';
+    field.value='';modal.returnValue='';submit.disabled=true;
+    field.oninput=()=>{submit.disabled=!field.value.trim();};
+    modal.querySelector('[type=button]').onclick=()=>modal.close('cancel');
+    return new Promise(resolve=>{
+      modal.onclose=()=>resolve(modal.returnValue==='reject'?field.value.trim():'');
+      modal.showModal();
+    });
+  }
   function application(team, i) {
     const pending = filter === 'pending';
     const conflicts = pending ? team.players.filter(p=>p.team) : [];
@@ -1019,6 +1030,7 @@
       <small>${escapeHtml(team.formation)} · ${team.players.length} pemain · <b>OVR ${average(team.players)}</b></small>
       <small>${submittedAt.format(new Date(team.created_at))} WIB</small>
       ${pending ? '<small class="key-status">'+(team.hasCode===true?'Kode sudah terbit':team.hasCode===false?'Belum ada kode':'Status kode belum tersedia')+' · Identitas pengaju tidak tercatat</small>' : ''}
+      ${filter==='rejected'?'<small class="reject-note">Alasan: '+escapeHtml(team.reason||'Belum tercatat')+'</small>':''}
       ${conflicts.length ? `<small class="taken-player">@${escapeHtml(conflicts[0].tiktok)} sudah masuk ${escapeHtml(conflicts[0].team)}${conflicts.length>1?' (+'+(conflicts.length-1)+' lainnya)':''}</small>` : ''}
       </span>`;
     const reject = `<div class="squad-row"><button type="button" data-edit="${i}">Edit pemain</button>${pending ? `<button type="button" data-issue="${i}" ${team.hasCode==null?'disabled':''}>${team.hasCode?'Ganti kode edit':'Terbitkan kode edit'}</button><button data-index="${i}" data-to="rejected">Tolak tim</button>` : ''}</div>`;
@@ -1119,6 +1131,12 @@
         root.querySelector('[role=alert]').textContent='Akses berakhir. Masukkan kembali kode admin.';
         return;
       }
+      if(filter==='rejected'&&allTeams.length){
+        const notes=await request('rpc/s2_rejection_notes',{method:'POST',code:adminCode,data:{}});
+        if(!box.isConnected)return;
+        const reasons=new Map(notes.map(n=>[n.team_id,n.reason]));
+        for(const team of allTeams)team.reason=reasons.get(team.id);
+      }
       if (filter==='pending' && allTeams.length) {
         const [approved,issued]=await Promise.all([
           queueTeams('approved',adminCode),
@@ -1186,12 +1204,16 @@
         });
         box.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{
           const team=rows[b.dataset.index];
-          if (!confirm(b.textContent+' · '+team.name+'?')) return;
+          const reject=b.dataset.to==='rejected';
+          const reason=reject?await askRejection(team):'';
+          if(!box.isConnected || (reject?!reason:!confirm(b.textContent+' · '+team.name+'?')))return;
           box.inert=true;
           try {
-            const updated=await request(`season2_teams?id=eq.${team.id}&status=eq.${team.status}&select=id`,
-              {method:'PATCH',code:adminCode,data:{status:b.dataset.to}});
-            if (updated.length!==1) throw Error('Status sudah berubah atau akses berakhir. Muat ulang antrean.');
+            const updated=reject
+              ? await request('rpc/s2_reject_team',{method:'POST',code:adminCode,data:{target:team.id,reason}})
+              : await request(`season2_teams?id=eq.${team.id}&status=eq.${team.status}&select=id`,
+                {method:'PATCH',code:adminCode,data:{status:b.dataset.to}});
+            if (reject?updated!==true:updated.length!==1) throw Error('Status sudah berubah atau akses berakhir. Muat ulang antrean.');
             showTeams();
             if (box.isConnected) review(root,team.name+' '+({approved:'diterima.',rejected:'ditolak.',pending:'kembali ke daftar menunggu.'})[b.dataset.to]);
           } catch(err) { box.inert=false; message.textContent=err.message; message.scrollIntoView({block:'nearest'}); }
