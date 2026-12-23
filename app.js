@@ -42,6 +42,9 @@ function init() {
       if (state.activeSeason !== 's2') switchSeason('s2');
       selectSeasonPanel();
       document.getElementById('s2Nav').scrollIntoView({block:'start',behavior:'instant'});
+    } else if (location.hash === '#aturan') {
+      // The clubs above are drawn by script, so the browser's own jump lands too early.
+      document.getElementById('aturan').scrollIntoView({block:'start',behavior:'instant'});
     }
   };
   window.addEventListener('hashchange', openSeasonRoute);
@@ -4258,7 +4261,7 @@ function bindSupportModal() {
   });
 
   // Tampilkan otomatis 1x secara sopan (cooldown 24 jam setelah ditutup), kecuali saat buka mode #admin
-  const skipSupport = ['#admin','#admin-s2','#pengajuan-s2','#hall-of-fame'].includes(location.hash) || new URLSearchParams(location.search).get('admin') === '1';
+  const skipSupport = ['#aturan','#admin','#admin-s2','#pengajuan-s2','#hall-of-fame'].includes(location.hash) || new URLSearchParams(location.search).get('admin') === '1';
   let lastSeen = 0;
   try { lastSeen = parseInt(localStorage.getItem(SUPPORT_SEEN_KEY) || '0', 10) || 0; } catch (e) { lastSeen = 0; }
   if (!skipSupport && Date.now() - lastSeen > SUPPORT_COOLDOWN_MS) {
