@@ -955,11 +955,23 @@
     box.replaceChildren(new Option(label,''),...list.map(v=>new Option(v,v)));
     if(list.includes(prev))box.value=prev;
   }
+  // Keep the first matching card per account. Unlinked LIVE cards have no stable ID.
+  function uniqueRoster(cards){
+    const seen=new Set();
+    return cards.filter(p=>{
+      const handle=normalize(p.tiktok);
+      const key=handle?'user:'+handle:p.id?'player:'+p.id:null;
+      if(!key)return true;
+      if(seen.has(key))return false;
+      seen.add(key);
+      return true;
+    });
+  }
   function renderRoster(reset=false){
     const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
     const current=league.current;
     const active=(current?.ALL_PLAYERS||[]).map(p=>({...p,tier:'Season 2',club:p.clubName,role:p.pos,style:[p.role==='starter'?'Inti':'Cadangan',p.ciri].filter(Boolean).join(' · ')}));
-    const cards=[...liveCards,...active,...archive(ALL_PLAYERS,'Season 1'),...archive(current?.FREE_AGENTS||FREE_AGENTS,'Free Agent')];
+    const cards=[...active,...liveCards,...archive(current?.FREE_AGENTS||FREE_AGENTS,'Free Agent'),...archive(ALL_PLAYERS,'Season 1')];
     const group=rosterGroup==='Semua'?cards:cards.filter(p=>p.tier===rosterGroup);
     const pos=p=>liveRole(p.role)||'—';
     if(reset){
@@ -968,15 +980,16 @@
       for(const btn of $('rosterTabs').children){
         const key=btn.dataset.group;
         btn.setAttribute('aria-pressed',String(key===rosterGroup));
-        btn.lastChild.textContent=key==='Semua'?cards.length:cards.filter(p=>p.tier===key).length;
+        btn.lastChild.textContent=uniqueRoster(key==='Semua'?cards:cards.filter(p=>p.tier===key)).length;
       }
     }
     const term=$('rosterFind').value.toLowerCase().trim(), order=$('rosterOrder').value;
     const club=$('rosterClub').value,role=$('rosterRole').value;
-    const rows=group.filter(p=>(!club||club===p.club)&&(!role||role===pos(p))&&
+    // Filter first so searches for a previous club can still find its roster.
+    const rows=uniqueRoster(group.filter(p=>(!club||club===p.club)&&(!role||role===pos(p))&&
       (/^#?\d+$/.test(term)?Number(p.number)===Number(term.replace('#',''))||
         (!term.startsWith('#')&&[p.name,p.tiktok].some(v=>v?.includes(term))):
-        [p.name,p.tiktok&&'@'+p.tiktok,p.club,p.team].some(v=>String(v||'').toLowerCase().includes(term))));
+        [p.name,p.tiktok&&'@'+p.tiktok,p.club,p.team].some(v=>String(v||'').toLowerCase().includes(term)))));
     const no=p=>Number(p.number)||1000;
     rows.sort((a,b)=>(order==='number'?no(a)-no(b):order==='name'?0:order==='low'?a.ovr-b.ovr:b.ovr-a.ovr)||byName(a.name,b.name));
     const pages=Math.max(1,Math.ceil(rows.length/pageSize));
