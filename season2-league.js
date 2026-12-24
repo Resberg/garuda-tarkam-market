@@ -48,12 +48,27 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     const results=model.MATCHES.slice().reverse().map(m=>[name(m.home)+' '+m.hs+' – '+m.as+' '+name(m.away),
       [m.stage||'Pertandingan sebelumnya',m.penHome!=null?'Penalti '+m.penHome+'–'+m.penAway:'',m.venue,m.note,m.motm?'⭐ '+m.motm.player:''].filter(Boolean).join(' · ')]);
     const players=new Map(model.MARKET_PLAYERS.map(p=>[p.id,p]));
-    const transfers=model.TRANSFERS.map(t=>{
+    const teams=new Map(model.CLUBS.map(c=>[c.id,c]));
+    function clubMark(id,caption){
+      const club=teams.get(id);
+      const crest=club?renderClubCrestSVG({...club,shortName:esc(club.shortName),emoji:esc(club.emoji)},54)
+        :'<span class="deal-free">FA</span>';
+      return `<div class="deal-club"><span>${caption}</span><div aria-hidden="true">${crest}</div>${esc(name(id))}</div>`;
+    }
+    const transfers=model.TRANSFERS.map((t,i)=>{
       const player=players.get(t.playerId);
+      const kit=teams.get(t.to)?.colors||player?.clubColors||FREE_AGENT_CLUB.colors;
+      // Stable clip IDs keep background refreshes from replacing the search field.
+      const avatar=renderPlayerSVG({name:esc(player?.name||t.playerId),look:player?.look,
+        number:esc(t.newNumber??player?.number),pos:t.newPos||player?.pos},kit,{size:82,uid:'s2-deal-'+i});
       const fee=Number(t.fee)===0?'Bebas transfer':formatRupiah(t.fee);
       return `<article class="s2-deal">
         <header><strong>${esc(player?.name||t.playerId)}</strong><b>${esc(fee)}</b></header>
-        <div class="deal-route"><span>${esc(name(t.from))}</span><span aria-label="ke">→</span><span>${esc(name(t.to))}</span></div>
+        <div class="deal-route">
+          ${clubMark(t.from,'Asal')}
+          <div class="deal-player" aria-hidden="true">${avatar}</div>
+          ${clubMark(t.to,'Tujuan')}
+        </div>
         <small>${[t.period,t.note].filter(Boolean).map(esc).join(' · ')}</small>
       </article>`;
     });

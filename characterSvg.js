@@ -180,7 +180,7 @@ function renderAccessory(accessory, accent) {
 let __svgUidCounter = 0;
 
 function renderPlayerSVG(player, clubColors, options = {}) {
-  const uid = ++__svgUidCounter;
+  const uid = options.uid ?? ++__svgUidCounter;
   const size = options.size || 96;
   const isGK = player.pos === 'GK';
   const look = player.look || { hair: 'short', hairColor: '#1E1B1A', skin: '#E5B68D', accessory: 'none' };

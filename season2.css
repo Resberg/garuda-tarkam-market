@@ -645,12 +645,34 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 #dealQuery::placeholder {color:#aab9d6}
 .s2-deals {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:12px; margin-top:14px}
 #s2Results .s2-deal {margin:0; border:1px solid #374564; background:linear-gradient(115deg,#1a2643,#121930)}
-.s2-deal header,.deal-route {display:flex; justify-content:space-between; align-items:center; gap:10px}
+.s2-deal header {display:flex; justify-content:space-between; align-items:center; gap:10px}
 .s2-deal strong {font:800 1.16rem Outfit,sans-serif; color:#fff}
 .s2-deal b {color:#7ef3c7; font-size:.85rem; flex:none}
-.deal-route {margin-top:12px; padding-top:10px; border-top:1px solid #33415f; color:#cdd6ef; font-size:.88rem; font-weight:700}
-.deal-route span:nth-child(2) {color:var(--gold);font:900 1.35rem Outfit,sans-serif}
-.deal-route span:last-child {text-align:right;color:white}
+.deal-route {
+  display:grid; grid-template-columns:minmax(0,1fr) min(34%,124px) minmax(0,1fr);
+  align-items:center; max-width:560px; margin:12px auto 0; padding:14px 0;
+  border-block:1px solid #33415f; text-align:center;
+}
+.deal-club {align-self:start; font:700 .92rem/1.2 Outfit,sans-serif; color:#edf3ff}
+.deal-club>span {display:block; color:#a9bbdd; font:800 .68rem Outfit,sans-serif; text-transform:uppercase; letter-spacing:.12em}
+.deal-club:last-child>span {color:#7ef3c7}
+.deal-club>div {height:72px;display:grid;place-items:center}
+.deal-free {display:grid;place-items:center;width:48px;height:48px;border:2px dashed #8092b6;border-radius:50%}
+.deal-player {display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#49679377,transparent 70%)}
+.deal-player .char-svg {width:74%;height:auto;flex:none;filter:drop-shadow(0 4px 4px #0005)}
+.deal-player::before,.deal-player::after {content:'➜';font-size:clamp(13px,3.6vw,19px);color:var(--gold)}
 .s2-deal small:not(:empty),#dealEmpty {display:block;margin-top:10px;color:#abbaD6}
 .admin-tabs .admin-tab[data-atab="transfer"]:not(.active) {border-color:#43bfa0;color:#86f8d5;background:#113739}
 #adminTransferForm .admin-primary-btn {min-height:48px;overflow-wrap:anywhere}
+
+@media(min-width:800px){
+  #s2Results .s2-deal:only-child {
+    display:grid; grid-template-columns:2fr 3fr; column-gap:24px;
+    align-items:center; padding:20px 4%;
+  }
+  .s2-deal:only-child .deal-route {grid-column:2;grid-row:1/3;width:100%;margin:0;border:0;border-left:1px solid #374564}
+  .s2-deal:only-child header {align-self:end;align-items:start;flex-direction:column}
+  .s2-deal:only-child strong {font-size:1.55rem}
+  .s2-deal:only-child b {font-size:1.08rem}
+  .s2-deal:only-child small {align-self:start}
+}
