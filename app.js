@@ -184,7 +184,7 @@ function switchSeason(seasonId) {
   if (targetSeason === 's2') {
     window.season2?.showTeams();
     if (hintEl) {
-      hintEl.innerHTML = '<strong>Season 2</strong> · Pendaftaran tim dibuka';
+      hintEl.innerHTML = '<strong>Season 2</strong> · Pendaftaran ditutup · 24 tim lengkap';
     }
     if (mainNav) mainNav.classList.add('season-hidden');
     if (bannerBtn) bannerBtn.textContent = '← Kembali ke Season 1';
@@ -196,7 +196,7 @@ function switchSeason(seasonId) {
       hintEl.innerHTML = `Menampilkan <strong>Season 1</strong> · ${CLUBS.length} Klub &amp; Skuad Musim Perdana`;
     }
     if (mainNav) mainNav.classList.remove('season-hidden');
-    if (bannerBtn) bannerBtn.textContent = 'Bikin Tim Season 2 →';
+    if (bannerBtn) bannerBtn.textContent = 'Lihat Season 2 →';
     if (s2Section) s2Section.classList.remove('active');
     switchView(state.activeView || 'clubs');
   }

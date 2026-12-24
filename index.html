@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261223a" />
-  <link rel="stylesheet" href="season2.css?v=28" />
+  <link rel="stylesheet" href="season2.css?v=29" />
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -27,7 +27,7 @@
           </div>
         </div>
         <button type="button" class="season2-tag season2-banner-cta" id="bannerGoSeason2">
-          Bikin Tim Season 2 →
+          Lihat Season 2 →
         </button>
       </div>
     </div>
@@ -188,8 +188,12 @@
         </section>
 
         <div class="squad-invite">
-          <button type="button" id="buildTeam" class="squad-primary" disabled>🔒 Pendaftaran Ditutup</button>
-          <p><strong>24 tim</strong> Season 2 sudah lengkap. Terima kasih untuk semua yang sudah mendaftar!</p>
+          <div class="police-line">
+            <button type="button" id="buildTeam" class="squad-primary" disabled>＋ Bikin Tim</button>
+            <div class="police-tape" aria-hidden="true">PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP</div>
+            <div class="police-tape" aria-hidden="true">PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP ⚠ PENDAFTARAN DITUTUP</div>
+          </div>
+          <p><strong>Pendaftaran ditutup.</strong> 24 tim Season 2 sudah lengkap. Terima kasih untuk semua yang sudah mendaftar!</p>
         </div>
 
         <section class="s2-expansion-box" id="pengajuan-s2" aria-labelledby="boardTitle">
@@ -921,7 +925,7 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261224a"></script>
-  <script src="app.js?v=s2-10"></script>
+  <script src="app.js?v=s2-11"></script>
   <script src="season2-crests.js?v=1"></script>
   <script src="season2-cup.js?v=3"></script>
   <script src="admin.js?v=s2-8"></script>
