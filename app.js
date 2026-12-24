@@ -2113,7 +2113,7 @@ function shareRumorById(playerId) {
     `📰 ${r.headline}`,
     `🔁 ${p.name} (${p.clubName}) ➜ ${r.rival.name} · Valuasi ${formatRupiah(r.fee)} · Peluang ${r.prob}%`,
     `💬 "${r.story}"`,
-    `Vote GAS atau HOAX di https://resberg.github.io/garuda-tarkam-market/ 🔥`,
+    `Vote GAS atau HOAX di https://tarkammarkt.online/ 🔥`,
   ].join('\n');
   copyTextToClipboard(text, `📋 Gosip ${p.name} tersalin! Siap kirim ke TikTok / WA!`);
 }
@@ -2919,7 +2919,7 @@ function openBreakingCardModal(p, r) {
         `📰 ${r.headline}`,
         `🔁 ${p.name} (${p.clubName}) ➜ ${target.name} · Valuasi ${formatRupiah(r.fee)} · Peluang ${r.prob}%`,
         `💬 "${r.story}"`,
-        `Vote GAS atau HOAX di https://resberg.github.io/garuda-tarkam-market/ 🔥`,
+        `Vote GAS atau HOAX di https://tarkammarkt.online/ 🔥`,
       ].join('\n');
       copyTextToClipboard(caption, `📋 Caption Breaking News ${p.name} tersalin!`);
     });
@@ -3730,7 +3730,7 @@ function renderRumorGenerator() {
         `📰 ${g.headline}`,
         `🔁 ${p.name} (${p.clubName}) ➜ ${targetClub.name} · Valuasi ${formatRupiah(g.fee)} · Peluang ${g.prob}%`,
         `💬 "${g.story}"`,
-        `Bikin gosip versimu di https://resberg.github.io/garuda-tarkam-market/ 🔥`,
+        `Bikin gosip versimu di https://tarkammarkt.online/ 🔥`,
       ].join('\n');
       copyTextToClipboard(caption, '✅ Teori gosipmu tersalin! Langsung tempel ke komentar @garudafc.id!');
     });
