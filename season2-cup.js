@@ -52,41 +52,91 @@ const S2Cup=(()=>{
     const bye=size(n)-n;
     return n+' tim · '+(n-1)+' pertandingan'+(bye?' · '+bye+' tim langsung ke '+title(size(n)/2).toLowerCase():'');
   }
+  function badge(team){
+    if(!team)return '<i class="cup-badge vacant">–</i>';
+    const words=team.name.toUpperCase().match(/[\p{L}\p{N}]+/gu)||[];
+    const initials=words.length>1?words.slice(0,3).map(w=>Array.from(w)[0]).join(''):Array.from(words[0]||'⚽').slice(0,3).join('');
+    let hash=0;
+    for(const c of team.name)hash=(hash*31+c.codePointAt(0))>>>0;
+    return '<i class="cup-badge" style="--hue:'+hash%360+'">'+esc(initials)+'</i>';
+  }
+
   function bracket(stages){
-    const winner=stages.at(-1).games[0].winner;
-    return (winner?'<div class="cup-champion">🏆 Juara Season 2 · '+esc(winner.name)+'</div>':'')+
-      '<div class="cup-rounds"><button type="button" data-round="all" aria-pressed="true">Semua</button>'+
+    if(!stages.length)return '';
+    const last=stages.length-1, champion=stages[last].games[0].winner;
+    const paths=[],nodes=[];
+    const step=Math.min(9,13/Math.max(1,last-1));
+    const lists=stages.map((stage,r)=>{
+      const count=stage.games.length;
+      const cards=stage.games.map((g,i)=>{
+        const names=[g.home,g.away].map((p,k)=>p?.name||(g.bye?'Langsung lolos':'Pemenang '+stages[r-1]?.name+' '+(i*2+k+1)));
+        const points=['hs','as'].map((key,k)=>{
+          const pens=g.score?.[k?'penAway':'penHome'];
+          return g.score?g.score[key]+(pens!=null?' ('+pens+')':''):'';
+        });
+        const score=g.score?points.join(' – '):g.bye?'Lolos':'vs';
+        const label=g.label+': '+names[0]+' '+score+' '+names[1];
+        const teams=[g.home,g.away];
+        const card='<div class="cup-game" data-game="'+g.id+'"><small>'+esc(g.label)+'</small>'+
+          teams.map((p,k)=>'<div class="'+(!p?'waiting':p===g.winner?'winner':'')+'">'+badge(p)+'<span>'+esc(names[k])+'</span><b>'+esc(points[k])+'</b></div>').join('')+'</div>';
+
+        // Split the existing draw in half. Each sibling pair feeds its own parent.
+        const final=r===last, right=i>=count/2, side=x=>right?100-x:x;
+        const y=final?50:((i%(count/2))+.5)*200/count;
+        const x=final?50:side(r?25+step*r:13);
+        const style='left:'+x+'%;top:'+y+'%';
+        if(!final){
+          const from=r?x:side(25);
+          const to=r===last-1?50:side(25+step*(r+1));
+          const parentY=y+(i%2?-1:1)*100/count;
+          const d=r===last-1?'M'+from+' 50H50':'M'+from+' '+y+'H'+to+'V'+parentY;
+          paths.push('<path d="'+d+'" class="'+(g.winner?'advanced':'')+'"/>');
+        }
+        const pair=teams.map((p,k)=>'<span class="cup-team'+(p&&p===g.winner?' won':'')+'">'+badge(p)+
+          '<span>'+esc(p?.name||(g.bye?'Bye':'TBD'))+'</span></span>').join(
+            '<strong>'+esc(g.score?g.score.hs+'–'+g.score.as+(g.score.penHome!=null?'*':''):g.bye?'✓':'vs')+'</strong>');
+        const content=final?'<em>Final</em>'+pair:!r?pair:g.winner?badge(g.winner):'<span class="cup-dot"></span>';
+        nodes.push('<button type="button" class="'+(final?'cup-final':r?'cup-joint':'cup-pair')+'" data-tie="'+g.id+'" style="'+style+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+content+'</button>');
+        return card;
+      }).join('');
+      return '<section hidden>'+cards+'</section>';
+    }).join('');
+    const rows=Math.max(1,stages[0].games.length/2);
+    return '<div class="cup-rounds"><button type="button" data-round="all" aria-pressed="true">Semua</button>'+
       stages.map((s,i)=>'<button type="button" aria-pressed="false" data-round="'+i+'">'+s.name+'</button>').join('')+'</div>'+
-      '<div class="cup-tree" tabindex="0" aria-label="Bagan turnamen, geser ke kanan untuk melihat babak berikutnya">'+stages.map((stage,r)=>
-        '<section><h5>'+stage.name+'</h5><div>'+stage.games.map((g,i)=>{
-          const line=(p,side)=>{
-            const pen=side?'penAway':'penHome';
-            const label=p?.name||(g.bye?'Langsung lolos':'Pemenang '+stages[r-1]?.name+' '+(i*2+side+1));
-            const points=g.score?g.score[side?'as':'hs']+(g.score[pen]!=null?' ('+g.score[pen]+')':''):g.bye&&p?'✓':'';
-            return '<div class="'+(!p?'waiting':g.winner===p?'winner':'')+'"><span>'+esc(label)+'</span><b>'+esc(points)+'</b></div>';
-          };
-          return '<div class="cup-node"><div class="cup-game"><small>'+esc(g.label)+'</small>'+line(g.home,0)+line(g.away,1)+'</div></div>';
-        }).join('')+'</div></section>').join('')+'</div>';
+      '<div class="cup-tree"><div class="cup-map'+(rows>8?' cup-dense':'')+'" data-rows="'+rows+'" style="--rows:'+rows+';--step:'+step+'" role="group" aria-label="Bagan knockout">'+
+      '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+paths.join('')+'</svg>'+
+      '<div class="cup-crown"><b>Knockout</b><small>SEASON 2</small><span aria-hidden="true">🏆</span></div>'+
+      nodes.join('')+'<div class="cup-caption">'+(champion?'<small>JUARA</small><b>'+esc(champion.name)+'</b>':'Ketuk laga untuk lihat detail')+'</div></div>'+
+      lists+'<dialog class="cup-detail"><div></div><form method="dialog"><button>Tutup</button></form></dialog></div>';
   }
   function bind(root){
     const tabs=root.querySelector('.cup-rounds');
     if(!tabs)return;
     const tree=tabs.nextElementSibling;
+    const map=tree.querySelector('.cup-map'),detail=tree.querySelector('dialog');
+    map.onclick=e=>{
+      const btn=e.target.closest('[data-tie]');
+      if(!btn)return;
+      const card=tree.querySelector('section [data-game="'+btn.dataset.tie+'"]');
+      detail.firstElementChild.replaceChildren(card.cloneNode(true));
+      detail.showModal();
+    };
+    detail.onclick=e=>{if(e.target===detail)detail.close();};
     tabs.onclick=e=>{
       const btn=e.target.closest('button[data-round]');
       if(!btn)return;
       const id=btn.dataset.round;
       for(const b of tabs.children)b.setAttribute('aria-pressed',String(b===btn));
-      tree.classList.toggle('single',id!=='all');
-      Array.from(tree.children).forEach((section,i)=>section.hidden=id!=='all'&&i!==Number(id));
-      tree.scrollLeft=0;
+      map.hidden=id!=='all';
+      tree.querySelectorAll('section').forEach((section,i)=>section.hidden=i!==Number(id));
     };
   }
   function view(model){
     const seeds=model.updates.knockout;
     if(!seeds)return '<div class="cup-intro"><b>Menunggu undian</b><p>'+summary(model.CLUBS.length)+' bila diundi sekarang.</p><p>Peserta masih bisa bertambah sampai admin menerbitkan bagan.</p><div class="cup-entries">'+
       model.CLUBS.map(c=>'<span>'+esc(c.name)+'</span>').join('')+'</div></div>';
-    return '<p>'+summary(seeds.length)+' · Angka dalam kurung menunjukkan skor penalti.</p>'+bracket(rounds(seeds,model.MATCHES));
+    return '<p class="cup-summary">'+summary(seeds.length)+(model.MATCHES.some(m=>m.tie&&m.penHome!=null)?' · * Adu penalti':'')+'</p>'+bracket(rounds(seeds,model.MATCHES));
   }
   function admin(el,model,state,save,paint){
     const seeds=model.updates.knockout,clubs=model.CLUBS;
