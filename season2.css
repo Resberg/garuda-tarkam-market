@@ -17,6 +17,7 @@ button.squad-primary, #teamBuilder button.squad-primary, .squad-admin button.squ
   background:var(--gold); color:var(--ink-outline);
 }
 .squad-invite button.squad-primary { font:800 20px Outfit,system-ui; padding:12px 26px }
+.squad-invite button:disabled { opacity:.6; cursor:not-allowed }
 :is(.squad-primary,#teamBuilder button,.squad-admin button):enabled:hover { filter:brightness(1.1) }
 :is(#teamBuilder,.squad-admin) button:disabled { opacity:.55; cursor:default }
 #teamBuilder {
