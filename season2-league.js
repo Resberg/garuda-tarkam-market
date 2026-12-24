@@ -47,18 +47,60 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     const name=id=>model.CLUBS.find(c=>c.id===id)?.name||'Free Agent';
     const results=model.MATCHES.slice().reverse().map(m=>[name(m.home)+' '+m.hs+' – '+m.as+' '+name(m.away),
       [m.stage||'Pertandingan sebelumnya',m.penHome!=null?'Penalti '+m.penHome+'–'+m.penAway:'',m.venue,m.note,m.motm?'⭐ '+m.motm.player:''].filter(Boolean).join(' · ')]);
-    const transfers=model.TRANSFERS.map(t=>[model.MARKET_PLAYERS.find(p=>p.id===t.playerId)?.name||t.playerId,
-      name(t.from)+' → '+name(t.to)+' · '+formatRupiah(t.fee)+' · '+(t.note||t.period)]);
+    const players=new Map(model.MARKET_PLAYERS.map(p=>[p.id,p]));
+    const transfers=model.TRANSFERS.map(t=>{
+      const player=players.get(t.playerId);
+      const fee=Number(t.fee)===0?'Bebas transfer':formatRupiah(t.fee);
+      return `<article class="s2-deal">
+        <header><strong>${esc(player?.name||t.playerId)}</strong><b>${esc(fee)}</b></header>
+        <div class="deal-route"><span>${esc(name(t.from))}</span><span aria-label="ke">→</span><span>${esc(name(t.to))}</span></div>
+        <small>${[t.period,t.note].filter(Boolean).map(esc).join(' · ')}</small>
+      </article>`;
+    });
     const rumors=Object.values(model.updates.customRumors).map(r=>[r.headline||r.playerName,
       r.playerName+' → '+name(r.targetClubId)+' · '+r.prob+'% · '+r.story+' · '+r.source]);
-    const html=S2Cup.view(model)+
-      [['Hasil pertandingan',results],['Transfer',transfers],['Rumor',rumors]].map(([title,list])=>
-        '<h4>'+title+'</h4>'+(list.map(([a,b])=>'<article><strong>'+esc(a)+'</strong><p>'+esc(b)+'</p></article>').join('')||'<p>Belum ada data.</p>')).join('');
+    const feed=(title,list)=>'<h4>'+title+'</h4>'+(list.map(([a,b])=>'<article><strong>'+esc(a)+'</strong><p>'+esc(b)+'</p></article>').join('')||'<p>Belum ada data.</p>');
+    const html=`<div class="league-tabs" role="group" aria-label="Tampilan liga">
+      <button type="button" aria-controls="s2Bracket">Bagan</button>
+      <button type="button" aria-controls="s2Deals">Transfer <b>${transfers.length}</b></button>
+      <button type="button" aria-controls="s2Rumors">Rumor</button>
+    </div>
+    <div id="s2Bracket">${S2Cup.view(model)}${feed('Hasil pertandingan',results)}</div>
+    <div id="s2Deals" hidden>
+      <input type="search" id="dealQuery" placeholder="Cari pemain atau klub" aria-label="Cari pemain atau klub di bursa transfer">
+      <div class="s2-deals">${transfers.join('')}</div>
+      <p id="dealEmpty" role="status">${transfers.length?'Tidak ada transfer yang cocok.':'Belum ada transfer Season 2.'}</p>
+    </div>
+    <div id="s2Rumors" hidden>${feed('Rumor',rumors)}</div>`;
     const box=$('s2Results');
     if(lastResults!==html){
       const selected=box.querySelector('.cup-rounds [aria-pressed=true]')?.dataset.round;
+      const active=box.querySelector('.league-tabs [aria-pressed=true]')?.getAttribute('aria-controls')||'s2Bracket';
+      const query=$('dealQuery')?.value||'';
       lastResults=html;
       box.innerHTML=html;
+      const buttons=box.querySelectorAll('.league-tabs button');
+      function showPanel(id){
+        for(const btn of buttons){
+          const panel=$(btn.getAttribute('aria-controls'));
+          panel.hidden=panel.id!==id;
+          btn.setAttribute('aria-pressed',String(!panel.hidden));
+        }
+      }
+      for(const btn of buttons)btn.onclick=()=>showPanel(btn.getAttribute('aria-controls'));
+      showPanel(active);
+      const search=$('dealQuery'),cards=box.querySelectorAll('.s2-deal');
+      search.value=query;
+      search.oninput=()=>{
+        const term=search.value.trim().toLowerCase();
+        let found=0;
+        for(const card of cards){
+          card.hidden=!card.textContent.toLowerCase().includes(term);
+          if(!card.hidden)found++;
+        }
+        $('dealEmpty').hidden=found>0;
+      };
+      search.oninput();
       S2Cup.bind(box);
       if(selected)box.querySelector('[data-round="'+selected+'"]')?.click();
     }
@@ -199,7 +241,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
   function paint(ctx){
     if(ctx!==session||!ctx.root.isConnected)return;
     const {root,state:st,model:m}=ctx;
-    const tools={season2:'🏆 Pengajuan Tim S2',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'🔄 Transfer',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
+    const tools={season2:'🏆 Pengajuan Tim S2',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'⇄ Transfer pemain',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
     root.innerHTML=`<div class="admin-topbar"><div><div class="admin-badge">SEASON 2 · SUPABASE</div>
       <h2 class="admin-title">Panel Admin TARKAMMARKT</h2></div>
       <div class="admin-topbar-actions">
@@ -225,6 +267,22 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     }
     renderLeagueTool(panel,{...m,fixtures,adminState:st,renderAdminModalBody:()=>paint(ctx),
       setAdminStatus:(type,text)=>st.statusMsg={type,text},commitAdminUpdates:fn=>commit(ctx,fn)});
+    if(st.tab==='transfer'){
+      const target=content.querySelector('#trToClub');
+      const player=m.MARKET_PLAYERS.find(p=>p.id===st.selectedTransferPlayerId);
+      if(target&&player){
+        const submit=content.querySelector('#adminTransferForm button[type=submit]');
+        target.add(new Option('Pilih klub tujuan…',''),0);
+        target.value='';
+        function updateAction(){
+          const club=m.CLUBS.find(c=>c.id===target.value);
+          submit.disabled=st.busy||!club;
+          submit.textContent=club?'Transfer '+player.name+' → '+club.name+' dan publikasikan':'Pilih klub tujuan untuk transfer';
+        }
+        target.onchange=updateAction;
+        updateAction();
+      }
+    }
     if(st.tab==='edit'){
       const empty=content.querySelector('.admin-empty-hint');
       if(empty)empty.textContent='Cari pemain inti, cadangan, atau Free Agent. Untuk pemain akademi, buka Promosi.';
