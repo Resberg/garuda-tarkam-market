@@ -51,7 +51,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     const teams=new Map(model.CLUBS.map(c=>[c.id,c]));
     function clubMark(id,caption){
       const club=teams.get(id);
-      const crest=club?renderClubCrestSVG({...club,shortName:esc(club.shortName),emoji:esc(club.emoji)},54)
+      const crest=club?seasonCrest(club.name,54)
         :'<span class="deal-free">FA</span>';
       return `<div class="deal-club"><span>${caption}</span><div aria-hidden="true">${crest}</div>${esc(name(id))}</div>`;
     }

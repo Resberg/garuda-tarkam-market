@@ -825,7 +825,7 @@
     const labels={inti:'Inti',cadangan:'Cadangan',akademi:'Akademi'};
     const average=Math.round(roster.reduce((a,p)=>a+Number(p.ovr),0)/roster.length);
     book.innerHTML=`<div class="club-hero" style="--club-primary:${kit.colors.primary}">
-      <div class="club-hero-left">${renderClubCrestSVG(kit,60)}<div>
+      <div class="club-hero-left">${seasonCrest(club.name,60)}<div>
       <div class="club-hero-title-row"><h4 class="club-hero-title">${safe(club.name)}</h4>
       <span class="tagline-badge">${official?'✓ Diterima · Season 2':'Klub lama · Season 2'}</span>
       <span class="formation-pill">${safe(formation)}</span></div>

@@ -589,15 +589,13 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 .cup-map strong {font:900 clamp(9px,1.9cqw,16px) Outfit,sans-serif;color:#cedcf2;white-space:nowrap;margin-bottom:1em}
 .cup-badge {
   display:inline-grid;place-items:center;flex:none;border-radius:50%;
-  background:linear-gradient(125deg,transparent 38%,#ffffff30 39% 58%,transparent 59%),linear-gradient(155deg,hsl(var(--hue) 78% 52%),hsl(var(--hue) 80% 25%));
-  box-shadow:inset 0 0 0 1.5px #fffd,0 2px 5px #0007;color:white;
-  text-shadow:0 1px 3px #000;font:900 11px Outfit,sans-serif;
-  width:3.1em;height:3.1em;
+  font:900 11px Outfit,sans-serif;width:3.1em;height:3.1em;
 }
+.cup-badge svg {display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px #060d20)}
 .cup-badge.vacant {background:#16263f;box-shadow:inset 0 0 0 1px #7385a7;color:#b6c9e6}
 .cup-map .cup-badge {font-size:min(2.2cqw,13px,calc(16cqh / var(--rows)))}
 .cup-team.won,.cup-game .winner {color:var(--gold-bright)}
-.won .cup-badge {box-shadow:0 0 0 2px var(--gold)}
+.won .cup-badge svg {filter:drop-shadow(0 0 3px var(--gold))}
 .cup-joint {width:min(40px,calc(var(--step)*1cqw));height:min(40px,calc(100% / var(--rows)))}
 .cup-joint .cup-badge {font-size:min(11px,calc(var(--step)*.26cqw),calc(22cqh / var(--rows)),1.9cqw)}
 .cup-dot {width:clamp(7px,1.2cqw,12px);aspect-ratio:1;border-radius:50%;background:#12213a;border:2px solid #c2d2ec}

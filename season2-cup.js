@@ -54,11 +54,7 @@ const S2Cup=(()=>{
   }
   function badge(team){
     if(!team)return '<i class="cup-badge vacant">–</i>';
-    const words=team.name.toUpperCase().match(/[\p{L}\p{N}]+/gu)||[];
-    const initials=words.length>1?words.slice(0,3).map(w=>Array.from(w)[0]).join(''):Array.from(words[0]||'⚽').slice(0,3).join('');
-    let hash=0;
-    for(const c of team.name)hash=(hash*31+c.codePointAt(0))>>>0;
-    return '<i class="cup-badge" style="--hue:'+hash%360+'">'+esc(initials)+'</i>';
+    return '<i class="cup-badge">'+seasonCrest(team.name,36)+'</i>';
   }
 
   function bracket(stages){
