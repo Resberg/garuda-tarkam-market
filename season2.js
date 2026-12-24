@@ -804,7 +804,7 @@
       for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.club===club.key));
     }
     const {roster,formation,badge,official}=club;
-    const academy=current.academy(badge).map(p=>({...p,pos:liveRole(p.role),team:current.members.get(normalize(p.tiktok))?.clubName||p.team}));
+    const academy=current.academy(badge).map(p=>({...p,pos:liveRole(p.role)}));
     const stamp=JSON.stringify([club.key,roster,formation,academy,club.name,badge.cash]);
     if(stamp===snapshots.get(book))return;
     const same=book.dataset.key===club.key;
@@ -971,7 +971,8 @@
     const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
     const current=league.current;
     const active=(current?.ALL_PLAYERS||[]).map(p=>({...p,tier:'Season 2',club:p.clubName,role:p.pos,style:[p.role==='starter'?'Inti':'Cadangan',p.ciri].filter(Boolean).join(' · ')}));
-    const cards=[...active,...liveCards,...archive(current?.FREE_AGENTS||FREE_AGENTS,'Free Agent'),...archive(ALL_PLAYERS,'Season 1')];
+    const live=liveCards.map(p=>({...p,club:current?.members.get(normalize(p.tiktok))?.clubName||p.club}));
+    const cards=[...active,...live,...archive(current?.FREE_AGENTS||FREE_AGENTS,'Free Agent'),...archive(ALL_PLAYERS,'Season 1')];
     const group=rosterGroup==='Semua'?cards:cards.filter(p=>p.tier===rosterGroup);
     const pos=p=>liveRole(p.role)||'—';
     if(reset){

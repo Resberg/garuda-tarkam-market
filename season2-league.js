@@ -38,7 +38,8 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     applyLeagueChanges(changes,model,model);
     model.updates=model.__ADMIN_UPDATES__;
     model.members=new Map(model.ALL_PLAYERS.filter(handle).map(p=>[handle(p),p]));
-    model.academy=c=>cards.filter(p=>normalize(p.club)===normalize(c.name)&&model.members.get(handle(p))?.clubId!==c.id);
+    // LIVE cards keep the old club name, so anyone already in a Season 2 squad must be left out of every academy.
+    model.academy=c=>cards.filter(p=>normalize(p.club)===normalize(c.name)&&!model.members.has(handle(p)));
     return model;
   };
   let lastResults='';
