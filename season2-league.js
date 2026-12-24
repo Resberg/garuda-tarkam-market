@@ -1,6 +1,6 @@
 // Standalone Season 2 projections. Registration records and LIVE cards are read-only inputs.
 function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminKey}) {
-  const seed=fetch('season2-base.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null);
+  const seed=fetch('season2-base.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null);
   const handle=p=>normalize(p?.tiktok);
   const $=id=>document.getElementById(id);
   const esc=v=>escapeHtml(String(v??''));
