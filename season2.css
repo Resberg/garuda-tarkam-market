@@ -638,13 +638,26 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 .cup-crown>span {margin:auto;font-size:min(11cqw,15cqh,72px);filter:drop-shadow(0 3px 12px #f3c35944)}
 .cup-caption {top:70%;color:#bbcce2;font-size:clamp(10px,1.65cqw,15px);text-wrap:balance}
 .cup-caption b {display:block;color:#fff;font-size:clamp(12px,2.1cqw,20px);margin-top:5px;overflow-wrap:anywhere}
-.cup-tree section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;margin:12px 0}
+.cup-tree section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,306px),1fr));gap:12px;margin:12px 0}
 .cup-game {background:#181f39;border:1px solid #3c496c;border-radius:12px;overflow:hidden}
 .cup-game small {display:block;padding:8px 11px;color:#a8b7db;border-bottom:1px solid #34405e}
 .cup-game>div {display:flex;align-items:center;gap:9px;padding:7px 11px;font-weight:700}
 .cup-game span {flex:1;overflow-wrap:anywhere}
 .cup-game b {white-space:nowrap}
 .cup-game .waiting {color:#a1adce;font-size:.86rem;font-weight:500}
+.cup-map strong small {display:block;font-size:.74em;color:var(--gold-bright);line-height:1}
+.cup-game .cup-hosts {display:block;font-size:.76rem;font-weight:500;line-height:1.45;color:#b5c7e6;overflow-wrap:anywhere}
+.cup-game footer {padding:10px 12px;background:#111a30;color:#a8efd6;font-size:.82rem;font-weight:700;overflow-wrap:anywhere}
+:is(#s2Results,.cup-tree) table.cup-legs {width:100%;border-collapse:collapse;table-layout:fixed;white-space:normal;color:#edf4ff}
+:is(#s2Results,.cup-tree) .cup-legs tr :is(td,th):nth-child(n) {text-align:center;border-bottom:1px solid #32405c;padding:9px 2px;font-weight:700;color:inherit;font-variant-numeric:tabular-nums}
+:is(#s2Results,.cup-tree) .cup-legs tr th:first-child {width:auto;text-align:left;padding-left:9px;font-size:.85rem}
+:is(#s2Results,.cup-tree) .cup-legs thead tr th:nth-child(n) {color:#b5c7e6;font-size:.75rem}
+:is(#s2Results,.cup-tree) .cup-legs thead th:not(:first-child) {width:14%}
+:is(#s2Results,.cup-tree) .cup-legs tr :is(th,td):last-child {background:#f6c85412;color:var(--gold-bright);width:22%}
+.cup-legs th span {display:flex;align-items:center;gap:7px;line-height:1.2}
+.cup-legs .cup-badge {font-size:9px}
+.cup-progress {display:grid;gap:6px;padding:12px;border-radius:10px;background:#12213a;color:#c4d2ec;margin-bottom:12px;overflow-wrap:anywhere}
+.cup-progress strong {color:var(--gold-bright)}
 .cup-detail {width:min(340px,92vw);padding:12px;margin:auto;background:#10182e;color:white;border:1px solid #536283;border-radius:16px}
 .cup-detail::backdrop {background:#040818bf}
 .cup-detail button {width:100%;margin-top:10px;border:none;background:var(--gold);border-radius:8px;padding:9px;color:#10152a;font:800 14px Outfit,sans-serif;cursor:pointer}

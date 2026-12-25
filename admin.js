@@ -870,11 +870,11 @@ function renderEditTab(container) {
 // ==================== TAB 4: INPUT HASIL PERTANDINGAN ====================
 function ensureMatchDraft() {
   const game=fixtures.find(g=>g.id===adminState.fixtureId)||fixtures[0];
-  if(adminState.matchDraft?.tie===game.id)return adminState.matchDraft;
+  if(adminState.matchDraft?.tie===game.id&&adminState.matchDraft.leg===game.leg)return adminState.matchDraft;
   const home=game.home.id,away=game.away.id;
   const homeClub = CLUBS.find((c) => c.id === home);
   adminState.matchDraft = {
-    round: game.round, tie:game.id, stage:game.label, penHome:'',penAway:'',
+    round: game.round, tie:game.id, leg:game.leg, stage:game.label, penHome:'',penAway:'',
     home,
     away,
     venue: homeClub ? homeClub.stadium.replace(/\s*\(.*?\)\s*$/, '') : '',
@@ -891,6 +891,8 @@ function ensureMatchDraft() {
 
 function renderMatchTab(container) {
   const d = ensureMatchDraft();
+  const {first}=fixtures.find(g=>g.id===d.tie);
+  const totals=(hs,as)=>[hs+(first?.as??0),as+(first?.hs??0)];
   const homeClub = CLUBS.find((c) => c.id === d.home) || CLUBS[0];
   const awayClub = CLUBS.find((c) => c.id === d.away) || CLUBS[1];
 
@@ -956,8 +958,12 @@ function renderMatchTab(container) {
       </div>
 
       <div class="admin-section-card">
+        <div class="cup-progress">
+          <span>${first?'Leg 1 · '+escapeHtml(awayClub.name)+' '+first.hs+'–'+first.as+' '+escapeHtml(homeClub.name):'Leg 1 · Tuan rumah bertukar di Leg 2'}</span>
+          <strong id="cupAggregate" aria-live="polite"></strong>
+        </div>
         <div id="cupPens">
-          <p>Skor seri. Masukkan hasil adu penalti untuk menentukan pemenang.</p>
+          <p>Agregat seri. Masukkan hasil adu penalti untuk menentukan pemenang.</p>
           <div class="admin-grid-2">
             <label class="admin-field">Penalti ${escapeHtml(homeClub.name)}<input type="number" min="0" id="penHome" value="${d.penHome}"></label>
             <label class="admin-field">Penalti ${escapeHtml(awayClub.name)}<input type="number" min="0" id="penAway" value="${d.penAway}"></label>
@@ -994,7 +1000,7 @@ function renderMatchTab(container) {
       </div>
 
       <button type="submit" class="admin-primary-btn" ${adminState.busy ? 'disabled' : ''}>
-        💾 Simpan hasil &amp; lanjutkan pemenang
+        ${first?'Simpan Leg 2 &amp; lanjutkan pemenang':'Simpan Leg 1'}
       </button>
     </form>
   `;
@@ -1005,7 +1011,9 @@ function renderMatchTab(container) {
     adminState.matchDraft=null;renderAdminModalBody();
   };
   const updatePens=()=>{
-    const tied=Number(q('mHs').value)===Number(q('mAs').value);
+    const [h,a]=totals(Number(q('mHs').value),Number(q('mAs').value));
+    q('cupAggregate').textContent=(first?'Agregat':'Agregat sementara')+' · '+homeClub.name+' '+h+'–'+a+' '+awayClub.name;
+    const tied=!!first&&h===a;
     q('cupPens').hidden=!tied;
     for(const id of ['penHome','penAway']){
       q(id).disabled=!tied;q(id).required=tied;
@@ -1101,8 +1109,9 @@ function renderMatchTab(container) {
       note: d.note.trim() || `${homeClub.name} ${d.hs}-${d.as} ${awayClub.name} (${d.stage}).`,
       autoTagCiri: d.autoTagCiri,
     };
-    matchObj.tie=d.tie;matchObj.stage=d.stage;
-    if(d.hs===d.as){
+    matchObj.tie=d.tie;matchObj.leg=d.leg;matchObj.stage=d.stage;
+    const [h,a]=totals(matchObj.hs,matchObj.as);
+    if(first&&h===a){
       if(!d.penHome||!d.penAway||Number(d.penHome)===Number(d.penAway)){
         setAdminStatus('err','Skor adu penalti harus berbeda.');renderAdminModalBody();return;
       }
