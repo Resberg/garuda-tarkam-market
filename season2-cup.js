@@ -91,7 +91,12 @@ const S2Cup=(()=>{
         const pair=teams.map((p,k)=>'<span class="cup-team'+(p&&p===g.winner?' won':'')+'">'+badge(p)+
           '<span>'+esc(p?.name||(g.bye?'Bye':'TBD'))+'</span></span>').join(
             '<strong>'+esc(g.score?g.score.hs+'–'+g.score.as+(g.score.penHome!=null?'*':''):g.bye?'✓':'vs')+'</strong>');
-        const content=final?'<em>Final</em>'+pair:!r?pair:g.winner?badge(g.winner):'<span class="cup-dot"></span>';
+        // Keep the two incoming teams distinct from the winner of this round.
+        const dot='<span class="cup-dot"></span>';
+        const entrants=()=>teams.map(p=>p
+          ? '<span class="cup-entry'+(p===g.winner?' won':'')+'" title="'+esc(p.name)+'">'+badge(p)+'</span>'
+          : dot).join('');
+        const content=final?'<em>Final</em>'+pair:!r?pair:teams.some(Boolean)?entrants():dot;
         nodes.push('<button type="button" class="'+(final?'cup-final':r?'cup-joint':'cup-pair')+'" data-tie="'+g.id+'" style="'+style+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+content+'</button>');
         return card;
       }).join('');

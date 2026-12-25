@@ -593,8 +593,8 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
     linear-gradient(140deg,#192d46,#0a1326 56%,#13253d);
 }
 .cup-map>svg{position:absolute;width:100%;height:100%;inset:0;fill:none;stroke:#92a7c7}
-.cup-map path{stroke-width:1.4;vector-effect:non-scaling-stroke}
-.cup-map path.advanced{stroke:var(--gold)}
+.cup-map>svg path{stroke-width:1.4;vector-effect:non-scaling-stroke}
+.cup-map>svg path.advanced{stroke:var(--gold)}
 .cup-map button {
   position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;
   color:inherit;font:inherit;display:flex;align-items:center;justify-content:center;
@@ -614,8 +614,20 @@ body.book-visible #floatingSupportBtn {visibility:hidden}
 .cup-map .cup-badge {font-size:min(2.2cqw,13px,calc(16cqh / var(--rows)))}
 .cup-team.won,.cup-game .winner {color:var(--gold-bright)}
 .won .cup-badge svg {filter:drop-shadow(0 0 3px var(--gold))}
-.cup-joint {width:min(40px,calc(var(--step)*1cqw));height:min(40px,calc(100% / var(--rows)))}
-.cup-joint .cup-badge {font-size:min(11px,calc(var(--step)*.26cqw),calc(22cqh / var(--rows)),1.9cqw)}
+.cup-map .cup-joint {
+  --slot:min(38px,calc(var(--step)*.86cqw),calc(39cqh / var(--rows)));
+  width:min(44px,calc(var(--step)*1cqw));height:calc(2 * var(--slot) + 6px);
+  flex-direction:column;gap:4px;
+}
+.cup-joint .cup-entry {
+  display:grid;place-items:center;background:#121c32;border-radius:50%;
+  width:var(--slot);height:var(--slot);box-shadow:0 0 0 1px #70819d;
+}
+.cup-joint .cup-entry.won {box-shadow:0 0 0 1px var(--gold)}
+.cup-joint .cup-entry .cup-badge {font-size:calc(var(--slot) / 3.35)}
+.cup-joint .cup-dot {flex:none;box-sizing:border-box}
+.cup-joint .cup-dot:not(:only-child) {margin-block:calc((var(--slot) - clamp(7px,1.2cqw,12px)) / 2)}
+
 .cup-dot {width:clamp(7px,1.2cqw,12px);aspect-ratio:1;border-radius:50%;background:#12213a;border:2px solid #c2d2ec}
 .cup-map .cup-final {width:18%;background:#172138;border:1px solid #efc659;box-shadow:0 4px 18px #050a1677;padding:6px 1px}
 .cup-final em {position:absolute;bottom:calc(100% + 4px);color:var(--gold-bright);font:900 clamp(11px,2cqw,17px) Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase}
