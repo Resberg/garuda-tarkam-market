@@ -1232,7 +1232,7 @@
       <td>${i<11?i+1:'C'}</td>
       <td><input name="name" value="${escapeHtml(p.name)}" maxlength="32" required aria-label="Nama pemain ${i+1}"><small>@${escapeHtml(p.tiktok)}</small></td>
       <td><input name="number" type="number" min="1" max="99" value="${escapeHtml(p.number)}" required aria-label="Nomor ${i+1}"></td>
-      <td><input name="ovr" type="number" min="1" max="999" value="${escapeHtml(p.ovr)}" required aria-label="OVR ${i+1}"></td>
+      <td><input name="ovr" type="number" min="1" max="120" value="${escapeHtml(p.ovr)}" required aria-label="OVR ${i+1}"></td>
       <td><select name="pos" aria-label="Posisi ${i+1}">${POSITIONS.map(x=>`<option ${x===p.pos?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('');
     return `<form class="s2-edit"><h3>Edit pemain · ${escapeHtml(team.name)}</h3>
       <div class="s2-edit-scroll"><table><thead><tr><th></th><th>Nama</th><th>No</th><th>OVR</th><th>Posisi</th></tr></thead><tbody>${rows}</tbody></table></div>

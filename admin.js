@@ -163,7 +163,6 @@ function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,FOR
     if(tt && tt.value)tt.readOnly=true;
     const tr=content.querySelector('#trNewOvr');
     if(tr)tr.value=MARKET_PLAYERS.find(p=>p.id===adminState.selectedTransferPlayerId).ovr;
-    for(const input of content.querySelectorAll('#trNewOvr,#edOvr,#addOvr')){input.min=1;input.max=999;}
   }
 function renderAddPlayerTab(container) {
   const clubOptions = CLUBS.map(
@@ -208,8 +207,8 @@ function renderAddPlayerTab(container) {
           <input type="text" id="addNumber" placeholder="–" maxlength="3" />
         </label>
         <label class="admin-field">
-          <span>OVR (1–999)</span>
-          <input type="number" id="addOvr" min="50" max="95" value="75" required />
+          <span>OVR (1–120)</span>
+          <input type="number" id="addOvr" min="1" max="120" value="75" required />
         </label>
         <label class="admin-field">
           <span>Harga (Rp Jt)</span>
@@ -326,7 +325,7 @@ function renderAddPlayerTab(container) {
     const isFA = targetClubId === 'free-agent';
     const pos = el('addPos').value;
     const number = el('addNumber').value.trim() || '–';
-    const ovr = Math.max(1, Math.min(999, Number(el('addOvr').value) || 74));
+    const ovr = Math.max(1, Math.min(120, Number(el('addOvr').value) || 74));
     const value = Math.max(1, Number(el('addValue').value) || 1);
     const tiktok = el('addTiktok').value.trim().replace(/^@+/, '');
     const asal = el('addAsal').value.trim();
@@ -441,8 +440,8 @@ function renderTransferTab(container) {
               <input type="text" id="trNewNum" value="${escapeHtml(selected.number || '–')}" maxlength="3" />
             </label>
             <label class="admin-field">
-              <span>OVR Baru</span>
-              <input type="number" id="trNewOvr" min="50" max="95" value="${selected.role === 'free' ? Math.max(selected.ovr, 74) : selected.ovr}" />
+              <span>OVR Baru (1–120)</span>
+              <input type="number" id="trNewOvr" min="1" max="120" value="${selected.role === 'free' ? Math.max(selected.ovr, 74) : selected.ovr}" />
             </label>
             <label class="admin-field">
               <span>Harga Baru (Jt)</span>
@@ -521,7 +520,7 @@ function renderTransferTab(container) {
       const fee = Math.max(0, Number(container.querySelector('#trFee').value) || 0);
       const newPos = container.querySelector('#trNewPos').value;
       const newNumber = container.querySelector('#trNewNum').value.trim() || '–';
-      const newOvr = Math.max(1, Math.min(999, Number(container.querySelector('#trNewOvr').value) || selected.ovr));
+      const newOvr = Math.max(1, Math.min(120, Number(container.querySelector('#trNewOvr').value) || selected.ovr));
       const newValue = Math.max(1, Number(container.querySelector('#trNewVal').value) || selected.value);
       const period = container.querySelector('#trPeriod').value.trim() || 'Pekan 2';
       const note = container.querySelector('#trNote').value.trim() || `Pindah ke ${toClub ? toClub.name : toId}`;
@@ -642,8 +641,8 @@ function renderEditTab(container) {
               <input type="text" id="edNum" value="${escapeHtml(selected.number || '–')}" maxlength="3" />
             </label>
             <label class="admin-field">
-              <span>OVR (1–999)</span>
-              <input type="number" id="edOvr" min="50" max="95" value="${selected.ovr}" required />
+              <span>OVR (1–120)</span>
+              <input type="number" id="edOvr" min="1" max="120" value="${selected.ovr}" required />
             </label>
             <label class="admin-field">
               <span>Harga (Rp Jt)</span>
@@ -795,7 +794,7 @@ function renderEditTab(container) {
       e.preventDefault();
       const name = q('edName').value.trim() || selected.name;
       const pos = q('edPos').value;
-      const ovr = Math.max(1, Math.min(999, Number(q('edOvr').value) || selected.ovr));
+      const ovr = Math.max(1, Math.min(120, Number(q('edOvr').value) || selected.ovr));
       const value = Math.max(1, Number(q('edVal').value) || selected.value);
       const trend = q('edTrend').value.trim() || selected.trend || '+1';
       const number = q('edNum').value.trim() || '–';
