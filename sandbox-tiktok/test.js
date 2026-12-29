@@ -35,7 +35,20 @@
     }
     return res.json();
   }
-  window.addEventListener('pagehide',()=>show('Hasil uji ditutup','',true));
+  const openDemo = name => {
+    document.querySelector('article').hidden=true;
+    $('hub').hidden=false;
+    renderDemo($('hub'),name);
+    window.scrollTo(0,0);
+  };
+  window.addEventListener('pagehide',()=>{
+    $('hub').replaceChildren();
+    $('hub').hidden=true;
+    $('dashboard').hidden=true;
+    $('dashboard').onclick=null;
+    document.querySelector('article').hidden=false;
+    show('Hasil uji ditutup','',true);
+  });
   try {
     if (window.top !== self) throw Error();
     if (callback) {
@@ -48,8 +61,12 @@
       show('Memverifikasi akun TikTok…');
       const result = await request('finish',{...pending,code:params.get('code')});
       if (!result.verified) throw Error();
+      const name=String(result.name || 'Penguji');
+      $('dashboard').onclick=()=>openDemo(name);
+      $('dashboard').hidden=false;
       return show('Login TikTok berhasil','Nama tampilan: '+result.name+'. Pengujian selesai. Tidak ada profil liga yang diubah.',true);
     }
+    if(location.hash==='#demo')return openDemo(null);
     if (!(await request('status')).ready)
       return show('Menunggu konfigurasi Sandbox','Backend terhubung. Pengelola perlu melengkapi konfigurasi TikTok di Supabase.',true);
     show('Siap diuji','Masuk melalui halaman resmi TikTok. Jangan bagikan kode atau alamat halaman setelah login.');
