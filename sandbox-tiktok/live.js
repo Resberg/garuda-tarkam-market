@@ -20,6 +20,16 @@ function showLive(player, name) {
     hub.querySelector('[role=status]').textContent=message[player.status]||'Koneksi ke data LIVE terganggu. Coba lagi nanti.';
     return;
   }
+  if(player.career?.base){
+    const {base,patch,synced}=player.career
+    const card={...player.card,...base,...patch}
+    const snapshot={card,stats:player.stats||{},plot:card.plot,titles:player.titles,
+      originalOvr:base.ovr,until:Date.now()+3600000,synced,edited:Object.keys(patch||{}).length>0}
+    sessionStorage.removeItem('garuda:career:current')
+    sessionStorage.setItem('garuda:career:copy',JSON.stringify(snapshot))
+    location.replace('/sandbox-tiktok/karier/?profil')
+    return
+  }
   const p=player.card,s=player.stats||{};
   const colors={primary:'#1C2552',secondary:'#121839',accent:'#E8B64A',gk:'#28A478',pattern:'sash'};
   const avatar=renderPlayerSVG({name:'Avatar posisi',number:Number(p.number)||'',pos:p.role==='GK'?'GK':'ST'},colors,{size:178});
@@ -29,14 +39,7 @@ function showLive(player, name) {
     <div class="ratings"><div class="rating"><span></span><em>OVR</em></div></div></div>
     <div id="content"></div>
     <p>Profil mengikuti data publik LIVE yang tersedia saat login. Saldo NB, rumah dan sepatu belum terhubung.</p>`);
-  const enter=document.createElement('button');
-  enter.textContent='Main Career Mode · salin profil ke simulasi';
-  enter.onclick=()=>{
-   const until=Date.now()+3600000;
-   sessionStorage.setItem('garuda:career:copy',JSON.stringify({card:p,stats:s,plot:player.plot,titles:player.titles,until}));
-   location.assign('/sandbox-tiktok/karier/?profil');
-  };
-  hub.querySelector('#content').before(enter);
+  // No simulated wallet when the private career snapshot is unavailable.
   const map=document.createElement('div');
   hub.querySelector('#content').before(map);
   openCity(map,player.plot);
@@ -71,3 +74,4 @@ async function openCity(root,plot){
  try{const {cityMap}=await import('./map.js');cityMap(root,plot)}
  catch{root.textContent='Peta belum bisa dimuat. Coba muat ulang halaman peta.'}
 }
+try{const entry=document.getElementById('adminCareer');if(entry&&localStorage.getItem('tarkam.s2.device.v1'))entry.hidden=false}catch{}

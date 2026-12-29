@@ -1,0 +1,14 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://khwnixgiutffchuuzrsg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Admin karier · Sandbox</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="admin.css">
+<script type="module" src="admin.js"></script></head>
+<body><header><a href="./" class="brand">GARUDA FC</a><small>Admin · Sandbox</small><button id="lock">Kunci</button></header>
+<main><section class="card"><h2>Kelola karier pemain</h2><p>Perubahan khusus Sandbox. Pemain perlu login ulang untuk melihat hasilnya. Data LIVE tetap sama.</p>
+<form id="access"><label>Kode admin Season 2<input id="code" type="password" required autocomplete="off"></label><button class="primary">Buka panel</button></form>
+<div id="find" hidden><label>Cari pemain atau @TikTok<input type="search" maxlength="64" autocomplete="off" id="query" placeholder="Ketik nama atau username"></label></div>
+<p id="msg" role="status"></p></section>
+<div class="layout"><div id="results"></div><section id="detail" hidden class="card"><small id="who"></small>
+<div id="portrait"><canvas id="model" tabindex="0" aria-label="Pratinjau pemain"></canvas><button id="view">Lihat rumah</button></div>
+<form id="editor"><div id="fields"></div><p>Nilai LIVE tertera di bawah setiap kolom. Hanya perbedaan yang disimpan.</p><div class="flex"><button class="primary">Simpan di Sandbox</button><button type="button" id="undo">Pulihkan semua dari LIVE</button></div></form>
+<p id="feedback" role="status"></p></section></div></main></body></html>

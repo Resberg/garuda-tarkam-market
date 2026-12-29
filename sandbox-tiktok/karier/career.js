@@ -4,11 +4,11 @@ export const ranks=['Akademi','Profesional','Tim Kota','Timnas','Superstar','Leg
 export const attrs=['PAC','SHO','PAS','DRI','DEF','PHY','STA']
 export const drills=[['Jogging',15,0],['Tembakan',20,1],['Operan',20,2],['Dribel',20,3],['Bertahan',20,4],['Gym',30,5],['Lari interval',20,6],['Tidur',60],['Fisioterapi',45],['Makan',0]]
 export const gear=[['Surya','Kontrol bola',0,'#ffbe27',3],['Badai Laut','Umpan silang',450,'#50cfff',2],['Bara Senja','Akselerasi',650,'#fa492e',0],['Golden Phantom','Tendangan voli',1250,'#faf2b1',1]]
-const cap=n=>Math.max(1,Math.min(99,n))
+const cap=n=>Math.max(1,Math.min(120,n))
 const day=t=>Math.floor((t+7*3600000)/86400000)
 export function weights(role){
  if(role==='GK')return [1,0,2,1,6,4,2]
- if(/^(CB|LB|RB|LWB|RWB|Bek)/i.test(role))return [3,1,2,1,5,3,1]
+ if(/^(BACK|CB|LB|RB|LWB|RWB|Bek)/i.test(role))return [3,1,2,1,5,3,1]
  if(/M|gelandang/i.test(role))return [2,2,4,3,2,1,2]
  return [3,5,1,3,1,2,1]
 }
@@ -27,11 +27,11 @@ export function create(snapshot,now=Date.now()){
   attr[j]+=Math.sign(delta)
  }
  const start=Math.max(0,ranks.indexOf(p.tier))
- return {...s,plot:snapshot?snapshot.plot:87,start,xp:0,energy:87,injured:false,money:2450,level:1,decor:0,
-  boot:gear[0][3],owned:[0],salary:150,left:6,offer:null,stage:0,job:null,clock:now,
+ return {...s,plot:snapshot?snapshot.plot:87,start,xp:0,energy:87,injured:false,money:p.wallet??2450,level:p.level??1,decor:0,
+  boot:gear[0][3],owned:[0],salary:p.salary??150,left:6,offer:null,stage:0,job:null,clock:now,
   stats:{games:0,goals:0,assists:0,wins:0,motm:0,saves:0,tackles:0},
   rival:0,round:1,day:day(now),trained:0,played:0,claimed:[],trophies:[],bid:null,
-  book:[['Saldo latihan',2450]],events:['Karier dimulai · '+club],mail:['Pak Bima · Selamat datang di Nusa Bintang. Selesaikan latihan pertamamu.','Mbak Rani · Cek gaji dan transaksi simulasi di Bank NB.'],news:['Pemusatan latihan dibuka di '+club]}
+  book:[[snapshot?'Saldo awal Sandbox':'Saldo latihan',p.wallet??2450]],events:['Karier dimulai · '+club],mail:['Pak Bima · Selamat datang di Nusa Bintang. Selesaikan latihan pertamamu.','Mbak Rani · Cek gaji dan transaksi simulasi di Bank NB.'],news:['Pemusatan latihan dibuka di '+club]}
 }
 export const rank=s=>Math.min(6,s.start+Math.floor(s.xp/300))
 export const missions=s=>[['Selesaikan latihan',s.trained>0,75],['Mainkan satu laga',s.played>0,100],['Latihan tiga kali',s.trained>=3,150]]
@@ -79,7 +79,7 @@ export function act(s,a,i=0,rng=Math.random){
    if(s.injured)return 'Pulihkan cedera lebih dulu.'
    if(s.trained>=3)return 'Batas tiga latihan hari ini tercapai.'
    if(s.energy<15)return 'Stamina kurang. Istirahat atau makan dulu.'
-   if(s.attr[k]>=99)return 'Atribut sudah maksimal.'
+   if(s.attr[k]>=120)return 'Atribut sudah maksimal.'
    s.energy-=15
   }
   s.job={index:i,end:s.clock+min*60000};return title+' dimulai.'
