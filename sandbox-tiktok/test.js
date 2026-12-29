@@ -4,6 +4,16 @@
   const key = 'tarkam:sandbox:pending';
   const callback = location.pathname.startsWith('/api/player/callback');
   const params = new URLSearchParams(location.search);
+  const mode=params.get('mode')==='player'?'player':'basic';
+  function playerView(){
+    $('intro').textContent='TikTok akan membagikan nama tampilan dan @username. Jika cocok dengan satu pemain LIVE, Sandbox menyimpan sidik digital ID TikTok dan username pemain untuk login berikutnya. Profil hanya bisa dibaca. Hubungi pengelola untuk melepas tautan.';
+    $('again').href='/sandbox-tiktok/?mode=player';
+    $('switch').href='/sandbox-tiktok/';
+    $('switch').textContent='Uji login dasar saja';
+    $('login').textContent='Masuk dengan TikTok dan tautkan profil';
+    document.querySelector('h1').textContent='Profil pemain LIVE';
+  }
+  if(!callback&&mode==='player')playerView();
   if (callback) history.replaceState(null, '', location.pathname);
   function show(status,info='',again=false) {
     $('status').textContent = status;
@@ -18,6 +28,8 @@
     ['unauthorized_client','TikTok belum mengizinkan aplikasi ini. Periksa Login Kit dan akun penguji Sandbox.'],
     ['redirect_uri_mismatch','Alamat callback berbeda dari pengaturan Sandbox TikTok.'],
     ['scope','Izin profil dasar tidak tersedia. Periksa user.info.basic di Sandbox.'],
+    ['profile_scope','Izinkan akses profil TikTok agar @username bisa dicocokkan. Belum ada profil yang ditautkan.'],
+    ['invalid_scope','TikTok belum mengizinkan akses profil untuk akun uji ini.'],
     ['profile_failed','TikTok belum mengembalikan profil dasar. Coba masuk kembali.'],
     ['profile_invalid','Identitas dari profil TikTok tidak dapat diverifikasi.'],
     ['connection','Koneksi ke TikTok terganggu. Silakan coba lagi.'],
@@ -27,7 +39,7 @@
     'Mulai lagi di tab yang sama. Jika tetap gagal, beri tahu pengelola waktu percobaan tanpa membagikan URL.',true);
   async function request(action, data={}) {
     const res = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json'},
-      credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(23000),
+      credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(34000),
       body: JSON.stringify({action,...data})});
     if (!res.ok) {
       const body=await res.json().catch(()=>({}));
@@ -54,6 +66,7 @@
     if (callback) {
       const pending = JSON.parse(sessionStorage.getItem(key) || 'null');
       sessionStorage.removeItem(key);
+      if(pending?.mode==='player')playerView();
       if (!pending || params.getAll('state').length!==1 || pending.state!==params.get('state'))
         return show('Tidak ada sesi uji yang cocok','Mulai login dari halaman Sandbox di tab ini.',true);
       if (params.has('error')) return show('Login dibatalkan atau izin tidak diberikan.','',true);
@@ -62,7 +75,7 @@
       const result = await request('finish',{...pending,code:params.get('code')});
       if (!result.verified) throw Error();
       const name=String(result.name || 'Penguji');
-      if(result.player)return showLive(result.player,name,request);
+      if(result.player)return showLive(result.player,name);
       $('dashboard').onclick=()=>openDemo(name);
       $('dashboard').hidden=false;
       return show('Login TikTok berhasil','Nama tampilan: '+result.name+'. Pengujian selesai. Tidak ada profil liga yang diubah.',true);
@@ -79,9 +92,9 @@
       show('Membuka TikTok…');
       try {
         const verifier=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
-        const {url,state}=await request('start',{verifier});
+        const {url,state}=await request('start',{verifier,mode});
         if(new URL(url).origin!=='https://www.tiktok.com'||!state)throw Error();
-        sessionStorage.setItem(key,JSON.stringify({verifier,state}));
+        sessionStorage.setItem(key,JSON.stringify({verifier,state,mode}));
         location.assign(url);
       } catch (e) {fail(e.reason);}
     };

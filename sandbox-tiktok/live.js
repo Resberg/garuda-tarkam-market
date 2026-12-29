@@ -1,8 +1,8 @@
 // Render only server-selected, publicly synced fields. Never use display name as a lookup key.
-function showLive(player, name, request) {
+function showLive(player, name) {
   const hub=document.getElementById('hub');
   const article=document.querySelector('article');
-  const closeLink='<a href="/sandbox-tiktok/">Tutup sesi uji ↗</a>';
+  const closeLink='<a href="/sandbox-tiktok/?mode=player">Tutup sesi uji ↗</a>';
   function mount(markup){
     article.hidden=true;
     hub.hidden=false;
@@ -11,36 +11,13 @@ function showLive(player, name, request) {
     window.scrollTo(0,0);
   }
   if(player.status!=='linked'){
-    const canLink=player.status==='unlinked' && player.ticket;
-    mount(`<section><h2>${canLink?'Belum terhubung':'Profil belum tersedia'}</h2>
-      <p>${canLink?'Sudah menjadi pemain LIVE? Minta admin memverifikasi akunmu dan mengirim kode pribadi. Jika belum punya pemain, daftar dulu di LIVE Nusa Bintang.':'Data belum bisa dibaca. Coba login ulang atau hubungi admin jika username TikTok berubah.'}</p>
-      ${canLink?`<form id="link-player" autocomplete="off">
-        <label for="invite">Kode pribadi dari admin</label>
-        <input type="password" id="invite" required maxlength="32" minlength="32" pattern="[0-9a-fA-F]{32}" autocomplete="off" placeholder="32 karakter" aria-describedby="details">
-        <p id="details">Kode berlaku 15 menit dan hanya bisa dipakai sekali. Masukkan dalam 5 menit setelah login. Jangan bagikan di komentar.</p>
-        <p>Dengan menautkan akun, kamu menyimpan sidik digital ID TikTok dan referensi pemain untuk login berikutnya di Sandbox. Hubungi admin untuk memutus tautan.</p>
-        <button>Tautkan pemain saya</button><p role="status"></p>
-      </form>`:''}
-      <a href="/sandbox-tiktok/#demo">Lihat simulasi dengan data contoh →</a></section>`);
-    if(!canLink)return;
-    const form=hub.querySelector('form');
-    form.onsubmit=async e=>{
-      e.preventDefault();
-      const btn=form.querySelector('button'), input=form.querySelector('input');
-      const msg=form.querySelector('[role=status]');
-      if(btn.disabled)return;
-      btn.disabled=true;
-      msg.textContent='Memeriksa kode…';
-      try{
-        const invite=input.value.trim().toLowerCase();
-        input.value='';
-        const result=await request('claim',{ticket:player.ticket,invite});
-        if(form.isConnected)showLive(result.player,name,request);
-      }catch(err){
-        msg.textContent=err.reason==='invite'?'Kode atau sesi tidak valid. Login ulang bila sudah lewat 5 menit, atau minta kode baru.':'Koneksi terganggu. Login ulang untuk memeriksa status tautan.';
-        btn.disabled=false;
-      }
+    const message={
+      permission:'TikTok belum memberikan username. Izinkan akses profil saat masuk kembali.',
+      missing:'Username TikTok kamu belum ditemukan di data LIVE. Gunakan akun yang terdaftar di Nusa Bintang atau coba lagi setelah sinkronisasi.',
+      conflict:'Data akun tidak cocok atau sudah tertaut ke akun lain. Hubungi pengelola untuk pemeriksaan. Tautan lama tetap aman.'
     };
+    mount('<section><h2>Profil belum tersedia</h2><p role="status"></p><a href="/sandbox-tiktok/?mode=player">Coba lagi</a> · <a href="/sandbox-tiktok/#demo">Lihat simulasi</a></section>');
+    hub.querySelector('[role=status]').textContent=message[player.status]||'Koneksi ke data LIVE terganggu. Coba lagi nanti.';
     return;
   }
   const p=player.card,s=player.stats||{};

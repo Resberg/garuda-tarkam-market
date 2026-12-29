@@ -12,19 +12,20 @@
 <link rel="stylesheet" href="/sandbox-tiktok/dashboard.css?v=1">
 <script defer src="/characterSvg.js"></script>
 <script defer src="/sandbox-tiktok/dashboard.js?v=1"></script>
-<script defer src="/sandbox-tiktok/live.js?v=1"></script>
-<script src="/sandbox-tiktok/test.js?v=5" defer></script>
+<script defer src="/sandbox-tiktok/live.js?v=2"></script>
+<script src="/sandbox-tiktok/test.js?v=6" defer></script>
 </head>
 <body>
 <header><a href="/">TARKAM<span>MARKT</span></a><span>SANDBOX</span></header>
 <main><article>
 <small>GARUDA FC &nbsp; / &nbsp; PENGUJIAN 18+</small>
 <h1>Uji login TikTok</h1>
-<p>Khusus akun penguji yang sudah terdaftar. Setelah login, profil LIVE yang sudah ditautkan akan terbuka otomatis. Tautan pertama memerlukan kode pribadi dari admin. Data pemain hanya dibaca.</p>
+<p id="intro">Uji login dasar untuk akun penguji. Nama tampilan hanya digunakan selama sesi. Profil LIVE tidak ditautkan dalam mode ini.</p>
 <aside aria-live="polite"><strong id="status">Memeriksa layanan…</strong><p id="info"></p></aside>
 <div id="start" hidden>
 <label><input type="checkbox" id="age"> Saya berusia 18 tahun atau lebih dan menyetujui Ketentuan Layanan.</label>
 <button id="login" disabled>Masuk dengan TikTok</button>
+<p><a id="switch" href="/sandbox-tiktok/?mode=player">Uji profil LIVE tanpa kode admin →</a></p>
 </div>
 <button hidden id="dashboard" type="button">Buka dashboard contoh →</button>
 <a id="again" hidden href="/sandbox-tiktok/">Kembali ke awal</a>
