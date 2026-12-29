@@ -29,6 +29,9 @@ function showLive(player, name) {
     <div class="ratings"><div class="rating"><span></span><em>OVR</em></div></div></div>
     <div id="content"></div>
     <p>Profil mengikuti data publik LIVE yang tersedia saat login. Saldo NB, rumah dan sepatu belum terhubung.</p>`);
+  const map=document.createElement('div');
+  hub.querySelector('#content').before(map);
+  openCity(map,player.plot);
   function put(selector,value){hub.querySelector(selector).textContent=value??'—';}
   put('.eyebrow',p.tier||'NUSA BINTANG');
   put('.bio h2',p.name);
@@ -53,4 +56,10 @@ function showLive(player, name) {
   card('Liga 11 vs 11',[['Main',s.games],['Gol',s.goals],['Assist',s.assists],['Pemain terbaik',s.motm]]);
   card('Statistik lapangan',[['Tekel',s.tackles],['Penyelamatan',s.saves],['Operan',s.passes],['Operan / laga',s.games&&s.passes!=null?Math.round(s.passes*100/s.games)/100:null]]);
   card('Aktivitas LIVE',[['Waktu menonton',s.seconds==null?null:Math.floor(s.seconds/3600)+' jam '+Math.floor(s.seconds/60)%60+' menit'],['Like',s.likes],['Komentar',s.comments],['Gift (koin)',s.coins]]);
+}
+
+async function openCity(root,plot){
+ root.textContent='Memuat peta Nusa Bintang…';
+ try{const {cityMap}=await import('./map.js');cityMap(root,plot)}
+ catch{root.textContent='Peta belum bisa dimuat. Coba muat ulang halaman peta.'}
 }

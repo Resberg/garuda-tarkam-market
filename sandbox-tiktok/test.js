@@ -80,6 +80,12 @@
       $('dashboard').hidden=false;
       return show('Login TikTok berhasil','Nama tampilan: '+result.name+'. Pengujian selesai. Tidak ada profil liga yang diubah.',true);
     }
+    if(params.get('mode')==='map'){
+      document.querySelector('article').hidden=true;
+      $('hub').hidden=false;
+      $('hub').innerHTML='<a href="?mode=player">← Login untuk melihat rumah saya</a><div id="city"></div>';
+      return openCity($('city'),null);
+    }
     if(location.hash==='#demo')return openDemo(null);
     if (!(await request('status')).ready)
       return show('Menunggu konfigurasi Sandbox','Backend terhubung. Pengelola perlu melengkapi konfigurasi TikTok di Supabase.',true);
