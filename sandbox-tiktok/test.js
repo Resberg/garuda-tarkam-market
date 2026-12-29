@@ -62,6 +62,7 @@
       const result = await request('finish',{...pending,code:params.get('code')});
       if (!result.verified) throw Error();
       const name=String(result.name || 'Penguji');
+      if(result.player)return showLive(result.player,name,request);
       $('dashboard').onclick=()=>openDemo(name);
       $('dashboard').hidden=false;
       return show('Login TikTok berhasil','Nama tampilan: '+result.name+'. Pengujian selesai. Tidak ada profil liga yang diubah.',true);
