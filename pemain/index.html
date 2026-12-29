@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://khwnixgiutffchuuzrsg.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Dashboard · TarkamMarkt</title>
+<link rel="stylesheet" href="player.css">
+<script defer src="player.js"></script>
+</head><body>
+<header><a href="/" class="logo">TARKAM<span>MARKT</span></a><nav><a href="/pemain/" aria-current="page">Dashboard</a><a href="/#liga-s2">Liga ↗</a></nav><button hidden id="out">Keluar</button></header>
+<main>
+<section class="hero">
+<div class="copy">
+<small>Garuda FC &nbsp; / &nbsp; Season 2</small>
+<h1 id="title">Masuk ke ruang pemain</h1>
+<p id="desc">Lihat bagan laga, kenali skuad tiap klub, dan jelajahi Nusa Bintang.</p>
+<div id="auth" hidden>
+<label><input id="age" type="checkbox"> <span>Saya berusia 18 tahun ke atas dan menyetujui <a href="/terms.html">Ketentuan Layanan</a>. Saya sudah membaca <a href="/privacy.html">Kebijakan Privasi</a>.</span></label>
+<button id="go" class="cta" disabled>Masuk dengan TikTok →</button>
+</div>
+<p role="status" id="notice">Memeriksa layanan login…</p>
+<a id="league" hidden class="cta" href="/#liga-s2">Buka Liga Season 2 →</a>
+</div>
+<svg class="art" viewBox="0 0 420 460" aria-hidden="true">
+<defs>
+<linearGradient id="rim" x2="1" y2="1"><stop stop-color="#fff8cb"/><stop offset=".55" stop-color="#ffcc55"/><stop offset="1" stop-color="#ae6914"/></linearGradient>
+<pattern id="seats" width="12" height="10" patternUnits="userSpaceOnUse"><path stroke="#fff" stroke-width="3" d="M2 2h3M8 7h2" opacity=".45"/></pattern>
+</defs>
+<g transform="rotate(16 210 230)">
+<rect x="31" y="34" width="358" height="408" rx="126" fill="#07112b"/>
+<rect x="31" y="18" width="358" height="408" rx="126" fill="#4357a0" stroke="#8495d9" stroke-width="5"/>
+<rect x="42" y="28" width="336" height="387" rx="114" fill="url(#seats)" stroke="#1d3464" stroke-width="8"/>
+<rect x="75" y="58" width="270" height="328" rx="70" fill="#101f42" stroke="url(#rim)" stroke-width="9"/>
+<rect x="98" y="78" width="224" height="288" rx="30" fill="#188467"/>
+<path stroke="#29a477" stroke-width="210" stroke-dasharray="24 24" d="M210 101v250"/>
+<g fill="none" stroke="#d5ffe2" stroke-width="2.5"><path d="M114 96h192v252H114zM114 222h192M159 96v44h102V96M159 348v-44h102v44M185 96v16h50V96M185 348v-16h50v16"/><circle cx="210" cy="222" r="34"/></g>
+<g fill="#ffda6a" stroke="#192449" stroke-width="4"><circle cx="148" cy="245" r="10"/><circle cx="219" cy="200" r="10"/><circle cx="265" cy="165" r="10"/></g>
+<path d="M153 234L209 205M229 194L255 171M263 153Q259 119 212 98" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>
+<path d="M221 114L209 96L230 94" stroke="#fff" fill="none" stroke-width="4"/>
+</g></svg>
+</section>
+<section id="links"><h2>Jelajahi kompetisi</h2><div class="grid">
+<a href="/#liga-s2"><b>Bagan liga</b>Hasil dan agregat</a><a href="/#klub-s2"><b>Klub &amp; akademi</b>Formasi dan skuad</a>
+<a href="/#daftar-pemain"><b>Daftar pemain</b>Cari nama atau @TikTok</a><a href="/#hall-of-fame"><b>Hall of Fame</b>Rekor dan penghargaan</a>
+<a href="/#pengajuan-s2"><b>Pengajuan tim</b>Lihat status pendaftaran</a><a href="/sandbox-tiktok/?mode=map"><b>Nusa Bintang</b>Buka peta kota</a>
+</div></section>
+</main><footer>Garuda FC · Liga Tarkam Nusantara <a href="/privacy.html">Privasi</a></footer></body></html>

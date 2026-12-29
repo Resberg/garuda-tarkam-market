@@ -14,6 +14,12 @@
     document.querySelector('h1').textContent='Profil pemain LIVE';
   }
   if(!callback&&mode==='player')playerView();
+  if(callback && sessionStorage.getItem('tm:production:pending') && JSON.parse(sessionStorage.getItem('tm:production:pending')).state===params.get('state')){
+    document.querySelector('article').textContent='Memeriksa login TikTok…';
+    document.querySelector('header > span').textContent='Liga Season 2';
+    await import('/pemain/player.js');
+    return;
+  }
   if (callback) history.replaceState(null, '', location.pathname);
   function show(status,info='',again=false) {
     $('status').textContent = status;
