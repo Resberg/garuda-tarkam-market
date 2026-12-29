@@ -45,7 +45,7 @@
         return show('Tidak ada sesi uji yang cocok','Mulai login dari halaman Sandbox di tab ini.',true);
       if (params.has('error')) return show('Login dibatalkan atau izin tidak diberikan.','',true);
       if (params.getAll('code').length!==1 || !params.get('code')) throw Error();
-      show('Memverifikasi akun TikTok…');
+      show('Memverifikasi akun TikTokâ€¦');
       const result = await request('finish',{...pending,code:params.get('code')});
       if (!result.verified) throw Error();
       return show('Login TikTok berhasil','Nama tampilan: '+result.name+'. Pengujian selesai. Tidak ada profil liga yang diubah.',true);
@@ -58,7 +58,7 @@
     $('age').onchange=()=>{$('login').disabled=!$('age').checked;};
     $('login').onclick=async()=>{
       if (!$('age').checked) return;
-      show('Membuka TikTok…');
+      show('Membuka TikTokâ€¦');
       try {
         const verifier=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
         const {url,state}=await request('start',{verifier});
