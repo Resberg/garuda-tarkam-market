@@ -84,7 +84,7 @@ export function setup(ticket,key,exit){
  return {mount(){clearTimeout(timeout);if(active()){paint();load()}},
  trophies:titles=>`<section class="card"><h2>Ballon d’Or</h2><strong class="goldCount">${Number.isInteger(titles)?titles+' gelar':'—'}</strong><p>Pemenang peringkat LIVE bulanan mendapat gelar setelah akhir bulan WIB. Nilai seri berbagi gelar. Perhitungan dimulai saat fitur aktif.</p></section><div class="grid" id="honors">Memuat prestasi…</div>`,
  market:()=>`<div class="grid" id="auction"><section class="card showcase"><div id="art"></div><small>BERAKHIR PUKUL 00.00 WIB</small><strong id="clock">--:--:--</strong></section>
- <section class="card"><h2>Market · Lelang harian</h2><div class="row">Saldo LIVE <b id="cash">—</b></div><div class="row">Bid tertinggi <b id="high">—</b></div><div class="row">Bid kamu <b id="mine">—</b></div>
+ <section class="card"><h2>Pasang bid</h2><div class="row">Saldo LIVE <b id="cash">—</b></div><div class="row">Bid tertinggi <b id="high">—</b></div><div class="row">Bid kamu <b id="mine">—</b></div>
  <form id="bidForm"><input type="number" inputmode="numeric" aria-label="Jumlah bid dalam NB" id="amount" max="1000000000" required disabled><button class="primary" disabled id="bid">Bid NB</button></form>
  <b id="hint"></b><p id="bidMsg" role="status"></p><p>Item berganti setiap 24 jam. Saldo belum dikunci. Saat penutupan, server LIVE memotong NB dari penawar tertinggi yang saldonya cukup. Jika offline, penyelesaian menunggu koneksi LIVE. Lencana koleksi tidak menambah OVR.</p></section></div>
  <section class="card"><h2>Koleksi & riwayat bid</h2><div id="history">Memuat…</div></section>`}

@@ -197,5 +197,7 @@ const S2Cup=(()=>{
     if(reset)reset.onclick=()=>{if(confirm('Tarik bagan dari publik dan buka kembali undian?'))save(data=>{delete data.knockout;state.draw=null;});};
     return ready;
   }
-  return {rounds,draw,validate,view,admin,summary,bind};
+  // Match days by tie. Admin dates override them.
+  const planned={'32-14':'2026-12-31','32-16':'2027-01-01',...Object.fromEntries(Array.from({length:8},(_,i)=>['16-'+(i+1),'2027-01-0'+(i+2)]))};
+  return {planned,rounds,draw,validate,view,admin,summary,bind};
 })();

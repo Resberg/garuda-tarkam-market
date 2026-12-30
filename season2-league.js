@@ -1,6 +1,20 @@
+// Keep Season 1's formation picker unchanged.
+const seasonSlots = {
+  ...FORMATION_SLOTS,
+  '4-2-4': ['GK','RB','CB','CB','LB','CM','CM','LW','ST','ST','RW']
+};
+const seasonPitch = {
+  ...FORMATIONS,
+  '4-2-4': [
+    {x:50,y:89},
+    {x:85,y:66},{x:62,y:69},{x:38,y:69},{x:15,y:66},
+    {x:65,y:45},{x:35,y:45},
+    {x:15,y:22},{x:38,y:15},{x:62,y:15},{x:85,y:22}
+  ]
+};
 // Standalone Season 2 projections. Registration records and LIVE cards are read-only inputs.
 function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminKey}) {
-  const seed=fetch('season2-base.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null);
+  const seed=fetch('/season2-base.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null);
   const handle=p=>normalize(p?.tiktok);
   const $=id=>document.getElementById(id);
   const esc=v=>escapeHtml(String(v??''));
@@ -337,7 +351,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     ctx.model=league;ctx.version=revision;paint(ctx);
   }
   let lastTab='season2';
-  return {open,sync,get current(){return league;},
+  return {open,sync,build,seed,get current(){return league;},
     dismiss(){lastTab=session?.state.tab||lastTab;session=null;},
     resume(root){return open(root,lastTab);},
     lock(){session=null;lastTab='season2';}};

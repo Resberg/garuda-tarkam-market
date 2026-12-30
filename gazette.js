@@ -29,7 +29,6 @@ window.Gazette=(()=>{
   board('giftList',giftRows,n=>fmt(n)+' koin',giftRows===null?'Data gift belum dapat dimuat.':giftRows?'Belum ada gift tercatat.':'Memuat peringkat…','<a class="more" href="#hall-of-fame">Lihat Hall of Fame</a>')
  }
  const rounds=m=>m.updates.knockout?S2Cup.rounds(m.updates.knockout,m.MATCHES):[]
- const planned={'32-14':'2026-12-31','32-16':'2027-01-01',...Object.fromEntries(Array.from({length:8},(_,i)=>['16-'+(i+1),'2027-01-0'+(i+2)]))}
  const pending=m=>rounds(m).flatMap(r=>r.games).filter(g=>!g.winner&&g.home&&g.away&&!g.bye)
  const reader=$('readStory')
  const art=new Set(['32-2','32-4','32-6','32-8','32-10','32-12'])
@@ -52,7 +51,7 @@ window.Gazette=(()=>{
   const goals=m.MATCHES.filter(x=>x.tie).reduce((n,x)=>n+x.hs+x.as,0)
   stats=[['Klub bertahan',(m.CLUBS.length-out.size)+' dari '+m.CLUBS.length],['Duel selesai',completed.length],['Gol tercipta',goals],['Pemain terdaftar',fmt(m.CLUBS.reduce((n,c)=>n+c.starters.length+c.subs.length,0))]]
   population();rank()
-  const schedule={...planned,...config.dates}
+  const schedule={...S2Cup.planned,...config.dates}
   const games=pending(m).sort((a,b)=>a.round-b.round||(schedule[a.id]||'z').localeCompare(schedule[b.id]||'z'))
   const when=(g,opts={weekday:'short',day:'numeric',month:'short'})=>schedule[g.id]>=day()?date(schedule[g.id],opts):'Jadwal menyusul'
   const sides=g=>g.first?[g.away,g.home]:[g.home,g.away]
@@ -96,7 +95,7 @@ window.Gazette=(()=>{
   signature=key
  }
  function editor(root,m,save){
-  const c=m.updates.news||{},dates={...planned,...c.dates}
+  const c=m.updates.news||{},dates={...S2Cup.planned,...c.dates}
   root.innerHTML=`<form class="desk"><h3>Redaksi Season 2</h3>
   <label>Judul kabar utama<input name="headline" maxlength="125"></label>
   <label>Isi kabar<textarea name="body" rows="4" maxlength="1800"></textarea></label>

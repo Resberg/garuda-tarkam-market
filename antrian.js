@@ -1,6 +1,5 @@
 // Free agent: daftar lewat komentar & DM TikTok @garudafc.id, belum masuk klub mana pun di Liga Tarkam Nusantara.
 // Diperbarui dari komentar & DM terbaru (30 Nov 2026). Total 861 pemain free agent.
-const FREE_AGENT_CLUB = {id: 'free-agent', name: 'Free Agent', shortName: 'FA', emoji: '🆓', colors: {primary: '#64748B', secondary: '#475569', accent: '#E8B64A', gk: '#1E9C55', pattern: 'hoops'}};
 const FREE_AGENTS = [
  {
   "id": "fa-1",

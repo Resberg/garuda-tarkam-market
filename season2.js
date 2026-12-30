@@ -8,20 +8,6 @@
   const form = $('playerEditor');
   const draftKey = 'tarkam-s2-draft-v1';
   const options = list => list.map(v => `<option>${v}</option>`).join('');
-  // Keep Season 1's formation picker unchanged.
-  const seasonSlots = {
-    ...FORMATION_SLOTS,
-    '4-2-4': ['GK','RB','CB','CB','LB','CM','CM','LW','ST','ST','RW']
-  };
-  const seasonPitch = {
-    ...FORMATIONS,
-    '4-2-4': [
-      {x:50,y:89},
-      {x:85,y:66},{x:62,y:69},{x:38,y:69},{x:15,y:66},
-      {x:65,y:45},{x:35,y:45},
-      {x:15,y:22},{x:38,y:15},{x:62,y:15},{x:85,y:22}
-    ]
-  };
   $('teamFormation').innerHTML = options(Object.keys(seasonSlots));
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem(draftKey)) || {}; } catch {}
