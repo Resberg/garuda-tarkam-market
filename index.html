@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+    // Direct league, archive and admin links retain their own route.
+    if (location.pathname === '/' && !location.hash &&
+        [...new URLSearchParams(location.search).keys()].every(key => /^(utm_.*|ttclid|fbclid|gclid|_t|_r|v)$/i.test(key))) {
+      location.replace('/pemain/');
+    }
+  </script>
   <title>TARKAMMARKT · Liga Tarkam Nusantara (@garudafc.id)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,8 +20,8 @@
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
   <header class="stadium-header">
-    <!-- Season 2 Incoming Announcement Banner -->
-    <div class="season2-banner" role="region" aria-label="Pengumuman Season 2 Incoming">
+    <!-- Season 2 Announcement Banner -->
+    <div class="season2-banner" role="region" aria-label="Pengumuman Season 2">
       <div class="container season2-banner-inner">
         <div class="season2-left">
           <span class="season2-pill">
@@ -22,8 +29,8 @@
             PENGUMUMAN
           </span>
           <div class="season2-copy">
-            <strong class="season2-title">🔥 SEASON 2 INCOMING</strong>
-            <span class="season2-sub">Musim baru segera hadir — tim baru ditambah, pemain ditambah, siap bertanding di sistem gugur! ⚽🏆</span>
+            <strong class="season2-title">🏆 TARKAM SEASON 2</strong>
+            <span class="season2-sub"><a href="/pemain/" style="color:inherit;font-weight:800;text-decoration:underline">Masuk dengan TikTok · Dashboard pemain →</a></span>
           </div>
         </div>
         <button type="button" class="season2-tag season2-banner-cta" id="bannerGoSeason2">
@@ -64,7 +71,7 @@
       </div>
     </div>
 
-    <!-- Season Switcher Bar (Season 1 vs Season 2 Incoming) -->
+    <!-- Season Switcher Bar (Season 1 vs Season 2) -->
     <div class="container season-switcher-wrap">
       <div class="season-switcher" role="tablist" aria-label="Pilih Season Liga Tarkam">
         <button type="button" class="season-btn active" data-season="s1" role="tab" aria-selected="true">
@@ -120,7 +127,7 @@
 
   <main class="container main-content">
     <!-- SEASON 2 -->
-    <section id="view-season2" class="view-section season2-view" aria-label="Liga Tarkam Season 2 Incoming">
+    <section id="view-season2" class="view-section season2-view" aria-label="Liga Tarkam Season 2">
       <aside class="s2-channel" aria-label="Saluran WhatsApp Garuda Eleven FC">
         <div>
           <strong>Kabar Season 2</strong>
