@@ -69,7 +69,7 @@ function broadcast(){
  stream.postMessage({tiktok:s.tiktok,until:snap?.until,name,role,club,number,level,plot,ovr,tier,routine,pitch})
 }
 stream.onmessage=broadcast
-const tour='/sandbox-tiktok/karier/preview.html?v=registered1#'+channel
+const tour='/sandbox-tiktok/karier/preview.html?v=registered2#'+channel
 
 // ---- Data klub: sumber dan aturan yang sama dengan halaman liga
 const maker=createSeasonLeague({slots:seasonSlots,pitch:seasonPitch,normalize:handle})

@@ -54,7 +54,8 @@ function start(){
  const spots={gym:[-783,211],makan:[-183,223],rs:[-492,131],toko:[790,235],nonton:[535,-839],balai:[0,-180]}
  function frame(ms){
   requestAnimationFrame(frame)
-  if(document.hidden||ms-last<40)return
+  // A hidden iframe is 0px wide: dividing by its aspect would break zoom for good.
+  if(document.hidden||!canvas.clientWidth||!canvas.clientHeight||ms-last<40)return
   const dt=Math.min(.2,(ms-last)/1000);last=ms
   const t=Date.now()/1000%86400,asp=canvas.clientWidth/Math.max(1,canvas.clientHeight)
   if(validUntil&&Date.now()>=validUntil)player=null
@@ -86,7 +87,7 @@ function start(){
    const n=Math.floor(t/11)%stops.length
    ;[title,tx,tz]=stops[n];size=(n===0&&h?170:390)+52*Math.sin(t*.28);angle=.32*Math.sin(.14*t)
   }else if(mode!=='free'){
-   title=h?(mode==='home'||!active?'Rumah '+h[2]:active):'Buka dari dashboard'
+   title=h?(mode==='home'||!active?'Rumah '+h[2]:active):s?'Belum punya rumah':'Buka dari dashboard'
    tx=px;tz=pz;size=mode==='home'?140:53;angle=(px===hx&&side<0?Math.PI:0)+.18*Math.sin(t*.4)
   }
   if(mode!=='free'){
