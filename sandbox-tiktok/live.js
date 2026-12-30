@@ -23,7 +23,7 @@ function showLive(player, name) {
   if(player.career?.base){
     const {base,patch,synced}=player.career
     const card={...player.card,...base,...patch}
-    const snapshot={ticket:player.ticket,card,stats:player.stats||{},plot:card.plot,titles:player.titles,
+    const snapshot={source:player.career.source,ticket:player.ticket,card,stats:player.stats||{},plot:card.plot,titles:player.titles,
       originalOvr:base.ovr,until:Date.now()+3600000,synced,edited:Object.keys(patch||{}).length>0}
     sessionStorage.removeItem('garuda:career:current')
     sessionStorage.setItem('garuda:career:copy',JSON.stringify(snapshot))

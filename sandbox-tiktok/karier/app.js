@@ -5,7 +5,7 @@ const snapshotKey='garuda:career:copy'
 const linked=location.search==='?profil'
 let exit, snap=null
 try{if(linked)snap=JSON.parse(sessionStorage.getItem(snapshotKey))}catch{}
-if(linked&&(!snap?.card?.tiktok||!Number.isFinite(snap.until)||snap.until<=Date.now()||!Number.isInteger(snap.card.wallet))){
+if(linked&&(!snap?.card?.tiktok||!Number.isFinite(snap.until)||snap.until<=Date.now()||(snap.source!=='s2'&&!Number.isInteger(snap.card.wallet)))){
  sessionStorage.removeItem(snapshotKey);sessionStorage.removeItem('garuda:career:current')
  location.replace('../?mode=player')
  throw Error('Sesi uji berakhir')
@@ -36,7 +36,8 @@ function broadcast(){
 }
 stream.onmessage=broadcast
 $('preview').href='preview.html#'+channel
-const tabs=['Karier','Jelajah Kota','Rumah','Peta','Klub','Statistik','Bank NB','Trofi']
+const leagueOnly=snap?.source==='s2'
+const tabs=leagueOnly?['Karier','Jelajah Kota','Klub','Statistik']:['Karier','Jelajah Kota','Rumah','Peta','Klub','Statistik','Bank NB','Trofi']
 const actions={idle:'Santai',juggle:'Juggling',goal:'Selebrasi'}
 const row=(name,right)=>'<div class="row"><span>'+esc(name)+'</span><b>'+right+'</b></div>'
 const card=(heading,body)=>'<section class="card"><h2>'+esc(heading)+'</h2>'+body+'</section>'
@@ -46,22 +47,26 @@ const strip=items=>'<div class="flex">'+items.join('')+'</div>'
 const meter=n=>'<progress max="100" value="'+Number(n)+'"></progress>'
 const value=n=>Number.isFinite(n)?Math.round(n):'—'
 const address=()=>homes[s.plot]?.[2]??'—'
-const source=()=>!snap?'Contoh · Arga':(snap.edited?'Edit admin Sandbox':'Salinan LIVE')+' · '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB'
+const source=()=>leagueOnly?'Kartu Season 2 · hanya baca':!snap?'Contoh · Arga':(snap.edited?'Edit admin Sandbox':'Salinan LIVE')+' · '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB'
 function fitness(){
+ if(leagueOnly)return card('Atribut Season 2',Object.entries(s.attributes||{}).map(([k,v])=>row(k.toUpperCase(),value(v))).join(''))
  return card('Kondisi pemain',Object.entries({fisik:'Fisik',skill:'Skill',stamina:'Stamina',energi:'Energi',kompak:'Kekompakan'}).map(([key,label])=>{
   const n=s.life?.[key];return row(label,value(n))+(Number.isFinite(n)?meter(n):'')
  }).join(''))
 }
 function summary(){
+ if(leagueOnly)return card('@'+s.tiktok,'<small>Terdaftar di Season 2</small><p>Saldo NB, stamina dan rumah tersedia setelah akun ini terdaftar sebagai warga LIVE.</p>'+strip([go('Jelajah Kota'),go('Klub'),'<a class="link" href="/#liga-s2">Liga S2 ↗</a>']))
  return card('Rumah '+address()+' · Lv. '+s.level,'<small>'+esc(source())+'</small><p>'+esc(snap?'@'+s.tiktok.replace(/^@/,''):'Profil contoh')+'</p>'+strip([go('Rumah','Lihat rumah'),go('Peta','Rute'),go('Jelajah Kota')]))
 }
-function bank(){return card('Bank NB',row('Saldo',nb(s.wallet))+row('Gaji',Number.isFinite(s.salary)?nb(s.salary):'—')+'<p>Transaksi dan latihan dilakukan di LIVE.</p>')}
+function bank(){if(leagueOnly)return '';return card('Bank NB',row('Saldo',nb(s.wallet))+row('Gaji',Number.isFinite(s.salary)?nb(s.salary):'—')+'<p>Transaksi dan latihan dilakukan di LIVE.</p>')}
 function metrics(){
+ if(leagueOnly)return card('Profil liga',row('Klub',esc(s.club))+row('Posisi',esc(s.role))+row('Nomor',esc(s.number))+row('OVR',Number(s.ovr)))
  const a=snap?.stats||{},b=s.games||{}
  return card('Statistik pertandingan',Object.entries({'Main':b.matches??a.games,'Gol':b.goals??a.goals,'Assist':b.assists??a.assists,'Menang':b.wins,'Tekel':a.tackles,'Penyelamatan':a.saves,'Pemain terbaik':a.motm}).map(([k,v])=>row(k,value(v))).join(''))
 }
 function club(){
  const real=roster.filter(p=>(p.team||p.club)===s.club)
+ if(leagueOnly)real.unshift(s)
  return card('Skuad · '+s.club,'<p>Direktori publik saat dibuka.</p>'+(!loaded?'Memuat…':real.length?real.map(p=>row('#'+p.number+' · '+p.name,esc(p.role)+' · '+esc(p.ovr))).join(''):'Skuad belum tersedia.')+strip(['<a class="link" href="/#klub-s2" target="_blank" rel="noopener">Formasi resmi ↗</a>']))
 }
 function screen(){
@@ -83,9 +88,10 @@ function display(){
  $('nav').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" class="'+(tab===t?'active':'')+'">'+t+'</button>').join('')
  const active=$('nav').querySelector('.active')
  $('nav').scrollLeft=active.offsetLeft-$('nav').offsetLeft-70
- $('wallet').textContent=nb(s.wallet)
+ $('wallet').textContent=leagueOnly?'Season 2':nb(s.wallet)
  $('source').textContent=source()+' · '+(online?'Hanya baca':'Koneksi terputus · menampilkan salinan terakhir')
- $('identity').innerHTML='<small>'+esc(s.tier)+' · '+esc(s.role)+'</small><h1 dir="auto">'+esc(s.name)+'</h1><p>#'+esc(s.number)+' · '+esc(s.club)+'</p><div class="ovr">'+Number(s.ovr)+' <span>OVR</span></div><div class="meter">Stamina · '+value(s.life?.stamina)+(Number.isFinite(s.life?.stamina)?meter(s.life.stamina):'')+'</div>'
+ $('identity').innerHTML='<small>'+esc(s.tier)+' · '+esc(s.role)+'</small><h1 dir="auto">'+esc(s.name)+'</h1><p>'+(s.number==='–'?'':'#'+esc(s.number)+' · ')+esc(s.club)+'</p><div class="ovr">'+Number(s.ovr)+' <span>OVR</span></div><div class="meter">Stamina · '+value(s.life?.stamina)+(Number.isFinite(s.life?.stamina)?meter(s.life.stamina):'')+'</div>'
+ if(leagueOnly)$('identity').querySelector('.meter').remove()
  $('control').innerHTML=tab==='Rumah'?'<button data-action="interior">'+(inside?'Lihat fasad':'Masuk rumah')+'</button>':tab==='Trofi'?'<b>Piala Nusa · Pratinjau 3D</b>':Object.entries(actions).map(([k,v])=>'<button class="'+(k===pose?'active':'')+'" data-pose="'+k+'">'+v+'</button>').join('')
  $('side').innerHTML=tab==='Rumah'?summary()+card(estates[s.level][0],'<p>'+esc(estates[s.level][1])+'</p>'):tab==='Trofi'?card('Ruang trofi',row('Ballon d’Or',value(snap?.titles))+'<p>Pratinjau piala 3D</p>'):summary()+fitness()
  $('screen').innerHTML=screen()
@@ -136,4 +142,9 @@ async function refresh(){
  setTimeout(refresh,15000)
 }
 update();display();refresh()
+if(snap?.card?.tiktok?.replace(/^@/,'').toLowerCase()==='garudafc.id'){
+ const access=document.createElement('a')
+ access.className='link';access.href='admin.html';access.textContent='Panel admin S2 · verifikasi akses'
+ $('nav').after(access);access.style.cssText='display:inline-block;margin:0 0 14px 3%;'
+}
 import('./stage.js').then(({stage})=>{draw=stage($('model'));display()}).catch(e=>{console.error(e);$('control').textContent='3D tidak tersedia. Aktifkan WebGL untuk melihat pemain.'})
