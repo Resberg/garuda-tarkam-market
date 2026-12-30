@@ -3,11 +3,11 @@ import {atlas,southAtlas} from '../../atlas.js'
 
 import {cityLife} from './city-life.js'
 import {cityGround} from './garuda.js'
-import {residents} from './warga.js'
+import {residents} from './warga.js?v=registered1'
 import {south,southRoads,southSpots,southTrees,southDistrict,garudaDistrict,homes,trees,buildings,parking,towers,pitches,calls,roll,gardens,clubs,districts} from '../../plan.js'
 
 // Miniatur berskala stud. Kamera loket tetap menggunakan model detail jarak dekat.
-export function miniature(){
+export function miniature(makeRig){
  const model=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,10,18000)
  const sea=0x125675,night=0x10284a,lit=0xffdc81,white=0xfff5dd,slate=0x304362
  model.background=new T.Color(sea)
@@ -210,7 +210,7 @@ export function miniature(){
  }
  model.add(wheel)
  const live=cityLife(model,{grounds,sun,hemi,islets,lamps,cube,floods:pitches.map(([x,z,w,d,,v])=>v?[x,z,d*1.7,w*1.5]:[x,z,w*1.5,d*1.7])})
- const warga=residents(model,{cube,refreshShadows:()=>{sun.shadow.needsUpdate=true}})
+ const warga=residents(model,{cube,cam,rig:makeRig(model),refreshShadows:()=>{sun.shadow.needsUpdate=true}})
  return {model,cam,warga,update(t){
    wheel.rotation.z=t*.14
    for(const c of cabins)c.rotation.z=-wheel.rotation.z

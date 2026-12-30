@@ -53,10 +53,10 @@ function update(){
 }
 function broadcast(){
  const {name,role,club,number,level,plot,ovr,tier,routine,pitch}=s
- stream.postMessage({until:snap?.until,name,role,club,number,level,plot,ovr,tier,routine,pitch})
+ stream.postMessage({tiktok:s.tiktok,until:snap?.until,name,role,club,number,level,plot,ovr,tier,routine,pitch})
 }
 stream.onmessage=broadcast
-$('preview').href='/sandbox-tiktok/karier/preview.html#'+channel
+$('preview').href='/sandbox-tiktok/karier/preview.html?v=registered1#'+channel
 const visitor=snap.source==='visitor',leagueOnly=snap.source!=='live'
 const tabs=leagueOnly?['Karier','Jelajah Kota','Klub','Statistik']:['Karier','Jelajah Kota','Rumah','Peta','Klub','Statistik','Bank NB','Trofi']
 const actions={idle:'Santai',juggle:'Juggling',goal:'Selebrasi'}
@@ -243,4 +243,4 @@ if(!leagueOnly){
   if(['Karier','Trofi','Statistik'].includes(tab))display()
  })
 }
-import('/sandbox-tiktok/karier/stage.js').then(({stage})=>{draw=stage($('model'));display()}).catch(e=>{console.error(e);$('control').textContent='3D tidak tersedia. Aktifkan WebGL untuk melihat pemain.'})
+import('/sandbox-tiktok/karier/stage.js?v=registered1').then(({stage})=>{draw=stage($('model'));display()}).catch(e=>{console.error(e);$('control').textContent='3D tidak tersedia. Aktifkan WebGL untuk melihat pemain.'})

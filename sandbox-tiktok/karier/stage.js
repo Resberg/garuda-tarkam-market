@@ -1,3 +1,4 @@
+import {tintOf} from './uniform.js'
 import * as T from './rig/three.module.js'
 import {nusaRig} from './rig/nusa-rig.js'
 import {clubs} from '../plan.js'
@@ -122,7 +123,7 @@ export function stage(canvas){
  return (s,action)=>{
   const stamp=[s.name,s.club,s.number].join(':')
   if(kit!==stamp){
-   const tint=clubs.find(c=>c[0]===s.club)?.[3]??('#'+(0x244488+Array.from(s.club).reduce((n,c)=>n*31+c.codePointAt(0)>>>0,0)%0xb08075).toString(16))
+   const tint=tintOf(s.club)
    actor.kit(s.name,tint,s.number,s.name,s.role==='GK')
    kit=stamp
   }

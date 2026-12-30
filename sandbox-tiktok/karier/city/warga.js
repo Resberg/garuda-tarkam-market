@@ -25,14 +25,12 @@ const strolls=[
  [lap,[0,2130,1236,25],12],[lap,[0,2480,1236,25],16],[lap,[0,2830,1236,25],12],
  [oval,[0,2655,150,104],14],[lap,[0,2934,1050,16],10]
 ]
-const skins=[0xf1bd8c,0xc98a58,0x8d5a3a,0xe2a472],hairs=[0x241c1b,0x3b2a22,0x141a2b,0x6b3b22]
-const tops=[0xff6932,0xfff5dd,0x4ec4ff,0xffdc81,0xd8374a,0x2fae78,0x8f62d6,0xf27ba8],pants=[0x24344f,0x5b4636,0x3f4a5c,0x1d2438]
 const team=Object.fromEntries(clubs.map(c=>[c[3],parseInt(c[3].slice(1),16)]))
 const hex=c=>team[c]??parseInt(String(c).slice(1),16)
 // Arah pintu menghadap jalan terdekat.
 const front=i=>i<plots.length?(Math.abs(plots[i][1])>760?-Math.sign(plots[i][1]):Math.sign(plots[i][1])):i<plots.length+southPlots.length?[-1,1,-1,1][Math.floor((i-plots.length)/12)]:homes[i][1]===3105||homes[i][1]===3455?-1:1
 
-export function residents(model,{cube,refreshShadows}){
+export function residents(model,{cube,refreshShadows,cam,rig}){
  let list=[],group,stamp,rotation=-1,pinned,occupied=new Map()
  const board=document.createElement('canvas');board.width=2048;board.height=1024
  const ink=board.getContext('2d'),paper=new T.CanvasTexture(board)
@@ -57,7 +55,6 @@ export function residents(model,{cube,refreshShadows}){
   for(const h of list){
    const x=h.plot%8*512,y=Math.floor(h.plot/8)*128
    const member=h.current
-   dress(crowd.length+h.plot,hex(member.color))
    ink.fillStyle='#0c2147';ink.beginPath();ink.roundRect(x+6,y+6,500,116,26);ink.fill()
    ink.fillStyle=member.color;ink.beginPath();ink.roundRect(x+18,y+20,14,88,7);ink.fill()
    ink.textBaseline='middle';ink.textAlign='left';ink.fillStyle='#fff5dd';ink.font='800 58px Nunito,sans-serif'
@@ -72,7 +69,6 @@ export function residents(model,{cube,refreshShadows}){
   homes.forEach((_,i)=>{for(let k=0;k<4;k++)at.setY(i*4+k,(by.has(i)&&houseLevel(by.get(i).ovr)?101:77)+(k<2?11.6:-11.6))})
   at.needsUpdate=true
   paper.needsUpdate=true
-  for(const m of Object.values(parts))if(m.instanceColor)m.instanceColor.needsUpdate=true
  }
  function build(){
   const solid=[],glow=[],dummy=new T.Object3D(),color=new T.Color(),by=new Map(list.map(h=>[h.plot,h]))
@@ -122,30 +118,52 @@ export function residents(model,{cube,refreshShadows}){
   const long=path===lap?4*(at[2]+at[3]):Math.PI*(at[2]+at[3])
   return {path,at,from:long*(i+.37*(i*7%5))/n,speed:(11+(i*5+k)%7)*(i%2?1:-1),side:i%3*4-4}
  }))
- const N=crowd.length+homes.length,tint=new T.Color(),d=new T.Object3D();d.rotation.order='YXZ'
- const parts=Object.fromEntries(['body','head','hair','leg0','leg1','shade'].map(key=>{
-  const mat=key==='shade'?new T.MeshBasicMaterial({color:0x0b2340,transparent:true,opacity:.28,depthWrite:false}):new T.MeshLambertMaterial()
-  const mesh=new T.InstancedMesh(cube,mat,N);mesh.frustumCulled=false;model.add(mesh);return [key,mesh]
- }))
- function dress(i,shirt){
-  for(const [key,c] of [['body',shirt],['head',skins[i%4]],['hair',hairs[i*3%4]],['leg0',pants[i*5%4]],['leg1',pants[i*5%4]]])parts[key].setColorAt(i,tint.setHex(c))
- }
- crowd.forEach((_,i)=>dress(i,tops[i*3%tops.length]))
- function person(i,x,z,ry,step,size=1){
-  const s=Math.sin(ry),c=Math.cos(ry),bob=Math.abs(Math.sin(step))*.9
-  const part=(key,a,y,b,w,h,t,rx=0)=>{
-   d.position.set(x+(a*c+b*s)*size,y*size,z+(b*c-a*s)*size);d.scale.set(w*size,h*size,t*size)
-   d.rotation.set(rx,ry,0);d.updateMatrix();parts[key].setMatrixAt(i,d.matrix)
+ // Only visible registered players need a fully articulated Garuda rig.
+ const visible=[],pool=[],v=new T.Vector3()
+ let players=[],self='',turn=0
+ function pedestrians(t){
+  visible.length=0
+  cam.updateMatrixWorld()
+  const count=players.length
+  const epoch=Math.floor(t/90)
+  for(let i=0;i<Math.min(count,crowd.length);i++){
+   const path=crowd[i],index=(i+epoch*crowd.length)%count
+   const member=players[index]
+   if(member.tiktok===self)continue
+   const [x,z,ry]=path.path(path.at,path.from+t*path.speed)
+   v.set(x,14,z).project(cam)
+   if(Math.abs(v.x)>1.09||Math.abs(v.y)>1.1)continue
+   visible.push({member,x,z,ry:ry+(path.speed<0?Math.PI:0),step:t*Math.abs(path.speed)*.42+i,distance:v.x*v.x+v.y*v.y})
   }
-  part('body',0,14+bob,0,9.5,11,6);part('head',0,23.5+bob,0,8,8,8);part('hair',0,28+bob,-.6,8.8,3,9)
-  for(const j of [0,1]){
-   const a=(j?-1:1)*.62*Math.sin(step)
-   part('leg'+j,j?2.4:-2.4,9-4.5*Math.cos(a),-4.5*Math.sin(a),3.8,9,4.2,a)
+  visible.sort((a,b)=>a.distance-b.distance)
+  const nearest=visible.slice(0,12)
+  const needed=new Set(nearest.map(a=>a.member))
+  for(const r of pool)r.root.visible=false
+  for(const {member,x,z,ry,step} of nearest){
+   let r=pool.find(o=>o.member===member)||pool.find(o=>!needed.has(o.member))
+   if(!r){
+    r=rig.person(false);pool.push(r);r.root.scale.setScalar(10)
+    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=54
+    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
+    r.tag=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false}))
+    r.tag.scale.set(5.4,1.14,1);r.tag.position.y=3.55;r.root.add(r.tag)
+   }
+   if(r.member!==member){
+    r.member=member
+    r.kit(member.name,member.tint,member.number,member.name,member.role==='GK')
+    const tex=r.tag.material.map,g=tex.image.getContext('2d')
+    g.clearRect(0,0,256,54);g.fillStyle='#101930ed';g.beginPath();g.roundRect(0,0,256,54,13);g.fill()
+    g.textAlign='center';g.font='bold 28px sans-serif';g.fillStyle='#ffdf80'
+    g.fillText('#'+member.number+'  '+viewerName(member.name),128,37,238);tex.needsUpdate=true
+   }
+   r.root.visible=true;r.tag.visible=cam.top<245
+   r.root.position.set(x,2+Math.abs(Math.sin(step))*.7,z);r.root.rotation.y=ry
+   r.arms.forEach((arm,i)=>{arm.rotation.x=(i?1:-1)*.5*Math.sin(step);r.legs[i].rotation.x=-arm.rotation.x})
   }
-  part('shade',2,2,1,14,.3,10)
  }
- let turn=0
  return {
+  roster(rows){players=rows},
+  exclude(id){self=id},
   set(next){
    list=next.filter(h=>homes[h.plot]).map(h=>{
     const members=(h.members?.length?h.members:[{...h,seat:0}]).map(p=>({...p,name:viewerName(p.name)}))
@@ -170,17 +188,7 @@ export function residents(model,{cube,refreshShadows}){
     }
     paint()
    }
-   crowd.forEach((p,i)=>{
-    const [x,z,ry]=p.path(p.at,p.from+t*p.speed),back=p.speed<0?Math.PI:0
-    person(i,x+Math.cos(ry)*p.side*.7,z-Math.sin(ry)*p.side*.7,ry+back,t*Math.abs(p.speed)*.42+i)
-   })
-   homes.forEach(([x,z],k)=>{
-    const i=crowd.length+k
-    if(!occupied.has(k)||window.trackedPlot===k)return person(i,x,z,0,0,0)
-    const a=t*.23+k*1.7,go=Math.cos(a)
-    person(i,x+44*Math.sin(a),z+front(k)*66,go>0?Math.PI/2:-Math.PI/2,44*Math.sin(a)*.42)
-   })
-   for(const m of Object.values(parts))m.instanceMatrix.needsUpdate=true
+   pedestrians(t)
   }
  }
 }

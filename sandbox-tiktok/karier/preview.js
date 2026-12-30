@@ -1,5 +1,6 @@
+import {tintOf} from './uniform.js'
 import * as T from './rig/three.module.js'
-import {miniature} from './city/minicity.js'
+import {miniature} from './city/minicity.js?v=registered1'
 import {nusaRig} from './rig/nusa-rig.js'
 import {homes,clubs,districts,plots,southPlots,pitches} from '../plan.js'
 const $=id=>document.getElementById(id),canvas=$('town')
@@ -10,7 +11,21 @@ channel.postMessage('ready')
 function start(){
  const renderer=new T.WebGLRenderer({canvas,antialias:true})
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.4))
- const {model,cam,warga,update}=miniature()
+ const {model,cam,warga,update}=miniature(nusaRig)
+ let lastRoster=''
+ async function loadPeople(){
+  try{
+   const r=await fetch('https://khwnixgiutffchuuzrsg.supabase.co/rest/v1/rpc/s2_rosters',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_1wCxI4Rq0GcFoXqKNka6zA_VWieiA69'},body:'{}',signal:AbortSignal.timeout(12000)})
+   if(!r.ok)throw Error()
+   const rows=await r.json()
+   const members=rows.filter(p=>p.name&&p.tiktok&&p.number!=null).map(p=>({
+    name:p.name,number:p.number,role:p.role,tiktok:p.tiktok.replace(/^@/,'').toLowerCase(),tint:tintOf(p.club)
+   }))
+   const key=JSON.stringify(members)
+   if(key!==lastRoster){warga.roster(members);lastRoster=key}
+  }catch{}finally{setTimeout(loadPeople,lastRoster?120000:15000)}
+ }
+ loadPeople()
  const cityHouses=homes.map((h,i)=>({plot:i,color:clubs[i%8][3],name:h[2],ovr:55+i%43}))
  warga.set(cityHouses)
  const rig=nusaRig(model),p=rig.person(false),ball=rig.makeFootball()
@@ -51,12 +66,13 @@ function start(){
   if(a==='latihan'){px=pitch[0]+Math.sin(t*.65)*30;pz=pitch[1];py=6}
   if(a==='jalan'){px=295;pz=240*Math.sin(t*.126)}
   if(a==='mobil'){const v=t*108%2080,i=Math.floor(v/520),u=v%520;px=[-260+u,260,260-u,-260][i];pz=[-260,-260+u,260,260-u][i]}
+  warga.exclude(s?.tiktok||"")
   const show=!!h&&(mode==='follow'||mode==='home'||mode==='free')
   if(mode==='home'){px=hx;pz=hz+side*49;py=4}
   window.trackedPlot=show?s.plot:null;p.root.visible=marker.visible=show;ball.visible=show&&a==='latihan'&&mode!=='home'
   if(s&&stamp!==JSON.stringify([s.name,s.number,s.club,s.plot,s.level])){
    stamp=JSON.stringify([s.name,s.number,s.club,s.plot,s.level]);warga.set(cityHouses.map(item=>item.plot===s.plot?{...item,name:s.name,ovr:s.level>=8?92:s.level>=4?75:55,color:'#fbc131'}:item))
-   p.kit(s.name,clubs.find(c=>c[0]===s.club)?.[3],s.number,s.name,s.role==='GK')
+   p.kit(s.name,tintOf(s.club),s.number,s.name,s.role==='GK')
   }
   const walk=mode!=='home'&&['latihan','jalan','mobil'].includes(a)
   fill.visible=show;fill.position.set(px+Math.sin(angle)*27,py+30,pz+Math.cos(angle)*27)
@@ -79,7 +95,7 @@ function start(){
   }
   $('state').textContent=mode==='follow'?(active?'Aktivitas LIVE · ilustrasi':'Aktivitas offline · alamat terakhir'):mode==='auto'?'Tur otomatis · Nusa Bintang':'Nusa Bintang'
   $('place').textContent=title
-  $('actor').textContent=s?s.name+' · '+s.ovr+' OVR · '+(s.tier||''):''
+  $('actor').textContent=s?[s.name,s.ovr!=null?s.ovr+' OVR':'',s.tier].filter(Boolean).join(' · '):''
   const y=mode==='follow'?py+12:10
   Object.assign(cam,{left:-zoom*asp,right:zoom*asp,top:zoom,bottom:-zoom})
   cam.position.set(x+Math.sin(angle)*3500,mode==='follow'?3900:4800,z+Math.cos(angle)*3500)

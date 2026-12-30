@@ -627,7 +627,7 @@ function renderEditTab(container) {
             <label class="admin-field">
               <span>Username TikTok · Season 2</span>
               <input type="text" id="edTiktok" autocapitalize="none" spellcheck="false" autocomplete="off" value="${escapeHtml(selected.tiktok || '')}" placeholder="mis. @sanzz08" />
-              <small>Ganti @username di liga setelah memeriksa pemiliknya. Login TikTok, saldo dan rumah tetap terpisah.</small>
+              <small>Verifikasi pemilik dulu. Saldo NB, rumah dan riwayat ikut profil LIVE yang sama.</small>
             </label>
           </div>
 
@@ -812,7 +812,7 @@ function renderEditTab(container) {
           field.reportValidity();
           return;
         }
-        if(!confirm('Ubah username Season 2 untuk '+selected.name+' dari '+(old?'@'+old:'belum terisi')+' menjadi @'+tiktok+'?\nPastikan akun tersebut milik pemain yang sama. Akses login dan data LIVE tidak dipindahkan.'))return;
+        if(!confirm('Ubah username Season 2 untuk '+selected.name+' dari '+(old?'@'+old:'belum terisi')+' menjadi @'+tiktok+'?\nSaya sudah memverifikasi bahwa ini akun TikTok milik pemain yang sama. Tautkan data LIVE termasuk saldo dan rumah jika tersedia.'))return;
       }
       const clampStat = (v, fb) => Math.max(25, Math.min(99, Number(v) || fb));
       const stats = {
@@ -842,6 +842,7 @@ function renderEditTab(container) {
             number,
             ciri,
             tiktok,
+            ...(old && old!==tiktok ? {verifiedFrom:old} : {}),
             stats,
             look,
           };
