@@ -55,6 +55,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
   let lastResults='';
   function publish(model,version){
     league=model;revision=version;
+    window.Gazette?.update(model);
     const name=id=>model.CLUBS.find(c=>c.id===id)?.name||'Free Agent';
     const results=model.MATCHES.slice().reverse().map(m=>[name(m.home)+' '+m.hs+' – '+m.as+' '+name(m.away),
       [m.stage||'Pertandingan sebelumnya',m.penHome!=null?'Penalti '+m.penHome+'–'+m.penAway:'',m.venue,m.note,m.motm?'⭐ '+m.motm.player:''].filter(Boolean).join(' · ')]);
@@ -278,7 +279,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
   function paint(ctx){
     if(ctx!==session||!ctx.root.isConnected)return;
     const {root,state:st,model:m}=ctx;
-    const tools={season2:'🏆 Pengajuan Tim S2',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'⇄ Transfer pemain',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
+    const tools={season2:'🏆 Pengajuan Tim S2',news:'Kabar & Sawer',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'⇄ Transfer pemain',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
     root.innerHTML=`<div class="admin-topbar"><div><div class="admin-badge">SEASON 2 · SUPABASE</div>
       <h2 class="admin-title">Panel Admin TARKAMMARKT</h2></div>
       <div class="admin-topbar-actions">
@@ -294,6 +295,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     };
     const content=root.querySelector('#adminPanelContent');
     if(st.tab==='season2')return window.season2.review(content);
+    if(st.tab==='news')return window.Gazette.editor(content,m,fn=>commit(ctx,fn));
     if(st.tab==='academy')return promote(content,ctx);
     let panel=content,fixtures=[];
     if(st.tab==='match'){

@@ -41,7 +41,7 @@ function init() {
     if (['#season2','#admin-s2','#pengajuan-s2','#hall-of-fame','#daftar-pemain','#klub-s2','#liga-s2'].includes(location.hash)) {
       if (state.activeSeason !== 's2') switchSeason('s2');
       selectSeasonPanel();
-      document.getElementById('s2Nav').scrollIntoView({block:'start',behavior:'instant'});
+      window.scrollTo({top:0,behavior:'instant'});
     } else if (location.hash === '#aturan') {
       // The clubs above are drawn by script, so the browser's own jump lands too early.
       document.getElementById('aturan').scrollIntoView({block:'start',behavior:'instant'});
@@ -112,7 +112,7 @@ function populateFilterDropdowns() {
 // ==================== SEASON SWITCHER (S1 / S2) ====================
 function selectSeasonPanel() {
   const tabs = [...document.querySelectorAll('#s2Nav a')];
-  const selected = tabs.find(a=>a.hash===location.hash) || tabs.find(a=>a.hash==='#pengajuan-s2');
+  const selected = tabs.find(a=>a.hash===location.hash) || tabs.find(a=>a.hash==='#season2');
   for(const tab of tabs){
     const active = tab===selected;
     tab.classList.toggle('active',active);
@@ -144,7 +144,7 @@ function bindSeasonSwitcher() {
       switchSeason(next);
       if (next === 's2') {
         const s2El = document.getElementById('s2Nav');
-        if (s2El) s2El.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (s2El) window.scrollTo(0,0);
       }
     });
   }
@@ -161,10 +161,11 @@ function bindSeasonSwitcher() {
 function switchSeason(seasonId) {
   const targetSeason = seasonId === 's2' ? 's2' : 's1';
   state.activeSeason = targetSeason;
+  document.body.classList.toggle('sports',targetSeason==='s2');
   document.getElementById('s2Nav').classList.toggle('season-hidden',targetSeason!=='s2');
   const hasPanel = [...document.querySelectorAll('#s2Nav a')].some(tab=>tab.hash===location.hash);
   if(targetSeason==='s2'){
-    if(!hasPanel && location.hash!=='#admin-s2')history.replaceState(null,'','#pengajuan-s2');
+    if(!hasPanel && location.hash!=='#admin-s2')history.replaceState(null,'','#season2');
     selectSeasonPanel();
   } else if(hasPanel || location.hash==='#season2'){
     history.replaceState(null,'',location.pathname+location.search);

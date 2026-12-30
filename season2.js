@@ -703,6 +703,7 @@
     hallErrors=results.map(r=>!Array.isArray(r.value));
     if(!hallErrors[0])champions=results[0].value;
     if(!hallErrors[1])statCards=results[1].value;
+    window.Gazette?.gift(hallErrors[1]?null:statCards);
     $('hallRefresh').disabled=false;
     renderHall(true);
     renderProfile();
@@ -1076,7 +1077,8 @@
   async function showTeams(quiet=false) {
     const version=++publicVersion;
     let leagueData;
-    if(!quiet||!$('hall-of-fame').hidden)void loadHall();
+    if(!quiet||!$('hall-of-fame').hidden||!$('season2').hidden)void loadHall();
+    if(!quiet||!$('season2').hidden)request('rpc/s2_population_read',{method:'POST',data:{}}).then(x=>window.Gazette?.population(x)).catch(()=>{});
     if(!quiet||boardSearch.value.trim())searchDirectory();
     const rosterPending=loadRoster(quiet);
     $('boardRefresh').disabled=true;
@@ -1112,7 +1114,7 @@
       await rosterPending;
       if(version===publicVersion){
         try{
-          if(!leagueData)throw Error('league');
+          if(!leagueData){if(!$('fixture').querySelector('a'))$('fixture').textContent=$('press').textContent='Data liga belum tersedia. Mencoba lagi dalam 30 detik.';throw Error('league');}
           await league.sync(leagueData);
           renderRoster(true);
         }

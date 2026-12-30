@@ -18,10 +18,12 @@
   <link rel="stylesheet" href="season2.css?v=31" />
 <script defer src="/pemain/account.js"></script>
 <link rel="stylesheet" href="/pemain/account.css">
+<link rel="stylesheet" href="gazette.css?v=1">
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
   <header class="stadium-header">
+    <div class="container sportHead"><a href="#season2">TARKAM<em>MARKT</em></a><small>LIGA TARKAM NUSANTARA</small><a href="/pemain/" id="sportLogin">Masuk TikTok ↗</a></div>
     <div class="container" id="accountBar" hidden></div>
     <!-- Season 2 Announcement Banner -->
     <div class="season2-banner" role="region" aria-label="Pengumuman Season 2">
@@ -120,6 +122,7 @@
       </button>
     </nav>
     <nav class="main-nav container season-hidden" id="s2Nav" aria-label="Navigasi Season 2">
+      <a class="nav-tab" href="#season2">Beranda</a>
       <a class="nav-tab" href="#daftar-pemain"><span>⚽</span> Daftar Pemain</a>
       <a class="nav-tab" href="#hall-of-fame"><span>🏆</span> Hall of Fame</a>
       <a class="nav-tab" href="#pengajuan-s2"><span>📋</span> Pengajuan Tim S2</a>
@@ -131,6 +134,19 @@
   <main class="container main-content">
     <!-- SEASON 2 -->
     <section id="view-season2" class="view-section season2-view" aria-label="Liga Tarkam Season 2">
+      <section id="season2" hidden aria-label="Kabar Liga Tarkam">
+        <div class="folio"><span id="edition"></span><span id="population">Populasi · @garudafc.id</span></div>
+        <h1>Kabar Liga Tarkam</h1>
+        <div class="paperGrid">
+          <div id="press">Memuat kabar liga…</div>
+          <aside class="rail">
+            <section><h2>Pertandingan terdekat</h2><div id="fixture">Memuat bagan…</div></section>
+            <section><h2>Top pendukung</h2><div id="fanTabs"><button aria-pressed="true">Top Gift</button><button aria-pressed="false">Top Sawer</button></div>
+            <div id="fanList">Memuat peringkat…</div></section>
+          </aside>
+        </div>
+      </section>
+      <div class="paperLinks"><button type="button" id="oldLeague">Arsip Season 1</button><button type="button" id="paperSupport">Dukung kreator</button><button type="button" id="paperRules">Aturan LIVE</button></div>
       <aside class="s2-channel" aria-label="Saluran WhatsApp Garuda Eleven FC">
         <div>
           <strong>Kabar Season 2</strong>
@@ -937,11 +953,12 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261224a"></script>
-  <script src="app.js?v=s2-11"></script>
+  <script src="app.js?v=s2-12"></script>
   <script src="season2-crests.js?v=1"></script>
   <script src="season2-cup.js?v=5"></script>
   <script src="admin.js?v=s2-13"></script>
-  <script src="season2-league.js?v=10"></script>
-  <script src="season2.js?v=34"></script>
+  <script src="gazette.js?v=1"></script>
+  <script src="season2-league.js?v=11"></script>
+  <script src="season2.js?v=35"></script>
 </body>
 </html>
