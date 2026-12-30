@@ -726,7 +726,9 @@
       const found=rows.filter(p=>handle?normalize(p.tiktok)===original:!p.tiktok&&p.name===name);
       return found.length===1?found[0]:null;
     }
-    const card=unique(liveCards),stats=unique(statCards)||('games' in selectedPlayer?selectedPlayer:null);
+    const exact=current?.ALL_PLAYERS.filter(p=>raw&&normalize(p.tiktok)===raw)||[];
+    const leagueCard=exact.length===1?exact[0]:null;
+    const card=unique(liveCards)|| (leagueCard&&{...leagueCard,role:leagueCard.pos,club:leagueCard.clubName,tier:'Season 2',style:leagueCard.ciri}),stats=unique(statCards)||('games' in selectedPlayer?selectedPlayer:null);
     const titles=unique(champions)?.titles??(hallErrors[0]?null:0);
     const picked=current?.members.get(handle);
     const owner=picked&&current.CLUBS.find(c=>c.id===picked.clubId);
@@ -764,6 +766,7 @@
       <div class="hp-team"><div><small>Tim Season 2</small><strong>${safe(status)}</strong>
       ${detail?'<span>'+safe(detail)+'</span>':''}</div>
       ${team?'<a href="#klub-s2">Lihat skuad →</a>':''}</div>
+      ${leagueCard?.stats?'<p class="hp-style">Atribut S2 · '+safe(attributeText(leagueCard))+'</p>':''}
       <dl>${tiles}</dl>
       <p class="hp-note">${hallErrors.some(Boolean)?'Sebagian data belum bisa diperbarui. ':''}Tekel, operan, komentar, like dan estimasi waktu tonton tercatat sejak 22 Desember 2026.</p>`;
     const link=hallDialog.querySelector('.hp-team a');
@@ -975,6 +978,9 @@
   // Only players in the current league model without a TikTok account can be claimed.
   const claimLink=p=>p.id&&!p.tiktok&&league.current?.MARKET_PLAYERS.some(x=>x.id===p.id)
     ?'<a class="claim-link" href="/pemain/?akui='+encodeURIComponent(p.id)+'">Ini profil kamu? Coba akui</a>':'';
+  function attributeText(p){
+    return ['pac','sho','pas','dri','def','phy'].filter(k=>Number.isFinite(p.stats?.[k])).map(k=>k.toUpperCase()+' '+p.stats[k]).join(' · ');
+  }
   function renderRoster(reset=false){
     const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
     const current=league.current;
@@ -1009,7 +1015,7 @@
     $('rosterRows').innerHTML=rows.slice(from,from+pageSize).map(p=>{
       const origin=p.club||p.tier||'LIVE';
       const tag=p.club?p.tier:'';
-      const details=[p.style,p.team&&'Diterima di Season 2 · '+p.team].filter(Boolean).join(' • ');
+      const details=[p.style,p.tier==='Season 2'&&attributeText(p),p.team&&'Diterima di Season 2 · '+p.team].filter(Boolean).join(' • ');
       const key=JSON.stringify([p.tier,p.tiktok,p.name,p.number]);
       return `<details data-key="${esc(key)}" ${expanded.has(key)?"open":""}><summary class="roster-line">
         <span class="roster-no">${no(p)===1000?'—':'#'+esc(p.number)}</span>
