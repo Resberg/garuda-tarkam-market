@@ -1,4 +1,4 @@
-import {handle,lookup,project} from './league-profile.mjs?v=1'
+import {handle,lookup,project,directory,loadArchive} from './league-profile.mjs?v=2'
 import {setup} from './market.js?v=2'
 import {estates} from '/sandbox-tiktok/karier/rig/estates.js'
 import {homes} from '/sandbox-tiktok/plan.js'
@@ -182,7 +182,7 @@ function home(){
   '<div class="tiles">'+tile('Dunia','Jelajah kota','Dunia','Jelajah kota')+link('Bagan','Bagan liga','/#liga-s2')+link('Pemain','Daftar pemain','/#daftar-pemain')+'</div>'
  const c=club(),l=s.life
  return claimCard()+(c?fixture(c):leagueState==='ready'?card('Belum punya klub','<p>Pemain tanpa klub bisa direkrut oleh pemilik tim Season 2.</p><a class="more" href="/#klub-s2">Lihat 24 klub</a>'):waiting())+
-  (match.player?card('Kartu Season 2',row('Pemain',esc(match.player.name))+row('Klub',esc(match.player.clubName||'Free Agent'))+row('Posisi',badge(match.player.pos))+row('OVR',num(Number(match.player.ovr)))+'<button class="main" data-tab="Karier" data-sub="Atribut">Lihat atribut</button>'):'')+
+  (match.player?card('Kartu '+match.kind,row('Pemain',esc(match.player.name))+row('Klub',esc(match.player.clubName||'Tanpa klub'))+row('Posisi',badge(match.player.pos))+row('OVR',num(Number(match.player.ovr)))+'<button class="main" data-tab="Karier" data-sub="Atribut">Lihat atribut</button>'):'')+
   card('Performa',performance())+
   (l?card('Kondisi',figures(ring('Energi',l.energi),ring('Stamina',l.stamina),ring('Kompak',l.kompak))):'')+
   '<div class="tiles">'+(leagueOnly?'':tile('Bank','Gaji & saldo','Karier','Gaji')+tile('Rumah','Rumah','Dunia','Rumah'))+tile('Lelang','Lelang hari ini','Lelang')+tile('Piala','Penghargaan','Karier','Penghargaan')+link('Bagan','Bagan liga','/#liga-s2')+tile('Dunia','Jelajah kota','Dunia','Jelajah kota')+'</div>'
@@ -195,7 +195,7 @@ function career(){
  case 'Atribut':{
   const names={pac:'Kecepatan',sho:'Tembakan',pas:'Operan',dri:'Dribel',def:'Pertahanan',phy:'Fisik'}
   const a=s.attributes,l=s.life
-  return (a?card('Keterampilan',Object.entries(names).map(([k,v])=>bar(v,a[k])).join('')+'<p>Atribut kartu Season 2, sama seperti di halaman klub.</p>'):leagueState!=='ready'?waiting():'')+
+  return (a?card('Keterampilan',Object.entries(names).map(([k,v])=>bar(v,a[k])).join('')+'<p>Atribut dari kartu pemain yang terdaftar di Liga.</p>'):leagueState!=='ready'?waiting():'')+
    (l?card('Kondisi LIVE',Object.entries({fisik:'Fisik',skill:'Skill',stamina:'Stamina',energi:'Energi',kompak:'Kekompakan'}).map(([k,v])=>bar(v,l[k])).join('')+'<p>Berubah mengikuti latihan dan pertandingan di LIVE.</p>'):'')||card('Atribut','<p>Belum ada atribut untuk akun ini.</p>')}
  case 'Gaji':return card('Klub',(c?'<div class="clubline">'+seasonCrest(c.name,44)+'<b>'+esc(c.name)+'</b><span>'+esc(status())+'</span></div>':'<p>Belum punya klub.</p>')+
    (leagueOnly?'':figures(pill('Gaji',nb(s.salary)),pill('Saldo',nb(s.wallet),'good')))+(m?.value!=null?figures(pill('Nilai pasar',formatRupiah(m.value),'good')):''))+
@@ -244,11 +244,11 @@ function world(){
  const place=view()==='Rumah'?card(estates[s.level]?.[0]||'Rumah','<p>'+esc(estates[s.level]?.[1])+'</p>'+row('Alamat',esc(homes[s.plot]?.[2]))+row('Level rumah',num(s.level))):view()==='Peta kota'?'<div id="city"></div>':''
  return place+'<div class="tiles">'+link('Bagan','Bagan liga','/#liga-s2')+link('Tim','Semua klub','/#klub-s2')+link('Pemain','Daftar pemain','/#daftar-pemain')+link('Piala','Hall of Fame','/#hall-of-fame')+link('Karier','Arsip Season 1','/#season1')+link('Beranda','Beranda situs','/#season2')+'</div>'
 }
-const source=()=>(snap.edited?'Diedit admin. ':'')+(visitor?'Profil pengunjung':leagueOnly?'Data Season 2':'Data LIVE '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB')
+const source=()=>(snap.edited?'Diedit admin. ':'')+(visitor?'Profil pengunjung':leagueOnly?'Data '+(match.kind||'Season 2'):'Data LIVE '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB')
 function display(){
  const now=view(),c=club(),typing=document.activeElement?.id==='claimFind'&&document.activeElement.selectionStart
  $('nav').innerHTML=['Beranda','Karier','Tim','Lelang','Dunia'].map(t=>'<button data-tab="'+t+'"'+(t===tab?' aria-current="page"':'')+'>'+icon(t)+t+'</button>').join('')
- $('wallet').textContent=visitor?'Pengunjung':leagueOnly?'Season 2':nb(s.wallet)
+ $('wallet').textContent=visitor?'Pengunjung':leagueOnly?(match.kind||'Season 2'):nb(s.wallet)
  $('source').textContent=source()+(online?'':'. Koneksi terputus, menampilkan salinan terakhir')
  $('title').innerHTML=tab==='Tim'&&c?seasonCrest(c.name,52)+'<div><h1>'+esc(c.name)+'</h1><p>'+esc(status())+'. '+esc(campaign(c).stage)+'</p></div>':
   tab==='Lelang'||tab==='Dunia'?'<div><h1>'+(tab==='Dunia'?'Nusa Bintang':'Lelang harian')+'</h1><p>'+(tab==='Dunia'?'Kota tempat para pemain tinggal':'Satu lencana baru setiap hari')+'</p></div>':
@@ -285,9 +285,9 @@ async function loadLeague(){
  if(Date.now()-leagueAt<60000)return
  leagueAt=Date.now()
  try{
-  const [base,cards,teams,state]=await Promise.all([maker.seed,publicRow('s2_rosters'),get('season2_teams?select=id,name,formation,status,players&status=eq.approved&order=created_at.desc,id.desc'),publicRow('s2_league_read')])
+  const [base,cards,teams,state,archive]=await Promise.all([maker.seed,publicRow('s2_rosters'),get('season2_teams?select=id,name,formation,status,players&status=eq.approved&order=created_at.desc,id.desc'),publicRow('s2_league_read'),loadArchive().catch(()=>[])])
   if(!base||!state)throw Error()
-  model=maker.build(base,teams,cards,state.changes);roster=cards;leagueState='ready';update()
+  model=maker.build(base,teams,cards,state.changes);model.directory=directory(model,archive);roster=cards;leagueState='ready';update()
  }catch(e){console.warn('Data klub gagal dimuat',e);leagueAt=0;if(!model)leagueState='error'}
  display()
 }

@@ -1,4 +1,4 @@
-import {handle,lookup,project} from './league-profile.mjs?v=1'
+import {handle,lookup,project,directory,loadArchive} from './league-profile.mjs?v=2'
 let league,expires=0,inflight
 async function loadLeague(){
  if(league&&Date.now()<expires)return league
@@ -13,10 +13,11 @@ async function loadLeague(){
   return r.json()
  }
  const maker=createSeasonLeague({slots:seasonSlots,pitch:seasonPitch,normalize:handle})
- inflight=Promise.all([maker.seed,get('rpc/s2_rosters'),get('season2_teams?select=id,name,formation,status,players&status=eq.approved&order=created_at.desc,id.desc'),get('rpc/s2_league_read')])
-  .then(([base,cards,teams,state])=>{
+ inflight=Promise.all([maker.seed,get('rpc/s2_rosters'),get('season2_teams?select=id,name,formation,status,players&status=eq.approved&order=created_at.desc,id.desc'),get('rpc/s2_league_read'),loadArchive().catch(()=>[])])
+  .then(([base,cards,teams,state,archive])=>{
    if(!base||!state?.changes)throw Error('Liga')
    league=maker.build(base,teams,cards,state.changes)
+   league.directory=directory(league,archive)
    expires=Date.now()+15000
    return league
   }).finally(()=>{inflight=null})
@@ -64,7 +65,7 @@ async function search(){
   const model=await loadLeague()
   if(token!==serial)return
   // Visitor accounts may be indexed only by their handle on the server.
-  const byName=model.MARKET_PLAYERS.filter(p=>p.tiktok&&p.name?.trim().toLowerCase()===q.toLowerCase())
+  const byName=Array.from(model.directory.values(),m=>m.player).filter(p=>p?.name?.trim().toLowerCase()===q.toLowerCase())
   if(q&&byName.length===1&&!rows.some(r=>handle(r.handle)===handle(byName[0].tiktok))){
    const h=handle(byName[0].tiktok)
    const found=(await rpc('search',h)).find(r=>handle(r.handle)===h)
@@ -77,8 +78,8 @@ async function search(){
   for(const p of rows){
    const b=document.createElement('button')
    const match=lookup(model,p.handle)
-   const resolved=p.kind!=='LIVE'&&match.player
-   const kind=match.ambiguous?'Periksa username':resolved?(match.squad?'Season 2':'Free Agent'):p.kind
+   const resolved=match.player
+   const kind=match.ambiguous?'Periksa username':resolved?match.kind:p.kind
    const label=resolved&&handle(p.name)===handle(p.handle)?match.player.name:p.name
    b.textContent=kind+" · "+label+' · '+(p.handle?'@'+p.handle:'Tanpa TikTok')
    b.onclick=()=>select(p.pid)
@@ -100,12 +101,12 @@ function display(data){
  home=false;$('view').textContent='Lihat rumah'
  const match=lookup(league,data.handle)
  const base=project({source:data.source,card:{...data.base,tiktok:data.handle}},match)
- const source=data.source==='live'?'live':match.player?(match.squad?'Season 2':'Free Agent'):data.source
+ const source=data.source==='live'?'live':match.player?match.kind:data.source
  record={...data,base,source}
  const a=base.attributes||{}
  const attrs=['pac','sho','pas','dri','def','phy'].filter(k=>Number.isFinite(a[k])).map(k=>k.toUpperCase()+' '+a[k])
- $('attributes').textContent=match.ambiguous?'Username ganda. Periksa kartu Liga sebelum mengedit.':attrs.length?'Atribut S2 · '+attrs.join(' · '):''
- $('view').hidden=source!=='live'
+ $('attributes').textContent=match.ambiguous?'Username ganda. Periksa kartu Liga sebelum mengedit.':attrs.length?'Atribut · '+attrs.join(' · '):''
+ $('view').hidden=data.source!=='live'
  $('detail').hidden=false
  $('who').textContent=(data.handle?'@'+data.handle:'Tanpa TikTok')+' · '+(data.patch.club||base.club||'Tanpa klub')+' · '+source+(Object.keys(data.patch).length?' · Edit web':'')
  for(const [k,f] of Object.entries(inputs)){
