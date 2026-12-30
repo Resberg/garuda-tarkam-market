@@ -16,14 +16,14 @@ function showLive(player, name) {
       missing:'Username TikTok kamu belum ditemukan di data LIVE. Gunakan akun yang terdaftar di Nusa Bintang atau coba lagi setelah sinkronisasi.',
       conflict:'Data akun tidak cocok atau sudah tertaut ke akun lain. Hubungi pengelola untuk pemeriksaan. Tautan lama tetap aman.'
     };
-    mount('<section><h2>Profil belum tersedia</h2><p role="status"></p><a href="/sandbox-tiktok/?mode=player">Coba lagi</a> · <a href="/sandbox-tiktok/#demo">Lihat simulasi</a> · <a href="/sandbox-tiktok/karier/">Main Career Mode dengan pemain contoh</a></section>');
+    mount('<section><h2>Profil belum tersedia</h2><p role="status"></p><a href="/sandbox-tiktok/?mode=player">Coba lagi</a> · <a href="/sandbox-tiktok/karier/">Lihat contoh karier</a></section>');
     hub.querySelector('[role=status]').textContent=message[player.status]||'Koneksi ke data LIVE terganggu. Coba lagi nanti.';
     return;
   }
   if(player.career?.base){
     const {base,patch,synced}=player.career
     const card={...player.card,...base,...patch}
-    const snapshot={card,stats:player.stats||{},plot:card.plot,titles:player.titles,
+    const snapshot={ticket:player.ticket,card,stats:player.stats||{},plot:card.plot,titles:player.titles,
       originalOvr:base.ovr,until:Date.now()+3600000,synced,edited:Object.keys(patch||{}).length>0}
     sessionStorage.removeItem('garuda:career:current')
     sessionStorage.setItem('garuda:career:copy',JSON.stringify(snapshot))

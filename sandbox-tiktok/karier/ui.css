@@ -77,3 +77,4 @@ h2{font-size:21px}.row{font-size:14px}#board{gap:12px}}
 #preview{margin-left:6px;font-weight:750}#control b{background:#091628de;padding:6px 10px;border-radius:10px}.feed #board{display:block}.feed #scene{min-height:min(76vh,690px)}.feed main{max-width:930px}.feed #control{left:16px}.feed #identity{font-size:17px}.feed #identity p{margin:14px 0}.feed header{max-width:930px}
 @media(max-width:600px){#preview{font-size:12px}.feed #scene{min-height:450px}}
 #toast{pointer-events:none}@media(max-width:600px){#inbox{display:none}}
+#tour{display:block;width:100%;height:clamp(430px,70vh,850px);border:1px solid #415476;border-radius:20px;margin:14px 0}#tour[hidden],#board[hidden]{display:none!important}#screen .card progress{width:100%}#live-note{font-size:13px;color:#bdd5ec}#nav{scrollbar-width:thin}
