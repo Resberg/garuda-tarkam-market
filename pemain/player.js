@@ -25,6 +25,8 @@
   }
   return
  }
+ const wanted=new URLSearchParams(location.search).get('akui')
+ if(/^[A-Za-z0-9._-]{1,80}$/.test(wanted||''))sessionStorage.setItem('tm:klaim',wanted)
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  try{
   const user=JSON.parse(sessionStorage.getItem(display))

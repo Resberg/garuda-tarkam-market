@@ -84,3 +84,7 @@ footer{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;colo
 }
 @media(max-width:375px){.brand{font-size:18px}header{gap:7px}#wallet{padding:5px 10px;font-size:12.5px}header button{padding:8px 10px;font-size:13px}}
 @media(max-width:350px){.segment button{font-size:12.5px}.tile b{font-size:13px}.brand{font-size:15px}}
+.claimbox{border-color:var(--gold)}.columns>.claimbox{grid-column:1/-1}.claimbox p+.player,.claimbox .player+p,.claimbox input{margin-top:12px}
+.player.claim{grid-template-columns:46px 1fr auto;border-top-color:#ffffff14}.player.claim>span+button{font-size:13px}
+.claimbox input{width:100%;min-height:46px;border-radius:12px;padding:11px 14px;background:#0c1022;border:1px solid #ffffff40;color:#fff;font:inherit}
+.choice{display:flex;gap:10px;margin-top:14px}.choice .primary{flex:1}.warn{color:#ffb3b7}

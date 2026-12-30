@@ -45,7 +45,9 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
         colors:{primary:'#137873',secondary:'#101d3d',accent:'#ffd666',gk:'#b53333',pattern:'sash'},
         cash:0,players,starterOrder:players.slice(0,11).map(p=>p.id)});
     }
-    const freeAgents=base.freeAgents.filter(p=>!registered.has(handle(p))&&!added.has(handle(p)));
+    // An approved claim replaces the claimant's own Free Agent card, which came from the same TikTok account.
+    const claimed=new Map(Object.entries(changes.playerEdits||{}).filter(([,e])=>e.claimed).map(([id,e])=>[handle(e),id]));
+    const freeAgents=base.freeAgents.filter(p=>!registered.has(handle(p))&&!added.has(handle(p))&&(claimed.get(handle(p))??p.id)===p.id);
     const snapshot={clubs,freeAgents,matches:[],transfers:[],clubCash:Object.fromEntries(clubs.map(c=>[c.id,c.cash]))};
     const model={CLUBS:[],FREE_AGENTS:[],MARKET_PLAYERS:[],ALL_PLAYERS:[],MATCHES:[],TRANSFERS:[],CLUB_CASH:{},
       BASE_SNAPSHOT:snapshot,FORMATIONS:pitch,FORMATION_SLOTS:slots,base,approved,cards,player};
@@ -66,6 +68,12 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     model.academy=c=>cards.filter(p=>normalize(p.club)===normalize(c.name)&&!model.members.has(handle(p)));
     return model;
   };
+  // Another player already using this account, except an untouched Free Agent card that a claim replaces.
+  function claimOwner(model,h){
+    const p=model.MARKET_PLAYERS.find(p=>handle(p)===h);
+    const spare=p?.role==='free'&&model.base.freeAgents.some(x=>x.id===p.id)&&!model.updates.transfers.some(t=>t.playerId===p.id);
+    return spare?null:p;
+  }
   let lastResults='';
   function publish(model,version){
     league=model;revision=version;
@@ -226,6 +234,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
       for(const p of next.MARKET_PLAYERS){
         const h=handle(p),prior=next.original.get(p.id);
         if(!h||h===prior||h===previous.get(p.id))continue;
+        if(patch.playerEdits[p.id]?.claimed&&!previous.get(p.id)&&!next.aliases.has(h))continue;
         if(next.aliases.has(h)||before.cards.some(c=>handle(c)===h))
           throw Error('@'+h+' sudah terkait pemain LIVE atau riwayat pemain lain. Periksa akun sebelum melanjutkan.');
       }
@@ -290,10 +299,59 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
       });
     };
   }
+  const loadClaims=(data={})=>request('rpc/tm_claims',{method:'POST',code:adminKey(),data});
+  async function claims(root,ctx){
+    const m=ctx.model;
+    root.innerHTML='<p role="status">Memuat klaim…</p>';
+    let rows;
+    try{rows=await loadClaims();}catch(e){root.textContent=e.message;return;}
+    if(ctx!==session||!root.isConnected)return;
+    const card=c=>{
+      const p=m.MARKET_PLAYERS.find(p=>p.id===c.player),club=m.CLUBS.find(x=>x.id===p?.clubId);
+      const other=p&&handle(p)&&handle(p)!==c.handle?'Pemain ini sudah tersambung ke @'+handle(p)+'.':'';
+      const owner=claimOwner(m,c.handle),taken=owner&&owner.id!==c.player?'@'+c.handle+' sudah dipakai '+owner.name+' ('+(owner.clubName||'Free Agent')+').':'';
+      const problem=!p?'Pemain tidak ada lagi di daftar.':other||taken;
+      return `<article class="s2-claim">
+        <div class="claim-who">${p?renderPlayerSVG({name:esc(p.name),look:p.look,number:esc(p.number),pos:p.pos},club?.colors||FREE_AGENT_CLUB.colors,{size:64,uid:'claim-'+esc(c.account)}):''}
+        <div><strong>${esc(p?.name||c.player)}</strong><span>${p?esc([p.clubName||'Free Agent',p.pos,Number(p.number)?'#'+p.number:'','OVR '+p.ovr].filter(Boolean).join(', ')):''}</span></div></div>
+        <p>${c.linked?'Tersambung ke':'Ini pemain dengan username TikTok'} <a href="https://www.tiktok.com/@${esc(c.handle)}" target="_blank" rel="noopener noreferrer">@${esc(c.handle)}</a>${c.linked?'':'?'}</p>
+        ${problem?'<p class="taken-player">'+esc(problem)+'</p>':''}
+        <div class="claim-actions">${c.linked?'<button type="button" class="admin-danger-btn" data-no>Putuskan sambungan</button>'
+          :`<button type="button" class="admin-primary-btn" data-yes ${problem?'disabled':''}>Iya, sambungkan</button><button type="button" class="admin-danger-btn" data-no>Tidak</button>`}</div></article>`;
+    };
+    const wait=rows.filter(c=>!c.linked),done=rows.filter(c=>c.linked);
+    root.innerHTML=`<div class="admin-section"><h3 class="admin-section-title">Menunggu keputusan (${wait.length})</h3>
+      <p>Buka profil TikTok-nya dulu. Kalau disetujui, akun itu mendapat kartu, klub dan statistik pemain ini.</p>
+      <div class="s2-claims">${wait.map(card).join('')||'<p>Belum ada klaim baru.</p>'}</div>
+      ${done.length?'<h3 class="admin-section-title">Sudah tersambung ('+done.length+')</h3><div class="s2-claims">'+done.map(card).join('')+'</div>':''}</div>`;
+    const ordered=[...wait,...done];
+    root.querySelectorAll('.s2-claim').forEach((el,i)=>{
+      const c=ordered[i],p=m.MARKET_PLAYERS.find(p=>p.id===c.player);
+      const yes=el.querySelector('[data-yes]');
+      if(yes)yes.onclick=()=>{
+        if(!confirm('Sambungkan @'+c.handle+' ke '+p.name+'?'))return;
+        ctx.claims=null;
+        commit(ctx,u=>{
+          const {name,pos,number,ovr,stats}=p;
+          u.playerEdits[p.id]={name,pos,number:String(number),ovr,stats,...u.playerEdits[p.id],tiktok:c.handle,claimed:true};
+        });
+      };
+      el.querySelector('[data-no]').onclick=async()=>{
+        if(!confirm((c.linked?'Putuskan @'+c.handle+' dari ':'Tolak klaim @'+c.handle+' atas ')+(p?.name||c.player)+'?'))return;
+        if(c.linked&&!await commit(ctx,u=>{
+          const e=u.playerEdits[c.player];
+          delete e.tiktok;delete e.claimed;
+        }))return;
+        try{await loadClaims({reject_account:c.account,reject_player:c.player});ctx.claims=null;ctx.state.statusMsg={text:c.linked?'Sambungan diputus.':'Klaim ditolak.'};}
+        catch(e){ctx.state.statusMsg={text:e.message};}
+        paint(ctx);
+      };
+    });
+  }
   function paint(ctx){
     if(ctx!==session||!ctx.root.isConnected)return;
     const {root,state:st,model:m}=ctx;
-    const tools={season2:'🏆 Pengajuan Tim S2',news:'Kabar & Sawer',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'⇄ Transfer pemain',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
+    const tools={season2:'🏆 Pengajuan Tim S2',claims:'🙋 Klaim profil',news:'Kabar & Sawer',academy:'🎓 Promosi',add:'➕ Tambah',transfer:'⇄ Transfer pemain',edit:'✏️ Edit & Kas',match:'⚽ Pertandingan',discipline:'🩹 Kartu & Cedera',lineup:'📋 Starting XI',rumor:'🗞️ Rumor',history:'🕘 Riwayat'};
     root.innerHTML=`<div class="admin-topbar"><div><div class="admin-badge">SEASON 2 · SUPABASE</div>
       <h2 class="admin-title">Panel Admin TARKAMMARKT</h2></div>
       <div class="admin-topbar-actions">
@@ -307,10 +365,16 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
       if(st.tab==='season2'&&btn.dataset.atab!=='season2')return open(root,btn.dataset.atab);
       st.tab=btn.dataset.atab;st.statusMsg=null;paint(ctx);
     };
+    const badge=root.querySelector('[data-atab=claims]');
+    (ctx.claims??=loadClaims().catch(()=>[])).then(rows=>{
+      const n=rows.filter(c=>!c.linked).length;
+      if(n)badge.append(' ('+n+')');
+    });
     const content=root.querySelector('#adminPanelContent');
     if(st.tab==='season2')return window.season2.review(content);
     if(st.tab==='news')return window.Gazette.editor(content,m,fn=>commit(ctx,fn));
     if(st.tab==='academy')return promote(content,ctx);
+    if(st.tab==='claims')return claims(content,ctx);
     let panel=content,fixtures=[];
     if(st.tab==='match'){
       fixtures=S2Cup.admin(content,m,st,fn=>commit(ctx,fn),()=>paint(ctx));
@@ -351,7 +415,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     ctx.model=league;ctx.version=revision;paint(ctx);
   }
   let lastTab='season2';
-  return {open,sync,build,seed,get current(){return league;},
+  return {open,sync,build,seed,claimOwner,get current(){return league;},
     dismiss(){lastTab=session?.state.tab||lastTab;session=null;},
     resume(root){return open(root,lastTab);},
     lock(){session=null;lastTab='season2';}};

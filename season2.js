@@ -842,7 +842,7 @@
          <span class="pos-badge pos-${posGroup(p.pos||'')}">${safe(p.pos)}</span>${avatar(p,36)}
          <span><strong>${safe(p.name)} <em>${Number(p.number)?'#'+safe(p.number):''}</em></strong><small>${safe(meta[0]||p.ciri||p.style||'')}</small></span>
          <b>${p.value!=null?'<span>'+safe(formatRupiah(p.value))+'</span>':''}OVR ${safe(p.ovr)}</b>
-         </summary><p>${safe([p.ciri||p.style,...meta].filter(Boolean).join(' · ')||'Belum ada detail tambahan.')}</p></details>`;
+         </summary><p>${safe([p.ciri||p.style,...meta].filter(Boolean).join(' · ')||'Belum ada detail tambahan.')}</p>${key==='akademi'?'':claimLink(p)}</details>`;
       }).join('')||'<p>Belum ada pemain di bagian ini.</p>';
       list.scrollTop=0;
     }
@@ -972,6 +972,9 @@
       return true;
     });
   }
+  // Only players in the current league model without a TikTok account can be claimed.
+  const claimLink=p=>p.id&&!p.tiktok&&league.current?.MARKET_PLAYERS.some(x=>x.id===p.id)
+    ?'<a class="claim-link" href="/pemain/?akui='+encodeURIComponent(p.id)+'">Ini profil kamu? Coba akui</a>':'';
   function renderRoster(reset=false){
     const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
     const current=league.current;
@@ -1014,7 +1017,7 @@
         <span class="roster-origin">${esc(origin)}${tag?`<small>${esc(tag)}</small>`:''}</span>
         <span class="roster-pos">${esc(pos(p))}</span>
         <b>${esc(p.ovr??'—')}</b>
-      </summary><p>${esc(details||'Gaya bermain belum tercatat.')}</p></details>`;
+      </summary><p>${esc(details||'Gaya bermain belum tercatat.')}</p>${p.tier==='Season 1'?'':claimLink(p)}</details>`;
     }).join('')||'<p class="roster-empty">Tidak ada hasil. Coba nama lain atau ubah filter.</p>';
     $('rosterTotal').textContent=rows.length?`${from+1}–${Math.min(from+pageSize,rows.length)} dari ${rows.length} kartu`:'0 kartu';
     $('rosterPage').textContent=(rosterPage+1)+' / '+pages;
