@@ -6,12 +6,12 @@
   const params = new URLSearchParams(location.search);
   const mode=params.get('mode')==='player'?'player':'basic';
   function playerView(){
-    $('intro').textContent='TikTok akan membagikan nama tampilan dan @username. Jika cocok dengan satu pemain LIVE, Sandbox menyimpan sidik digital ID TikTok dan username pemain untuk login berikutnya. Profil hanya bisa dibaca. Hubungi pengelola untuk melepas tautan.';
+    $('intro').textContent='TikTok membagikan nama tampilan dan @username. Kami mencocokkan @username dengan data pemain LIVE atau Season 2 untuk menampilkan klub, posisi, dan OVR. Profil hanya bisa dibaca. Untuk tautan LIVE, Sandbox menyimpan sidik digital ID TikTok dan username pemain. Hubungi pengelola untuk melepas tautan.';
     $('again').href='/sandbox-tiktok/?mode=player';
     $('switch').href='/sandbox-tiktok/';
     $('switch').textContent='Uji login dasar saja';
     $('login').textContent='Masuk dengan TikTok dan tautkan profil';
-    document.querySelector('h1').textContent='Profil pemain LIVE';
+    document.querySelector('h1').textContent='Profil pemain LIVE & Season 2';
   }
   if(!callback&&mode==='player')playerView();
   if(callback && sessionStorage.getItem('tm:production:pending') && JSON.parse(sessionStorage.getItem('tm:production:pending')).state===params.get('state')){

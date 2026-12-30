@@ -47,7 +47,7 @@ const strip=items=>'<div class="flex">'+items.join('')+'</div>'
 const meter=n=>'<progress max="100" value="'+Number(n)+'"></progress>'
 const value=n=>Number.isFinite(n)?Math.round(n):'—'
 const address=()=>homes[s.plot]?.[2]??'—'
-const source=()=>leagueOnly?'Kartu Season 2 · hanya baca':!snap?'Contoh · Arga':(snap.edited?'Edit admin Sandbox':'Salinan LIVE')+' · '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB'
+const source=()=>leagueOnly?'Kartu Season 2':!snap?'Contoh · Arga':(snap.edited?'Edit admin Sandbox':'Salinan LIVE')+' · '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB'
 function fitness(){
  if(leagueOnly)return card('Atribut Season 2',Object.entries(s.attributes||{}).map(([k,v])=>row(k.toUpperCase(),value(v))).join(''))
  return card('Kondisi pemain',Object.entries({fisik:'Fisik',skill:'Skill',stamina:'Stamina',energi:'Energi',kompak:'Kekompakan'}).map(([key,label])=>{
@@ -55,7 +55,7 @@ function fitness(){
  }).join(''))
 }
 function summary(){
- if(leagueOnly)return card('@'+s.tiktok,'<small>Terdaftar di Season 2</small><p>Saldo NB, stamina dan rumah tersedia setelah akun ini terdaftar sebagai warga LIVE.</p>'+strip([go('Jelajah Kota'),go('Klub'),'<a class="link" href="/#liga-s2">Liga S2 ↗</a>']))
+ if(leagueOnly)return card('@'+s.tiktok,'<small>Username TikTok cocok · Season 2</small><p>Saldo NB, stamina dan rumah tersedia setelah akun ini terdaftar sebagai warga LIVE.</p>'+strip([go('Jelajah Kota'),go('Klub'),'<a class="link" href="/#liga-s2">Liga S2 ↗</a>']))
  return card('Rumah '+address()+' · Lv. '+s.level,'<small>'+esc(source())+'</small><p>'+esc(snap?'@'+s.tiktok.replace(/^@/,''):'Profil contoh')+'</p>'+strip([go('Rumah','Lihat rumah'),go('Peta','Rute'),go('Jelajah Kota')]))
 }
 function bank(){if(leagueOnly)return '';return card('Bank NB',row('Saldo',nb(s.wallet))+row('Gaji',Number.isFinite(s.salary)?nb(s.salary):'—')+'<p>Transaksi dan latihan dilakukan di LIVE.</p>')}
@@ -89,7 +89,8 @@ function display(){
  const active=$('nav').querySelector('.active')
  $('nav').scrollLeft=active.offsetLeft-$('nav').offsetLeft-70
  $('wallet').textContent=leagueOnly?'Season 2':nb(s.wallet)
- $('source').textContent=source()+' · '+(online?'Hanya baca':'Koneksi terputus · menampilkan salinan terakhir')
+ const matchLabel=snap?'TikTok @'+s.tiktok.replace(/^@/,'')+' cocok dengan profil pemain · ':''
+ $('source').textContent=matchLabel+source()+' · '+(online?'Hanya baca':'Koneksi terputus · menampilkan salinan terakhir')
  $('identity').innerHTML='<small>'+esc(s.tier)+' · '+esc(s.role)+'</small><h1 dir="auto">'+esc(s.name)+'</h1><p>'+(s.number==='–'?'':'#'+esc(s.number)+' · ')+esc(s.club)+'</p><div class="ovr">'+Number(s.ovr)+' <span>OVR</span></div><div class="meter">Stamina · '+value(s.life?.stamina)+(Number.isFinite(s.life?.stamina)?meter(s.life.stamina):'')+'</div>'
  if(leagueOnly)$('identity').querySelector('.meter').remove()
  $('control').innerHTML=tab==='Rumah'?'<button data-action="interior">'+(inside?'Lihat fasad':'Masuk rumah')+'</button>':tab==='Trofi'?'<b>Piala Nusa · Pratinjau 3D</b>':Object.entries(actions).map(([k,v])=>'<button class="'+(k===pose?'active':'')+'" data-pose="'+k+'">'+v+'</button>').join('')
