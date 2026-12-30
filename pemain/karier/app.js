@@ -1,6 +1,7 @@
 import {estates} from '/sandbox-tiktok/karier/rig/estates.js'
 import {homes} from '/sandbox-tiktok/plan.js'
 const $=id=>document.getElementById(id)
+const publicKey='sb_publishable_1wCxI4Rq0GcFoXqKNka6zA_VWieiA69'
 const key='tm:production:session'
 const channel='nb-career-'+crypto.randomUUID()
 const stream=new BroadcastChannel(channel)
@@ -130,7 +131,7 @@ function display(){
 }
 const own=p=>p.tiktok?.replace(/^@/,'').toLowerCase()===snap.card.tiktok
 async function publicRow(name){
- const r=await fetch('https://khwnixgiutffchuuzrsg.supabase.co/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_1wCxI4Rq0GcFoXqKNka6zA_VWieiA69'},body:'{}',signal:AbortSignal.timeout(10000)})
+ const r=await fetch('https://khwnixgiutffchuuzrsg.supabase.co/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey},body:'{}',signal:AbortSignal.timeout(10000)})
  if(!r.ok)throw Error()
  return r.json()
 }
@@ -154,10 +155,20 @@ document.addEventListener('click',e=>{
  else return
  display()
 })
+// Notifications are untrusted hints. Only read() supplies player data.
+let socket,heartbeat,retry,timer,joined=false,busy=false,pending=false,lastRead=0,backoff=1000
+function schedule(delay=0){
+ clearTimeout(timer)
+ if(closing||document.hidden)return
+ timer=setTimeout(refresh,Math.max(delay,750-(Date.now()-lastRead)))
+}
 async function refresh(){
- if(closing)return
+ if(closing||document.hidden)return
+ if(busy){pending=true;return}
+ busy=true;lastRead=Date.now()
  try{
   const next=await read()
+  if(next.source!==snap.source)return location.reload()
   if(!online||JSON.stringify(next)!==JSON.stringify(snap)){
    const prior=s.plot
    snap=next;online=true;update()
@@ -165,9 +176,66 @@ async function refresh(){
    else broadcast()
   }
  }catch{online=false;$('source').textContent=source()+' · Terputus, mencoba lagi…'}
- setTimeout(refresh,15000)
+ finally{
+  busy=false
+  schedule(pending?0:!joined||!online?3500:leagueOnly?30000:15000)
+  pending=false
+ }
 }
-update();display();setTimeout(refresh,15000)
+function disconnect(){
+ clearTimeout(retry);clearInterval(heartbeat);clearTimeout(timer)
+ const ws=socket
+ socket=null;joined=false
+ ws?.close()
+}
+function connect(){
+ if(closing||document.hidden||socket||!window.WebSocket)return
+ const endpoint=new URL('wss://khwnixgiutffchuuzrsg.supabase.co/realtime/v1/websocket')
+ endpoint.search=new URLSearchParams({apikey:publicKey,vsn:'1.0.0'})
+ let ws
+ try{ws=socket=new WebSocket(endpoint)}catch{return}
+ const topic='realtime:tm-dashboard-v1'
+ let ref=0,lastReply=Date.now()
+ const send=(topic,event,payload)=>ws.send(JSON.stringify({topic,event,payload,ref:String(++ref)}))
+ const timeout=setTimeout(()=>{if(ws===socket&&!joined)ws.close()},9000)
+ ws.onopen=()=>{
+  if(socket!==ws)return ws.close()
+  send(topic,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[],private:false}})
+  heartbeat=setInterval(()=>{
+   if(Date.now()-lastReply>50000)return ws.close()
+   if(ws.readyState===1)send('phoenix','heartbeat',{})
+  },20000)
+ }
+ ws.onmessage=({data})=>{
+  if(ws!==socket)return
+  let msg
+  try{msg=JSON.parse(data)}catch{return}
+  if(msg.event==='phx_error'||msg.event==='phx_close'||msg.payload?.status==='error')return ws.close()
+  if(msg.event==='phx_reply')lastReply=Date.now()
+  if(msg.topic!==topic)return
+  if(msg.event==='phx_reply'&&msg.payload?.status==='ok'){
+   joined=true;backoff=1000;clearTimeout(timeout);schedule()
+  }
+  if(msg.event==='broadcast'&&msg.payload?.event==='updated')schedule()
+ }
+ ws.onclose=()=>{
+  clearTimeout(timeout)
+  if(ws!==socket)return
+  disconnect()
+  if(closing||document.hidden)return
+  schedule(1000)
+  retry=setTimeout(connect,backoff)
+  backoff=Math.min(30000,backoff*2)
+ }
+}
+function resume(){
+ if(document.hidden)return disconnect()
+ schedule();connect()
+}
+document.addEventListener('visibilitychange',resume)
+window.addEventListener('pagehide',disconnect)
+window.addEventListener('online',resume)
+update();display();schedule(3500);connect()
 if(!leagueOnly){
  loadRoster()
  Promise.all(['s2_hall_stats','s2_ballon_hall'].map(name=>publicRow(name).catch(()=>[]))).then(([rows,awards])=>{
