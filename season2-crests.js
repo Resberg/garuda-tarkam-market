@@ -46,13 +46,18 @@ const seasonCrest=(()=>{
     const bg=['1e449c','972842','087456','69379f'][hash%4];
     return [letters,bg,'ffda78',hash%3,'<text x="32" y="38" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="900" fill="white">'+letters+'</text>'];
   }
-  return (name,size=48)=>{
+  const find=name=>{
     const key=String(name).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
-    const [code,bg,accent,shape,icon]=Object.hasOwn(clubs,key)?clubs[key]:fallback(key);
+    return Object.hasOwn(clubs,key)?clubs[key]:fallback(key);
+  };
+  const crest=(name,size=48)=>{
+    const [code,bg,accent,shape,icon]=find(name);
     const frame=shapes[shape];
     return '<svg class="club-crest-svg" width="'+size+'" height="'+size+'" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+code+'" color="#'+accent+'">'+
       '<path d="'+frame+'" fill="'+ink+'" stroke="#'+accent+'" stroke-width="3" stroke-linejoin="round"/>'+
       '<path d="'+frame+'" fill="#'+bg+'" transform="translate(3.2 3.2) scale(.9)"/>'+
       '<g transform="translate(1.6 1.6) scale(.95)">'+icon+'</g></svg>';
   };
+  crest.kit=name=>{const [,bg,accent]=find(name);return {primary:'#'+bg,secondary:ink,accent:'#'+accent,gk:'#b53333',pattern:'sash'};};
+  return crest;
 })();

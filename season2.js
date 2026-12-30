@@ -879,6 +879,10 @@
     const button=e.target.closest('button[data-club]');
     if(button)drawClubs(button.dataset.club);
   };
+  $('homeClubs').addEventListener('click',e=>{
+    const club=e.target.closest('[data-club]');
+    if(club)drawClubs(club.dataset.club);
+  });
   function updateBook(){
     renderProfile();
     $('bookTime').textContent=rosterTime&&boardTime?'Kartu LIVE diperiksa pukul '+rosterTime+' · OVR mengikuti LIVE · Cek ulang tiap 30 detik.':'Menunggu data LIVE dan tim yang diterima…';
@@ -1091,6 +1095,7 @@
     let leagueData;
     if(!quiet||!$('hall-of-fame').hidden||!$('season2').hidden)void loadHall();
     if(!quiet||!$('season2').hidden)request('rpc/s2_population_read',{method:'POST',data:{}}).then(x=>window.Gazette?.population(x)).catch(()=>{});
+    if(!quiet||!$('season2').hidden)request('rpc/s2_sawer_top',{method:'POST',data:{}}).then(x=>window.Gazette?.sawer(x)).catch(()=>{});
     if(!quiet||boardSearch.value.trim())searchDirectory();
     const rosterPending=loadRoster(quiet);
     $('boardRefresh').disabled=true;

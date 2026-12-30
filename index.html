@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="season2.css?v=31" />
 <script defer src="/pemain/account.js"></script>
 <link rel="stylesheet" href="/pemain/account.css">
-<link rel="stylesheet" href="gazette.css?v=3">
+<link rel="stylesheet" href="gazette.css?v=4">
 </head>
 <body>
   <!-- Night Stadium Spotlight Header (Inspired by @garudafc.id) -->
@@ -122,11 +122,11 @@
       </button>
     </nav>
     <nav class="main-nav container season-hidden" id="s2Nav" aria-label="Navigasi Season 2">
-      <a class="nav-tab" href="#season2">Beranda</a>
+      <a class="nav-tab" href="#season2"><span>🏟️</span> Beranda</a>
       <a class="nav-tab" href="#daftar-pemain"><span>⚽</span> Daftar Pemain</a>
       <a class="nav-tab" href="#hall-of-fame"><span>🏆</span> Hall of Fame</a>
       <a class="nav-tab" href="#pengajuan-s2"><span>📋</span> Pengajuan Tim S2</a>
-      <a class="nav-tab" href="#klub-s2"><span>🏟️</span> Klub &amp; Akademi</a>
+      <a class="nav-tab" href="#klub-s2"><span>🛡️</span> Klub &amp; Akademi</a>
       <a class="nav-tab" href="#liga-s2"><span>📊</span> Bagan &amp; Bursa</a>
     </nav>
   </header>
@@ -134,20 +134,29 @@
   <main class="container main-content">
     <!-- SEASON 2 -->
     <section id="view-season2" class="view-section season2-view" aria-label="Liga Tarkam Season 2">
-      <section id="season2" hidden aria-label="Kabar Liga Tarkam">
-        <div class="folio"><span id="edition"></span><span id="population">Populasi · @garudafc.id</span></div>
-        <div class="paperHeading"><h1>Kabar Liga Tarkam</h1><span id="pageNews"></span><button type="button" aria-controls="press" aria-label="Berita sebelumnya" id="newsPrev">←</button><button type="button" aria-controls="press" aria-label="Berita berikutnya" id="newsNext">→</button></div>
-        <dialog id="readStory" aria-labelledby="storyTitle"><form method="dialog"><button aria-label="Tutup berita">×</button></form><div></div></dialog>
-        <div class="paperGrid">
-          <div id="press" tabindex="0" role="region" aria-label="Berita liga, geser untuk lainnya">Memuat kabar liga…</div>
-          <aside class="rail">
-            <section><h2>Pertandingan terdekat</h2><div id="fixture">Memuat bagan…</div></section>
-            <section><h2>Top pendukung</h2><div id="fanTabs"><button aria-pressed="true">Top Gift</button><button aria-pressed="false">Top Sawer</button></div>
-            <div id="fanList">Memuat peringkat…</div></section>
-          </aside>
+      <section id="season2" hidden aria-label="Beranda Liga Tarkam">
+        <div class="matchday">
+          <div class="matchTop"><h1>Liga Tarkam Season 2</h1><span id="edition"></span></div>
+          <div id="fixture">Memuat pertandingan…</div>
         </div>
+        <div class="header-stats" id="leagueStats"></div>
+        <dialog id="readStory" aria-labelledby="storyTitle"><form method="dialog"><button aria-label="Tutup berita">✕</button></form><div></div></dialog>
+        <div class="homeGrid">
+          <section class="homeCard"><h2>Kabar terbaru</h2><div id="press">Memuat kabar liga…</div></section>
+          <section class="homeCard"><h2>Jadwal berikutnya</h2><div id="upcoming">Memuat jadwal…</div><a class="more" href="#liga-s2">Lihat bagan lengkap</a></section>
+        </div>
+        <div class="fans">
+          <section class="sawer">
+            <div><h2>Dukung Garuda FC</h2>
+            <p>Patungan bensin lampu stadion lewat Saweria. Sukarela, tidak menaikkan OVR dan tidak menjamin masuk skuad.</p>
+            <a href="https://saweria.co/garudafc" target="_blank" rel="noopener noreferrer">Buka Saweria</a></div>
+            <img src="support-qr.jpg?v=20261130w" width="647" height="800" loading="lazy" alt="Kode QR menuju saweria.co/garudafc">
+          </section>
+          <section class="homeCard"><h2>Top Sawer</h2><div id="sawerList">Memuat peringkat…</div></section>
+          <section class="homeCard"><h2>Top Gift LIVE</h2><div id="giftList">Memuat peringkat…</div></section>
+        </div>
+        <section class="homeClubs"><h2>24 klub Season 2</h2><div class="club-selector" id="homeClubs"></div></section>
       </section>
-      <div class="paperLinks"><button type="button" id="oldLeague">Arsip Season 1</button><button type="button" id="paperSupport">Dukung kreator</button><button type="button" id="paperRules">Aturan LIVE</button></div>
       <aside class="s2-channel" aria-label="Saluran WhatsApp Garuda Eleven FC">
         <div>
           <strong>Kabar Season 2</strong>
@@ -161,6 +170,7 @@
           Ikuti Saluran WhatsApp
         </a>
       </aside>
+      <div class="paperLinks"><button type="button" id="oldLeague">Arsip Season 1</button></div>
       <div class="s2-hero-card">
         <section id="daftar-pemain" aria-labelledby="rosterTitle">
           <div class="roster-head">
@@ -822,13 +832,11 @@
       </p>
 
       <div class="support-qr-wrap">
-        <img src="support-qr.jpg?v=20261130w" alt="QRIS Support Kreator Team Garuda" class="support-qr-img" />
+        <img src="support-qr.jpg?v=20261130w" alt="Kode QR menuju saweria.co/garudafc" class="support-qr-img" />
       </div>
 
       <div class="support-actions">
-        <a href="support-qr.jpg" download="support-team-garuda-qr.jpg" class="support-download-btn">
-          📥 Simpan Gambar QR (Scan via DANA / E-Wallet)
-        </a>
+        <a href="https://saweria.co/garudafc" target="_blank" rel="noopener noreferrer" class="support-download-btn">Buka Saweria</a>
       </div>
 
       <div class="support-note">
@@ -954,12 +962,12 @@
   <script src="data.js?v=20261210a"></script>
   <script src="antrian.js?v=20261210a"></script>
   <script src="characterSvg.js?v=20261224a"></script>
-  <script src="app.js?v=s2-12"></script>
-  <script src="season2-crests.js?v=1"></script>
+  <script src="app.js?v=s2-13"></script>
+  <script src="season2-crests.js?v=2"></script>
   <script src="season2-cup.js?v=5"></script>
   <script src="admin.js?v=s2-13"></script>
-  <script src="gazette.js?v=3"></script>
+  <script src="gazette.js?v=4"></script>
   <script src="season2-league.js?v=11"></script>
-  <script src="season2.js?v=36"></script>
+  <script src="season2.js?v=37"></script>
 </body>
 </html>

@@ -116,7 +116,7 @@ function selectSeasonPanel() {
   for(const tab of tabs){
     const active = tab===selected;
     tab.classList.toggle('active',active);
-    if(active)tab.setAttribute('aria-current','page');
+    if(active){tab.setAttribute('aria-current','page');tab.parentElement.scrollLeft=tab.offsetLeft-20;}
     else tab.removeAttribute('aria-current');
     document.getElementById(tab.hash.slice(1)).hidden=!active;
   }
