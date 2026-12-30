@@ -1,3 +1,4 @@
+import {setup} from './market.js'
 import {estates} from '/sandbox-tiktok/karier/rig/estates.js'
 import {homes} from '/sandbox-tiktok/plan.js'
 const $=id=>document.getElementById(id)
@@ -58,7 +59,8 @@ function broadcast(){
 stream.onmessage=broadcast
 $('preview').href='/sandbox-tiktok/karier/preview.html?v=registered1#'+channel
 const visitor=snap.source==='visitor',leagueOnly=snap.source!=='live'
-const tabs=leagueOnly?['Karier','Jelajah Kota','Klub','Statistik']:['Karier','Jelajah Kota','Rumah','Peta','Klub','Statistik','Bank NB','Trofi']
+const market=setup(session.ticket,publicKey,exit)
+const tabs=['Karier','Prestasi','Market','Statistik','Klub','Jelajah Kota',...(leagueOnly?[]:['Rumah','Peta','Bank NB'])]
 const actions={idle:'Santai',juggle:'Juggling',goal:'Selebrasi'}
 const row=(name,right)=>'<div class="row"><span>'+esc(name)+'</span><b>'+right+'</b></div>'
 const card=(heading,body)=>'<section class="card"><h2>'+esc(heading)+'</h2>'+body+'</section>'
@@ -71,7 +73,7 @@ const address=()=>homes[s.plot]?.[2]??'—'
 const source=()=> (snap.edited?'Diedit admin · ':'')+(visitor?'Pengunjung':leagueOnly?'Season 2':'Data LIVE · '+new Date(snap.synced).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB')
 function fitness(){
  if(visitor)return card('Mulai karier','<p>Ikuti LIVE Garuda FC dengan akun TikTok yang sama. Setelah data pemain tersedia, masuk kembali untuk melihat progresmu.</p>')
- if(leagueOnly)return card('Atribut Season 2',Object.entries(s.attributes||{}).map(([k,v])=>row(k.toUpperCase(),value(v))).join(''))
+ if(leagueOnly)return card('Atribut Season 2',Object.entries(s.attributes||{}).map(([k,v])=>row(k.toUpperCase(),value(v))+(Number.isFinite(v)?meter(v):'')).join('')||'Belum tersedia')
  return card('Kondisi pemain',Object.entries({fisik:'Fisik',skill:'Skill',stamina:'Stamina',energi:'Energi',kompak:'Kekompakan'}).map(([key,label])=>{
   const n=s.life?.[key];return row(label,value(n))+(Number.isFinite(n)?meter(n):'')
  }).join(''))
@@ -90,23 +92,24 @@ function metrics(){
 function club(){
  const clubName=team||s.club
  const real=roster.filter(p=>(p.team||p.club)===clubName)
- if(leagueOnly&&!visitor)real.unshift(s)
- return card('Skuad · '+clubName,'<p>Direktori publik saat dibuka.</p>'+(!loaded?'Memuat…':real.length?real.map(p=>row('#'+(p.number??'–')+' · '+p.name,esc(p.role)+' · '+esc(p.ovr))).join(''):'Skuad belum tersedia.')+strip(['<a class="link" href="/#klub-s2" target="_blank" rel="noopener">Formasi resmi ↗</a>']))
+ if(leagueOnly&&!visitor&&!real.some(own))real.unshift(s)
+ return card('Skuad · '+clubName,'<p>Direktori publik saat dibuka.</p>'+(!loaded?'Memuat…':real.length?real.map(p=>row('#'+(p.number??'–')+' · '+p.name,esc(p.role)+' · '+esc(p.ovr))).join(''):'Skuad belum tersedia.')+strip(['<a class="link" href="/#klub-s2">Formasi resmi ↗</a>']))
 }
 function screen(){
  switch(tab){
- case 'Karier':return grid(metrics(),bank())
+ case 'Karier':return grid(metrics(),visitor?'':bank()||club())
  case 'Jelajah Kota':return grid(summary(),card('Kamera kota','<p>Tur otomatis tetap berjalan. Pilih Ikuti saya untuk melihat ilustrasi aktivitas LIVE yang tersedia. Kalau offline, kamera mengarah ke rumah. Geser untuk menjelajah bebas.</p>'))
  case 'Rumah':return ''
  case 'Peta':return '<div id="city"></div>'
- case 'Klub':return grid(club(),card('Kompetisi','<a class="link" href="/#liga-s2" target="_blank" rel="noopener">Bagan resmi ↗</a>'))
+ case 'Klub':return grid(club(),card('Kompetisi','<a class="link" href="/#liga-s2">Bagan resmi ↗</a>'))
  case 'Statistik':return grid(metrics(),fitness())
  case 'Bank NB':return bank()
- case 'Trofi':return ''
+ case 'Prestasi':return '<div id="honors" class="grid">Memuat prestasi…</div>'
+ case 'Market':return market.market()
  }
 }
 function display(){
- $('board').hidden=!['Karier','Rumah','Trofi'].includes(tab)
+ $('board').hidden=!['Karier','Rumah','Prestasi'].includes(tab)
  $('tour').hidden=tab!=='Jelajah Kota'
  if(tab==='Jelajah Kota'&&!$('tour').src)$('tour').src=$('preview').href
  $('nav').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" class="'+(tab===t?'active':'')+'">'+t+'</button>').join('')
@@ -114,19 +117,20 @@ function display(){
  $('nav').scrollLeft=active.offsetLeft-$('nav').offsetLeft-70
  $('wallet').textContent=visitor?'Pengunjung':leagueOnly?'Season 2':nb(s.wallet)
  const matchLabel=!visitor?'TikTok @'+s.tiktok.replace(/^@/,'')+' cocok dengan profil pemain · ':''
- $('source').textContent=matchLabel+source()+' · '+(online?'Hanya baca':'Koneksi terputus · menampilkan salinan terakhir')
+ $('source').textContent=matchLabel+source()+' · '+(online?(tab==='Market'?'Lelang aktif':'Hanya baca'):'Koneksi terputus · menampilkan salinan terakhir')
  $('identity').innerHTML='<small>'+esc(s.tier)+' · '+esc(s.role)+'</small><h1 dir="auto">'+esc(s.name)+'</h1><p>'+(s.number==='–'?'':'#'+esc(s.number)+' · ')+esc(s.club)+'</p><div class="ovr">'+value(s.ovr)+' <span>OVR</span></div><div class="meter">Stamina · '+value(s.life?.stamina)+(Number.isFinite(s.life?.stamina)?meter(s.life.stamina):'')+'</div>'
  if(leagueOnly)$('identity').querySelector('.meter').remove()
- $('control').innerHTML=tab==='Rumah'?'<button data-action="interior">'+(inside?'Lihat fasad':'Masuk rumah')+'</button>':tab==='Trofi'?'<b>Piala Nusa · Pratinjau 3D</b>':Object.entries(actions).map(([k,v])=>'<button class="'+(k===pose?'active':'')+'" data-pose="'+k+'">'+v+'</button>').join('')
- $('side').innerHTML=tab==='Rumah'?summary()+card(estates[s.level][0],'<p>'+esc(estates[s.level][1])+'</p>'):tab==='Trofi'?card('Ruang trofi',row('Ballon d’Or',value(titles))+'<p>Pratinjau piala 3D</p>'):summary()+fitness()
- $('screen').innerHTML=screen()
+ $('control').innerHTML=tab==='Rumah'?'<button data-action="interior">'+(inside?'Lihat fasad':'Masuk rumah')+'</button>':tab==='Prestasi'?'<b>Piala Nusa · Pratinjau 3D</b>':Object.entries(actions).map(([k,v])=>'<button class="'+(k===pose?'active':'')+'" data-pose="'+k+'">'+v+'</button>').join('')
+ $('side').innerHTML=tab==='Rumah'?summary()+card(estates[s.level][0],'<p>'+esc(estates[s.level][1])+'</p>'):tab==='Prestasi'?market.trophies(titles):summary()+fitness()
+ if(tab!=='Market'||!$('auction'))$('screen').innerHTML=screen()
+ market.mount()
  if(visitor&&!s.ovr)$('identity').querySelector('.ovr').remove()
  if(tab==='Peta'){
   const root=$('city')
   import('/sandbox-tiktok/map.js').then(({cityMap})=>{if(root.isConnected)cityMap(root,s.plot)}).catch(()=>root.textContent='Peta tidak tersedia.')
  }
- if(tab==='Klub'&&!loaded)loadRoster()
- draw?.(s,tab==='Rumah'?(inside?'inside':'home'):tab==='Trofi'?'cup':pose)
+ if((tab==='Klub'||tab==='Karier'&&leagueOnly&&!visitor)&&!loaded)loadRoster()
+ draw?.(s,tab==='Rumah'?(inside?'inside':'home'):tab==='Prestasi'?'cup':pose)
  broadcast()
 }
 const own=p=>p.tiktok?.replace(/^@/,'').toLowerCase()===snap.card.tiktok
@@ -141,7 +145,7 @@ async function loadRoster(){
  try{
   roster=await publicRow('s2_rosters')
   team=roster.find(own)?.team
-  if(tab==='Karier')display()
+  if(tab==='Karier'){loaded=true;display()}
  }catch{}finally{loaded=true;loading=false;if(tab==='Klub')display()}
 }
 
@@ -236,11 +240,11 @@ document.addEventListener('visibilitychange',resume)
 window.addEventListener('pagehide',disconnect)
 window.addEventListener('online',resume)
 update();display();schedule(3500);connect()
-if(!leagueOnly){
+if(!visitor){
  loadRoster()
- Promise.all(['s2_hall_stats','s2_ballon_hall'].map(name=>publicRow(name).catch(()=>[]))).then(([rows,awards])=>{
-  stats=rows.find(own);titles=awards.find(own)?.titles
-  if(['Karier','Trofi','Statistik'].includes(tab))display()
+ Promise.all(['s2_hall_stats','s2_ballon_hall'].map(name=>publicRow(name).catch(()=>null))).then(([rows,awards])=>{
+  stats=rows?.find(own);titles=awards?(awards.find(own)?.titles??0):undefined
+  if(['Karier','Prestasi','Statistik'].includes(tab))display()
  })
 }
 import('/sandbox-tiktok/karier/stage.js?v=registered1').then(({stage})=>{draw=stage($('model'));display()}).catch(e=>{console.error(e);$('control').textContent='3D tidak tersedia. Aktifkan WebGL untuk melihat pemain.'})

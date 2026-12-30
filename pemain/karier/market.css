@@ -1,0 +1,24 @@
+#nav{flex-wrap:wrap;justify-content:center;margin-block:8px;background:#101e36cc;border:1px solid #354966;border-radius:20px;padding:6px}
+#nav button{border-radius:16px;padding:10px 14px}
+#nav .active{background:white;color:#132447}
+#screen .card,#side .card{background:linear-gradient(145deg,#163752e6,#101e38f5);border-color:#43617a}
+#screen .showcase,.prize{text-align:center}
+#screen .showcase{background:radial-gradient(ellipse at 50% 35%,#25657b,#101e38 72%);display:grid;align-content:center}
+#clock,.goldCount{display:block;font-size:30px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+#art h2{font-size:28px;margin:5px 0 23px}
+.crest{font-size:16px;display:grid;align-content:center;justify-items:center;width:9em;height:10em;margin:0 auto 14px;background:linear-gradient(140deg,#fff9,transparent 47%,#0003),var(--tone);clip-path:polygon(50% 0,100% 16%,91% 70%,50% 100%,9% 70%,0 16%);color:#0b1a32}
+.crest strong{font:900 4.4em/1 system-ui}.crest small{font:bold .7em/2 system-ui;color:inherit;letter-spacing:.12em}
+.c0{--tone:#fd8052}.c1{--tone:#78daff}.c2{--tone:#ffda68}.c3{--tone:#b69cff}.c4{--tone:#53e4c1}.c5{--tone:#ff7987}.c6{--tone:#9daffd}
+#history .crest{font-size:5px;margin:0}#history span{flex:1}
+#bidForm{display:flex;gap:8px;margin:18px 0 10px}#amount{min-width:0;flex:1;border-radius:12px;padding:12px;background:#091629;border:1px solid #557392;color:white;font:inherit}
+#bid:disabled{opacity:.5}#hint{color:var(--mint)}#bidMsg{color:var(--gold)}
+.prize>span{display:inline-block;font-size:28px;color:#8098ae}.prize.won>span,.prize.won b{color:var(--gold)}
+#honors{margin-top:15px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){#nav button{padding:8px 9px;font-size:13px;flex:auto}#honors{grid-template-columns:repeat(2,1fr)}.prize{padding:12px}.prize h2{font-size:16px}.crest{font-size:12px}#art h2{font-size:22px;margin:4px 0 10px}}
+@media(max-width:760px){
+ header{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;padding-bottom:2px}
+ .brand{grid-column:1 / 3}#logout{grid-row:1;grid-column:3;padding:7px 11px}
+ #preview{margin:0;grid-row:2;grid-column:2}#wallet{grid-column:3;grid-row:2}
+ #nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #nav button{padding-inline:1px}
+}
