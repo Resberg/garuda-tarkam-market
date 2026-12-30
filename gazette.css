@@ -107,3 +107,40 @@ body.sports:has(#season2:not([hidden])){background:#f4f1e8}
 #season2 :focus-visible,.sports #s2Nav a:focus-visible{outline:3px solid #3682d3;outline-offset:-3px}
 #season2 #fanTabs button:hover{box-shadow:inset 0 -3px #ce7832}
 .sports .s2-channel a{min-height:44px}
+
+/* Compact newspaper rail */
+#season2 .paperHeading{display:flex;align-items:center;gap:4px;padding:6px 0}
+#season2 .paperHeading h1{margin-right:auto;text-align:left;font-size:clamp(21px,4vw,31px);padding:0;border:0}
+.paperHeading button,#readStory button{background:transparent;color:inherit;border:1px solid var(--rule);font:22px Georgia;cursor:pointer;width:44px;height:44px;flex:none}
+.paperHeading button:disabled{opacity:.35;cursor:default}
+.paperHeading button:enabled:hover,#readStory button:hover{background:#e7e2d3}
+#season2 .paperGrid{display:block;padding:0}
+#season2 #press{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a09783 transparent;padding-bottom:6px}
+#season2 #press>*{scroll-snap-align:start;position:relative;flex:0 0 min(86%,315px);height:138px;margin:0;padding:10px 12px;background:#fffdf6;border:1px solid var(--rule);border-top:3px solid var(--ink);overflow:hidden}
+#season2 #press .splash{padding-right:103px;border-top-color:var(--accent)}
+#press .splash figure{position:absolute;inset:0 0 0 auto;width:94px}
+#press .splash img{height:100%;object-fit:cover}
+#season2 #press :is(h2,h3){font-size:20px;line-height:1.05;margin:5px 0;letter-spacing:-.035em;text-wrap:initial}
+#press button{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+#press button:after{content:"";position:absolute;inset:0;z-index:1}
+#press button:hover{color:var(--accent)}
+#season2 #press small{font-size:10px}
+#season2 #press p{font:13px/1.4 Georgia,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#515d69}
+#season2 #press .splash p{display:none}
+#season2 .rail{display:grid;grid-template-columns:1fr 1fr;gap:32px;border:none;padding:0;margin:14px 0 0}
+#season2 .rail section+section{margin:0}
+#season2 .rail section h2{font-size:24px;border-top:3px solid;padding:9px 0}
+#season2 #readStory{margin:auto;padding:20px;border:0;background:#fffdf6;color:var(--ink);width:min(94vw,580px);max-height:85dvh;overflow-y:auto}
+#readStory::backdrop{background:#09162cc2}
+#readStory form{float:right}
+#season2 #readStory :is(h2,h3){font-size:30px;margin:14px 0}
+#readStory p{white-space:pre-line;font:18px/1.5 Georgia,serif;margin:12px 0}
+#readStory details{display:block}
+@media(max-width:760px){
+ #season2 .rail{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+ #season2 #press .splash{padding-right:86px}
+ #press .splash figure{width:78px}
+ #season2 #press :is(h2,h3){font-size:18px}
+ #season2 .rail section h2{font-size:22px}
+}
+#season2 #press>*{order:0}

@@ -897,6 +897,17 @@
   // Notifications carry no ratings. Always read authoritative cards over REST.
   const activeS2=()=>!document.hidden && ($('view-season2').classList.contains('active') || $('adminModal').classList.contains('open'));
   let socket,heartbeat,retry,refreshHint,lastHint=0;
+  let giftTimer, lastGiftCheck=0
+  function changedGifts(){
+    if(giftTimer||!activeS2()||($('season2').hidden&&$('hall-of-fame').hidden))return
+    giftTimer=setTimeout(()=>{
+      giftTimer=null
+      if(!activeS2())return
+      if($('hallRefresh').disabled){lastGiftCheck=Date.now();changedGifts();return}
+      lastGiftCheck=Date.now()
+      void loadHall()
+    },Math.max(100,2000-(Date.now()-lastGiftCheck)))
+  }
   function changedRoster(){
     if(refreshHint||!activeS2())return;
     refreshHint=setTimeout(()=>{
@@ -934,6 +945,7 @@
       try{message=JSON.parse(data);}catch{return;}
       if(message.event==='phx_reply')lastReply=Date.now();
       if(message.event==='phx_error'||message.payload?.status==='error')ws.close();
+      if(message.topic==='realtime:s2-roster'&&message.event==='broadcast'&&message.payload?.event==='gift')changedGifts();
       if(message.topic==='realtime:s2-roster'&&message.event==='broadcast'&&message.payload?.event==='updated')changedRoster();
     };
     ws.onclose=()=>{

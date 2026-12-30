@@ -26,6 +26,16 @@ window.Gazette=(()=>{
  const rounds=m=>m.updates.knockout?S2Cup.rounds(m.updates.knockout,m.MATCHES):[]
  const planned={'32-14':'2026-12-31','32-16':'2027-01-01',...Object.fromEntries(Array.from({length:8},(_,i)=>['16-'+(i+1),'2027-01-0'+(i+2)]))}
  const pending=m=>rounds(m).flatMap(r=>r.games).filter(g=>!g.winner&&g.home&&g.away&&!g.bye)
+ const strip=$('press'),reader=$('readStory')
+ function arrows(){
+  $('newsPrev').disabled=strip.scrollLeft<2
+  $('newsNext').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2
+ }
+ strip.onscroll=arrows
+ new ResizeObserver(arrows).observe(strip)
+ for(const [id,dir] of [['newsNext',1],['newsPrev',-1]]){
+  $(id).onclick=()=>strip.scrollBy({left:dir*(strip.firstElementChild.offsetWidth+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
  function update(m){
   const key=JSON.stringify([day(),m.updates.news,m.updates.knockout,m.MATCHES])
   if(signature===key)return
@@ -49,7 +59,27 @@ window.Gazette=(()=>{
   const lead=last&&last===ojol
   $('press').innerHTML=(main?'<article class="editorial"><small>Dari redaksi</small><h2>'+esc(main)+'</h2><p>'+esc(config.body)+'</p></article>':'')+
    (lead?'<article class="splash"><small>Sorotan · 32 besar</small><h2>Gol Yafiq dianulir, FOMO lolos tipis</h2><figure><img src="kabar-ojol.webp" width="1080" height="684" alt="Yafiq memprotes keputusan wasit di depan pendukung Persatuan Ojol"><figcaption>Persatuan Ojol vs FOMO &nbsp; / &nbsp; Garuda FC</figcaption></figure><p>Yafiq sempat merayakan hat-trick pada menit 90+3. VAR membatalkannya karena offside. Persatuan Ojol menang 4–3 di leg kedua, tetapi FOMO unggul agregat 5–4.</p><details><summary>Baca selengkapnya</summary><p>RooL! dan CLIF membawa FOMO menang 2–0 di leg pertama. Di pertemuan kedua, dua gol Yafiq serta gol Fatir dan Muzaki membuat Ojol menyamakan agregat.</p><p>Umpan CLIF mengenai pinggul pemain nomor 75 pada menit 73. Gol itu menentukan langkah FOMO ke babak 16 besar menghadapi Elang Jawa FC.</p></details></article>':last?'<div class="editorial"><small>Hasil terbaru</small><h2>'+title(last)+'</h2><p>'+esc(last.home.name)+' '+last.score.hs+'–'+last.score.as+' '+esc(last.away.name)+'</p></div>':'<p>Menunggu hasil pertama Season 2.</p>')+
-   '<h2 class="ribbon">Hasil lainnya</h2><div class="reports">'+completed.filter(x=>x!==last).reverse().map(story).join('')+'</div>'
+   completed.filter(x=>x!==last).reverse().map(story).join('')
+  for(const item of [...strip.children]){
+   const heading=item.querySelector('h2,h3')
+   if(!heading)continue
+   const full=item.cloneNode(true)
+   full.querySelector('h2,h3').id='storyTitle'
+   full.querySelector('details')?.setAttribute('open','')
+   full.querySelector('summary')?.remove()
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=heading.textContent
+   button.onclick=()=>{
+    reader.querySelector('div').replaceChildren(full)
+    reader.showModal()
+    reader.scrollTop=0
+   }
+   heading.replaceChildren(button)
+   item.querySelector('details')?.remove()
+   item.querySelector('figcaption')?.remove()
+  }
+  requestAnimationFrame(arrows)
   signature=key
  }
  function editor(root,m,save){
