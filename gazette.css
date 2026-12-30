@@ -18,58 +18,40 @@
 .sports #view-season2.active{display:flex;flex-direction:column}
 .sports .s2-channel{order:3;margin:25px 0;background:none;border-width:1px;box-shadow:none}
 .sports #view-season2:has(#season2:not([hidden])) .s2-hero-card{display:none}
-body.sports:has(#season2:not([hidden])){background:#f4f1e8}
-.sports:has(#season2:not([hidden])) .s2-channel{color:#122339;border-color:#9bada2;border-radius:0}
-.sports:has(#season2:not([hidden])) .s2-channel p{color:#384a55}
-.sports:has(#season2:not([hidden])) .s2-channel a{background:#163e36;color:white}
 .sports:has(#season2:not([hidden])) .floating-support-btn{display:none}
-#season2{--ink:#101d31;--rule:#c1c2b9;--accent:#ad3022;color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere}
+#season2{--ink:var(--text-main);--rule:#343e59;--accent:var(--gold-bright);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere}
 #season2 a{color:inherit;text-decoration:none}
 #season2 a:hover,#season2 summary:hover{text-decoration:underline}
 #season2 .folio{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid;padding-bottom:11px;font:700 13px 'JetBrains Mono',monospace}
 #season2 .folio b{color:var(--accent)}
-#season2 #population small{font:inherit;font-size:11px;letter-spacing:0;color:#545d67}
+#season2 #population small{font:inherit;font-size:11px;letter-spacing:0;color:#b6c5df}
 #season2 h1,#season2 h2,#season2 h3{font-family:Georgia,'Times New Roman',serif;line-height:1.02;color:inherit;margin:0;letter-spacing:-.04em}
-#season2 h1{text-align:center;font-size:clamp(42px,7vw,96px);padding:13px 0 21px;border-bottom:6px double}
-#season2 .paperGrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(315px,1fr);gap:30px;padding-top:24px}
 #season2 small,#season2 figcaption{font:700 12px/1.4 'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.07em;text-transform:uppercase}
-#press .splash h2,#press .editorial h2{font-size:clamp(38px,4.2vw,61px);margin:8px 0 17px;text-wrap:balance}
 #season2 figure{margin:0}
 #season2 img{display:block;width:100%;height:auto;aspect-ratio:1.92;object-fit:cover}
 #season2 figcaption{font-size:11px;color:#52606b;margin:7px 0}
-#press p{font:20px/1.45 Georgia,serif;margin:12px 0;white-space:pre-line}
-#press summary,#season2 .more{font-weight:800;cursor:pointer;color:var(--accent);padding:10px 0}
-#season2 .rail{padding-left:28px;border-left:1px solid var(--rule)}
-#season2 .rail h2,#press .ribbon{font-size:29px;padding:10px 0 14px;border-top:4px solid}
-#press .ribbon,#season2 .rail section+section{margin-top:27px}
 #season2 .fixture{display:block;border-block-start:1px solid var(--rule);padding:12px 0}
-#season2 .fixture:first-child{text-align:center;background:#e9e5d8;padding:16px 6px;border:0}
+#season2 .fixture:first-child{text-align:center;background:var(--bg-card);padding:16px 6px;border:0}
 #season2 .fixture>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:14px}
 #season2 .fixture svg{display:block;margin:0 auto 7px}
-#season2 .fixture i{font:italic bold 16px Georgia;color:#697175}
+#season2 .fixture i{font:italic bold 16px Georgia;color:#a8bad0}
 #season2 .fixture p{font-size:15px;font-weight:800;margin-top:4px}
 #season2 .more{display:block;font-size:14px}
 #season2 #fanTabs{display:flex;border-bottom:2px solid}
-#fanTabs button{flex:1;border:0;background:transparent;min-height:44px;color:#13243a;font-size:15px;font-family:inherit;font-weight:800;cursor:pointer}
-#fanTabs button[aria-pressed=true]{background:#122339;color:white}
+#fanTabs button{flex:1;border:0;background:transparent;min-height:44px;color:#ccd6e9;font-size:15px;font-family:inherit;font-weight:800;cursor:pointer}
+#fanTabs button[aria-pressed=true]{background:var(--gold);color:var(--bg-night)}
 #fanList ol{list-style:none;padding:0;margin:0 0 9px}
 #fanList li{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;border-bottom:1px solid var(--rule);padding:11px 0;font-size:14px}
 #fanList li span,#fanList li strong{font:700 13px 'JetBrains Mono',monospace}
 #fanList li:first-child span{background:#ffcf50;text-align:center;color:#122339;padding-block:3px}
 #fanList p{padding:15px 0}
-#season2 #fanList small,#season2 #fixture>small{color:#515d69;text-transform:none;letter-spacing:0}
-#press .reports{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-#press .reports article,#press .editorial{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:10px}
-#press h3{font-size:25px;margin:6px 0}
-#press .reports p{font:600 14px/1.5 'Plus Jakarta Sans',sans-serif}
+#season2 #fanList small,#season2 #fixture>small{color:#a8bad0;text-transform:none;letter-spacing:0}
 .desk label,.desk input,.desk textarea{display:block;width:100%;margin:9px 0}
 .desk input,.desk textarea{background:#10192b;border:1px solid #718096;color:white;padding:12px;font:inherit;border-radius:7px}
 .desk h3{margin:18px 0;color:#ffda68}.desk [role=alert]{color:#ffa99d}
 @media(max-width:920px){
  .sports #s2Nav a.nav-tab{padding-inline:9px;font-size:13px}
  .sports .sportHead small{display:none}
- #season2 .paperGrid{gap:18px;grid-template-columns:minmax(0,1fr) 285px}
- #season2 .rail{padding-left:16px}
 }
 @media(max-width:760px){
  .sports .sportHead{height:63px;padding:0 14px}
@@ -81,66 +63,69 @@ body.sports:has(#season2:not([hidden])){background:#f4f1e8}
  .sports #s2Nav a.nav-tab{grid-column:auto;justify-content:center;white-space:normal;text-align:center;padding:5px 2px;font-size:clamp(11px,3vw,14px)}
  .sports .main-content{padding:16px 14px}
  #season2 .folio{display:grid;gap:6px;font-size:11px}
- #season2 h1{font-size:clamp(33px,9.8vw,67px);padding:10px 0 15px}
- #season2 .paperGrid{display:contents}
- #season2,#season2 .rail{display:flex;flex-direction:column}
- #season2 .rail{display:contents}
- #press{display:contents}#press .splash,#press .editorial{order:2;margin-top:18px}#press .ribbon,#press .reports{order:4}
- #season2 .rail section+section{order:3}
- #season2 .rail section:first-child h2{border-top:0;padding:12px 0 8px;font-size:23px}
  #season2 .fixture:first-child{display:grid;padding:9px 4px}
  #season2 .fixture>div{margin-top:6px;font-size:13px}
  #season2 .fixture svg{width:34px;height:34px;margin-bottom:3px}
  #season2 .fixture:not(:first-child){display:none}
  #season2 #fixture>small{float:left;margin-top:12px}
  #season2 .more{text-align:right;font-size:12px}
- #press .splash h2,#press .editorial h2{font-size:35px}
- #press .reports{grid-template-columns:1fr;gap:5px}
- #press p{font-size:18px}
- #season2 .rail{border:0;padding:0}
 }
 @media(prefers-reduced-motion:reduce){.sports .view-section.active{animation:none}}
 
 .sports .paperLinks{display:flex;gap:20px;flex-wrap:wrap;align-items:center;order:4;padding-bottom:26px}
 .paperLinks button{cursor:pointer;background:transparent;color:inherit;border:0;font:inherit;padding:10px 0;text-decoration:underline}
-.sports:has(#season2:not([hidden])) .paperLinks{color:#15253a}
 #season2 :focus-visible,.sports #s2Nav a:focus-visible{outline:3px solid #3682d3;outline-offset:-3px}
 #season2 #fanTabs button:hover{box-shadow:inset 0 -3px #ce7832}
 .sports .s2-channel a{min-height:44px}
 
-/* Compact newspaper rail */
-#season2 .paperHeading{display:flex;align-items:center;gap:4px;padding:6px 0}
-#season2 .paperHeading h1{margin-right:auto;text-align:left;font-size:clamp(21px,4vw,31px);padding:0;border:0}
-.paperHeading button,#readStory button{background:transparent;color:inherit;border:1px solid var(--rule);font:22px Georgia;cursor:pointer;width:44px;height:44px;flex:none}
+.sports .paperLinks{color:var(--text-main)}
+#season2{width:100%;max-width:1090px;margin:auto}
+#season2 .folio{border-color:var(--rule)}
+#season2 .paperHeading{display:flex;align-items:center;gap:6px;padding:12px 0}
+#season2 .paperHeading h1{margin-right:auto;font:800 clamp(18px,3vw,28px) Outfit,sans-serif}
+#pageNews{font:12px 'JetBrains Mono',monospace;color:var(--gold-bright);white-space:nowrap;margin-right:5px}
+.paperHeading button,#readStory button{background:transparent;color:inherit;border:1px solid var(--rule);border-radius:50%;font:21px Georgia;cursor:pointer;width:44px;height:44px;flex:none}
 .paperHeading button:disabled{opacity:.35;cursor:default}
-.paperHeading button:enabled:hover,#readStory button:hover{background:#e7e2d3}
-#season2 .paperGrid{display:block;padding:0}
-#season2 #press{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a09783 transparent;padding-bottom:6px}
-#season2 #press>*{scroll-snap-align:start;position:relative;flex:0 0 min(86%,315px);height:138px;margin:0;padding:10px 12px;background:#fffdf6;border:1px solid var(--rule);border-top:3px solid var(--ink);overflow:hidden}
-#season2 #press .splash{padding-right:103px;border-top-color:var(--accent)}
-#press .splash figure{position:absolute;inset:0 0 0 auto;width:94px}
-#press .splash img{height:100%;object-fit:cover}
-#season2 #press :is(h2,h3){font-size:20px;line-height:1.05;margin:5px 0;letter-spacing:-.035em;text-wrap:initial}
-#press button{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+.paperHeading button:enabled:hover,#readStory button:hover{background:var(--gold);color:#12182c}
+#season2 .paperGrid{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(300px,1fr);gap:28px}
+#press{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#78683f transparent;padding-bottom:8px}
+#press:after{content:"";flex:none;width:calc(7% - 12px)}
+#press>*,#season2 #readStory{background:#f1ebdc;color:#171e2b;--accent:#942b20;--rule:#a89e87;padding:clamp(16px,2.2vw,28px);border:1px solid #cdc6b6;font:17px/1.42 Georgia,serif}
+#press>*{flex:0 0 93%;scroll-snap-align:start;position:relative;min-width:0;min-height:610px;display:flex;flex-direction:column;container-type:inline-size}
+#season2 .mast{font:bold 43px/1 Georgia,serif;letter-spacing:-.065em;text-align:center;border-block:4px double;padding:7px 0}
+#press .mast{font-size:12cqw}
+#season2 .imprint,#press footer{display:flex;justify-content:space-between;border-bottom:1px solid;padding:5px 0;margin-bottom:16px;text-transform:uppercase;font:700 10px 'JetBrains Mono',monospace}
+#press footer{margin:auto 0 0;padding:10px 0 0;border-block:1px solid transparent;border-top-color:var(--rule);color:var(--accent)}
+#season2 :is(#press,#readStory) :is(h2,h3){font-size:clamp(26px,3vw,40px);line-height:1.03;margin:6px 0 14px;text-wrap:balance}
+#press button{display:block;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
 #press button:after{content:"";position:absolute;inset:0;z-index:1}
 #press button:hover{color:var(--accent)}
-#season2 #press small{font-size:10px}
-#season2 #press p{font:13px/1.4 Georgia,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#515d69}
-#season2 #press .splash p{display:none}
-#season2 .rail{display:grid;grid-template-columns:1fr 1fr;gap:32px;border:none;padding:0;margin:14px 0 0}
-#season2 .rail section+section{margin:0}
-#season2 .rail section h2{font-size:24px;border-top:3px solid;padding:9px 0}
-#season2 #readStory{margin:auto;padding:20px;border:0;background:#fffdf6;color:var(--ink);width:min(94vw,580px);max-height:85dvh;overflow-y:auto}
-#readStory::backdrop{background:#09162cc2}
-#readStory form{float:right}
-#season2 #readStory :is(h2,h3){font-size:30px;margin:14px 0}
-#readStory p{white-space:pre-line;font:18px/1.5 Georgia,serif;margin:12px 0}
-#readStory details{display:block}
+#season2 :is(#press,#readStory) p{white-space:pre-line;margin:0 0 12px}
+#season2 figcaption{font-size:10px;color:#545460;border-bottom:1px solid var(--rule);padding:5px 0;margin:0 0 12px}
+#season2 .duel{display:grid;grid-template-columns:1fr auto 1fr;text-align:center;align-items:center;gap:6px;padding:26px 0;margin:6px 0 20px;border-block:1px solid var(--rule);font:700 14px Outfit,sans-serif}
+.duel svg{display:block;margin:0 auto 10px;width:65px;height:65px}
+.duel strong{font:bold 38px Georgia}
+.duel small{display:block}
+#season2 .leg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px;border-top:1px solid var(--rule);padding:14px 0;font:700 14px Outfit,sans-serif}
+.leg small{grid-column:1/-1}
+.leg strong{font:bold 25px Georgia}
+#season2 .rail section{background:var(--bg-surface);border:1px solid var(--rule);border-radius:14px;padding:18px}
+#season2 .rail section+section{margin-top:16px}
+#season2 .rail h2{font:800 21px Outfit,sans-serif;margin:0 0 12px}
+#season2 .more{display:block;padding:9px 0;color:var(--gold-bright);font-weight:700}
+#season2 #readStory{margin:auto;width:min(94vw,580px);max-height:85dvh;overflow-y:auto}
+#readStory::backdrop{background:#06091de6}
+#readStory form{text-align:right;margin-bottom:6px}
+#readStory .mast{font-size:clamp(26px,7vw,45px)}
 @media(max-width:760px){
- #season2 .rail{display:flex;flex-direction:column;gap:12px;margin-top:4px}
- #season2 #press .splash{padding-right:86px}
- #press .splash figure{width:78px}
- #season2 #press :is(h2,h3){font-size:18px}
- #season2 .rail section h2{font-size:22px}
+ #season2 .paperGrid{display:block}
+ #season2 .rail{margin-top:14px}
+ #press>*{font-size:16px;min-height:540px}
+ #season2 .imprint{font-size:9px}
+ #season2 .paperHeading{gap:3px}
+ #season2 .duel,#season2 .leg{font-size:12px}
+ .duel svg{width:50px;height:50px}
+ #season2 .rail section{padding:14px}
 }
-#season2 #press>*{order:0}
+body.sports:has(#season2:not([hidden])){background:var(--bg-night)}
+@media(min-width:761px){#season2 .paperHeading{width:calc((100% - 28px)*.57806)}}

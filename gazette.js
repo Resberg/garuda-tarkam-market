@@ -28,6 +28,10 @@ window.Gazette=(()=>{
  const pending=m=>rounds(m).flatMap(r=>r.games).filter(g=>!g.winner&&g.home&&g.away&&!g.bye)
  const strip=$('press'),reader=$('readStory')
  function arrows(){
+  if(strip.clientWidth&&strip.firstElementChild){
+   const page=1+Math.round(strip.scrollLeft/(strip.firstElementChild.offsetWidth+12))
+   $('pageNews').textContent=page+' / '+strip.childElementCount
+  }
   $('newsPrev').disabled=strip.scrollLeft<2
   $('newsNext').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2
  }
@@ -55,14 +59,25 @@ window.Gazette=(()=>{
   const ojol=completed.find(g=>g.id==='32-12'&&g.winner.name==='FOMO'&&g.score.hs===5&&g.score.as===4)
   const main=config.headline
   const title=g=>esc(g.winner.name)+' lolos '+(g.score.penHome!=null?'lewat adu penalti':'dengan agregat '+Math.max(g.score.hs,g.score.as)+'–'+Math.min(g.score.hs,g.score.as))
-  const story=g=>'<article><small>'+esc(g.label.split(' · ')[0])+'</small><h3>'+title(g)+'</h3><p>'+esc(g.home.name)+' '+g.score.hs+'–'+g.score.as+' '+esc(g.away.name)+'</p></article>'
+  function story(g){
+   const a=esc(g.home.name),b=esc(g.away.name)
+   const leg=(i,x,y,r)=>r?'<div class="leg"><small>Leg '+i+'</small><b>'+x+'</b><strong>'+r.hs+'–'+r.as+'</strong><b>'+y+'</b></div>':''
+   const outcome=g.score.penHome!=null?'Adu penalti '+g.score.penHome+'–'+g.score.penAway:'Agregat'
+   return '<article><small>'+esc(g.label.split(' · ')[0])+'</small><h3>'+title(g)+'</h3>'+
+    '<div class="duel">'+club(g.home)+'<strong>'+g.score.hs+'–'+g.score.as+'<small>'+outcome+'</small></strong>'+club(g.away)+'</div>'+
+    '<p>'+a+' menjamu '+b+' pada leg pertama.'+(g.second?' Di kandang '+b+', leg kedua berakhir '+g.second.hs+'–'+g.second.as+'.':'')+'</p>'+
+    leg(1,a,b,g.first)+leg(2,b,a,g.second)+'</article>'
+  }
   const lead=last&&last===ojol
   $('press').innerHTML=(main?'<article class="editorial"><small>Dari redaksi</small><h2>'+esc(main)+'</h2><p>'+esc(config.body)+'</p></article>':'')+
-   (lead?'<article class="splash"><small>Sorotan · 32 besar</small><h2>Gol Yafiq dianulir, FOMO lolos tipis</h2><figure><img src="kabar-ojol.webp" width="1080" height="684" alt="Yafiq memprotes keputusan wasit di depan pendukung Persatuan Ojol"><figcaption>Persatuan Ojol vs FOMO &nbsp; / &nbsp; Garuda FC</figcaption></figure><p>Yafiq sempat merayakan hat-trick pada menit 90+3. VAR membatalkannya karena offside. Persatuan Ojol menang 4–3 di leg kedua, tetapi FOMO unggul agregat 5–4.</p><details><summary>Baca selengkapnya</summary><p>RooL! dan CLIF membawa FOMO menang 2–0 di leg pertama. Di pertemuan kedua, dua gol Yafiq serta gol Fatir dan Muzaki membuat Ojol menyamakan agregat.</p><p>Umpan CLIF mengenai pinggul pemain nomor 75 pada menit 73. Gol itu menentukan langkah FOMO ke babak 16 besar menghadapi Elang Jawa FC.</p></details></article>':last?'<div class="editorial"><small>Hasil terbaru</small><h2>'+title(last)+'</h2><p>'+esc(last.home.name)+' '+last.score.hs+'–'+last.score.as+' '+esc(last.away.name)+'</p></div>':'<p>Menunggu hasil pertama Season 2.</p>')+
+   (lead?'<article class="splash"><small>Sorotan · 32 besar</small><h2>Gol Yafiq dianulir, FOMO lolos tipis</h2><figure><img src="kabar-ojol.webp" width="1080" height="684" alt="Yafiq memprotes keputusan wasit di depan pendukung Persatuan Ojol"><figcaption>Persatuan Ojol vs FOMO &nbsp; / &nbsp; Garuda FC</figcaption></figure><p>Yafiq sempat merayakan hat-trick pada menit 90+3. VAR membatalkannya karena offside. Persatuan Ojol menang 4–3 di leg kedua, tetapi FOMO unggul agregat 5–4.</p><details><summary>Baca selengkapnya</summary><p>RooL! dan CLIF membawa FOMO menang 2–0 di leg pertama. Di pertemuan kedua, dua gol Yafiq serta gol Fatir dan Muzaki membuat Ojol menyamakan agregat.</p><p>Umpan CLIF mengenai pinggul pemain nomor 75 pada menit 73. Gol itu menentukan langkah FOMO ke babak 16 besar menghadapi Elang Jawa FC.</p></details></article>':last?story(last):'<p>Menunggu hasil pertama Season 2.</p>')+
    completed.filter(x=>x!==last).reverse().map(story).join('')
   for(const item of [...strip.children]){
    const heading=item.querySelector('h2,h3')
    if(!heading)continue
+   const page=Array.from(strip.children).indexOf(item)+1
+   item.insertAdjacentHTML('afterbegin','<header class="mast">Tarkam Sport</header><div class="imprint"><span>Garuda FC · Musim 02</span><span>Hal. '+String(page).padStart(2,'0')+'</span></div>')
+   item.querySelector('details')?.replaceWith(...item.querySelectorAll('details p'))
    const full=item.cloneNode(true)
    full.querySelector('h2,h3').id='storyTitle'
    full.querySelector('details')?.setAttribute('open','')
@@ -76,8 +91,7 @@ window.Gazette=(()=>{
     reader.scrollTop=0
    }
    heading.replaceChildren(button)
-   item.querySelector('details')?.remove()
-   item.querySelector('figcaption')?.remove()
+   item.insertAdjacentHTML('beforeend','<footer>LIHAT EDISI PENUH ↗</footer>')
   }
   requestAnimationFrame(arrows)
   signature=key
