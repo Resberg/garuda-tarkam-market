@@ -37,7 +37,17 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
       BASE_SNAPSHOT:snapshot,FORMATIONS:pitch,FORMATION_SLOTS:slots,base,approved,cards,player};
     applyLeagueChanges(changes,model,model);
     model.updates=model.__ADMIN_UPDATES__;
+    // Keep original roster IDs and LIVE handles as lookup keys across public username edits.
+    model.original=new Map([...snapshot.clubs.flatMap(c=>c.players),...snapshot.freeAgents,
+      ...(changes.addedPlayers||[]).map(a=>a.player)].map(p=>[p.id,handle(p)]));
+    model.aliases=new Map();
     model.members=new Map(model.ALL_PLAYERS.filter(handle).map(p=>[handle(p),p]));
+    for(const p of model.MARKET_PLAYERS){
+      const prior=model.original.get(p.id),now=handle(p);
+      if(!prior||!now||prior===now)continue;
+      model.aliases.set(prior,now);
+      if(model.members.get(now)?.id===p.id)model.members.set(prior,p);
+    }
     // LIVE cards keep the old club name, so anyone already in a Season 2 squad must be left out of every academy.
     model.academy=c=>cards.filter(p=>normalize(p.club)===normalize(c.name)&&!model.members.has(handle(p)));
     return model;
@@ -135,7 +145,7 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
     const managed=new Set([...model.updates.addedPlayers.map(a=>a.player.id),...model.updates.transfers.map(t=>t.playerId)]);
     const initial=[...model.BASE_SNAPSHOT.clubs.flatMap(c=>c.players),...model.BASE_SNAPSHOT.freeAgents];
     for(const [id,edit] of Object.entries(model.updates.playerEdits)){
-      if(edit.tiktok&&!handle(initial.find(p=>p.id===id)))managed.add(id);
+      if(edit.tiktok&&normalize(edit.tiktok)!==handle(initial.find(p=>p.id===id)))managed.add(id);
     }
     const moves=Object.create(null),seen=new Set();
     for(const p of model.MARKET_PLAYERS){
@@ -144,7 +154,11 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
       if(managed.has(p.id)&&!/^[-a-z0-9._]{1,64}$/.test(h))throw Error('Periksa username TikTok pemain.');
       if(seen.has(h))throw Error('@'+h+' sudah tercatat. Gunakan Transfer atau Promosi.');
       seen.add(h);
-      if(managed.has(p.id))moves[h]=p.role==='free'?null:p.clubName;
+      if(managed.has(p.id)){
+        moves[h]=p.role==='free'?null:p.clubName;
+        const prior=model.original.get(p.id);
+        if(prior&&prior!==h)moves[prior]=moves[h];
+      }
     }
     return moves;
   }
@@ -193,6 +207,13 @@ function createSeasonLeague({request,slots,pitch,normalize,source,refresh,adminK
         if(patch.playerEdits[t.playerId])Object.assign(patch.playerEdits[t.playerId],{number:t.newNumber,pos:t.newPos,ovr:t.newOvr,value:t.newValue});
       }
       const next=build(before.base,before.approved,before.cards,patch);
+      const previous=new Map(before.MARKET_PLAYERS.map(p=>[p.id,handle(p)]));
+      for(const p of next.MARKET_PLAYERS){
+        const h=handle(p),prior=next.original.get(p.id);
+        if(!h||h===prior||h===previous.get(p.id))continue;
+        if(next.aliases.has(h)||before.cards.some(c=>handle(c)===h))
+          throw Error('@'+h+' sudah terkait pemain LIVE atau riwayat pemain lain. Periksa akun sebelum melanjutkan.');
+      }
       for(const c of next.CLUBS){
         const prior=before.CLUBS.find(x=>x.id===c.id);
         const duplicates=(players,num)=>players.filter(p=>Number(p.number)===num).length;

@@ -159,8 +159,7 @@ function renderLeagueTool(content, {CLUBS,ALL_PLAYERS,MARKET_PLAYERS,MATCHES,FOR
     discipline:renderDisciplineTab,lineup:renderLineupTab,rumor:renderRumorAdminTab,history:renderHistoryTab};
   tabs[adminState.tab](content);
   {
-    const tt=content.querySelector('#edTiktok');
-    if(tt && tt.value)tt.readOnly=true;
+
     const tr=content.querySelector('#trNewOvr');
     if(tr)tr.value=MARKET_PLAYERS.find(p=>p.id===adminState.selectedTransferPlayerId).ovr;
   }
@@ -626,8 +625,9 @@ function renderEditTab(container) {
               <input type="text" id="edName" value="${escapeHtml(selected.name)}" required />
             </label>
             <label class="admin-field">
-              <span>Akun TikTok (opsional, tanpa @)</span>
-              <input type="text" id="edTiktok" value="${escapeHtml(selected.tiktok || '')}" placeholder="mis. sanzz08" />
+              <span>Username TikTok · Season 2</span>
+              <input type="text" id="edTiktok" autocapitalize="none" spellcheck="false" autocomplete="off" value="${escapeHtml(selected.tiktok || '')}" placeholder="mis. @sanzz08" />
+              <small>Ganti @username di liga setelah memeriksa pemiliknya. Login TikTok, saldo dan rumah tetap terpisah.</small>
             </label>
           </div>
 
@@ -799,7 +799,21 @@ function renderEditTab(container) {
       const trend = q('edTrend').value.trim() || selected.trend || '+1';
       const number = q('edNum').value.trim() || '–';
       const ciri = q('edCiri').value.trim();
-      const tiktok = q('edTiktok').value.trim().replace(/^@+/, '');
+      const field = q('edTiktok');
+      const clean = value => String(value||'').trim().replace(/^@/, '').toLowerCase();
+      const old = clean(selected.tiktok), tiktok = clean(field.value);
+      if(tiktok!==old){
+        const error = !tiktok ? 'Isi username baru untuk mengganti akun lama.'
+          : !/^[a-z0-9_.]{1,24}$/.test(tiktok)||tiktok.endsWith('.') ? 'Gunakan maksimal 24 karakter berupa huruf, angka, titik atau garis bawah. Jangan akhiri dengan titik.'
+          : MARKET_PLAYERS.some(p=>p.id!==selected.id&&clean(p.tiktok)===tiktok) ? '@'+tiktok+' sudah dipakai pemain lain.' : '';
+        if(error){
+          field.setCustomValidity(error);
+          field.oninput=()=>field.setCustomValidity('');
+          field.reportValidity();
+          return;
+        }
+        if(!confirm('Ubah username Season 2 untuk '+selected.name+' dari '+(old?'@'+old:'belum terisi')+' menjadi @'+tiktok+'?\nPastikan akun tersebut milik pemain yang sama. Akses login dan data LIVE tidak dipindahkan.'))return;
+      }
       const clampStat = (v, fb) => Math.max(25, Math.min(99, Number(v) || fb));
       const stats = {
         pac: clampStat(q('edStatPac').value, curStats.pac ?? 70),

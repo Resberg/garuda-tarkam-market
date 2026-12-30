@@ -729,16 +729,18 @@
   };
   function renderProfile(){
     if(!selectedPlayer)return;
-    const {name,tiktok}=selectedPlayer,handle=normalize(tiktok);
+    const {name,tiktok}=selectedPlayer;
+    const current=league.current,raw=normalize(tiktok);
+    const handle=current?.aliases.get(raw)||raw;
+    const original=current?.original.get(current.members.get(handle)?.id)||raw;
     // A display name alone cannot establish membership. Only join unnamed accounts
     // to a unique unlinked card, never to a TikTok account with a similar name.
     function unique(rows){
-      const found=rows.filter(p=>handle?normalize(p.tiktok)===handle:!p.tiktok&&p.name===name);
+      const found=rows.filter(p=>handle?normalize(p.tiktok)===original:!p.tiktok&&p.name===name);
       return found.length===1?found[0]:null;
     }
     const card=unique(liveCards),stats=unique(statCards)||('games' in selectedPlayer?selectedPlayer:null);
     const titles=unique(champions)?.titles??(hallErrors[0]?null:0);
-    const current=league.current;
     const picked=current?.members.get(handle);
     const owner=picked&&current.CLUBS.find(c=>c.id===picked.clubId);
     const team=current?(owner&&{...owner,players:[...owner.starters,...owner.subs]}):handle&&teams.find(t=>t.status==='approved'&&t.players.some(p=>normalize(p.tiktok)===handle));
@@ -971,7 +973,7 @@
     const archive=(list,tier)=>list.map(p=>({...p,tier,club:tier==='Season 1'?p.clubName:'',role:p.pos,style:p.ciri}));
     const current=league.current;
     const active=(current?.ALL_PLAYERS||[]).map(p=>({...p,tier:'Season 2',club:p.clubName,role:p.pos,style:[p.role==='starter'?'Inti':'Cadangan',p.ciri].filter(Boolean).join(' · ')}));
-    const live=liveCards.map(p=>({...p,club:current?.members.get(normalize(p.tiktok))?.clubName||p.club}));
+    const live=liveCards.map(p=>({...p,tiktok:current?.aliases.get(normalize(p.tiktok))||p.tiktok,club:current?.members.get(normalize(p.tiktok))?.clubName||p.club}));
     const cards=[...active,...live,...archive(current?.FREE_AGENTS||FREE_AGENTS,'Free Agent'),...archive(ALL_PLAYERS,'Season 1')];
     const group=rosterGroup==='Semua'?cards:cards.filter(p=>p.tier===rosterGroup);
     const pos=p=>liveRole(p.role)||'—';
