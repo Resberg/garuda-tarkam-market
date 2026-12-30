@@ -107,7 +107,10 @@
         const {url,state}=await request('start',{verifier,mode});
         if(new URL(url).origin!=='https://www.tiktok.com'||!state)throw Error();
         sessionStorage.setItem(key,JSON.stringify({verifier,state,mode}));
-        location.assign(url);
+        // Keep the consent step visible on repeat Sandbox player logins.
+        const auth = new URL(url);
+        if (mode === 'player') auth.searchParams.set('disable_auto_auth', '1');
+        location.assign(auth.href);
       } catch (e) {fail(e.reason);}
     };
   } catch (e) {fail(e.reason);}
