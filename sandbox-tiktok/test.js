@@ -17,7 +17,7 @@
   if(callback && sessionStorage.getItem('tm:production:pending') && JSON.parse(sessionStorage.getItem('tm:production:pending')).state===params.get('state')){
     document.querySelector('article').textContent='Memeriksa login TikTok…';
     document.querySelector('header > span').textContent='Liga Season 2';
-    await import('/pemain/player.js');
+    await import('/pemain/player.js?v=4');
     return;
   }
   if (callback) history.replaceState(null, '', location.pathname);

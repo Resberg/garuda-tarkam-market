@@ -1,11 +1,11 @@
 (async()=>{
  const $=id=>document.getElementById(id)
  const endpoint='https://khwnixgiutffchuuzrsg.supabase.co/functions/v1/tarkam-tiktok-player'
- const key='tm:production:pending',display='tm:production:welcome'
+ const key='tm:production:pending',display='tm:production:session'
  const callback=location.pathname.startsWith('/api/player/callback')
  async function api(action,data={}){
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(22000),body:JSON.stringify({action,...data})})
-  if(!r.ok)throw Error()
+  if(!r.ok)throw Error((await r.json()).reason||'retry')
   return r.json()
  }
  if(callback){
@@ -16,35 +16,28 @@
    sessionStorage.removeItem(key)
    if(!pending||params.getAll('state').length!==1||params.get('state')!==pending.state||params.has('error')||params.getAll('code').length!==1)throw Error()
    const result=await api('finish',{...pending,code:params.get('code')})
-   if(!result.verified||typeof result.name!=='string')throw Error()
-   // Cosmetic greeting only. Never use browser storage for authorization.
-   sessionStorage.setItem(display,JSON.stringify({name:result.name,until:Date.now()+3600000}))
-   location.replace('/pemain/')
-  }catch{location.replace('/pemain/?retry=1')}
+   if(!result.verified||!result.player?.ticket)throw Error()
+   sessionStorage.setItem(display,JSON.stringify({ticket:result.player.ticket,until:Date.now()+3600000}))
+   location.replace('/pemain/karier/')
+  }catch(e){
+   const reason=['profile_scope','permission','conflict'].includes(e.message)?e.message:'retry'
+   location.replace('/pemain/?retry='+reason)
+  }
   return
- }
- function clear(){
-  sessionStorage.removeItem(display);sessionStorage.removeItem(key);location.replace('/pemain/')
  }
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  try{
   const user=JSON.parse(sessionStorage.getItem(display))
-  if(user?.until>Date.now()&&typeof user.name==='string'){
-   $('title').textContent='Halo, '+user.name+'!'
-   $('desc').textContent='Login TikTok berhasil. Cek lawan berikutnya dan ikuti perjalanan timmu di babak gugur.'
-   $('notice').textContent='Profil LIVE dan alamat rumah pribadi belum tertaut. TikTok baru mengizinkan akses profil dasar.'
-   $('league').hidden=false;$('out').hidden=false
-   $('out').onclick=clear
-   setTimeout(clear,Math.min(3600000,user.until-Date.now()))
-   return
-  }
+  if(user?.until>Date.now()&&user.ticket)return location.replace('/pemain/karier/')
+  sessionStorage.removeItem('tm:production:welcome')
   sessionStorage.removeItem(display)
   if(!(await api('status')).ready){
    $('notice').textContent='Login TikTok belum aktif. Kamu tetap bisa membuka liga di bawah.'
    return
   }
   $('auth').hidden=false
-  $('notice').textContent=location.search.includes('retry=1')?'Login dibatalkan atau sesi berakhir. Silakan coba lagi.':'Nama tampilan hanya digunakan di tab ini selama maksimal satu jam.'
+  const retry=new URLSearchParams(location.search).get('retry')
+  $('notice').textContent=retry==='conflict'?'Tautan akun perlu diperiksa. Hubungi pengelola melalui halaman Privasi.':retry==='profile_scope'||retry==='permission'?'Izinkan profil TikTok dan username untuk melanjutkan.':retry?'Login belum berhasil atau sesi berakhir. Silakan masuk lagi.':'Kami menyimpan @username dan sidik digital ID TikTok. Sesi berlaku satu jam.'
   $('age').checked=false
   $('age').onchange=()=>{$('go').disabled=!$('age').checked}
   $('go').onclick=async()=>{
