@@ -1,4 +1,4 @@
-import {handle,lookup,project,directory,loadArchive} from './league-profile.mjs?v=2'
+import {handle,lookup,project,directory,leagueStats,loadArchive} from './league-profile.mjs?v=3'
 let league,expires=0,inflight
 async function loadLeague(){
  if(league&&Date.now()<expires)return league
@@ -13,11 +13,11 @@ async function loadLeague(){
   return r.json()
  }
  const maker=createSeasonLeague({slots:seasonSlots,pitch:seasonPitch,normalize:handle})
- inflight=Promise.all([maker.seed,get('rpc/s2_rosters'),get('season2_teams?select=id,name,formation,status,players&status=eq.approved&order=created_at.desc,id.desc'),get('rpc/s2_league_read'),loadArchive().catch(()=>[])])
+ inflight=Promise.all([maker.seed,get('rpc/s2_rosters'),get('season2_teams?select=id,name,formation,status,players&status=eq.approved&order=created_at.desc,id.desc'),get('rpc/s2_league_read'),loadArchive().catch(()=>null)])
   .then(([base,cards,teams,state,archive])=>{
    if(!base||!state?.changes)throw Error('Liga')
    league=maker.build(base,teams,cards,state.changes)
-   league.directory=directory(league,archive)
+   league.archive=archive;league.directory=directory(league,archive?.ALL_PLAYERS)
    expires=Date.now()+15000
    return league
   }).finally(()=>{inflight=null})
@@ -106,6 +106,9 @@ function display(data){
  const a=base.attributes||{}
  const attrs=['pac','sho','pas','dri','def','phy'].filter(k=>Number.isFinite(a[k])).map(k=>k.toUpperCase()+' '+a[k])
  $('attributes').textContent=match.ambiguous?'Username ganda. Periksa kartu Liga sebelum mengedit.':attrs.length?'Atribut · '+attrs.join(' · '):''
+ const {total,rows,missing}=leagueStats(league,data.handle)
+ const line=r=>r.goals+' gol, '+r.assists+' assist, '+r.motm+' MOTM'
+ if(rows.length)$('attributes').textContent+=' · '+(missing?'Liga sementara':'Total Liga')+' '+line(total)+' · '+rows.map(r=>r.label+' '+line(r)).join(' · ')
  $('view').hidden=data.source!=='live'
  $('detail').hidden=false
  $('who').textContent=(data.handle?'@'+data.handle:'Tanpa TikTok')+' · '+(data.patch.club||base.club||'Tanpa klub')+' · '+source+(Object.keys(data.patch).length?' · Edit web':'')

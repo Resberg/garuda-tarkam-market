@@ -55,3 +55,17 @@ test('Duplicate LIVE names cannot resolve a player; admin overrides stay scoped 
  const projected=project(s,lookup(model,yan.tiktok))
  assert.equal(projected.ovr,98);assert.equal(projected.wallet,33);assert.equal(projected.plot,11)
 })
+
+test('League totals use both seasons and only the correct side, excluding own goals',async()=>{
+ const {leagueStats}=await api
+ const player={...yan,clubId:'gar'}
+ const archive={ALL_PLAYERS:[player],MATCHES:[{home:'gar',away:'other',goals:{home:[{player:'YAN JR'},{player:'A',assist:'Yan Jr'}],away:[{player:'Yan Jr'}]},motm:{club:'gar',player:'Yan Jr'}}]}
+ const current={archive,ALL_PLAYERS:[player],MATCHES:[{home:'other',away:'gar',goals:{away:[{player:'Yan Jr',og:true},{player:' Yan Jr '}]}}]}
+ const result=leagueStats(current,'@USER.EX')
+ assert.deepEqual(result.total,{goals:2,assists:1,motm:1})
+ assert.equal(result.events.get(current.MATCHES[0]).goals,1)
+ assert.equal(leagueStats(current,'unrelated').rows.length,0)
+ assert.equal(leagueStats({...current,archive:null},'user.ex').missing,true)
+ for(const duplicate of [{...player,tiktok:'different'},{...player,name:'Other'}])
+  assert.equal(leagueStats({...current,ALL_PLAYERS:[player,duplicate]},'user.ex').rows.length,1)
+})
